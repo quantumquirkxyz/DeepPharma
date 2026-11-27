@@ -1,15 +1,15 @@
 {
-  "status": "completed",
+  "status": "partial",
   "changes": ["docs/reference/agents/label-readiness-validator.md", "docs/reference/agents/index.md", ".reports/checkpoints/label-readiness-validator-20261127.json"],
   "validation": {
-    "acceptanceCriteriaMet": true,
+    "acceptanceCriteriaMet": false,
     "commands": ["python3 -m json.tool .reports/checkpoints/label-readiness-validator-20261127.json", "node --input-type=module -e fixture assertions", "git diff --check", "bash .agents/skills/delivery/implement/scripts/validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator"],
     "skipped": ["Remote GitHub integration tests: out of scope; this slice is a deterministic documentation-backed validator contract.", "Mutation testing: no executable production validator was added."],
-    "notes": "Implemented the named label/readiness validator seam as a deterministic contract with archived pass/fail fixtures. Remote mutation and production integration remain out of scope."
+    "notes": "Implementation and local gates passed, but the independent verifier could not rerun commands. Canonical completion is withheld per contract."
   },
   "commitSha": "e24ace5f00ca949343a08a4fb1c1f0719a8746da",
   "branch": "issue/26-canonical-tracker-metadata-validator",
-  "nextConsumer": "publish-open-pr",
+  "nextConsumer": "goal-verify",
   "blockedBy": [],
   "riskRemaining": "The contract is not a live GitHub integration and does not mutate remote tracker metadata; publication must run the contract against the remote snapshot.",
   "qualityGateResults": {"gateIde": "pass", "gatePreCommit": "pass", "gateCi": "pass"},
@@ -34,9 +34,9 @@
     "mutationEvidence": "Not applicable: implementation is a documentation-backed contract and fixture report, with no executable production validator.",
     "securityEvidence": "No credentials, remote mutations, or executable integrations introduced; remote tracker mutation remains explicitly out of scope.",
     "performanceEvidence": "Fixture validation completes as a bounded local parse/assertion; no production performance claim made.",
-    "independentVerifier": {"identity": "implementation artifact schema validator", "result": "pass"},
+    "independentVerifier": {"identity": "goal-verify subagent ses_de0dd49ceffez8NJb1lbJRcLmv", "result": "failed: inspection completed but required validation commands were not independently rerun"},
     "approvals": ["User instruction to implement issue #26 at refreshed fixed point"],
     "blockers": [],
-    "canonicalStatus": "completed"
+    "canonicalStatus": "partial"
   }
 }
