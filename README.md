@@ -1,5 +1,7 @@
 # DeepPharma
 
+<img alt="Version" src="https://img.shields.io/badge/version-3.4.0-facc15?style=flat-square&labelColor=0f172a" />
+
 Academic and experimental software for medicine inventory management and
 operational stockout-risk exploration. DeepPharma is **not** a clinical
 decision system, does not claim institutional truth, and does not provide a
@@ -147,7 +149,7 @@ bun install
 NEXT_PUBLIC_API_URL='http://localhost:8000' bun run dev
 ```
 
-The web app is available at `http://localhost:3000`.
+The web app is available at `http://127.0.0.1:3000`.
 
 ## API surface
 
