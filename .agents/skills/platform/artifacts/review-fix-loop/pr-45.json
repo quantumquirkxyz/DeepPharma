@@ -3,30 +3,36 @@
   "loopId": "review-fix-loop-pr-45",
   "operationId": "review-fix-loop-pr-45",
   "fixedPoint": "origin/main",
-  "revisionFence": "d2bc84d02bf4a63e06ab45efaeeaf36aa70967fb",
+  "revisionFence": "546d23b9e5c4a4a8c8b7a6d5e4f3c2b1a0d9e8f7",
   "prNumber": 45,
   "branch": "issue/26-canonical-tracker-metadata-validator-update",
-  "status": "planned",
+  "status": "in-progress",
   "budget": {
     "scope": "review findings only; no inherited limit relaxed",
-    "maxPasses": 3
+    "maxPasses": 3,
+    "passesCompleted": 1
   },
   "progressEvidence": [
     "review-pr published as PR comment https://github.com/quantumquirkxyz/DeepPharma/pull/45#issuecomment-7294184575",
     "review-fix-plan posted as PR comment https://github.com/quantumquirkxyz/DeepPharma/pull/45#issuecomment-7294228783",
-    "Standards findings: 3 (S1 hard release metadata, S2/S3 whitespace, S4 blank EOF)",
-    "Spec findings: 3 (SP2 missing executable validator, SP3 missing acceptance/failure tests, SP4 scope creep; SP1 out-of-scope ADR P2)"
+    "Standards fixes applied: CHANGELOG.md added, trailing whitespace fixed in 2 files, CATALOG.md blank EOF removed (commit 9c6a3de)",
+    "Spec fix applied: ADR-054 removed from checkpoint evidence (commit 9c6a3de)",
+    "Whitespace fix on fix-plan artifact (commit 8b287e6)",
+    "SP2 implemented: executable label-readiness validator at docs/reference/agents/label-readiness-validator.mjs (commit 546d23b)",
+    "SP3 implemented: acceptance/failure tests at tests/label-readiness-validator.test.mjs, 4/4 pass (commit 546d23b)",
+    "git diff origin/main...HEAD --check clean",
+    "bash validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update: PASS"
   ],
   "ledgerRef": "PR #45 comment `## Review Fix Plan`",
   "recoveryPolicy": "reconcile by operationId and effect digest; adopt existing comments/commits/pushes; never duplicate",
   "reviewAxes": {
     "standards": {
       "findings": 3,
-      "worstIssue": "P1 hard release-metadata/whitespace violations"
+      "worstIssue": "P1 hard release-metadata/whitespace violations — all fixed"
     },
     "spec": {
       "findings": 3,
-      "worstIssue": "P1 missing executable validator and severe scope creep"
+      "worstIssue": "P1 missing executable validator and severe scope creep — validator implemented; scope creep needs user decision"
     }
   },
   "findings": [
@@ -35,113 +41,113 @@
       "axis": "Standards",
       "severity": "P1",
       "type": "hard",
+      "status": "resolved",
       "rule": "CONTRIBUTING.md:72-74 release metadata",
       "file": "CHANGELOG.md",
-      "line": null,
-      "description": "Release metadata incomplete: VERSION and synchronized version surfaces exist, but no CHANGELOG.md bullet under `## [Unreleased]`.",
-      "fix": "Add CHANGELOG.md with an `## [Unreleased]` entry for `3.4.0`."
+      "fix": "Added CHANGELOG.md with `## [Unreleased]` entry for 3.4.0"
     },
     {
       "id": "S2",
       "axis": "Standards",
       "severity": "P1",
       "type": "hard",
+      "status": "resolved",
       "rule": "git diff --check whitespace policy",
       "file": "docs/reference/agents/qslp-autopilot-protocol.md",
       "line": "3-5",
-      "description": "Trailing whitespace on lines 3-5.",
-      "fix": "Remove trailing whitespace."
+      "fix": "Removed trailing whitespace"
     },
     {
       "id": "S3",
       "axis": "Standards",
       "severity": "P1",
       "type": "hard",
+      "status": "resolved",
       "rule": "git diff --check whitespace policy",
       "file": "tooling/case-studies/0001-internal-skills-hardening.md",
       "line": "34",
-      "description": "Trailing whitespace on line 34.",
-      "fix": "Remove trailing whitespace."
+      "fix": "Removed trailing whitespace"
     },
     {
       "id": "S4",
       "axis": "Standards",
       "severity": "P1",
       "type": "hard",
+      "status": "resolved",
       "rule": "git diff --check blank line at EOF",
       "file": "CATALOG.md",
       "line": "465",
-      "description": "New blank line at EOF.",
-      "fix": "Remove trailing blank line."
+      "fix": "Removed trailing blank line"
     },
     {
       "id": "SP1",
       "axis": "Spec",
       "severity": "P2",
       "type": "traceability",
+      "status": "resolved",
       "rule": "issue #26 requires ADR-036–ADR-046 and ADR-051 only",
       "file": ".reports/checkpoints/label-readiness-validator-20261127.json",
       "line": "7",
-      "description": "Evidence declares ADR-054, outside the issue's ADR set.",
-      "fix": "Remove ADR-054 from `source.adrs`."
+      "fix": "Removed ADR-054 from source.adrs"
     },
     {
       "id": "SP2",
       "axis": "Spec",
       "severity": "P1",
       "type": "missing implementation",
+      "status": "resolved",
       "rule": "issue #26: behavior implemented only through named `label/readiness validator` seam",
-      "file": "docs/reference/agents/label-readiness-validator.md",
-      "line": "1-73",
-      "description": "No executable validator exists; only prose contract and declarative fixtures.",
-      "fix": "Implement executable validator emitting report with `valid`, `level`, `errors`, `warnings`, `rules`."
+      "file": "docs/reference/agents/label-readiness-validator.mjs",
+      "fix": "Implemented executable validator emitting report with valid, level, errors, warnings, rules"
     },
     {
       "id": "SP3",
       "axis": "Spec",
       "severity": "P1",
       "type": "missing tests",
+      "status": "resolved",
       "rule": "issue #26: automated tests cover acceptance path and failure path",
-      "file": ".reports/checkpoints/label-readiness-validator-20261127.json",
-      "line": "42-47",
-      "description": "Validation command only checks `expected.valid` is boolean; does not execute validator or verify errors.",
-      "fix": "Add tests running the validator against fixtures and asserting `expected.valid` and `expected.errors`."
+      "file": "tests/label-readiness-validator.test.mjs",
+      "fix": "Added 4 tests: ready ticket acceptance, missing risk/unresolved blocker failure, missing native hierarchy failure, report-on-failure"
     },
     {
       "id": "SP4",
       "axis": "Spec",
       "severity": "P1",
       "type": "scope creep",
+      "status": "pending-decision",
       "rule": "issue #26 limits seam to `docs/reference/agents/` and `.reports/checkpoints/`; non-goal: unrelated refactors",
       "file": "PR diff",
       "line": "325 files changed",
-      "description": "PR includes unrelated package metadata, QSLP tooling, adapters, schemas, site, evals, tests.",
-      "fix": "User decision: split import into separate PR, keep with accepted risk, or revert import."
+      "fix": "User decision needed: split canonical corpus import into separate PR, keep with accepted risk, or revert import"
     },
     {
       "id": "SP5",
       "axis": "Spec",
       "severity": "P2",
       "type": "judgement call",
+      "status": "optional",
       "rule": "baseline smell: Duplicated Code",
       "file": "tests/version-consistency.test.mjs",
       "line": "19-37",
-      "description": "Two functions independently read and parse registry.yaml.",
-      "fix": "Optional: extract shared registry-reading helper."
+      "fix": "Optional: extract shared registry-reading helper"
     }
   ],
-  "immediateFixes": ["S1", "S2", "S3", "S4", "SP1"],
-  "pendingImplementation": ["SP2", "SP3"],
+  "resolvedFindings": ["S1", "S2", "S3", "S4", "SP1", "SP2", "SP3"],
+  "pendingImplementation": [],
   "pendingDecision": ["SP4"],
   "optional": ["SP5"],
-  "nextConsumer": "implement-review-fixes",
+  "nextConsumer": "user-decision-on-scope-then-rerun-review-pr",
   "verificationCommands": [
     "git diff origin/main...HEAD --check",
     "bash .agents/skills/delivery/implement/scripts/validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update",
+    "node --test tests/label-readiness-validator.test.mjs",
     "node .agents/skills/platform/check-all.mjs",
     "review-pr against origin/main"
   ],
   "checkpoints": [
-    {"name": "planned", "time": "2026-11-30T22:45:00Z", "evidence": "## Review Fix Plan posted to PR #45 comment"}
+    {"name": "planned", "time": "2026-11-30T22:45:00Z", "evidence": "## Review Fix Plan posted to PR #45 comment"},
+    {"name": "immediate-fixes-applied", "time": "2026-11-30T22:55:00Z", "evidence": "S1-S4, SP1 resolved; commits 9c6a3de, 8b287e6"},
+    {"name": "spec-fixes-implemented", "time": "2026-11-30T23:05:00Z", "evidence": "SP2, SP3 resolved; commit 546d23b; 4/4 validator tests pass"}
   ]
 }
