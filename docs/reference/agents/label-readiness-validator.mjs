@@ -29,6 +29,7 @@ const ALLOWED_PRIORITY = ['critical', 'high', 'medium', 'low', 'unknown'];
 const ALLOWED_TYPE = ['spec', 'sub-spec', 'maintenance', 'ticket', 'documentation'];
 
 const READINESS_SECTIONS = ['requirements', 'seam', 'tests', 'evidence', 'blockedBy'];
+const PLACEHOLDERS = new Set(['tbd', 'n/a', 'na', 'none', 'todo']);
 
 function familyOf(label) {
   if (label.startsWith('area:')) return 'area';
@@ -136,6 +137,24 @@ function validate(item) {
     } else {
       rules.push('PR.LABELS_PRESERVED');
     }
+    if (item.transition) {
+      const { event, to } = item.transition;
+      const allowed = {
+        opened: ['review'],
+        'changes-requested': ['review'],
+        merged: ['done'],
+        'closed-unmerged': ['closed', 'in-progress', 'blocked'],
+      };
+      if (!allowed[event]?.includes(status)) {
+        errors.push('PR.STATUS_TRANSITION_INVALID');
+        rules.push('PR.STATUS_TRANSITION_INVALID');
+      } else if (to !== status) {
+        errors.push('PR.STATUS_TRANSITION_MISMATCH');
+        rules.push('PR.STATUS_TRANSITION_MISMATCH');
+      } else {
+        rules.push('PR.STATUS_TRANSITION_VALID');
+      }
+    }
     const valid = errors.length === 0;
     return { id: item.id, level, valid, errors, warnings, rules };
   }
@@ -143,7 +162,11 @@ function validate(item) {
   // --- Readiness rules ---
   for (const section of READINESS_SECTIONS) {
     const value = body[section];
-    if (typeof value !== 'string' || value.trim() === '') {
+    if (
+      typeof value !== 'string' ||
+      value.trim() === '' ||
+      (section !== 'blockedBy' && PLACEHOLDERS.has(value.trim().toLowerCase()))
+    ) {
       errors.push('READINESS.MISSING_SECTION');
       rules.push('READINESS.MISSING_SECTION');
       break;
@@ -151,7 +174,11 @@ function validate(item) {
   }
   rules.push('READINESS.SECTIONS_CHECKED');
 
-  if (level !== 'parent-spec' && status === 'ready' && parent.status !== 'ready') {
+  if (
+    level !== 'parent-spec' &&
+    status === 'ready' &&
+    ['triage', 'needs-info', 'blocked', 'out-of-scope', undefined].includes(parent.status)
+  ) {
     errors.push('READINESS.PARENT_NOT_READY');
     rules.push('READINESS.PARENT_NOT_READY');
   }
@@ -165,9 +192,14 @@ function validate(item) {
     rules.push('READINESS.BLOCKER_UNRESOLVED');
   }
   const bodyBlockedBy = body.blockedBy;
-  const bodyHasBlocker = typeof bodyBlockedBy === 'string' &&
-    bodyBlockedBy.trim() !== '' && bodyBlockedBy !== 'None';
-  if (bodyHasBlocker !== (nativeBlockedBy.length > 0)) {
+  const bodyBlockers = typeof bodyBlockedBy === 'string'
+    ? [...bodyBlockedBy.matchAll(/#?(\d+)/g)].map(match => Number(match[1]))
+    : [];
+  if (
+    bodyBlockers.length !== nativeBlockedBy.length ||
+    bodyBlockers.some((id, index) => id !== Number(nativeBlockedBy[index])) ||
+    new Set(bodyBlockers).size !== bodyBlockers.length
+  ) {
     errors.push('READINESS.BLOCKER_METADATA_MISMATCH');
     rules.push('READINESS.BLOCKER_METADATA_MISMATCH');
   }

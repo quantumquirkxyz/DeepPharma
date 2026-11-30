@@ -9,7 +9,7 @@ const validator = path.join(root, 'docs', 'reference', 'agents', 'label-readines
 const checkpoint = path.join(root, '.reports', 'checkpoints', 'label-readiness-validator-20261127.json');
 
 function runValidator(item) {
-  const tmp = path.join(root, 'tests', '.tmp-validator-item.json');
+  const tmp = path.join(root, 'tests', `.tmp-validator-item-${process.pid}-${Math.random().toString(36).slice(2)}.json`);
   fs.writeFileSync(tmp, JSON.stringify(item, null, 2));
   try {
     const result = spawnSync(process.execPath, [validator, tmp], { encoding: 'utf8' });
@@ -121,6 +121,32 @@ test('validator preserves linked ticket labels for PRs', () => {
   assert.ok(invalidPr.output.errors.includes('PR.LABELS_MUST_PRESERVE_TICKET'));
 });
 
+test('validator enforces documented PR status transitions', () => {
+  const labels = ['type:feature', 'area:requirements', 'status:review', 'priority:high', 'risk:medium'];
+  const valid = runValidator({
+    id: 'pr-transition',
+    level: 'pr',
+    labels,
+    body: {},
+    blockedBy: [],
+    linkedTicket: { labels },
+    transition: { event: 'opened', to: 'review' },
+  });
+  assert.equal(valid.output.valid, true);
+
+  const invalid = runValidator({
+    id: 'pr-transition-invalid',
+    level: 'pr',
+    labels: labels.map(label => label.replace('status:review', 'status:ready')),
+    body: {},
+    blockedBy: [],
+    linkedTicket: { labels },
+    transition: { event: 'opened', to: 'ready' },
+  });
+  assert.equal(invalid.output.valid, false);
+  assert.ok(invalid.output.errors.includes('PR.STATUS_TRANSITION_INVALID'));
+});
+
 test('validator accepts parent specs without a parent relation', () => {
   const { output } = runValidator({
     ...validTicket(),
@@ -188,8 +214,8 @@ test('validator does not apply issue readiness rules to PR snapshots', () => {
   assert.equal(output.valid, true);
 });
 
-test('validator rejects ready child under every non-ready parent state', () => {
-  for (const parentStatus of ['in-progress', 'review', 'blocked', 'needs-info']) {
+test('validator rejects ready child under blocked parent states', () => {
+  for (const parentStatus of ['blocked', 'needs-info']) {
     const { output } = runValidator(validTicket({
       parent: { status: parentStatus, hierarchy: true },
     }));
@@ -198,9 +224,26 @@ test('validator rejects ready child under every non-ready parent state', () => {
   }
 });
 
+test('validator permits ready child after active or completed parent', () => {
+  for (const parentStatus of ['in-progress', 'review', 'done']) {
+    const { output } = runValidator(validTicket({
+      parent: { level: 'sub-spec', status: parentStatus, hierarchy: true },
+    }));
+    assert.equal(output.valid, true, `parent ${parentStatus} is not below ready`);
+  }
+});
+
 test('validator rejects whitespace-only readiness values', () => {
   const { output } = runValidator(validTicket({
     body: { requirements: '   ', seam: 's', tests: 't', evidence: 'e', blockedBy: 'None' },
+  }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('READINESS.MISSING_SECTION'));
+});
+
+test('validator rejects placeholder readiness values', () => {
+  const { output } = runValidator(validTicket({
+    body: { requirements: 'TBD', seam: 's', tests: 't', evidence: 'e', blockedBy: 'None' },
   }));
   assert.equal(output.valid, false);
   assert.ok(output.errors.includes('READINESS.MISSING_SECTION'));
