@@ -68,7 +68,10 @@ function boundedGit(root, args) {
 
 async function fixedPoint(root) {
   const commit = boundedGit(root, ['rev-parse', 'HEAD']);
-  const status = boundedGit(root, ['status', '--porcelain=v1', '--untracked-files=all']);
+  const rawStatus = boundedGit(root, ['status', '--porcelain=v1', '--untracked-files=all']);
+  const status = rawStatus === null ? null : rawStatus.split('\n')
+    .filter((line) => !line.match(/^(?:\?\?|\s?[AMDR])\s+artifacts\/qslp(?:\/|$)/))
+    .join('\n');
   return { repo: root, commit, workingTreeDigest: status === null ? null : hash(status), workingTreeClean: status === '' ? true : status === null ? null : false };
 }
 
