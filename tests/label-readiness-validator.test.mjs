@@ -147,6 +147,21 @@ test('validator enforces documented PR status transitions', () => {
   assert.ok(invalid.output.errors.includes('PR.STATUS_TRANSITION_INVALID'));
 });
 
+test('validator rejects closed status for an unmerged PR', () => {
+  const labels = ['type:feature', 'area:requirements', 'status:blocked', 'priority:high', 'risk:medium'];
+  const { output } = runValidator({
+    id: 'pr-closed-unmerged',
+    level: 'pr',
+    labels,
+    body: {},
+    blockedBy: [],
+    linkedTicket: { labels },
+    transition: { event: 'closed-unmerged', to: 'closed' },
+  });
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('PR.STATUS_TRANSITION_INVALID'));
+});
+
 test('validator accepts parent specs without a parent relation', () => {
   const { output } = runValidator({
     ...validTicket(),

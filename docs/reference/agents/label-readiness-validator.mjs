@@ -143,9 +143,9 @@ function validate(item) {
         opened: ['review'],
         'changes-requested': ['review'],
         merged: ['done'],
-        'closed-unmerged': ['closed', 'in-progress', 'blocked'],
+        'closed-unmerged': ['in-progress', 'blocked'],
       };
-      if (!allowed[event]?.includes(status)) {
+      if (!allowed[event]?.includes(to)) {
         errors.push('PR.STATUS_TRANSITION_INVALID');
         rules.push('PR.STATUS_TRANSITION_INVALID');
       } else if (to !== status) {
