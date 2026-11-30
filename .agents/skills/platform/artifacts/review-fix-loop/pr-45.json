@@ -3,36 +3,34 @@
   "loopId": "review-fix-loop-pr-45",
   "operationId": "review-fix-loop-pr-45",
   "fixedPoint": "origin/main",
-  "revisionFence": "546d23b9e5c4a4a8c8b7a6d5e4f3c2b1a0d9e8f7",
+  "revisionFence": "6476b7847b1768469a51f775afaac3ab4f02aad3",
   "prNumber": 45,
   "branch": "issue/26-canonical-tracker-metadata-validator-update",
-  "status": "in-progress",
+  "status": "pending-decision",
   "budget": {
     "scope": "review findings only; no inherited limit relaxed",
     "maxPasses": 3,
-    "passesCompleted": 1
+    "passesCompleted": 2
   },
   "progressEvidence": [
-    "review-pr published as PR comment https://github.com/quantumquirkxyz/DeepPharma/pull/45#issuecomment-7294184575",
-    "review-fix-plan posted as PR comment https://github.com/quantumquirkxyz/DeepPharma/pull/45#issuecomment-7294228783",
-    "Standards fixes applied: CHANGELOG.md added, trailing whitespace fixed in 2 files, CATALOG.md blank EOF removed (commit 9c6a3de)",
-    "Spec fix applied: ADR-054 removed from checkpoint evidence (commit 9c6a3de)",
-    "Whitespace fix on fix-plan artifact (commit 8b287e6)",
-    "SP2 implemented: executable label-readiness validator at docs/reference/agents/label-readiness-validator.mjs (commit 546d23b)",
-    "SP3 implemented: acceptance/failure tests at tests/label-readiness-validator.test.mjs, 4/4 pass (commit 546d23b)",
+    "review-pr published as PR comment https://github.com/quantumquirkxyz/DeepPharma/pull/45#issuecomment-7294365254",
+    "Standards: clean — 0 findings",
+    "Spec: 1 finding — scope creep (P1) awaiting user decision",
     "git diff origin/main...HEAD --check clean",
-    "bash validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update: PASS"
+    "bash validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update: PASS",
+    "node --test tests/label-readiness-validator.test.mjs: 4/4 PASS"
   ],
-  "ledgerRef": "PR #45 comment `## Review Fix Plan`",
+  "ledgerRef": "PR #45 comment `## Review` (comment #7294365254)",
   "recoveryPolicy": "reconcile by operationId and effect digest; adopt existing comments/commits/pushes; never duplicate",
   "reviewAxes": {
     "standards": {
-      "findings": 3,
-      "worstIssue": "P1 hard release-metadata/whitespace violations — all fixed"
+      "findings": 0,
+      "status": "clean"
     },
     "spec": {
-      "findings": 3,
-      "worstIssue": "P1 missing executable validator and severe scope creep — validator implemented; scope creep needs user decision"
+      "findings": 1,
+      "status": "pending-decision",
+      "worstIssue": "P1 scope creep — corpus import beyond issue #26 seam"
     }
   },
   "findings": [
@@ -40,7 +38,6 @@
       "id": "S1",
       "axis": "Standards",
       "severity": "P1",
-      "type": "hard",
       "status": "resolved",
       "rule": "CONTRIBUTING.md:72-74 release metadata",
       "file": "CHANGELOG.md",
@@ -50,7 +47,6 @@
       "id": "S2",
       "axis": "Standards",
       "severity": "P1",
-      "type": "hard",
       "status": "resolved",
       "rule": "git diff --check whitespace policy",
       "file": "docs/reference/agents/qslp-autopilot-protocol.md",
@@ -61,7 +57,6 @@
       "id": "S3",
       "axis": "Standards",
       "severity": "P1",
-      "type": "hard",
       "status": "resolved",
       "rule": "git diff --check whitespace policy",
       "file": "tooling/case-studies/0001-internal-skills-hardening.md",
@@ -72,7 +67,6 @@
       "id": "S4",
       "axis": "Standards",
       "severity": "P1",
-      "type": "hard",
       "status": "resolved",
       "rule": "git diff --check blank line at EOF",
       "file": "CATALOG.md",
@@ -83,7 +77,6 @@
       "id": "SP1",
       "axis": "Spec",
       "severity": "P2",
-      "type": "traceability",
       "status": "resolved",
       "rule": "issue #26 requires ADR-036–ADR-046 and ADR-051 only",
       "file": ".reports/checkpoints/label-readiness-validator-20261127.json",
@@ -94,7 +87,6 @@
       "id": "SP2",
       "axis": "Spec",
       "severity": "P1",
-      "type": "missing implementation",
       "status": "resolved",
       "rule": "issue #26: behavior implemented only through named `label/readiness validator` seam",
       "file": "docs/reference/agents/label-readiness-validator.mjs",
@@ -104,7 +96,6 @@
       "id": "SP3",
       "axis": "Spec",
       "severity": "P1",
-      "type": "missing tests",
       "status": "resolved",
       "rule": "issue #26: automated tests cover acceptance path and failure path",
       "file": "tests/label-readiness-validator.test.mjs",
@@ -118,8 +109,8 @@
       "status": "pending-decision",
       "rule": "issue #26 limits seam to `docs/reference/agents/` and `.reports/checkpoints/`; non-goal: unrelated refactors",
       "file": "PR diff",
-      "line": "325 files changed",
-      "fix": "User decision needed: split canonical corpus import into separate PR, keep with accepted risk, or revert import"
+      "line": "~330 files / ~48,022 lines",
+      "fix": "User decision: split corpus import into separate PR / keep with accepted risk / revert import"
     },
     {
       "id": "SP5",
@@ -137,7 +128,7 @@
   "pendingImplementation": [],
   "pendingDecision": ["SP4"],
   "optional": ["SP5"],
-  "nextConsumer": "user-decision-on-scope-then-rerun-review-pr",
+  "nextConsumer": "user-decision-on-scope-then-ship-subissue-or-rerun-review",
   "verificationCommands": [
     "git diff origin/main...HEAD --check",
     "bash .agents/skills/delivery/implement/scripts/validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update",
@@ -148,6 +139,7 @@
   "checkpoints": [
     {"name": "planned", "time": "2026-11-30T22:45:00Z", "evidence": "## Review Fix Plan posted to PR #45 comment"},
     {"name": "immediate-fixes-applied", "time": "2026-11-30T22:55:00Z", "evidence": "S1-S4, SP1 resolved; commits 9c6a3de, 8b287e6"},
-    {"name": "spec-fixes-implemented", "time": "2026-11-30T23:05:00Z", "evidence": "SP2, SP3 resolved; commit 546d23b; 4/4 validator tests pass"}
+    {"name": "spec-fixes-implemented", "time": "2026-11-30T23:05:00Z", "evidence": "SP2, SP3 resolved; commit 546d23b; 4/4 validator tests pass"},
+    {"name": "review-pr-rerun", "time": "2026-11-30T23:15:00Z", "evidence": "Standards clean, Spec 1 pending-decision; published PR comment #7294365254"}
   ]
 }
