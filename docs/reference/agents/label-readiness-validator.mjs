@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 
 const REQUIRED_FAMILIES = {
+  'parent-spec': ['type', 'status', 'priority', 'risk', 'area'],
   ticket: ['type', 'status', 'priority', 'risk', 'area'],
   'sub-spec': ['type', 'status', 'priority', 'risk', 'area'],
   spec: ['type', 'status', 'priority', 'risk', 'area'],
@@ -32,10 +33,6 @@ const READINESS_SECTIONS = ['requirements', 'seam', 'tests', 'evidence', 'blocke
 function familyOf(label) {
   if (label.startsWith('area:')) return 'area';
   return label.split(':')[0];
-}
-
-function statusRank(status) {
-  return ALLOWED_STATUS.indexOf(status);
 }
 
 function validate(item) {
@@ -83,7 +80,10 @@ function validate(item) {
   for (const [family, values] of Object.entries(allowedValues)) {
     for (const label of byFamily[family] || []) {
       const value = label.slice(family.length + 1);
-      if (!values.includes(value)) {
+      const ticketSpecificType = family === 'type' &&
+        (level === 'ticket' || level === 'pr') &&
+        /^[a-z][a-z0-9-]*$/.test(value);
+      if (!values.includes(value) && !ticketSpecificType) {
         errors.push(`LABEL.${family.toUpperCase()}_UNKNOWN`);
         rules.push(`LABEL.${family.toUpperCase()}_UNKNOWN`);
       }
@@ -101,11 +101,26 @@ function validate(item) {
   }
 
   // --- Hierarchy rules ---
-  if (parent.hierarchy !== true) {
+  if (level !== 'parent-spec' && level !== 'pr' && parent.hierarchy !== true) {
     errors.push('HIERARCHY.NATIVE_RELATION_REQUIRED');
     rules.push('HIERARCHY.NATIVE_RELATION_REQUIRED');
   } else {
     rules.push('HIERARCHY.NATIVE_RELATION_OK');
+  }
+
+  if (level === 'pr') {
+    const linkedLabels = item.linkedTicket?.labels;
+    if (!Array.isArray(linkedLabels)) {
+      errors.push('PR.LINKED_TICKET_REQUIRED');
+      rules.push('PR.LINKED_TICKET_REQUIRED');
+    } else if (linkedLabels.some(label => !labels.includes(label))) {
+      errors.push('PR.LABELS_MUST_PRESERVE_TICKET');
+      rules.push('PR.LABELS_MUST_PRESERVE_TICKET');
+    } else {
+      rules.push('PR.LABELS_PRESERVED');
+    }
+    const valid = errors.length === 0;
+    return { id: item.id, level, valid, errors, warnings, rules };
   }
 
   // --- Readiness rules ---
@@ -119,11 +134,7 @@ function validate(item) {
   }
   rules.push('READINESS.SECTIONS_CHECKED');
 
-  if (status === 'ready' && (
-    statusRank(parent.status || '') < statusRank('ready') ||
-    parent.status === 'blocked' ||
-    parent.status === 'needs-info'
-  )) {
+  if (level !== 'parent-spec' && status === 'ready' && parent.status !== 'ready') {
     errors.push('READINESS.PARENT_NOT_READY');
     rules.push('READINESS.PARENT_NOT_READY');
   }
@@ -143,19 +154,6 @@ function validate(item) {
   ) {
     errors.push('READINESS.EXPLANATION_REQUIRED');
     rules.push('READINESS.BLOCKED_NEEDS_EXPLANATION');
-  }
-
-  if (level === 'pr') {
-    const linkedLabels = item.linkedTicket?.labels;
-    if (!Array.isArray(linkedLabels)) {
-      errors.push('PR.LINKED_TICKET_REQUIRED');
-      rules.push('PR.LINKED_TICKET_REQUIRED');
-    } else if (linkedLabels.some(label => !labels.includes(label))) {
-      errors.push('PR.LABELS_MUST_PRESERVE_TICKET');
-      rules.push('PR.LABELS_MUST_PRESERVE_TICKET');
-    } else {
-      rules.push('PR.LABELS_PRESERVED');
-    }
   }
 
   const valid = errors.length === 0;

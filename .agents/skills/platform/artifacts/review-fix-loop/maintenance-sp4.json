@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "artifactType": "maintenance-artifact",
+  "artifactType": "MaintenanceArtifact",
   "artifactId": "maintenance-pr-45-sp4-scope-creep",
   "traceId": "review-fix-loop-pr-45",
   "operationId": "review-fix-loop-pr-45",

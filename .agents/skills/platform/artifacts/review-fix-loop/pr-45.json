@@ -3,14 +3,14 @@
   "loopId": "review-fix-loop-pr-45",
   "operationId": "review-fix-loop-pr-45",
   "fixedPoint": "origin/main",
-  "revisionFence": "6476b7847b1768469a51f775afaac3ab4f02aad3",
+  "revisionFence": "5cf2de8",
   "prNumber": 45,
   "branch": "issue/26-canonical-tracker-metadata-validator-update",
   "status": "blocked",
   "checkpoint": {
     "name": "review-pr-final-findings",
     "fixedPoint": "origin/main",
-    "revisionFence": "a6669b9",
+    "revisionFence": "5cf2de8",
     "evidence": "PR comment #7294672052"
   },
   "budget": {

@@ -118,3 +118,44 @@ test('validator preserves linked ticket labels for PRs', () => {
   assert.equal(invalidPr.output.valid, false);
   assert.ok(invalidPr.output.errors.includes('PR.LABELS_MUST_PRESERVE_TICKET'));
 });
+
+test('validator accepts parent specs without a parent relation', () => {
+  const { output } = runValidator({
+    ...validTicket(),
+    id: 'parent-spec',
+    level: 'parent-spec',
+    parent: {},
+    labels: ['type:spec', 'area:requirements', 'status:ready', 'priority:high', 'risk:medium'],
+  });
+  assert.equal(output.valid, true);
+});
+
+test('validator accepts ticket-specific type labels', () => {
+  const { output } = runValidator(validTicket({
+    labels: ['type:feature', 'area:requirements', 'status:ready', 'priority:high', 'risk:medium'],
+  }));
+  assert.equal(output.valid, true);
+});
+
+test('validator does not apply issue readiness rules to PR snapshots', () => {
+  const { output } = runValidator({
+    id: 'pr-minimal',
+    level: 'pr',
+    labels: ['type:feature', 'area:requirements', 'status:review', 'priority:high', 'risk:medium'],
+    body: {},
+    linkedTicket: {
+      labels: ['type:feature', 'area:requirements', 'status:review', 'priority:high', 'risk:medium'],
+    },
+  });
+  assert.equal(output.valid, true);
+});
+
+test('validator rejects ready child under every non-ready parent state', () => {
+  for (const parentStatus of ['in-progress', 'review', 'blocked', 'needs-info']) {
+    const { output } = runValidator(validTicket({
+      parent: { status: parentStatus, hierarchy: true },
+    }));
+    assert.equal(output.valid, false, `parent ${parentStatus} must not allow ready child`);
+    assert.ok(output.errors.includes('READINESS.PARENT_NOT_READY'));
+  }
+});

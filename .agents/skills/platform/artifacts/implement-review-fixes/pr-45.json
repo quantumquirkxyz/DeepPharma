@@ -5,7 +5,7 @@
   "planIdentity": "review-fix-loop-pr-45",
   "planDigest": "review-fix-loop-pr-45:origin/main:5894a95",
   "fixedPoint": "origin/main",
-  "revisionFence": "5894a95",
+  "revisionFence": "5cf2de8",
   "prNumber": 45,
   "branch": "issue/26-canonical-tracker-metadata-validator-update",
   "branchState": "clean",
