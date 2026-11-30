@@ -40,11 +40,12 @@
     }
   ],
   "validation": {
-    "command": "node --input-type=module -e \"import fs from 'node:fs'; const report = JSON.parse(fs.readFileSync('.reports/checkpoints/label-readiness-validator-20261127.json')); if (report.fixtures.some(f => !f.expected || typeof f.expected.valid !== 'boolean')) process.exit(1)\"",
+    "command": "node --test tests/label-readiness-validator.test.mjs",
     "status": "pass",
     "fixtureCount": 3,
     "acceptanceFixtures": 1,
-    "failureFixtures": 2
+    "failureFixtures": 2,
+    "executesValidator": true
   },
   "rollback": "Documentation and checkpoint only; remove both files to roll back this slice.",
   "residualRisk": "The contract defines deterministic validation rules but does not perform remote GitHub API mutation or claim production integration."

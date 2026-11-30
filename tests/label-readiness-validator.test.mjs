@@ -130,6 +130,20 @@ test('validator accepts parent specs without a parent relation', () => {
   assert.equal(output.valid, true);
 });
 
+test('validator enforces exact parent-spec and sub-spec type labels', () => {
+  for (const [level, type] of [['parent-spec', 'maintenance'], ['sub-spec', 'maintenance']]) {
+    const { output } = runValidator({
+      ...validTicket(),
+      id: `${level}-wrong-type`,
+      level,
+      parent: { hierarchy: level === 'sub-spec', status: 'ready' },
+      labels: [`type:${type}`, 'area:requirements', 'status:ready', 'priority:high', 'risk:medium'],
+    });
+    assert.equal(output.valid, false);
+    assert.ok(output.errors.includes('LABEL.TYPE_UNKNOWN'));
+  }
+});
+
 test('validator accepts ticket-specific type labels', () => {
   const { output } = runValidator(validTicket({
     labels: ['type:feature', 'area:requirements', 'status:ready', 'priority:high', 'risk:medium'],
@@ -158,4 +172,12 @@ test('validator rejects ready child under every non-ready parent state', () => {
     assert.equal(output.valid, false, `parent ${parentStatus} must not allow ready child`);
     assert.ok(output.errors.includes('READINESS.PARENT_NOT_READY'));
   }
+});
+
+test('validator rejects whitespace-only readiness values', () => {
+  const { output } = runValidator(validTicket({
+    body: { requirements: '   ', seam: 's', tests: 't', evidence: 'e', blockedBy: 'None' },
+  }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('READINESS.MISSING_SECTION'));
 });

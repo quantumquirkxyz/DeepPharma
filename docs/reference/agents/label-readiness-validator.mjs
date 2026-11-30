@@ -71,7 +71,8 @@ function validate(item) {
   }
 
   const allowedValues = {
-    type: ALLOWED_TYPE,
+    type: level === 'parent-spec' ? ['spec'] :
+      level === 'sub-spec' ? ['sub-spec'] : ALLOWED_TYPE,
     status: ALLOWED_STATUS,
     priority: ALLOWED_PRIORITY,
     risk: ALLOWED_RISK,
@@ -126,7 +127,7 @@ function validate(item) {
   // --- Readiness rules ---
   for (const section of READINESS_SECTIONS) {
     const value = body[section];
-    if (value === null || value === undefined || value === '') {
+    if (value === null || value === undefined || (typeof value === 'string' && value.trim() === '')) {
       errors.push('READINESS.MISSING_SECTION');
       rules.push('READINESS.MISSING_SECTION');
       break;
