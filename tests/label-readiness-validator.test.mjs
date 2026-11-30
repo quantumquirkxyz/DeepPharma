@@ -105,6 +105,7 @@ test('validator preserves linked ticket labels for PRs', () => {
     ...ticket,
     id: 'pr-valid',
     level: 'pr',
+    labels: ticket.labels.map(label => label.startsWith('status:') ? 'status:review' : label),
     linkedTicket: { labels: ticket.labels },
   });
   assert.equal(validPr.output.valid, true);
@@ -179,6 +180,7 @@ test('validator does not apply issue readiness rules to PR snapshots', () => {
     level: 'pr',
     labels: ['type:feature', 'area:requirements', 'status:review', 'priority:high', 'risk:medium'],
     body: {},
+    blockedBy: [],
     linkedTicket: {
       labels: ['type:feature', 'area:requirements', 'status:review', 'priority:high', 'risk:medium'],
     },
@@ -234,4 +236,12 @@ test('validator reconciles native and body blockers', () => {
   }));
   assert.equal(output.valid, false);
   assert.ok(output.errors.includes('READINESS.BLOCKER_METADATA_MISMATCH'));
+});
+
+test('validator rejects omitted native blockedBy', () => {
+  const item = validTicket();
+  delete item.blockedBy;
+  const { output } = runValidator(item);
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('FIELD.BLOCKED_BY_REQUIRED'));
 });

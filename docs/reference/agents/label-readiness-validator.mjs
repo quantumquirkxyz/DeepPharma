@@ -43,7 +43,12 @@ function validate(item) {
   const labels = Array.isArray(item.labels) ? item.labels : [];
   const body = item.body || {};
   const parent = item.parent || {};
-  const blockedBy = Array.isArray(item.blockedBy) ? item.blockedBy : [];
+  const blockedBy = item.blockedBy;
+  if (!Array.isArray(blockedBy)) {
+    errors.push('FIELD.BLOCKED_BY_REQUIRED');
+    rules.push('FIELD.BLOCKED_BY_REQUIRED');
+  }
+  const nativeBlockedBy = Array.isArray(blockedBy) ? blockedBy : [];
   const statusLabel = labels.find(l => l.startsWith('status:'));
   const status = statusLabel ? statusLabel.split(':')[1] : null;
 
@@ -123,7 +128,9 @@ function validate(item) {
     if (!Array.isArray(linkedLabels)) {
       errors.push('PR.LINKED_TICKET_REQUIRED');
       rules.push('PR.LINKED_TICKET_REQUIRED');
-    } else if (linkedLabels.some(label => !labels.includes(label))) {
+    } else if (linkedLabels
+      .filter(label => !label.startsWith('status:'))
+      .some(label => !labels.includes(label))) {
       errors.push('PR.LABELS_MUST_PRESERVE_TICKET');
       rules.push('PR.LABELS_MUST_PRESERVE_TICKET');
     } else {
@@ -150,7 +157,7 @@ function validate(item) {
   }
 
   if (
-    blockedBy.length > 0 &&
+    nativeBlockedBy.length > 0 &&
     status !== 'blocked' &&
     status !== 'needs-info'
   ) {
@@ -160,7 +167,7 @@ function validate(item) {
   const bodyBlockedBy = body.blockedBy;
   const bodyHasBlocker = typeof bodyBlockedBy === 'string' &&
     bodyBlockedBy.trim() !== '' && bodyBlockedBy !== 'None';
-  if (bodyHasBlocker !== (blockedBy.length > 0)) {
+  if (bodyHasBlocker !== (nativeBlockedBy.length > 0)) {
     errors.push('READINESS.BLOCKER_METADATA_MISMATCH');
     rules.push('READINESS.BLOCKER_METADATA_MISMATCH');
   }
