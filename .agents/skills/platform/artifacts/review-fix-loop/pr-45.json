@@ -3,14 +3,14 @@
   "loopId": "review-fix-loop-pr-45",
   "operationId": "review-fix-loop-pr-45",
   "fixedPoint": "origin/main",
-  "revisionFence": "5cf2de8",
+  "revisionFence": "1103691",
   "prNumber": 45,
   "branch": "issue/26-canonical-tracker-metadata-validator-update",
   "status": "blocked",
   "checkpoint": {
     "name": "review-pr-final-findings",
     "fixedPoint": "origin/main",
-    "revisionFence": "5cf2de8",
+    "revisionFence": "1103691",
     "evidence": "PR comment #7294672052"
   },
   "budget": {
@@ -159,7 +159,7 @@
   "checkpoints": [
     {"name": "planned", "time": "2026-11-30T22:45:00Z", "evidence": "## Review Fix Plan posted to PR #45 comment"},
     {"name": "immediate-fixes-applied", "time": "2026-11-30T22:55:00Z", "evidence": "S1-S4, SP1 resolved; commits 9c6a3de, 8b287e6"},
-    {"name": "spec-fixes-implemented", "time": "2026-11-30T23:05:00Z", "evidence": "SP2, SP3 resolved; commit 546d23b; 4/4 validator tests pass"},
+    {"name": "spec-fixes-implemented", "time": "2026-11-30T23:05:00Z", "evidence": "SP2, SP3 resolved; commit 1103691; 4/4 validator tests pass"},
     {"name": "review-pr-rerun", "time": "2026-11-30T23:15:00Z", "evidence": "Standards clean, Spec 1 pending-decision; published PR comment #7294365254"},
     {"name": "blocked-after-three-repetitions", "time": "2026-11-30T23:40:00Z", "evidence": "SP4 repeated across three repair passes without scope decision or follow-up ticket"}
   ]

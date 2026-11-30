@@ -11,13 +11,13 @@
   ],
   "sourceDigests": {
     "fixedPoint": "1a56cd9fddf6de9ac3271a2590cdf99331a599bf",
-    "revisionFence": "7daf192c0062de9bae44498305b22e67820b7a6c",
+    "revisionFence": "1103691",
     "finding": "SP4"
   },
   "fixedPoint": {
     "pr": 45,
     "base": "origin/main",
-    "head": "7daf192c0062de9bae44498305b22e67820b7a6c"
+    "head": "1103691"
   },
   "producer": "review-fix-loop",
   "owner": "quantumquirkxyz",
