@@ -39,7 +39,7 @@ function validate(item) {
   const errors = [];
   const warnings = [];
   const rules = [];
-  const level = item.level || 'ticket';
+  const level = item.level;
   const labels = Array.isArray(item.labels) ? item.labels : [];
   const body = item.body || {};
   const parent = item.parent || {};
@@ -56,6 +56,10 @@ function validate(item) {
   }
 
   // --- Label rules ---
+  if (!['parent-spec', 'sub-spec', 'ticket', 'pr'].includes(level)) {
+    errors.push(level === undefined ? 'LEVEL.REQUIRED' : 'LEVEL.UNKNOWN');
+    rules.push(level === undefined ? 'LEVEL.REQUIRED' : 'LEVEL.UNKNOWN');
+  }
   const requiredFamilies = REQUIRED_FAMILIES[level] || REQUIRED_FAMILIES.ticket;
   for (const fam of requiredFamilies) {
     const famLabels = byFamily[fam] || [];
@@ -72,7 +76,9 @@ function validate(item) {
 
   const allowedValues = {
     type: level === 'parent-spec' ? ['spec'] :
-      level === 'sub-spec' ? ['sub-spec'] : ALLOWED_TYPE,
+      level === 'sub-spec' ? ['sub-spec'] :
+      level === 'ticket' || level === 'pr' ? ['maintenance', 'feature', 'bug', 'architecture'] :
+      ALLOWED_TYPE,
     status: ALLOWED_STATUS,
     priority: ALLOWED_PRIORITY,
     risk: ALLOWED_RISK,
@@ -81,10 +87,7 @@ function validate(item) {
   for (const [family, values] of Object.entries(allowedValues)) {
     for (const label of byFamily[family] || []) {
       const value = label.slice(family.length + 1);
-      const ticketSpecificType = family === 'type' &&
-        (level === 'ticket' || level === 'pr') &&
-        /^[a-z][a-z0-9-]*$/.test(value);
-      if (!values.includes(value) && !ticketSpecificType) {
+      if (!values.includes(value)) {
         errors.push(`LABEL.${family.toUpperCase()}_UNKNOWN`);
         rules.push(`LABEL.${family.toUpperCase()}_UNKNOWN`);
       }
@@ -102,7 +105,7 @@ function validate(item) {
   }
 
   // --- Hierarchy rules ---
-  if (level !== 'parent-spec' && level !== 'pr' && parent.hierarchy !== true) {
+  if (level !== 'parent-spec' && level !== 'pr' && item.hierarchy !== true) {
     errors.push('HIERARCHY.NATIVE_RELATION_REQUIRED');
     rules.push('HIERARCHY.NATIVE_RELATION_REQUIRED');
   } else {
@@ -127,7 +130,7 @@ function validate(item) {
   // --- Readiness rules ---
   for (const section of READINESS_SECTIONS) {
     const value = body[section];
-    if (value === null || value === undefined || (typeof value === 'string' && value.trim() === '')) {
+    if (typeof value !== 'string' || value.trim() === '') {
       errors.push('READINESS.MISSING_SECTION');
       rules.push('READINESS.MISSING_SECTION');
       break;

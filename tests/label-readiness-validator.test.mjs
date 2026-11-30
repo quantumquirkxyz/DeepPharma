@@ -65,6 +65,7 @@ function validTicket(overrides = {}) {
     labels: ['type:maintenance', 'area:requirements', 'status:ready', 'priority:high', 'risk:medium'],
     body: { requirements: 'r', seam: 's', tests: 't', evidence: 'e', blockedBy: 'None' },
     parent: { status: 'ready', hierarchy: true },
+    hierarchy: true,
     blockedBy: [],
     ...overrides,
   };
@@ -82,7 +83,7 @@ test('validator rejects unknown required label values', () => {
 });
 
 test('validator rejects missing native hierarchy and blocked parent readiness', () => {
-  const { output } = runValidator(validTicket({ parent: { status: 'blocked' } }));
+  const { output } = runValidator(validTicket({ hierarchy: false, parent: { status: 'blocked' } }));
   assert.equal(output.valid, false);
   assert.ok(output.errors.includes('HIERARCHY.NATIVE_RELATION_REQUIRED'));
   assert.ok(output.errors.includes('READINESS.PARENT_NOT_READY'));
@@ -151,6 +152,27 @@ test('validator accepts ticket-specific type labels', () => {
   assert.equal(output.valid, true);
 });
 
+test('validator rejects reserved types on tickets', () => {
+  for (const type of ['spec', 'sub-spec', 'documentation']) {
+    const { output } = runValidator(validTicket({
+      labels: [`type:${type}`, 'area:requirements', 'status:ready', 'priority:high', 'risk:medium'],
+    }));
+    assert.equal(output.valid, false);
+    assert.ok(output.errors.includes('LABEL.TYPE_UNKNOWN'));
+  }
+});
+
+test('validator rejects missing and unknown levels', () => {
+  for (const level of [undefined, 'unknown']) {
+    const item = validTicket();
+    if (level === undefined) delete item.level;
+    else item.level = level;
+    const { output } = runValidator(item);
+    assert.equal(output.valid, false);
+    assert.ok(output.errors.includes(level === undefined ? 'LEVEL.REQUIRED' : 'LEVEL.UNKNOWN'));
+  }
+});
+
 test('validator does not apply issue readiness rules to PR snapshots', () => {
   const { output } = runValidator({
     id: 'pr-minimal',
@@ -180,4 +202,19 @@ test('validator rejects whitespace-only readiness values', () => {
   }));
   assert.equal(output.valid, false);
   assert.ok(output.errors.includes('READINESS.MISSING_SECTION'));
+});
+
+test('validator requires string readiness values', () => {
+  const { output } = runValidator(validTicket({
+    body: { requirements: {}, seam: 's', tests: 't', evidence: 'e', blockedBy: 'None' },
+  }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('READINESS.MISSING_SECTION'));
+});
+
+test('validator uses top-level hierarchy evidence', () => {
+  const item = validTicket({ hierarchy: false, parent: { status: 'ready', hierarchy: true } });
+  const { output } = runValidator(item);
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('HIERARCHY.NATIVE_RELATION_REQUIRED'));
 });
