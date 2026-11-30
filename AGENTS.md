@@ -11,11 +11,6 @@ Issues and pull requests are managed in GitHub Issues using the `gh` CLI. See `d
 Use the project workflow, work-type, engineering-discipline, priority, and canonical-role label taxonomy. See `docs/reference/agents/triage-labels.md`.
 
 Never finish work as one commit when there are two or more independently reviewable logical units.
- A single commit is allowed only for one inseparable unit and must record the rationale.
- Commit messages must be English and conventional. Commit, push, PR creation, merge, issue
- closure, and release are separate effects with separate approvals and checkpoints. Validate
- the exact commit before push; exact commit before push is a hard revision fence. Reconcile
- unknown commit/push results by operationId, branch, and SHA; never blindly retry.
 
 ### Domain docs
 
