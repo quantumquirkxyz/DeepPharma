@@ -1,0 +1,99 @@
+{
+  "$schema": "./schema/registry.schema.json",
+  "name": "quirk-skills",
+  "displayName": "Quirk Skills",
+  "description": "A portable, validated skills bundle for standard project development with fixtures, quality gates, and multi-agent support.",
+  "version": "3.4.0",
+  "bundleVersion": "3.4.0",
+  "author": "quantumquirkxyz",
+  "repository": "https://github.com/quantumquirkxyz/skills-quirk",
+  "license": "MIT",
+  "skillsDir": ".agents/skills",
+  "installCommand": "bash scripts/setup-quirk-skills.sh .",
+  "pluginName": "quirk-skills",
+  "categories": [
+    "accessibility",
+    "ai",
+    "auxiliary",
+    "backend",
+    "cms",
+    "compilers",
+    "cs",
+    "data",
+    "db",
+    "delivery",
+    "devops",
+    "docs",
+    "engineering",
+    "finance",
+    "foundation",
+    "frontend",
+    "graphic-design",
+    "integrations",
+    "iot",
+    "math",
+    "networking",
+    "os",
+    "physics",
+    "platform",
+    "product",
+    "professional",
+    "project",
+    "qa",
+    "quant",
+    "research",
+    "routing",
+    "sec",
+    "skill-dev",
+    "ux",
+    "web3",
+    "xr"
+  ],
+  "supportsAgents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "openai",
+    "gemini"
+  ],
+  "agents_compatible": [
+    "claude-code",
+    "codex",
+    "opencode",
+    "gemini",
+    "openhands",
+    "warp"
+  ],
+  "standards": [
+    "quirk",
+    "agentskills.io"
+  ],
+  "mcp_support": true,
+  "quality": {
+    "scoringEnabled": true,
+    "minScore": 60,
+    "tiers": [
+      "BASIC",
+      "STANDARD",
+      "POWERFUL"
+    ],
+    "securityScanEnabled": true,
+    "mutationTesting": false
+  },
+  "distribution": {
+    "marketplaces": {
+      "claudeCode": true,
+      "opencode": true,
+      "codex": true
+    }
+  },
+  "lifecycle": {
+    "channels": [
+      "stable",
+      "beta",
+      "canary"
+    ],
+    "defaultChannel": "stable",
+    "evidenceGatedUpdates": true
+  }
+}
