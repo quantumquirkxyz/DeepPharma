@@ -136,7 +136,7 @@ DEMO_PASSWORD='local-only-password' uv run python -m scripts.seed
 uv run fastapi dev app/main.py
 ```
 
-The API is available at `http://127.0.0.1:8000`. OpenAPI documentation is
+The API is available at `http://localhost:8000`. OpenAPI documentation is
 available at `/docs`.
 
 ### Start the web app
@@ -146,7 +146,7 @@ In another terminal:
 ```bash
 cd apps/web
 bun install
-NEXT_PUBLIC_API_URL='http://127.0.0.1:8000' bun run dev
+NEXT_PUBLIC_API_URL='http://localhost:8000' bun run dev
 ```
 
 The web app is available at `http://127.0.0.1:3000`.
