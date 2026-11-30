@@ -1,0 +1,58 @@
+{
+  "skill": "routing/qslp-autopilot",
+  "version": 1,
+  "generatedFrom": "frontmatter",
+  "frontmatterHash": "3e6f1e09a01e17b71c3748174ff3c2a1e24a52842bd94dad1c1ae12c456aaff5",
+  "role": "workflow",
+  "router": {
+    "positive": [],
+    "negative": [],
+    "requiredSignals": []
+  },
+  "execution": {
+    "defaultAgent": "general",
+    "isolation": "none",
+    "maxTurns": 12,
+    "modelTier": "router",
+    "tools": {
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "deny": []
+    }
+  },
+  "guardrails": {
+    "sideEffects": [
+      "delegated-local-repository-effects-only",
+      "delegated-remote-effects-only-with-explicit-approval"
+    ],
+    "approvalRequired": true,
+    "approvalFor": [
+      "issue-write",
+      "commit",
+      "push",
+      "create-pull-request",
+      "merge-pull-request",
+      "release",
+      "close-issue"
+    ],
+    "risk": "high",
+    "trustTier": 4
+  },
+  "verification": {
+    "commands": [],
+    "artifactSchema": null
+  },
+  "observability": {
+    "traceEvents": [
+      "skill.route",
+      "skill.execute",
+      "skill.verify"
+    ]
+  }
+}

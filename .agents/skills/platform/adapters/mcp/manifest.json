@@ -3164,6 +3164,21 @@
       "exposed": true
     },
     {
+      "skill": "routing/qslp-autopilot",
+      "trustTier": 4,
+      "tools": [
+        "get_skill"
+      ],
+      "resources": [
+        "skill://skill/routing/qslp-autopilot"
+      ],
+      "prompts": [
+        "use_skill"
+      ],
+      "exposed": false,
+      "reason": "trustTier>3"
+    },
+    {
       "skill": "routing/ship-subissue",
       "trustTier": 4,
       "tools": [

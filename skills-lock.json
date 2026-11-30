@@ -985,6 +985,11 @@
       "revision": "working-tree",
       "sourceType": "local"
     },
+    "qslp-autopilot": {
+      "hash": "0aaf923e1cc1d2920e44e463fda2c71e3992094908402f50aa17836d6a1fc7c2",
+      "revision": "working-tree",
+      "sourceType": "local"
+    },
     "quant-backtest": {
       "hash": "4a0875c9f42ee71331c78b5d860b9ae01848fd24af9ebed8c0a1e5fcd40df647",
       "revision": "working-tree",
