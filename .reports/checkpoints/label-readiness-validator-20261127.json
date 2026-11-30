@@ -13,7 +13,7 @@
       "level": "ticket",
       "labels": ["type:maintenance", "area:requirements", "status:ready", "priority:high", "risk:medium"],
       "body": {"requirements": "Concrete acceptance criteria", "seam": "label/readiness validator", "tests": "metadata fixture validation", "evidence": "label and readiness report", "blockedBy": "None"},
-      "parent": {"status": "ready", "hierarchy": true},
+      "parent": {"level": "sub-spec", "status": "ready", "hierarchy": true},
       "blockedBy": [],
       "hierarchy": true,
       "expected": {"valid": true, "errors": []}
@@ -23,7 +23,7 @@
       "level": "ticket",
       "labels": ["type:maintenance", "area:requirements", "status:ready", "priority:high"],
       "body": {"requirements": "Concrete acceptance criteria", "seam": "label/readiness validator", "tests": "metadata fixture validation", "evidence": "label and readiness report", "blockedBy": "#25"},
-      "parent": {"status": "ready", "hierarchy": true},
+      "parent": {"level": "sub-spec", "status": "ready", "hierarchy": true},
       "blockedBy": [25],
       "hierarchy": true,
       "expected": {"valid": false, "errors": ["LABEL.RISK_REQUIRED", "READINESS.BLOCKER_UNRESOLVED"]}
@@ -33,7 +33,7 @@
       "level": "sub-spec",
       "labels": ["type:sub-spec", "area:requirements", "status:ready", "priority:high", "risk:medium"],
       "body": {"requirements": "Concrete acceptance criteria", "seam": "label/readiness validator", "tests": "metadata fixture validation", "evidence": "label and readiness report", "blockedBy": "None"},
-      "parent": {"status": "ready", "hierarchy": false},
+      "parent": {"level": "parent-spec", "status": "ready", "hierarchy": false},
       "blockedBy": [],
       "hierarchy": false,
       "expected": {"valid": false, "errors": ["HIERARCHY.NATIVE_RELATION_REQUIRED"]}

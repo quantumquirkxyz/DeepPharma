@@ -23,9 +23,9 @@ Every item must have exactly one label from each family:
 
 | Family | Allowed values | Required |
 |---|---|---|
-| `type:*` | `type:spec`, `type:sub-spec`, or a ticket-specific `type:*` | all levels |
+| `type:*` | `type:spec` (parent specs), `type:sub-spec` (sub-specs), or `type:maintenance`, `type:feature`, `type:bug`, `type:architecture` (tickets and PRs) | all levels |
 | `status:*` | `triage`, `needs-info`, `ready`, `in-progress`, `review`, `done`, `blocked`, `out-of-scope` | all levels |
-| `priority:*` | repository priority taxonomy | parent specs, sub-specs, tickets |
+| `priority:*` | `critical`, `high`, `medium`, `low`, `unknown` | parent specs, sub-specs, tickets |
 | `risk:*` | `critical`, `high`, `medium`, `low`, `unknown` | parent specs, sub-specs, tickets |
 | `area:requirements` | exact label | parent specs, sub-specs, tickets |
 

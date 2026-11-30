@@ -64,7 +64,7 @@ function validTicket(overrides = {}) {
     level: 'ticket',
     labels: ['type:maintenance', 'area:requirements', 'status:ready', 'priority:high', 'risk:medium'],
     body: { requirements: 'r', seam: 's', tests: 't', evidence: 'e', blockedBy: 'None' },
-    parent: { status: 'ready', hierarchy: true },
+    parent: { level: 'sub-spec', status: 'ready', hierarchy: true },
     hierarchy: true,
     blockedBy: [],
     ...overrides,
@@ -217,4 +217,21 @@ test('validator uses top-level hierarchy evidence', () => {
   const { output } = runValidator(item);
   assert.equal(output.valid, false);
   assert.ok(output.errors.includes('HIERARCHY.NATIVE_RELATION_REQUIRED'));
+});
+
+test('validator requires hierarchy parent levels', () => {
+  const { output } = runValidator(validTicket({
+    parent: { level: 'parent-spec', status: 'ready' },
+  }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('HIERARCHY.PARENT_LEVEL_REQUIRED'));
+});
+
+test('validator reconciles native and body blockers', () => {
+  const { output } = runValidator(validTicket({
+    body: { requirements: 'r', seam: 's', tests: 't', evidence: 'e', blockedBy: '#25' },
+    blockedBy: [],
+  }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('READINESS.BLOCKER_METADATA_MISMATCH'));
 });

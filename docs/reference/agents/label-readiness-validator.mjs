@@ -111,6 +111,12 @@ function validate(item) {
   } else {
     rules.push('HIERARCHY.NATIVE_RELATION_OK');
   }
+  const expectedParentLevel = level === 'sub-spec' ? 'parent-spec' :
+    level === 'ticket' ? 'sub-spec' : null;
+  if (expectedParentLevel && parent.level !== expectedParentLevel) {
+    errors.push('HIERARCHY.PARENT_LEVEL_REQUIRED');
+    rules.push('HIERARCHY.PARENT_LEVEL_REQUIRED');
+  }
 
   if (level === 'pr') {
     const linkedLabels = item.linkedTicket?.labels;
@@ -150,6 +156,13 @@ function validate(item) {
   ) {
     errors.push('READINESS.BLOCKER_UNRESOLVED');
     rules.push('READINESS.BLOCKER_UNRESOLVED');
+  }
+  const bodyBlockedBy = body.blockedBy;
+  const bodyHasBlocker = typeof bodyBlockedBy === 'string' &&
+    bodyBlockedBy.trim() !== '' && bodyBlockedBy !== 'None';
+  if (bodyHasBlocker !== (blockedBy.length > 0)) {
+    errors.push('READINESS.BLOCKER_METADATA_MISMATCH');
+    rules.push('READINESS.BLOCKER_METADATA_MISMATCH');
   }
 
   if (
