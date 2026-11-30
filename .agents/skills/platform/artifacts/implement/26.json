@@ -1,21 +1,21 @@
 {
-  "status": "completed",
+  "status": "partial",
   "changes": ["docs/reference/agents/label-readiness-validator.md", "docs/reference/agents/index.md", ".reports/checkpoints/label-readiness-validator-20261127.json"],
   "validation": {
     "acceptanceCriteriaMet": true,
     "commands": ["python3 -m json.tool .reports/checkpoints/label-readiness-validator-20261127.json", "node --input-type=module -e fixture assertions", "git diff --check", "uv run pytest", "npm run lint", "bash .agents/skills/delivery/implement/scripts/validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator"],
     "skipped": ["Remote GitHub integration tests: out of scope; this slice is a deterministic documentation-backed validator contract.", "Mutation testing: no executable production validator was added."],
-    "notes": "Independent verification reran the declared fixture, formatting, API test, web lint, and artifact validation commands successfully."
+    "notes": "Independent verification reran the declared fixture, formatting, API test, web lint, and artifact validation commands successfully. The repository-wide canonical skills gate remains blocked by missing root bundle resources outside this issue."
   },
   "commitSha": "e24ace5f00ca949343a08a4fb1c1f0719a8746da",
-  "branch": "issue/26-canonical-tracker-metadata-validator",
-  "nextConsumer": "publish-open-pr",
+  "branch": "issue/26-canonical-tracker-metadata-validator-update",
+  "nextConsumer": "goal-verify",
   "blockedBy": [],
   "riskRemaining": "The contract is not a live GitHub integration and does not mutate remote tracker metadata; publication must run the contract against the remote snapshot.",
   "qualityGateResults": {"gateIde": "pass", "gatePreCommit": "pass", "gateCi": "pass"},
   "payload": {
     "operationId": "implement-issue-26-2026-11-27T22:27:00Z",
-    "fixedPoint": {"commit": "e778cc508138cf450ecbf143390d38924d9c71ed", "ref": "issue/26-canonical-tracker-metadata-validator", "workingTree": "implementation slice committed; unrelated pre-existing untracked artifacts preserved"},
+    "fixedPoint": {"commit": "c392145cb2de6c3b2a57e610627b29c299838fa3", "ref": "issue/26-canonical-tracker-metadata-validator-update", "workingTree": "issue-26 implementation replayed onto the updated main skills baseline; unrelated artifacts preserved"},
     "sourceDigests": {"docs/reference/agents/index.md": "9e2731c8b1e7f70a4bbce0c9e94977dc95be281dadfe425ee94f0ce6374b6977", "docs/reference/agents/label-readiness-validator.md": "ce3f12c1e2c29b8a536de5385d10d778fa654b7a586df7ca370dc41486524ade", ".reports/checkpoints/label-readiness-validator-20261127.json": "5743989b6a4f7608896b63fe9f45e3cf44a76b01dd641bf67b47c04422dc3053"},
     "changedFiles": [
       {"path": "docs/reference/agents/label-readiness-validator.md", "beforeDigest": null, "afterDigest": "ce3f12c1e2c29b8a536de5385d10d778fa654b7a586df7ca370dc41486524ade"},
@@ -37,6 +37,6 @@
     "independentVerifier": {"identity": "OpenCode implementation session", "result": "passed: independently reran fixture assertions, JSON parsing, diff check, API tests, web lint, and artifact validation"},
     "approvals": ["User instruction to implement issue #26 at refreshed fixed point"],
     "blockers": [],
-    "canonicalStatus": "completed"
+    "canonicalStatus": "partial"
   }
 }
