@@ -462,4 +462,3 @@
 | [xr-development](.agents/skills/xr/xr-development) | 1 | stable | low | 1 | Design and build extended reality (AR/VR/MR) experiences — 3D interaction, sp... |
 | [xr-interaction-design](.agents/skills/xr/xr-interaction-design) | 1 | stable | low | 1 | Design XR interactions — spatial input, comfort, locomotion, hand tracking, a... |
 | [xr-performance](.agents/skills/xr/xr-performance) | 1 | stable | low | 1 | Optimize XR performance — frame rate, motion-to-photon latency, asset budgets... |
-

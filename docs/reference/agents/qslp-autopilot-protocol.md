@@ -1,8 +1,8 @@
 # QSLP Autopilot Protocol
 
-**Status:** Vendor-neutral protocol specification  
-**Scope:** One governed repository operation from request to local handoff  
-**Language:** English  
+**Status:** Vendor-neutral protocol specification
+**Scope:** One governed repository operation from request to local handoff
+**Language:** English
 **Protocol:** QSLP Autopilot, schema version `1`
 
 QSLP Autopilot is a single-invocation, agent-agnostic protocol for taking one bounded objective through intake, planning, implementation, verification, and handoff. It applies the QSLP principles of artifact-first work, explicit authority, fixed points, state machines, evidence, bounded loops, and fail closed transitions.

@@ -31,7 +31,7 @@ We used grill-with-docs to sharpen our understanding while creating durable docu
   - **Exploration**: Looked at skills with clear invocation patterns
   - **Fact**: Skills with strong leading words in descriptions were invoked more reliably
   - **Decision**: Leading words should be front-loaded and repeated throughout
-  
+
 - **Question**: How should we balance completeness with readability in SKILL.md?
   - **Exploration**: Compared short vs long SKILL.md files
   - **Fact**: Skills over 100 lines showed decreased agent comprehension

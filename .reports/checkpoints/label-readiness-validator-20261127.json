@@ -4,7 +4,7 @@
   "source": {
     "ticket": 26,
     "subSpec": 8,
-    "adrs": ["ADR-036", "ADR-037", "ADR-038", "ADR-039", "ADR-040", "ADR-041", "ADR-042", "ADR-043", "ADR-044", "ADR-045", "ADR-046", "ADR-051", "ADR-054"],
+    "adrs": ["ADR-036", "ADR-037", "ADR-038", "ADR-039", "ADR-040", "ADR-041", "ADR-042", "ADR-043", "ADR-044", "ADR-045", "ADR-046", "ADR-051"],
     "contract": "docs/reference/agents/label-readiness-validator.md"
   },
   "fixtures": [
