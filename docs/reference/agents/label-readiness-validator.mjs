@@ -23,6 +23,9 @@ const ALLOWED_STATUS = [
   'triage', 'needs-info', 'ready', 'in-progress', 'review', 'done',
   'blocked', 'out-of-scope',
 ];
+const ALLOWED_RISK = ['critical', 'high', 'medium', 'low', 'unknown'];
+const ALLOWED_PRIORITY = ['critical', 'high', 'medium', 'low', 'unknown'];
+const ALLOWED_TYPE = ['spec', 'sub-spec', 'maintenance', 'ticket', 'documentation'];
 
 const READINESS_SECTIONS = ['requirements', 'seam', 'tests', 'evidence', 'blockedBy'];
 
@@ -70,6 +73,23 @@ function validate(item) {
     }
   }
 
+  const allowedValues = {
+    type: ALLOWED_TYPE,
+    status: ALLOWED_STATUS,
+    priority: ALLOWED_PRIORITY,
+    risk: ALLOWED_RISK,
+    area: ['requirements'],
+  };
+  for (const [family, values] of Object.entries(allowedValues)) {
+    for (const label of byFamily[family] || []) {
+      const value = label.slice(family.length + 1);
+      if (!values.includes(value)) {
+        errors.push(`LABEL.${family.toUpperCase()}_UNKNOWN`);
+        rules.push(`LABEL.${family.toUpperCase()}_UNKNOWN`);
+      }
+    }
+  }
+
   // type:spec / type:sub-spec may not also use type:documentation
   const typeLabels = byFamily.type || [];
   if (
@@ -81,7 +101,7 @@ function validate(item) {
   }
 
   // --- Hierarchy rules ---
-  if (parent.hierarchy === false) {
+  if (parent.hierarchy !== true) {
     errors.push('HIERARCHY.NATIVE_RELATION_REQUIRED');
     rules.push('HIERARCHY.NATIVE_RELATION_REQUIRED');
   } else {
@@ -99,7 +119,11 @@ function validate(item) {
   }
   rules.push('READINESS.SECTIONS_CHECKED');
 
-  if (status === 'ready' && statusRank(parent.status || '') < statusRank('ready')) {
+  if (status === 'ready' && (
+    statusRank(parent.status || '') < statusRank('ready') ||
+    parent.status === 'blocked' ||
+    parent.status === 'needs-info'
+  )) {
     errors.push('READINESS.PARENT_NOT_READY');
     rules.push('READINESS.PARENT_NOT_READY');
   }
@@ -113,9 +137,25 @@ function validate(item) {
     rules.push('READINESS.BLOCKER_UNRESOLVED');
   }
 
-  if (status === 'blocked' && (body.blockedBy === null || body.blockedBy === undefined || body.blockedBy === 'None')) {
-    warnings.push('READINESS.BLOCKED_NEEDS_EXPLANATION');
+  if (
+    (status === 'blocked' || status === 'needs-info') &&
+    (typeof body.explanation !== 'string' || body.explanation.trim() === '')
+  ) {
+    errors.push('READINESS.EXPLANATION_REQUIRED');
     rules.push('READINESS.BLOCKED_NEEDS_EXPLANATION');
+  }
+
+  if (level === 'pr') {
+    const linkedLabels = item.linkedTicket?.labels;
+    if (!Array.isArray(linkedLabels)) {
+      errors.push('PR.LINKED_TICKET_REQUIRED');
+      rules.push('PR.LINKED_TICKET_REQUIRED');
+    } else if (linkedLabels.some(label => !labels.includes(label))) {
+      errors.push('PR.LABELS_MUST_PRESERVE_TICKET');
+      rules.push('PR.LABELS_MUST_PRESERVE_TICKET');
+    } else {
+      rules.push('PR.LABELS_PRESERVED');
+    }
   }
 
   const valid = errors.length === 0;

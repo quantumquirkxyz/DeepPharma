@@ -7,6 +7,12 @@
   "prNumber": 45,
   "branch": "issue/26-canonical-tracker-metadata-validator-update",
   "status": "blocked",
+  "checkpoint": {
+    "name": "review-pr-final-findings",
+    "fixedPoint": "origin/main",
+    "revisionFence": "a6669b9",
+    "evidence": "PR comment #7294672052"
+  },
   "budget": {
     "scope": "review findings only; no inherited limit relaxed",
     "maxPasses": 3,
@@ -128,7 +134,21 @@
   "pendingImplementation": [],
   "pendingDecision": ["SP4"],
   "optional": ["SP5"],
-  "nextConsumer": "user-decision-on-SP4-and-follow-up-ticket",
+  "validation": {
+    "commands": [
+      "git diff origin/main...HEAD --check",
+      "node --test tests/label-readiness-validator.test.mjs",
+      "bash .agents/skills/delivery/implement/scripts/validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update"
+    ],
+    "status": "findings-pending"
+  },
+  "blockers": [
+    {
+      "findingId": "final-review",
+      "reason": "Seven P1 findings require implementation and re-review."
+    }
+  ],
+  "nextConsumer": "implement-review-fixes",
   "verificationCommands": [
     "git diff origin/main...HEAD --check",
     "bash .agents/skills/delivery/implement/scripts/validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update",

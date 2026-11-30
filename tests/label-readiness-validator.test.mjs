@@ -57,3 +57,64 @@ test('validator emits a report even on failure', () => {
   assert.ok(Array.isArray(output.warnings), 'report includes warnings array');
   assert.ok(Array.isArray(output.rules), 'report includes rules array');
 });
+
+function validTicket(overrides = {}) {
+  return {
+    id: 'extra-fixture',
+    level: 'ticket',
+    labels: ['type:maintenance', 'area:requirements', 'status:ready', 'priority:high', 'risk:medium'],
+    body: { requirements: 'r', seam: 's', tests: 't', evidence: 'e', blockedBy: 'None' },
+    parent: { status: 'ready', hierarchy: true },
+    blockedBy: [],
+    ...overrides,
+  };
+}
+
+test('validator rejects unknown required label values', () => {
+  const { output } = runValidator(validTicket({
+    labels: ['type:maintenance', 'area:other', 'status:bogus', 'priority:invalid', 'risk:invalid'],
+  }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('LABEL.AREA_UNKNOWN'));
+  assert.ok(output.errors.includes('LABEL.STATUS_UNKNOWN'));
+  assert.ok(output.errors.includes('LABEL.PRIORITY_UNKNOWN'));
+  assert.ok(output.errors.includes('LABEL.RISK_UNKNOWN'));
+});
+
+test('validator rejects missing native hierarchy and blocked parent readiness', () => {
+  const { output } = runValidator(validTicket({ parent: { status: 'blocked' } }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('HIERARCHY.NATIVE_RELATION_REQUIRED'));
+  assert.ok(output.errors.includes('READINESS.PARENT_NOT_READY'));
+});
+
+test('validator requires explanations for blocked and needs-info statuses', () => {
+  for (const status of ['blocked', 'needs-info']) {
+    const { output } = runValidator(validTicket({
+      labels: ['type:maintenance', 'area:requirements', `status:${status}`, 'priority:high', 'risk:medium'],
+    }));
+    assert.equal(output.valid, false);
+    assert.ok(output.errors.includes('READINESS.EXPLANATION_REQUIRED'));
+  }
+});
+
+test('validator preserves linked ticket labels for PRs', () => {
+  const ticket = validTicket();
+  const validPr = runValidator({
+    ...ticket,
+    id: 'pr-valid',
+    level: 'pr',
+    linkedTicket: { labels: ticket.labels },
+  });
+  assert.equal(validPr.output.valid, true);
+
+  const invalidPr = runValidator({
+    ...ticket,
+    id: 'pr-invalid',
+    level: 'pr',
+    labels: ticket.labels.slice(0, -1),
+    linkedTicket: { labels: ticket.labels },
+  });
+  assert.equal(invalidPr.output.valid, false);
+  assert.ok(invalidPr.output.errors.includes('PR.LABELS_MUST_PRESERVE_TICKET'));
+});
