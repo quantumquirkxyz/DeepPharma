@@ -1,0 +1,160 @@
+{
+  "artifactType": "ImplementReviewFixesArtifact",
+  "loopId": "review-fix-loop-pr-45",
+  "operationId": "review-fix-loop-pr-45",
+  "planIdentity": "review-fix-loop-pr-45",
+  "planDigest": "review-fix-loop-pr-45:origin/main:46f5887",
+  "fixedPoint": "origin/main",
+  "revisionFence": "46f5887",
+  "prNumber": 45,
+  "branch": "issue/26-canonical-tracker-metadata-validator-update",
+  "branchState": "clean",
+  "status": "completed",
+  "scope": "issue #26 seam: docs/reference/agents/ and .reports/checkpoints/ only",
+  "findingResults": [
+    {
+      "id": "S1",
+      "axis": "Standards",
+      "severity": "P1",
+      "status": "applied",
+      "checkpointKey": "review-fix-loop-pr-45:S1:origin/main:46f5887",
+      "before": "no CHANGELOG.md; version metadata not released",
+      "after": "CHANGELOG.md with ## [Unreleased] entry for 3.4.0",
+      "validation": "bash validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update PASS",
+      "commit": "9c6a3de"
+    },
+    {
+      "id": "S2",
+      "axis": "Standards",
+      "severity": "P1",
+      "status": "applied",
+      "checkpointKey": "review-fix-loop-pr-45:S2:origin/main:46f5887",
+      "before": "trailing whitespace docs/reference/agents/qslp-autopilot-protocol.md:3-5",
+      "after": "trailing whitespace removed",
+      "validation": "git diff origin/main...HEAD --check clean",
+      "commit": "9c6a3de"
+    },
+    {
+      "id": "S3",
+      "axis": "Standards",
+      "severity": "P1",
+      "status": "applied",
+      "checkpointKey": "review-fix-loop-pr-45:S3:origin/main:46f5887",
+      "before": "trailing whitespace tooling/case-studies/0001-internal-skills-hardening.md:34",
+      "after": "trailing whitespace removed",
+      "validation": "git diff origin/main...HEAD --check clean",
+      "commit": "9c6a3de"
+    },
+    {
+      "id": "S4",
+      "axis": "Standards",
+      "severity": "P1",
+      "status": "applied",
+      "checkpointKey": "review-fix-loop-pr-45:S4:origin/main:46f5887",
+      "before": "trailing blank line CATALOG.md:465",
+      "after": "trailing blank line removed",
+      "validation": "git diff origin/main...HEAD --check clean",
+      "commit": "9c6a3de"
+    },
+    {
+      "id": "SP1",
+      "axis": "Spec",
+      "severity": "P2",
+      "status": "applied",
+      "checkpointKey": "review-fix-loop-pr-45:SP1:origin/main:46f5887",
+      "before": "ADR-054 in checkpoint source.adrs",
+      "after": "ADR-054 removed; only ADR-036–ADR-046 and ADR-051",
+      "validation": "node --test tests/label-readiness-validator.test.mjs 4/4 PASS",
+      "commit": "9c6a3de"
+    },
+    {
+      "id": "SP2",
+      "axis": "Spec",
+      "severity": "P1",
+      "status": "applied",
+      "checkpointKey": "review-fix-loop-pr-45:SP2:origin/main:46f5887",
+      "before": "no executable label/readiness validator",
+      "after": "docs/reference/agents/label-readiness-validator.mjs emits valid/level/errors/warnings/rules",
+      "validation": "node --test tests/label-readiness-validator.test.mjs 4/4 PASS",
+      "commit": "546d23b"
+    },
+    {
+      "id": "SP3",
+      "axis": "Spec",
+      "severity": "P1",
+      "status": "applied",
+      "checkpointKey": "review-fix-loop-pr-45:SP3:origin/main:46f5887",
+      "before": "no acceptance/failure tests",
+      "after": "tests/label-readiness-validator.test.mjs: ready ticket, missing risk/unresolved blocker, missing native hierarchy, report-on-failure",
+      "validation": "node --test tests/label-readiness-validator.test.mjs 4/4 PASS",
+      "commit": "546d23b"
+    },
+    {
+      "id": "SP4",
+      "axis": "Spec",
+      "severity": "P1",
+      "status": "deferred",
+      "checkpointKey": "review-fix-loop-pr-45:SP4:origin/main:46f5887",
+      "before": "~330 files / ~48,022 lines beyond issue #26 seam",
+      "after": "unchanged",
+      "validation": "n/a",
+      "blocker": "user decision required: split corpus import to separate PR / keep with accepted risk / revert import"
+    },
+    {
+      "id": "SP5",
+      "axis": "Spec",
+      "severity": "P2",
+      "status": "deferred",
+      "checkpointKey": "review-fix-loop-pr-45:SP5:origin/main:46f5887",
+      "before": "duplicated registry parsing in tests/version-consistency.test.mjs:19-37",
+      "after": "unchanged",
+      "validation": "n/a",
+      "blocker": "optional judgement call; not required before ship-subissue"
+    }
+  ],
+  "changedFiles": [
+    "CHANGELOG.md",
+    "docs/reference/agents/qslp-autopilot-protocol.md",
+    "tooling/case-studies/0001-internal-skills-hardening.md",
+    "CATALOG.md",
+    ".reports/checkpoints/label-readiness-validator-20261127.json",
+    "docs/reference/agents/label-readiness-validator.mjs",
+    "tests/label-readiness-validator.test.mjs",
+    ".agents/skills/platform/artifacts/review-fix-loop/pr-45.json",
+    ".agents/skills/platform/artifacts/review-fix-loop/pr-45.md"
+  ],
+  "validation": {
+    "commands": [
+      "git diff origin/main...HEAD --check",
+      "bash .agents/skills/delivery/implement/scripts/validate-implementation.sh 26 issue/26-canonical-tracker-metadata-validator-update",
+      "node --test tests/label-readiness-validator.test.mjs",
+      "node .agents/skills/platform/check-all.mjs"
+    ],
+    "results": {
+      "git diff --check": "clean",
+      "validate-implementation": "PASS",
+      "validator tests": "4/4 pass",
+      "check-all": "failed: 0, totalErrors: 0 (pre-corpus-import baseline; re-run after SP4 decision)"
+    },
+    "coverage": "validator: acceptance + failure paths",
+    "skipped": "SP4 (user decision), SP5 (optional judgement call)"
+  },
+  "deferredFindings": ["SP4", "SP5"],
+  "blockers": [
+    {
+      "findingId": "SP4",
+      "reason": "user decision required on corpus import scope (issue #26 seam boundary)",
+      "requiredAction": "user chooses split / keep-with-risk / revert"
+    },
+    {
+      "findingId": "SP5",
+      "reason": "optional judgement call, not required before ship-subissue",
+      "requiredAction": "n/a"
+    }
+  ],
+  "nextConsumer": "user-decision-on-SP4-then-review-pr-rerun-then-ship-subissue",
+  "checkpoints": [
+    {"name": "preconditions-verified", "time": "2026-11-30T23:25:00Z", "evidence": "branch clean, HEAD 46f5887 = revision fence, plan v2 active"},
+    {"name": "implementation-complete", "time": "2026-11-30T23:25:00Z", "evidence": "all applied findings terminal; SP4/SP5 deferred"}
+  ]
+}
