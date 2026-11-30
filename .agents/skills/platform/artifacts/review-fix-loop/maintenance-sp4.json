@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "maintenance-artifact",
+  "artifactId": "maintenance-pr-45-sp4-scope-creep",
+  "traceId": "review-fix-loop-pr-45",
+  "operationId": "review-fix-loop-pr-45",
+  "status": "blocked",
+  "sourceArtifacts": [
+    "PR #45 review comment #7294480008",
+    "PR #45 review comment #7294483265"
+  ],
+  "sourceDigests": {
+    "fixedPoint": "1a56cd9fddf6de9ac3271a2590cdf99331a599bf",
+    "revisionFence": "7daf192c0062de9bae44498305b22e67820b7a6c",
+    "finding": "SP4"
+  },
+  "fixedPoint": {
+    "pr": 45,
+    "base": "origin/main",
+    "head": "7daf192c0062de9bae44498305b22e67820b7a6c"
+  },
+  "producer": "review-fix-loop",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "user",
+  "evidence": [
+    {
+      "kind": "review",
+      "value": "Scope creep remains: ~332 files / ~48,022 lines exceed issue #26 declared seam."
+    },
+    {
+      "kind": "validation",
+      "value": "review-pr rerun: Standards has no hard violations; Spec retains SP4 P1."
+    }
+  ],
+  "approvals": [],
+  "blockers": [
+    {
+      "findingId": "SP4",
+      "reason": "No explicit decision to split, retain with accepted risk, or revert the canonical corpus import."
+    },
+    {
+      "findingId": "followUpTicket",
+      "reason": "No named follow-up ticket exists; deferred work cannot be treated as clean."
+    }
+  ],
+  "risks": [
+    {
+      "impact": "PR remains outside the smallest vertical slice requested by issue #26.",
+      "mitigation": "Split/revert the corpus import, or record an approved scope decision and follow-up ticket."
+    }
+  ],
+  "createdAt": "2026-11-30T23:40:00Z",
+  "expiresAt": null,
+  "payload": {
+    "findingId": "SP4",
+    "closureState": "blocked",
+    "rollback": "No rollback performed; branch and PR remain unchanged.",
+    "verification": "Three consecutive review-fix passes retained the same SP4 blocker."
+  }
+}
