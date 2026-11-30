@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+/**
+ * Label / readiness validator for issue #26.
+ *
+ * Reads a JSON item (issue / PR metadata) and emits a deterministic report:
+ * { id, level, valid, errors, warnings, rules }.
+ *
+ * Errors are stable rule identifiers so reports can be compared without
+ * parsing prose. The validator emits a report even on failure and never
+ * claims readiness from partial evidence.
+ *
+ * Usage: label-readiness-validator.mjs <item-json-file>
+ */
+import fs from 'node:fs';
+
+const REQUIRED_FAMILIES = {
+  ticket: ['type', 'status', 'priority', 'risk', 'area'],
+  'sub-spec': ['type', 'status', 'priority', 'risk', 'area'],
+  spec: ['type', 'status', 'priority', 'risk', 'area'],
+};
+
+const ALLOWED_STATUS = [
+  'triage', 'needs-info', 'ready', 'in-progress', 'review', 'done',
+  'blocked', 'out-of-scope',
+];
+
+const READINESS_SECTIONS = ['requirements', 'seam', 'tests', 'evidence', 'blockedBy'];
+
+function familyOf(label) {
+  if (label.startsWith('area:')) return 'area';
+  return label.split(':')[0];
+}
+
+function statusRank(status) {
+  return ALLOWED_STATUS.indexOf(status);
+}
+
+function validate(item) {
+  const errors = [];
+  const warnings = [];
+  const rules = [];
+  const level = item.level || 'ticket';
+  const labels = Array.isArray(item.labels) ? item.labels : [];
+  const body = item.body || {};
+  const parent = item.parent || {};
+  const blockedBy = Array.isArray(item.blockedBy) ? item.blockedBy : [];
+  const statusLabel = labels.find(l => l.startsWith('status:'));
+  const status = statusLabel ? statusLabel.split(':')[1] : null;
+
+  // Group labels by family
+  const byFamily = {};
+  for (const label of labels) {
+    const fam = familyOf(label);
+    if (!byFamily[fam]) byFamily[fam] = [];
+    byFamily[fam].push(label);
+  }
+
+  // --- Label rules ---
+  const requiredFamilies = REQUIRED_FAMILIES[level] || REQUIRED_FAMILIES.ticket;
+  for (const fam of requiredFamilies) {
+    const famLabels = byFamily[fam] || [];
+    if (famLabels.length === 0) {
+      errors.push(`LABEL.${fam.toUpperCase()}_REQUIRED`);
+      rules.push(`LABEL.${fam.toUpperCase()}_REQUIRED`);
+    } else if (famLabels.length > 1) {
+      errors.push('LABEL.DUPLICATE_IN_FAMILY');
+      rules.push('LABEL.DUPLICATE_IN_FAMILY');
+    } else {
+      rules.push(`LABEL.${fam.toUpperCase()}_PRESENT`);
+    }
+  }
+
+  // type:spec / type:sub-spec may not also use type:documentation
+  const typeLabels = byFamily.type || [];
+  if (
+    typeLabels.some(l => l === 'type:spec' || l === 'type:sub-spec') &&
+    typeLabels.includes('type:documentation')
+  ) {
+    errors.push('LABEL.TYPE_AND_DOCUMENTATION');
+    rules.push('LABEL.TYPE_AND_DOCUMENTATION');
+  }
+
+  // --- Hierarchy rules ---
+  if (parent.hierarchy === false) {
+    errors.push('HIERARCHY.NATIVE_RELATION_REQUIRED');
+    rules.push('HIERARCHY.NATIVE_RELATION_REQUIRED');
+  } else {
+    rules.push('HIERARCHY.NATIVE_RELATION_OK');
+  }
+
+  // --- Readiness rules ---
+  for (const section of READINESS_SECTIONS) {
+    const value = body[section];
+    if (value === null || value === undefined || value === '') {
+      errors.push('READINESS.MISSING_SECTION');
+      rules.push('READINESS.MISSING_SECTION');
+      break;
+    }
+  }
+  rules.push('READINESS.SECTIONS_CHECKED');
+
+  if (status === 'ready' && statusRank(parent.status || '') < statusRank('ready')) {
+    errors.push('READINESS.PARENT_NOT_READY');
+    rules.push('READINESS.PARENT_NOT_READY');
+  }
+
+  if (
+    blockedBy.length > 0 &&
+    status !== 'blocked' &&
+    status !== 'needs-info'
+  ) {
+    errors.push('READINESS.BLOCKER_UNRESOLVED');
+    rules.push('READINESS.BLOCKER_UNRESOLVED');
+  }
+
+  if (status === 'blocked' && (body.blockedBy === null || body.blockedBy === undefined || body.blockedBy === 'None')) {
+    warnings.push('READINESS.BLOCKED_NEEDS_EXPLANATION');
+    rules.push('READINESS.BLOCKED_NEEDS_EXPLANATION');
+  }
+
+  const valid = errors.length === 0;
+  return { id: item.id, level, valid, errors, warnings, rules };
+}
+
+// --- CLI ---
+const args = process.argv.slice(2);
+if (args.length === 0) {
+  console.error('Usage: label-readiness-validator.mjs <item-json-file>');
+  process.exit(2);
+}
+
+let item;
+try {
+  item = JSON.parse(fs.readFileSync(args[0], 'utf8'));
+} catch (err) {
+  console.error(`Invalid JSON input: ${err.message}`);
+  process.exit(2);
+}
+
+const report = validate(item);
+console.log(JSON.stringify(report, null, 2));
+process.exit(report.valid ? 0 : 1);
