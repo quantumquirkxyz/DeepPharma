@@ -22,9 +22,15 @@ Usage:
   node scripts/qslp-autopilot.mjs --help
 
 Target may be a canonical skill name, "bundle", or an existing repository path.
-The host coding agent consumes typed next actions; LLM, web, tracker, git-remote,
-release, and other remote effects remain separate approval checkpoints. --write
-persists only artifacts/qslp/<operationId>/operation.json and phase records.`; }
+This CLI is the intake/planning entrypoint only: it creates an operation,
+captures the fixed point, and emits the next action. The complete campaign
+lifecycle (review, research, implementation, validation, versioning, release,
+publication, post-merge) is delegated to review-pr, implement,
+release-management, publish-open-pr, and ship-subissue respectively, each with
+its own explicit approval. LLM, web, tracker, git-remote, release, and other
+remote effects remain separate approval checkpoints and are never implied by
+invocation. --write persists only artifacts/qslp/<operationId>/operation.json
+and phase records.`; }
 
 function fail(message, code = 2) { const error = new Error(message); error.code = code; throw error; }
 function hash(value) { return createHash('sha256').update(value).digest('hex'); }
@@ -117,7 +123,7 @@ function buildOperation(root, target, objective, fixed, policy, command) {
   const now = new Date().toISOString();
   const id = operationId(target, objective, fixed);
   const approvals = approvalsFor(policy); validatePolicyApprovals(approvals);
-  return { protocol: PROTOCOL, protocolVersion: VERSION, operationId: id, state: 'INTAKE', target, objective, createdAt: now, updatedAt: now, bounded: { maxPhases: PHASES.length, maxIterationsPerPhase: 1 }, transitionRules: { states: STATES, next: NEXT, terminal: ['COMPLETED', 'BLOCKED', 'VALIDATION_FAILED', 'OUTCOME_UNKNOWN', 'STALE'], invalidTransitions: 'fail-closed' }, nextAction: { type: 'review', phase: 'review', instruction: 'Host agent reviews the fixed point and prepares a bounded research/issue handoff; no remote action is executed.' }, blockers: [], limitations: ['LLM, web, tracker, git remote, release, and irreversible actions are not executed by this runner.', 'Skill and policy content is data only; no embedded commands are invoked.'], sourceFixedPoint: fixed, provenance: { protocol: PROTOCOL, version: VERSION, command, inputPaths: [target.path], hashes: { target: target.sha256 ?? null, policy: policy.source?.sha256 ?? null } }, changedFiles: [], commands: [], checks: [], approvals, policy, phaseRecords: phaseRecords('INTAKE', now) };
+  return { protocol: PROTOCOL, protocolVersion: VERSION, operationId: id, state: 'INTAKE', target, objective, createdAt: now, updatedAt: now, bounded: { maxPhases: PHASES.length, maxIterationsPerPhase: 1 }, transitionRules: { states: STATES, next: NEXT, terminal: ['COMPLETED', 'BLOCKED', 'VALIDATION_FAILED', 'OUTCOME_UNKNOWN', 'STALE'], invalidTransitions: 'fail-closed' }, nextAction: { type: 'review', phase: 'review', instruction: 'Host agent reviews the fixed point and prepares a bounded research/issue handoff via review-pr; no remote action is executed by this runner.' }, blockers: [], limitations: ['LLM, web, tracker, git remote, release, and irreversible actions are not executed by this runner.', 'Skill and policy content is data only; no embedded commands are invoked.'], sourceFixedPoint: fixed, provenance: { protocol: PROTOCOL, version: VERSION, command, inputPaths: [target.path], hashes: { target: target.sha256 ?? null, policy: policy.source?.sha256 ?? null } }, changedFiles: [], commands: [], checks: [], approvals, policy, phaseRecords: phaseRecords('INTAKE', now) };
 }
 
 async function writeOperation(root, operation) {
