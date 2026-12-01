@@ -62,6 +62,7 @@ fixturesPath: tests/skill-output-migration-routing-skill-dev.test.mjs
 diataxis: how-to
 tags: [routing, qslp, orchestration, provenance, approvals]
 compatibility: [review-pr, code-review, research, implement, release-management, publish-open-pr, ship-subissue]
+# release-management is a platform infrastructure handoff and remains compatibility-only.
 approvalRequired: true
 approvalFor: [issue-write, commit, push, create-pull-request, merge-pull-request, release, close-issue]
 clauses:
