@@ -1,6 +1,6 @@
 {
   "name": "qslp-autopilot",
-  "description": "Run a bounded, vendor-neutral QSLP delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime.",
+  "description": "Run a bounded, vendor-neutral Quirk Skills Lifecycle Protocol (QSLP) delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime.",
   "url": "https://github.com/quantumquirkxyz/skills-quirk/blob/main/.agents/skills/routing/qslp-autopilot/SKILL.md",
   "version": "1",
   "capabilities": {
@@ -17,7 +17,7 @@
     {
       "id": "routing/qslp-autopilot",
       "name": "qslp-autopilot",
-      "description": "Run a bounded, vendor-neutral QSLP delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime.",
+      "description": "Run a bounded, vendor-neutral Quirk Skills Lifecycle Protocol (QSLP) delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime.",
       "tags": [
         "routing",
         "qslp",

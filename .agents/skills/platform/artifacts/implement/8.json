@@ -19,7 +19,7 @@
     "Added this issue-level implementation artifact; no duplicate source changes were required."
   ],
   "validation": {
-    "acceptanceCriteriaMet": true,
+    "acceptanceCriteriaMet": false,
     "commands": [
       "node --test tests/label-readiness-validator.test.mjs tests/issue-metadata-flow.test.mjs",
       "git diff --check"
@@ -28,7 +28,7 @@
       "gate-ci: full push-to-PR gate is owned by publish-open-pr and implement does not push.",
       "No new source slice was written because the named seam is already present at the fixed point."
     ],
-    "notes": "The targeted validator and metadata-flow suites passed: 35 tests. Evidence checkpoint records one valid and two invalid readiness fixtures. No production, clinical, or institutional integration claim is made."
+    "notes": "Targeted validator and metadata-flow suites passed: 35 tests. Full repository validation was not part of the implementation fixed point; acceptance remains partial and cannot claim complete execution."
   },
   "commitSha": "dcf289aff0b48daa96c664dc4e0de03e11e353e4",
   "branch": "issue/8-tracker-metadata-readiness-contract",
@@ -36,7 +36,7 @@
   "blockedBy": [
     "gate-ci remains for publication."
   ],
-  "riskRemaining": "The artifact records an already-implemented seam; full CI and independent publication verification remain downstream.",
+  "riskRemaining": "Acceptance is partial because the implementation fixed point predates the publication gate; full repository validation is recorded separately by the publication workflow.",
   "qualityGateResults": {
     "gateIde": "pass",
     "gatePreCommit": "pass",

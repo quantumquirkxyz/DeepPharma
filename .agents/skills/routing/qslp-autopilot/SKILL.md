@@ -1,6 +1,6 @@
 ---
 name: qslp-autopilot
-description: "Run a bounded, vendor-neutral QSLP delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime."
+description: "Run a bounded, vendor-neutral Quirk Skills Lifecycle Protocol (QSLP) delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime."
 category: routing
 maturity: experimental
 version: 1
@@ -82,7 +82,7 @@ reloadPolicy: always
 
 ## Purpose
 
-QSLP Autopilot is an agent-agnostic orchestrator for a single bounded delivery invocation. It turns a target and objective into a stateful, auditable sequence of existing quirk Skills and vendor-neutral artifacts. The host agent supplies the model, tools, repository access, issue-tracker access, and execution environment. This skill supplies routing, state transitions, authority checks, fixed-point fencing, provenance, recovery, and stop rules. This trust-tier-4 skill is not exposed over MCP and may only be invoked through an approved local workflow.
+Quirk Skills Lifecycle Protocol (QSLP) Autopilot is an agent-agnostic orchestrator for a single bounded delivery invocation. It turns a target and objective into a stateful, auditable sequence of existing quirk Skills and vendor-neutral artifacts. The host agent supplies the model, tools, repository access, issue-tracker access, and execution environment. This skill supplies routing, state transitions, authority checks, fixed-point fencing, provenance, recovery, and stop rules. This trust-tier-4 skill is not exposed over MCP and may only be invoked through an approved local workflow.
 
 It is invoked by either form:
 

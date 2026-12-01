@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Record the issue-8 tracker metadata and readiness implementation evidence.
+
 - Synchronize version metadata to 4.0.0
 - Align commit/push governance in `AGENTS.md` and `.agents/skills/platform/contract-base.xml`
 
@@ -30,3 +32,7 @@ QSLP protocol version bumps from `3.4.0` to `4.0.0`. The QSLP runner (`scripts/q
 **Rollback:** `VERSION` and the runner/lifecycle protocol constants were separate baselines before the bump (`VERSION` `3.4.0`, `scripts/qslp-autopilot.mjs` / `scripts/skill-lifecycle.mjs` `1.0.0`). To rollback: restore `VERSION` to `3.4.0`, revert `scripts/qslp-autopilot.mjs` and `scripts/skill-lifecycle.mjs` `protocolVersion`/`VERSION` constants to `1.0.0`, regenerate all version surfaces and QSLP operation artifacts against the rolled-back candidate digest. Rollback verification requires `node .agents/skills/platform/validate-spec-compliance.mjs` and `node .agents/skills/platform/check-all.mjs` to pass against the `3.4.0` candidate.
 
 **Deprecation notes:** QSLP protocol versions `1.0.0` and `3.4.0` are deprecated. Consumers reading `protocolVersion` from QSLP runner output must update to expect `4.0.0`. Adapter contracts (`agent:command`, `mcp:stdio`, `http:anthropic`, `http:openai-compatible`) are unchanged and remain supported.
+
+## [4.0.1]
+
+- Issue #8 tracker metadata and readiness evidence.

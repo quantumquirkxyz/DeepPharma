@@ -1,6 +1,6 @@
 # DeepPharma
 
-<img alt="Version" src="https://img.shields.io/badge/version-4.0.0-facc15?style=flat-square&labelColor=0f172a" />
+<img alt="Version" src="https://img.shields.io/badge/version-4.0.1-facc15?style=flat-square&labelColor=0f172a" />
 
 Academic and experimental software for medicine inventory management and
 operational stockout-risk exploration. DeepPharma is **not** a clinical
