@@ -1,17 +1,17 @@
 {
   "protocol": "QSLP",
   "protocolVersion": "4.0.0",
-  "operationId": "qslp-20261201-46ed89f256629a3974bb",
+  "operationId": "qslp-20261201-7bf973bcb5e2daa9555b",
   "state": "INTAKE",
   "target": {
     "input": "bundle",
     "path": "/home/quantumquirkxyz/DeepPharma",
     "kind": "bundle",
-    "sha256": "2c3dd035f08ae66b57630fb9e1842fd7333595e79bc3ecdb3a753e092430eb9b"
+    "sha256": "eeb8f01638cea5262fa6e0624981b0f9aa546ff6315d3b9d4c5c4e00fcacfddd"
   },
   "objective": "import canonical runtime corpus",
-  "createdAt": "2026-12-01T18:35:53.460Z",
-  "updatedAt": "2026-12-01T18:35:53.460Z",
+  "createdAt": "2026-12-01T18:47:20.403Z",
+  "updatedAt": "2026-12-01T18:47:20.403Z",
   "bounded": {
     "maxPhases": 10,
     "maxIterationsPerPhase": 1
@@ -58,7 +58,7 @@
   "nextAction": {
     "type": "review",
     "phase": "review",
-    "instruction": "Host agent reviews the fixed point and prepares a bounded research/issue handoff; no remote action is executed."
+    "instruction": "Host agent reviews the fixed point and prepares a bounded research/issue handoff via review-pr; no remote action is executed by this runner."
   },
   "blockers": [],
   "limitations": [
@@ -67,8 +67,8 @@
   ],
   "sourceFixedPoint": {
     "repo": "/home/quantumquirkxyz/DeepPharma",
-    "commit": "65a85c0e4f60ca9b2751860cedce96372c31167e",
-    "workingTreeDigest": "35af0877218792c81dd7938afdd3fcbc6c25bdd6ecb395bf930b56b3bcbe6e76",
+    "commit": "1f4e4180992ac6b03ce6482f055fe63d55b102eb",
+    "workingTreeDigest": "747299431d45bd772c7345d416b1e5236c7d1727a09be4648e6e5a2f346d3e19",
     "workingTreeClean": false
   },
   "provenance": {
@@ -85,7 +85,7 @@
       "/home/quantumquirkxyz/DeepPharma"
     ],
     "hashes": {
-      "target": "2c3dd035f08ae66b57630fb9e1842fd7333595e79bc3ecdb3a753e092430eb9b",
+      "target": "eeb8f01638cea5262fa6e0624981b0f9aa546ff6315d3b9d4c5c4e00fcacfddd",
       "policy": null
     }
   },
@@ -154,7 +154,7 @@
       "state": "INTAKE",
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "review": {
       "phase": "review",
@@ -163,7 +163,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "research": {
       "phase": "research",
@@ -172,7 +172,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "issue": {
       "phase": "issue",
@@ -181,7 +181,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "implement": {
       "phase": "implement",
@@ -190,7 +190,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "validate": {
       "phase": "validate",
@@ -199,7 +199,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "version": {
       "phase": "version",
@@ -208,7 +208,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "release": {
       "phase": "release",
@@ -217,7 +217,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "publish": {
       "phase": "publish",
@@ -226,7 +226,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     },
     "post-merge": {
       "phase": "post-merge",
@@ -235,7 +235,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-12-01T18:35:53.460Z"
+      "updatedAt": "2026-12-01T18:47:20.403Z"
     }
   }
 }
