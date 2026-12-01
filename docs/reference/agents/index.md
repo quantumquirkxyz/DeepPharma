@@ -50,6 +50,7 @@ flowchart TD
 | [Work item format](work-item-format.md) | Metadata shape for specs, tickets, PRs |
 | [Domain docs](domain.md) | Domain vocabulary layout |
 | [Triage labels](triage-labels.md) | Triage label vocabulary |
+| [Label and readiness validator](label-readiness-validator.md) | Deterministic pre-publication metadata and readiness rules |
 | [Conflict matrix](conflict-matrix.md) | Skill conflict and sequencing reference |
 | [Skills map](skills-map.md) | Full skills inventory |
 | [Skill inventory](skill-inventory.md) | Stable references to generated inventory and integrity sources |
