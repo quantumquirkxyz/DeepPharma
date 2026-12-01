@@ -1,17 +1,17 @@
 {
   "protocol": "QSLP",
-  "protocolVersion": "1.0.0",
-  "operationId": "qslp-20261130-83736d401b460b9775f2",
+  "protocolVersion": "4.0.0",
+  "operationId": "qslp-20261201-46ed89f256629a3974bb",
   "state": "INTAKE",
   "target": {
-    "input": "react",
-    "path": "/home/quantumquirkxyz/DeepPharma/.agents/skills/react/SKILL.md",
-    "kind": "skill",
-    "sha256": "14c92aaa1b6d3e853f625ee62211ae82362973347a0d9dc3fa1760f13519ea0b"
+    "input": "bundle",
+    "path": "/home/quantumquirkxyz/DeepPharma",
+    "kind": "bundle",
+    "sha256": "2c3dd035f08ae66b57630fb9e1842fd7333595e79bc3ecdb3a753e092430eb9b"
   },
-  "objective": "improve routing",
-  "createdAt": "2026-11-30T22:31:36.213Z",
-  "updatedAt": "2026-11-30T22:31:36.213Z",
+  "objective": "import canonical runtime corpus",
+  "createdAt": "2026-12-01T18:35:53.460Z",
+  "updatedAt": "2026-12-01T18:35:53.460Z",
   "bounded": {
     "maxPhases": 10,
     "maxIterationsPerPhase": 1
@@ -67,26 +67,25 @@
   ],
   "sourceFixedPoint": {
     "repo": "/home/quantumquirkxyz/DeepPharma",
-    "commit": "705c18373d1430e6c38319f7ddec09b13919869c",
-    "workingTreeDigest": "54208160f80b3cbfcb9260e37f3c53469732c7ad5f1a4b40605d18a575d6594d",
+    "commit": "65a85c0e4f60ca9b2751860cedce96372c31167e",
+    "workingTreeDigest": "35af0877218792c81dd7938afdd3fcbc6c25bdd6ecb395bf930b56b3bcbe6e76",
     "workingTreeClean": false
   },
   "provenance": {
     "protocol": "QSLP",
-    "version": "1.0.0",
+    "version": "4.0.0",
     "command": [
       "run",
-      "react",
-      "improve",
-      "routing",
+      "bundle",
+      "import canonical runtime corpus",
       "--write",
       "--json"
     ],
     "inputPaths": [
-      "/home/quantumquirkxyz/DeepPharma/.agents/skills/react/SKILL.md"
+      "/home/quantumquirkxyz/DeepPharma"
     ],
     "hashes": {
-      "target": "14c92aaa1b6d3e853f625ee62211ae82362973347a0d9dc3fa1760f13519ea0b",
+      "target": "2c3dd035f08ae66b57630fb9e1842fd7333595e79bc3ecdb3a753e092430eb9b",
       "policy": null
     }
   },
@@ -155,7 +154,7 @@
       "state": "INTAKE",
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "review": {
       "phase": "review",
@@ -164,7 +163,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "research": {
       "phase": "research",
@@ -173,7 +172,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "issue": {
       "phase": "issue",
@@ -182,7 +181,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "implement": {
       "phase": "implement",
@@ -191,7 +190,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "validate": {
       "phase": "validate",
@@ -200,7 +199,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "version": {
       "phase": "version",
@@ -209,7 +208,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "release": {
       "phase": "release",
@@ -218,7 +217,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "publish": {
       "phase": "publish",
@@ -227,7 +226,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     },
     "post-merge": {
       "phase": "post-merge",
@@ -236,7 +235,7 @@
       "state": null,
       "bounded": true,
       "maxIterations": 1,
-      "updatedAt": "2026-11-30T22:31:36.213Z"
+      "updatedAt": "2026-12-01T18:35:53.460Z"
     }
   }
 }
