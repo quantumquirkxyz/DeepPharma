@@ -9,11 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Canonical Quirk Skills bundle import (runtime, corpus, adapters, schemas, tests)
-- Tracker metadata readiness validator contract and fixtures (issue #26)
 
 ### Changed
 
-- Synchronize version metadata to 3.4.0
+- Synchronize version metadata to 4.0.0
 - Align commit/push governance in `AGENTS.md` and `.agents/skills/platform/contract-base.xml`
 
 ### Fixed
