@@ -1434,6 +1434,11 @@
       "hash": "f4e3f0538b90db3884afbe5e32757689bfb75f6acdfd125f03f42b5f9e8bc481",
       "revision": "working-tree",
       "sourceType": "local"
+    },
+    "qslp-autopilot": {
+      "hash": "ff9eadf477b4a6904b48e94eb3e75e627bc9886150684145fe1072beddd2ada2",
+      "revision": "working-tree",
+      "sourceType": "local"
     }
   }
 }

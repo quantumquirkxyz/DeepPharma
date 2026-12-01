@@ -1,0 +1,45 @@
+{
+  "status": "partial",
+  "operationId": "implement-issue-8-20261201",
+  "fixedPoint": "dcf289aff0b48daa96c664dc4e0de03e11e353e4",
+  "sourceArtifacts": [
+    "https://github.com/quantumquirkxyz/DeepPharma/issues/8",
+    "https://github.com/quantumquirkxyz/DeepPharma/issues/26",
+    "docs/reference/agents/label-readiness-validator.md",
+    ".reports/checkpoints/label-readiness-validator-20261127.json"
+  ],
+  "sourceDigests": {
+    "docs/reference/agents/label-readiness-validator.mjs": "sha256:592572d0a6f90973decb6c71c5c57abc17b3ad2c157dbc244ca0d7ec021b618a",
+    "docs/reference/agents/label-readiness-validator.md": "sha256:39f12c544ce82a21fc108c83a9d572938a878af15deb71d2a0217ae9a3b3bfdd",
+    "tests/label-readiness-validator.test.mjs": "sha256:450a13e8aa35289323af1c9f274c296ce3f1cd76d54cfeb4627ce244964ae9bd",
+    ".reports/checkpoints/label-readiness-validator-20261127.json": "sha256:21e23889a12b9197ac68ebc415249d36ae30600bd0a4206382f7a7c97b40d278"
+  },
+  "changes": [
+    "Reconciled Sub-Spec #8 against the existing implementation delivered by closed Ticket #26.",
+    "Added this issue-level implementation artifact; no duplicate source changes were required."
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": false,
+    "commands": [
+      "node --test tests/label-readiness-validator.test.mjs tests/issue-metadata-flow.test.mjs",
+      "git diff --check"
+    ],
+    "skipped": [
+      "gate-ci: full push-to-PR gate is owned by publish-open-pr and implement does not push.",
+      "No new source slice was written because the named seam is already present at the fixed point."
+    ],
+    "notes": "Targeted validator and metadata-flow suites passed: 35 tests. Full repository validation was not part of the implementation fixed point; acceptance remains partial and cannot claim complete execution."
+  },
+  "commitSha": "dcf289aff0b48daa96c664dc4e0de03e11e353e4",
+  "branch": "issue/8-tracker-metadata-readiness-contract",
+  "nextConsumer": "publish-open-pr",
+  "blockedBy": [
+    "gate-ci remains for publication."
+  ],
+  "riskRemaining": "Acceptance is partial because the implementation fixed point predates the publication gate; full repository validation is recorded separately by the publication workflow.",
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "pass",
+    "gateCi": "skipped"
+  }
+}
