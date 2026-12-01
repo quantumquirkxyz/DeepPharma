@@ -41,7 +41,8 @@ function validate(item) {
   const warnings = [];
   const rules = [];
   const level = item.level;
-  const labels = Array.isArray(item.labels) ? item.labels : [];
+  const rawLabels = item.labels;
+  const labels = Array.isArray(rawLabels) ? rawLabels.filter(label => typeof label === 'string') : [];
   const body = item.body || {};
   const parent = item.parent || {};
   const blockedBy = item.blockedBy;
@@ -50,6 +51,10 @@ function validate(item) {
     rules.push('FIELD.BLOCKED_BY_REQUIRED');
   }
   const nativeBlockedBy = Array.isArray(blockedBy) ? blockedBy : [];
+  if (!Array.isArray(rawLabels) || rawLabels.some(label => typeof label !== 'string')) {
+    errors.push('FIELD.LABELS_INVALID');
+    rules.push('FIELD.LABELS_INVALID');
+  }
   if (
     nativeBlockedBy.some(id => !Number.isInteger(id) || id <= 0) ||
     new Set(nativeBlockedBy).size !== nativeBlockedBy.length

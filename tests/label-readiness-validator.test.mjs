@@ -215,6 +215,12 @@ test('validator rejects missing and unknown levels', () => {
   }
 });
 
+test('validator reports malformed label entries instead of crashing', () => {
+  const { output } = runValidator(validTicket({ labels: ['type:maintenance', null] }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('FIELD.LABELS_INVALID'));
+});
+
 test('validator does not apply issue readiness rules to PR snapshots', () => {
   const { output } = runValidator({
     id: 'pr-minimal',
