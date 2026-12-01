@@ -1,0 +1,52 @@
+{
+  "artifactType": "LabelReadinessValidatorReport",
+  "operationId": "issue-26-label-readiness-validator-20261127",
+  "source": {
+    "ticket": 26,
+    "subSpec": 8,
+    "adrs": ["ADR-036", "ADR-037", "ADR-038", "ADR-039", "ADR-040", "ADR-041", "ADR-042", "ADR-043", "ADR-044", "ADR-045", "ADR-046", "ADR-051"],
+    "contract": "docs/reference/agents/label-readiness-validator.md"
+  },
+  "fixtures": [
+    {
+      "id": "ticket-ready",
+      "level": "ticket",
+      "labels": ["type:maintenance", "area:requirements", "status:ready", "priority:high", "risk:medium"],
+      "body": {"requirements": "Concrete acceptance criteria", "seam": "label/readiness validator", "tests": "metadata fixture validation", "evidence": "label and readiness report", "blockedBy": "None"},
+      "parent": {"level": "sub-spec", "status": "ready", "hierarchy": true},
+      "blockedBy": [],
+      "hierarchy": true,
+      "expected": {"valid": true, "errors": []}
+    },
+    {
+      "id": "ticket-missing-risk-and-blocked",
+      "level": "ticket",
+      "labels": ["type:maintenance", "area:requirements", "status:ready", "priority:high"],
+      "body": {"requirements": "Concrete acceptance criteria", "seam": "label/readiness validator", "tests": "metadata fixture validation", "evidence": "label and readiness report", "blockedBy": "#25"},
+      "parent": {"level": "sub-spec", "status": "ready", "hierarchy": true},
+      "blockedBy": [25],
+      "hierarchy": true,
+      "expected": {"valid": false, "errors": ["LABEL.RISK_REQUIRED", "READINESS.BLOCKER_UNRESOLVED"]}
+    },
+    {
+      "id": "subspec-text-only-parent",
+      "level": "sub-spec",
+      "labels": ["type:sub-spec", "area:requirements", "status:ready", "priority:high", "risk:medium"],
+      "body": {"requirements": "Concrete acceptance criteria", "seam": "label/readiness validator", "tests": "metadata fixture validation", "evidence": "label and readiness report", "blockedBy": "None"},
+      "parent": {"level": "parent-spec", "status": "ready", "hierarchy": false},
+      "blockedBy": [],
+      "hierarchy": false,
+      "expected": {"valid": false, "errors": ["HIERARCHY.NATIVE_RELATION_REQUIRED"]}
+    }
+  ],
+  "validation": {
+    "command": "node --test tests/label-readiness-validator.test.mjs",
+    "status": "pass",
+    "fixtureCount": 3,
+    "acceptanceFixtures": 1,
+    "failureFixtures": 2,
+    "executesValidator": true
+  },
+  "rollback": "Documentation and checkpoint only; remove both files to roll back this slice.",
+  "residualRisk": "The contract defines deterministic validation rules but does not perform remote GitHub API mutation or claim production integration."
+}
