@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const PROTOCOL = 'QSLP';
-const VERSION = '1.0.0';
+const VERSION = '4.0.0';
 const STATES = ['INTAKE', 'REVIEWING', 'RESEARCHING', 'ISSUE_READY', 'IMPLEMENTING', 'VALIDATING', 'VERSIONING', 'RELEASE_READY', 'PUBLISHING', 'POST_MERGE', 'COMPLETED', 'BLOCKED', 'VALIDATION_FAILED', 'OUTCOME_UNKNOWN', 'STALE'];
 const PHASES = ['intake', 'review', 'research', 'issue', 'implement', 'validate', 'version', 'release', 'publish', 'post-merge'];
 const EFFECTS = ['createIssue', 'commit', 'push', 'createPR', 'merge', 'release', 'closeIssue'];

@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { constants as FS_CONSTANTS, lstatSync, readFileSync } from 'node:fs';
 
 const PROTOCOL = 'QSLP';
-const PROTOCOL_VERSION = '1.0.0';
+const PROTOCOL_VERSION = '4.0.0';
 const COMMANDS = new Set(['status', 'review', 'research', 'issue', 'version-check', 'release-check', 'full']);
 const PERSPECTIVES = [
   ['technical-contract', 'Contract structure, inputs, outputs, stop condition, and verification evidence.'],
