@@ -50,6 +50,13 @@ function validate(item) {
     rules.push('FIELD.BLOCKED_BY_REQUIRED');
   }
   const nativeBlockedBy = Array.isArray(blockedBy) ? blockedBy : [];
+  if (
+    nativeBlockedBy.some(id => !Number.isInteger(id) || id <= 0) ||
+    new Set(nativeBlockedBy).size !== nativeBlockedBy.length
+  ) {
+    errors.push('FIELD.BLOCKED_BY_INVALID');
+    rules.push('FIELD.BLOCKED_BY_INVALID');
+  }
   const statusLabel = labels.find(l => l.startsWith('status:'));
   const status = statusLabel ? statusLabel.split(':')[1] : null;
 
@@ -177,7 +184,10 @@ function validate(item) {
   if (
     level !== 'parent-spec' &&
     status === 'ready' &&
-    ['triage', 'needs-info', 'blocked', 'out-of-scope', undefined].includes(parent.status)
+    (
+      ['triage', 'needs-info', 'blocked', 'out-of-scope', undefined].includes(parent.status) ||
+      !ALLOWED_STATUS.includes(parent.status)
+    )
   ) {
     errors.push('READINESS.PARENT_NOT_READY');
     rules.push('READINESS.PARENT_NOT_READY');
@@ -197,7 +207,7 @@ function validate(item) {
     : [];
   if (
     bodyBlockers.length !== nativeBlockedBy.length ||
-    bodyBlockers.some((id, index) => id !== Number(nativeBlockedBy[index])) ||
+    bodyBlockers.some(id => !nativeBlockedBy.includes(id)) ||
     new Set(bodyBlockers).size !== bodyBlockers.length
   ) {
     errors.push('READINESS.BLOCKER_METADATA_MISMATCH');

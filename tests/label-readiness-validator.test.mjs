@@ -303,3 +303,28 @@ test('validator rejects omitted native blockedBy', () => {
   assert.equal(output.valid, false);
   assert.ok(output.errors.includes('FIELD.BLOCKED_BY_REQUIRED'));
 });
+
+test('validator rejects invalid native blocker IDs and duplicates', () => {
+  for (const blockedBy of [['25'], [null], [25, 25]]) {
+    const { output } = runValidator(validTicket({ blockedBy }));
+    assert.equal(output.valid, false);
+    assert.ok(output.errors.includes('FIELD.BLOCKED_BY_INVALID'));
+  }
+});
+
+test('validator reconciles blocker identities independent of order', () => {
+  const { output } = runValidator(validTicket({
+    blockedBy: [25, 26],
+    body: { requirements: 'r', seam: 's', tests: 't', evidence: 'e', blockedBy: '#26 #25' },
+  }));
+  assert.equal(output.valid, false, 'ready item still fails because blockers are unresolved');
+  assert.ok(!output.errors.includes('READINESS.BLOCKER_METADATA_MISMATCH'));
+});
+
+test('validator rejects unknown parent status', () => {
+  const { output } = runValidator(validTicket({
+    parent: { level: 'sub-spec', status: 'bogus', hierarchy: true },
+  }));
+  assert.equal(output.valid, false);
+  assert.ok(output.errors.includes('READINESS.PARENT_NOT_READY'));
+});
