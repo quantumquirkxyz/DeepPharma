@@ -167,16 +167,18 @@ function validate(item) {
   }
 
   // --- Readiness rules ---
-  for (const section of READINESS_SECTIONS) {
-    const value = body[section];
-    if (
-      typeof value !== 'string' ||
-      value.trim() === '' ||
-      (section !== 'blockedBy' && PLACEHOLDERS.has(value.trim().toLowerCase()))
-    ) {
-      errors.push('READINESS.MISSING_SECTION');
-      rules.push('READINESS.MISSING_SECTION');
-      break;
+  if (status === 'ready') {
+    for (const section of READINESS_SECTIONS) {
+      const value = body[section];
+      if (
+        typeof value !== 'string' ||
+        value.trim() === '' ||
+        (section !== 'blockedBy' && PLACEHOLDERS.has(value.trim().toLowerCase()))
+      ) {
+        errors.push('READINESS.MISSING_SECTION');
+        rules.push('READINESS.MISSING_SECTION');
+        break;
+      }
     }
   }
   rules.push('READINESS.SECTIONS_CHECKED');
@@ -202,9 +204,12 @@ function validate(item) {
     rules.push('READINESS.BLOCKER_UNRESOLVED');
   }
   const bodyBlockedBy = body.blockedBy;
-  const bodyBlockers = typeof bodyBlockedBy === 'string'
-    ? [...bodyBlockedBy.matchAll(/#?(\d+)/g)].map(match => Number(match[1]))
-    : [];
+  const bodyText = typeof bodyBlockedBy === 'string' ? bodyBlockedBy.trim() : '';
+  const bodyBlockers = bodyText === 'None'
+    ? []
+    : /^(?:#?[1-9]\d*)(?:\s+#?[1-9]\d*)*$/.test(bodyText)
+      ? bodyText.split(/\s+/).map(value => Number(value.replace(/^#/, '')))
+      : [NaN];
   if (
     bodyBlockers.length !== nativeBlockedBy.length ||
     bodyBlockers.some(id => !nativeBlockedBy.includes(id)) ||

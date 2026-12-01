@@ -127,7 +127,7 @@ test('validator enforces documented PR status transitions', () => {
     id: 'pr-transition',
     level: 'pr',
     labels,
-    body: {},
+    body: { blockedBy: 'None' },
     blockedBy: [],
     linkedTicket: { labels },
     transition: { event: 'opened', to: 'review' },
@@ -327,4 +327,27 @@ test('validator rejects unknown parent status', () => {
   }));
   assert.equal(output.valid, false);
   assert.ok(output.errors.includes('READINESS.PARENT_NOT_READY'));
+});
+
+test('validator rejects malformed blocker text', () => {
+  for (const blockedBy of ['garbage', 'None #25']) {
+    const { output } = runValidator(validTicket({
+      body: { requirements: 'r', seam: 's', tests: 't', evidence: 'e', blockedBy },
+    }));
+    assert.equal(output.valid, false);
+    assert.ok(output.errors.includes('READINESS.BLOCKER_METADATA_MISMATCH'));
+  }
+});
+
+test('validator permits incomplete pre-ready snapshots', () => {
+  const { output } = runValidator({
+    id: 'triage-ticket',
+    level: 'ticket',
+    labels: ['type:maintenance', 'area:requirements', 'status:triage', 'priority:high', 'risk:medium'],
+    body: { blockedBy: 'None' },
+    parent: { level: 'sub-spec', status: 'triage' },
+    hierarchy: true,
+    blockedBy: [],
+  });
+  assert.equal(output.valid, true);
 });
