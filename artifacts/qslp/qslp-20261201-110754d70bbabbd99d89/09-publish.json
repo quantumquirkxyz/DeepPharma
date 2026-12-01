@@ -1,9 +1,9 @@
 {
-  "phase": "post-merge",
-  "ordinal": 10,
+  "phase": "publish",
+  "ordinal": 9,
   "status": "pending",
   "state": null,
   "bounded": true,
   "maxIterations": 1,
-  "updatedAt": "2026-12-01T18:47:53.856Z"
+  "updatedAt": "2026-12-01T18:53:53.945Z"
 }
