@@ -1,0 +1,35 @@
+{
+  "name": "qslp-autopilot",
+  "description": "Run a bounded, vendor-neutral QSLP delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime.",
+  "url": "https://github.com/quantumquirkxyz/skills-quirk/blob/main/.agents/skills/routing/qslp-autopilot/SKILL.md",
+  "version": "1",
+  "capabilities": {
+    "skillInvocation": true,
+    "artifactProduction": true,
+    "workflowOrchestration": true
+  },
+  "authentication": {
+    "schemes": [
+      "none"
+    ]
+  },
+  "skills": [
+    {
+      "id": "routing/qslp-autopilot",
+      "name": "qslp-autopilot",
+      "description": "Run a bounded, vendor-neutral QSLP delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime.",
+      "tags": [
+        "routing",
+        "qslp",
+        "orchestration",
+        "provenance",
+        "approvals"
+      ],
+      "parameters": {
+        "trustTier": "4",
+        "modelTier": "router",
+        "artifactType": "qslp-autopilot"
+      }
+    }
+  ]
+}

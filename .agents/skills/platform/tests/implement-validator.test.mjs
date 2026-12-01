@@ -8,8 +8,9 @@ import { execFileSync } from 'node:child_process';
 const root = process.cwd();
 const validator = path.join(root, '.agents/skills/delivery/implement/scripts/validate-implementation.mjs');
 const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+const branch = execFileSync('git', ['branch', '--show-current'], { cwd: root, encoding: 'utf8' }).trim();
 const artifact = () => ({
-  status: 'completed', commitSha: sha, branch: 'main', nextConsumer: 'publish-open-pr',
+  status: 'completed', commitSha: sha, branch, nextConsumer: 'publish-open-pr',
   validation: { acceptanceCriteriaMet: true },
   qualityGateResults: { gateIde: 'pass', gatePreCommit: 'pass', gateCi: 'pass' },
 });
@@ -19,7 +20,7 @@ function run(value) {
   const file = path.join(dir, 'artifact.json');
   fs.writeFileSync(file, JSON.stringify(value));
   try {
-    return { status: 0, output: execFileSync(process.execPath, [validator, file, 'main'], { cwd: root, encoding: 'utf8' }) };
+    return { status: 0, output: execFileSync(process.execPath, [validator, file, branch], { cwd: root, encoding: 'utf8' }) };
   } catch (error) {
     return { status: error.status ?? 1, output: `${error.stdout ?? ''}${error.stderr ?? ''}` };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

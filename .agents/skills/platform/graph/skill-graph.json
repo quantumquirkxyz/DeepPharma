@@ -2774,6 +2774,19 @@
       "description": "Use when the user wants to publish a finished subissue as an open GitHub pull request from an already-prepared issue branch — with scoped, auditable publication.",
       "path": ".agents/skills/routing/publish-open-pr"
     },
+    "qslp-autopilot": {
+      "domain": "routing",
+      "tier": "4",
+      "artifactType": "qslp-autopilot",
+      "capabilities": [
+        "parse and validate QSLP invocations",
+        "orchestrate existing quirk Skills through typed artifact handoffs",
+        "preserve operation identity, fixed points, provenance, approvals, and recovery state",
+        "plan read-only by default and fail closed on ambiguity or stale evidence"
+      ],
+      "description": "Run a bounded, vendor-neutral QSLP delivery workflow from a target and objective, producing auditable planning, review, research, implementation, validation, versioning, release, publication, and post-merge artifacts without assuming a particular agent runtime.",
+      "path": ".agents/skills/routing/qslp-autopilot"
+    },
     "ship-subissue": {
       "domain": "routing",
       "tier": "4",
@@ -3853,6 +3866,42 @@
     },
     {
       "from": "parallel-issue-fleet",
+      "to": "ship-subissue",
+      "type": "depends-on",
+      "weight": 1
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "review-pr",
+      "type": "depends-on",
+      "weight": 1
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "code-review",
+      "type": "depends-on",
+      "weight": 1
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "research",
+      "type": "depends-on",
+      "weight": 1
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "implement",
+      "type": "depends-on",
+      "weight": 1
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "publish-open-pr",
+      "type": "depends-on",
+      "weight": 1
+    },
+    {
+      "from": "qslp-autopilot",
       "to": "ship-subissue",
       "type": "depends-on",
       "weight": 1
@@ -5508,6 +5557,42 @@
       "weight": 0.4
     },
     {
+      "from": "qslp-autopilot",
+      "to": "review-pr",
+      "type": "compatible",
+      "weight": 0.4
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "code-review",
+      "type": "compatible",
+      "weight": 0.4
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "research",
+      "type": "compatible",
+      "weight": 0.4
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "implement",
+      "type": "compatible",
+      "weight": 0.4
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "publish-open-pr",
+      "type": "compatible",
+      "weight": 0.4
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "ship-subissue",
+      "type": "compatible",
+      "weight": 0.4
+    },
+    {
       "from": "work-item-router",
       "to": "ask-to",
       "type": "compatible",
@@ -5701,6 +5786,18 @@
     },
     {
       "from": "publish-open-pr",
+      "to": "ship-subissue",
+      "type": "handoff",
+      "weight": 0.8
+    },
+    {
+      "from": "qslp-autopilot",
+      "to": "implement",
+      "type": "handoff",
+      "weight": 0.8
+    },
+    {
+      "from": "qslp-autopilot",
       "to": "ship-subissue",
       "type": "handoff",
       "weight": 0.8
