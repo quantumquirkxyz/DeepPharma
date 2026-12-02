@@ -5,13 +5,13 @@ been executed.
 
 | Evidence | Scope | Status | Source |
 |---|---|---|---|
-| API unit/integration and transactional dataset tests | tracer bullet API, authorized dataset application, center isolation, rollback, append-only history, integrity, idempotency and optimistic concurrency | Executed 2026-12-02; **PASS (37 passed)** in isolated SQLite | `.reports/execution/20261202/api-pytest.txt` |
+| API unit/integration and transactional dataset tests | tracer bullet API, authorized dataset application, center isolation, rollback, append-only history, integrity, idempotency and optimistic concurrency | Executed 2026-12-02; **PASS (40 passed)** in isolated SQLite | `.reports/execution/20261202/api-pytest.txt` |
 | PostgreSQL append-only enforcement | migration 010 trigger/privilege/lock definition and SQLite-safe branch | PostgreSQL execution **NOT RUN**; static migration-definition test **PASS** | `apps/api/migrations/versions/010_append_only_postgres.py`, `apps/api/tests/test_migrations.py` |
 | Frontend lint | web application | Executed 2026-12-02; **PASS** | `.reports/execution/20261202/web-lint.txt` |
 | Frontend production build | web application | Executed 2026-12-02; **PASS** | `.reports/execution/20261202/web-build.txt` |
 | Frontend TypeScript check | web application | Executed 2026-12-02 with `npx tsc --noEmit`; **PASS** | `.reports/execution/20261202/web-typecheck.txt` |
 | Alembic migrations in SQLite | fresh isolated local schema through `010_append_only_postgres`, downgrade/re-upgrade | Executed 2026-12-02; **PASS** in isolated SQLite only | `.reports/execution/20261202/alembic-upgrade-isolated.txt` |
-| Migration lifecycle regression tests | SQLite `head` idempotence, 008 rollback/re-upgrade, 007/008 chain, full re-upgrade and 009 schema | Executed 2026-12-02; **PASS (4 migration cases)** | `apps/api/tests/test_migrations.py`, `.reports/execution/20261202/api-pytest.txt` |
+| Migration lifecycle regression tests | SQLite `head` idempotence, 008 rollback/re-upgrade, 007/008 chain, full re-upgrade and 010 schema | Executed 2026-12-02; **PASS (4 migration cases)** | `apps/api/tests/test_migrations.py`, `.reports/execution/20261202/api-pytest.txt` |
 | Python compile check | API source and tests | Executed 2026-12-02; **PASS** | `.reports/execution/20261202/api-compileall.txt` |
 | Git diff whitespace check | repository change set | Executed 2026-12-02; **PASS** | `.reports/execution/20261202/git-diff-check.txt` |
 | Cases CP-CU01 through CP-CU19 | academic catalog | Designed, not executed | `docs/quality/test-catalog.md` |
