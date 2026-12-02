@@ -1,6 +1,6 @@
 # Sub-Spec: Governance Evidence and Baseline Provenance
 
-**Status:** Sub-spec draft; partially executed; does not certify production.
+**Status:** Sub-spec draft; documentary evidence only; no production deployment or production validation is claimed.
 **Trace:** Parent Spec #2 → Sub-Spec #7 → Ticket #25.
 **Criteria:** AC-01–AC-14, ADR-060.
 **Version:** 0.1

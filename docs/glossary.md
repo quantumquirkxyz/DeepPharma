@@ -12,17 +12,23 @@
 | Current inventory | Most recently known stock status by medicine and health center | Conceptually confirmed |
 | Stock | Quantity of a medicine available at a given time | Unit and rules pending |
 | Consumption | Quantity used or dispensed during a period | Source and periodicity pending |
-| Days of coverage | Estimated time during which available stock covers expected consumption | Formula pending |
+| Days of coverage | Estimated time during which available stock covers expected consumption; base formula is accepted by ADR-057 while operational parameters remain pending | Base formula accepted; parameters and validation pending |
 | Replenishment time / lead time | Time between a replenishment request and the medicine's effective availability | Regulatory source pending |
 | Stockout | Situation in which availability does not satisfy demand or the defined operational threshold | Verifiable criterion required |
-| Critical risk | Risk classification requiring priority attention | Validation of threshold pending |
-| Medium risk | Intermediate classification requiring follow-up | Validation of threshold pending |
-| OK risk | Classification with no operational risk under the current threshold | Validation of threshold pending |
+| Risk level (`risk_level`) | `CRITICO`, `MEDIO`, `OK` or `INDETERMINADO`; classification is separate from result/run state | Threshold validation pending |
+| Risk origin (`risk_origin`) | `MODELO_ML` or `FALLBACK_DETERMINISTA`; identifies how the result was produced | Accepted distinction; operational use pending |
+| Risk result state (`risk_result_state`) | `PENDIENTE`, `CALCULADO`, `INDETERMINADO` or `FALLBACK_DETERMINISTA` | Accepted distinction; operational validation pending |
+| Run state (`run_state`) | MVP: `PENDIENTE`, `EJECUTANDO`, `COMPLETADO` or `FALLIDO`. `COMPLETADA_CON_LIMITACIONES` and `BLOQUEADO` are `<<propuesto>>`/`<<diferido>>` extensions of ADR-005 | MVP contract accepted; future extension deferred |
+| Alert state (`alert_state`) | `NUEVA`, `RECONOCIDA`, `EN_REVISION`, `RESUELTA` or `DESCARTADA`, according to ADR-018 | Accepted for MVP; transition permissions pending |
+| Inventory state (`inventory_state`) | `ACTUAL` or `DESACTUALIZADO` | Accepted distinction; currency policy pending |
+| Critical risk | Risk level requiring priority attention | Validation of threshold pending |
+| Medium risk | Intermediate risk level requiring follow-up | Validation of threshold pending |
+| OK risk | Risk level with no operational risk under a validated rule | Validation of threshold pending |
 | Deterministic operational-risk baseline | Versioned deterministic rule supporting operational anticipation without claiming ML performance or clinical prediction | Accepted for MVP; non-clinical |
 | Dataset | Immutable load of records with source, version, status, and validation errors | Accepted for MVP |
 | Validation status | Technical result of reviewing a dataset: `VALIDO` or `RECHAZADO` | Accepted for MVP |
 | Alert management | Audited transition of an alert's status performed by an authorized actor | Accepted for MVP |
-| Prediction | Result calculated by a model for a defined future horizon | Conceptually confirmed |
+| Prediction | Result calculated by a model or explicitly identified fallback for a defined future horizon | Conceptually confirmed |
 | Alert | Actionable notification derived from a risk condition | Conceptually confirmed |
 | Approved model | Model version that meets evaluation criteria and may be used for inference | Criteria pending |
 | ML experiment | Reproducible training or evaluation run with dataset, configuration, seed, and metrics | Accepted for MVP |
@@ -48,6 +54,10 @@
 retain provisional operational definitions for the synthetic MVP. They must not
 be interpreted as normative or institutional definitions until an official
 source is incorporated.
+
+## States and parameter caveat
+
+ADR-057 accepts the base coverage formula and rolling-consumption concept. The 30-day horizon, denominator units/periodicity, the `<10`, `10–20`, and `>20` day examples, and the 10-minute, 2-second, and 5-minute values are illustrative scenario parameters or evaluation objectives. They are not institutional rules, SLOs, or approved acceptance thresholds. Their validation requires the clarifications and hypotheses recorded in `docs/requirements/clarifications.md`.
 
 ## Critical open items
 

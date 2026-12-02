@@ -32,10 +32,12 @@ The documentation maintains a coherent separation between:
 ### Implementation
 
 - reproducible ML pipeline not yet implemented;
-- complete alert state machine still pending application in code;
+- alert management has scaffolding/partial seams only; the complete ADR-018 state machine, visible state actions, transition enforcement and reopening remain unimplemented;
 - simulated notifications pending;
 - versioned API, pagination, limits, and idempotency pending;
 - protection of data endpoints not yet complete.
+
+The plan's “partially implemented” wording refers only to scaffolding and partial seams. It does not claim implementation of the ADR-018 machine. Related tests are designed/documented but not executed; this review records documentation consistency, not runtime evidence.
 
 ### Academic publication
 

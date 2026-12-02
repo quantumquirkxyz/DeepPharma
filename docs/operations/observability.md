@@ -1,6 +1,6 @@
 # Observability Design
 
-**Status:** Production design accepted; numeric SLOs pending measurement.
+**Status:** Production design proposed for planning; not deployed and not validated in production; numeric SLOs pending measurement.
 
 ## Signals
 

@@ -20,7 +20,7 @@ The documentation is organized into three levels:
 
 Books are preserved without conversion. Binary academic sources are organized
 in `docs/academic_docs/`, and the Markdown indexes point to them.
-`docs/Follow-ups/` contains exclusively the three academic deliverables,
+`docs/follow-ups/` contains exclusively the three academic deliverables,
 their editable sources, compiled SVGs, prototypes, and feedback.
 
 ## 2. Inventory
@@ -34,7 +34,7 @@ Audit count: **284 files** (`200` Markdown, `27` SVG, `25` PlantUML,
 | Group | Content | Canonical source |
 |---|---|---|
 | `academic/` | Summarized theory, rubric, sources, and structure | `academic/README.md` |
-| `Follow-ups/` | Academic deliverables 1–3 | `Follow-ups/README.md` |
+| `follow-ups/` | Academic deliverables 1–3 | `follow-ups/README.md` |
 | `sources/` | Hierarchy and `SRC-*` register | `sources/source-register.md` |
 | `requirements/` | Actors, requirements, rules, CUs, scenarios, traceability | `requirements/README.md` |
 | `analysis/` | CU review, current process, and VOPC | `analysis/` |
@@ -100,7 +100,7 @@ applicable patterns. The applied resolution is:
   follow-ups;
 - test cases remain in `docs/quality/` as quality and implementation
   material;
-- `docs/Follow-ups/seguimiento-3-vistas-arquitectura.md` is the academic
+- `docs/follow-ups/seguimiento-3-vistas-arquitectura.md` is the academic
   deliverable for Follow-up 3;
 - the rubric is not removed, and the conflict is not presented as resolved
   through silence.
