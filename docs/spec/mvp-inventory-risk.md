@@ -1,92 +1,90 @@
-# Especificación SDD — MVP de inventario y riesgo
+# SDD Specification — Inventory and Risk MVP
 
-**Estado:** Baseline aprobada para planificación; no publicada en GitHub
-**Alcance:** MVP ejecutable
+**Status:** Baseline approved for planning; not published on GitHub
+**Scope:** Executable MVP
 
-> **Estado de handoff:** `blocked` hasta completar el benchmark aprobado y la
-> aprobación formal de la baseline.
+> **Handoff status:** `blocked` until the approved benchmark and formal baseline
+> approval are complete.
 
-## Problema
+## Problem
 
-Los usuarios necesitan registrar inventario por medicamento y centro de salud,
-validar cargas de datos, detectar riesgo de desabastecimiento y gestionar
-alertas con evidencia auditable.
+Users need to record inventory by medicine and health center, validate data
+loads, detect stockout risk, and manage alerts with auditable evidence.
 
-## Objetivos
+## Objectives
 
-- Registrar inventario actual sin duplicar la combinación medicamento-centro.
-- Validar datos importados antes de persistirlos.
-- Entrenar/evaluar un modelo ML reproducible con datos sintéticos o públicos
-  autorizados y conservar un baseline determinista como fallback.
-- Gestionar alertas dentro del ámbito autorizado.
-- Mantener trazabilidad de actor, fuente, versión y estado.
+- Record current inventory without duplicating the medicine–center combination.
+- Validate imported data before persisting it.
+- Train/evaluate a reproducible ML model with synthetic or authorized public data
+  and retain a deterministic baseline as a fallback.
+- Manage alerts within the authorized scope.
+- Maintain traceability of actor, source, version, and status.
 
-## Historias y criterios
+## Stories and Criteria
 
-### US-01 — Importar datos
+### US-01 — Import Data
 
-Como administrador, quiero cargar un conjunto de inventario para validarlo y
-conocer errores antes de aplicarlo.
+As an administrator, I want to upload an inventory dataset so that I can
+validate it and learn about errors before applying it.
 
-- AC-01: se valida esquema y tipos.
-- AC-02: se detectan referencias inexistentes, duplicados y cantidades inválidas.
-- AC-03: una carga rechazada no modifica el inventario actual.
-- AC-04: la carga conserva procedencia, versión y estado.
+- AC-01: schema and types are validated.
+- AC-02: nonexistent references, duplicates, and invalid quantities are detected.
+- AC-03: a rejected load does not modify current inventory.
+- AC-04: the load preserves provenance, version, and status.
 
-### US-02 — Evaluar riesgo
+### US-02 — Evaluate Risk
 
-Como farmacéutico, quiero consultar el riesgo del inventario actual.
+As a pharmacist, I want to view the risk of current inventory.
 
-- AC-05: la evaluación usa un modelo versionado y reproducible o el fallback
-  determinista documentado.
-- AC-06: cada predicción registra nivel, probabilidad, horizonte configurable,
-  modelo, versión, dataset y limitaciones.
-- AC-06a: el experimento registra particiones temporales, controles de fuga y
-  precisión, recall, F1, matriz de confusión y PR-AUC cuando apliquen.
-- AC-06b: si el modelo ML no está disponible, el sistema puede usar
-  `baseline-rules-1`, registrando la degradación como
-  `FALLBACK_DETERMINISTA`, causa, versión y `traceId`.
-- AC-06c: cada resultado registra origen, versión, dataset/experimento,
-  horizonte, timestamp y `traceId`; una recalculación crea un resultado nuevo.
-- AC-06d: el MVP registra calidad, distribución y comparación contra una
-  referencia para detectar cambios controlados en datos o desempeño.
-- AC-06e: los resultados ML aprobados incluyen explicación operativa,
-  variables influyentes, horizonte, limitaciones y origen, sin afirmar
-  causalidad.
-- AC-06f: ningún resultado ML o fallback ejecuta automáticamente una acción
-  clínica, reposición institucional o mutación irreversible; toda acción
-  requiere revisión humana autorizada y auditoría.
-- AC-06g: los eventos de dominio y decisiones humanas se registran como
-  auditoría append-only, con `traceId` e integridad verificable.
-- AC-06h: la consulta de auditoría respeta rol y ámbito; una consulta fuera de
-  autorización se rechaza y también queda registrada.
-- AC-06i: el sistema puede desactivar modelo, notificaciones o integración
-  defectuosa mediante una acción autorizada, aplicar el fallback o estado
-  seguro y registrar la operación.
-- AC-07: reevaluar no duplica alertas activas.
+- AC-05: the evaluation uses a versioned, reproducible model or the documented
+  deterministic fallback.
+- AC-06: each prediction records level, probability, configurable horizon,
+  model, version, dataset, and limitations.
+- AC-06a: the experiment records temporal splits, leakage controls, and
+  precision, recall, F1, confusion matrix, and PR-AUC when applicable.
+- AC-06b: if the ML model is unavailable, the system can use
+  `baseline-rules-1`, recording the degradation as
+  `FALLBACK_DETERMINISTA`, its cause, version, and `traceId`.
+- AC-06c: each result records origin, version, dataset/experiment, horizon,
+  timestamp, and `traceId`; recalculation creates a new result.
+- AC-06d: the MVP records quality, distribution, and comparison against a
+  reference to detect controlled changes in data or performance.
+- AC-06e: approved ML results include an operational explanation, influential
+  variables, horizon, limitations, and origin, without asserting causality.
+- AC-06f: no ML result or fallback automatically executes a clinical action,
+  institutional replenishment, or irreversible mutation; every action requires
+  authorized human review and auditing.
+- AC-06g: domain events and human decisions are recorded as append-only
+  audit events, with `traceId` and verifiable integrity.
+- AC-06h: audit queries respect role and scope; an unauthorized query is
+  rejected and is also recorded.
+- AC-06i: the system can deactivate a defective model, notification system, or
+  integration through an authorized action, apply the fallback or safe state,
+  and record the operation.
+- AC-07: reevaluation does not duplicate active alerts.
 
-### US-03 — Gestionar alertas
+### US-03 — Manage Alerts
 
-Como farmacéutico, quiero reconocer y resolver alertas.
+As a pharmacist, I want to acknowledge and resolve alerts.
 
-- AC-08: solo roles autorizados cambian estados.
-- AC-09: cada transición registra actor, estado anterior, nuevo estado y comentario.
-- AC-10: alertas cerradas no pueden modificarse.
+- AC-08: only authorized roles can change statuses.
+- AC-09: each transition records the actor, previous status, new status, and comment.
+- AC-10: closed alerts cannot be modified.
 
-### US-04 — Integración simulada
+### US-04 — Simulated Integration
 
-Como operador, quiero probar una fuente externa sin depender todavía de SALMI.
+As an operator, I want to test an external source without yet depending on SALMI.
 
-- AC-11: el adaptador simulado cumple el puerto de integración.
-- AC-12: fallos no modifican silenciosamente el inventario.
-- AC-13: cada sincronización registra fuente, resultado y error.
-- AC-14: las notificaciones simuladas registran intento, resultado, error y
-  reintento sin enviar mensajes institucionales.
+- AC-11: the simulated adapter conforms to the integration port.
+- AC-12: failures do not silently modify inventory.
+- AC-13: each synchronization records the source, result, and error.
+- AC-14: simulated notifications record the attempt, result, error, and retry
+  without sending institutional messages.
 
-## No objetivos del MVP
+## MVP Non-Goals
 
-- Afirmar precisión clínica o validez institucional sin datos y evaluación
-  documentados.
-- Conectar SALMI real sin contrato técnico autorizado.
-- Notificar a canales institucionales reales.
-- Sustituir decisiones clínicas o de abastecimiento humano.
+- Claim clinical accuracy or institutional validity without documented data and
+  evaluation.
+- Connect to real SALMI without an authorized technical contract.
+- Notify real institutional channels.
+- Replace clinical or human supply decisions.

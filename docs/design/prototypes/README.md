@@ -1,26 +1,25 @@
-# Prototipos de pantallas
+# Screen Prototypes
 
-**Estado:** Prototipo académico inicial; pendiente de validación SUS y revisión
-con usuarios.
+**Status:** Initial academic prototype; pending SUS validation and user review.
 
-## Pantallas cubiertas
+## Covered screens
 
-| ID | Pantalla | Casos relacionados | Estados |
+| ID | Screen | Related use cases | States |
 |---|---|---|---|
-| P-01 | Inicio de sesión | CU-18 | inicial, error |
-| P-02 | Dashboard de inventario | CU-05, CU-13 | carga, vacío, datos, error |
-| P-03 | Importación y validación | CU-01, CU-07 | formulario, válido, rechazado |
-| P-04 | Alertas priorizadas | CU-04, CU-14, CU-15 | nueva, reconocida, resuelta |
+| P-01 | Sign in | CU-18 | initial, error |
+| P-02 | Inventory dashboard | CU-05, CU-13 | loading, empty, data, error |
+| P-03 | Import and validation | CU-01, CU-07 | form, valid, rejected |
+| P-04 | Prioritized alerts | CU-04, CU-14, CU-15 | new, acknowledged, resolved |
 
-## Reglas del prototipo
+## Prototype rules
 
-- No representa integración SALMI real.
-- No muestra métricas ML inexistentes.
-- Los datos mostrados deben identificarse como sintéticos cuando se usen.
-- Cada pantalla debe documentar su relación con requisitos y escenarios.
+- It does not represent real SALMI integration.
+- It does not show nonexistent ML metrics.
+- Displayed data must be identified as synthetic when used.
+- Each screen must document its relationship to requirements and scenarios.
 
-## Evidencia pendiente
+## Pending evidence
 
-- Revisión de tareas con usuarios objetivo.
-- Aplicación formal de CU-06/SUS.
-- Registro de cambios derivados de la evaluación.
+- Review of tasks with target users.
+- Formal application of CU-06/SUS.
+- Record of changes derived from the evaluation.

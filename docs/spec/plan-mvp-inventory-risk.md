@@ -1,51 +1,51 @@
-# Plan SDD — MVP de inventario y riesgo
+# SDD Plan — Inventory and Risk MVP
 
-**Estado:** Plan aprobado para derivación de tickets; implementación requiere
-tickets `status:ready`
+**Status:** Plan approved for ticket derivation; implementation requires
+`status:ready` tickets
 
-## Arquitectura
+## Architecture
 
-Se mantiene el monolito modular en capas:
+The layered modular monolith is retained:
 
-- API/presentación;
-- aplicación;
-- dominio;
-- persistencia;
-- adaptadores de integración;
-- pipeline ML reproducible síncrono y seam de jobs futuro;
+- API/presentation;
+- application;
+- domain;
+- persistence;
+- integration adapters;
+- synchronous reproducible ML pipeline and future jobs seam;
 
 ## Slices
 
-1. **Importación y validación:** entidades de dataset, carga, validaciones y
-   reporte de errores.
-2. **Aplicación transaccional:** aplicar únicamente conjuntos válidos,
-   registrar procedencia y auditoría.
-3. **ML y riesgo reproducible:** preparar dataset, entrenar/evaluar modelo,
-   registrar experimento y conservar el fallback baseline versionado.
-4. **Gestión de alertas:** ya implementada parcialmente; completar filtros,
-   transiciones y evidencia.
-5. **SALMI simulado:** puerto, adaptador fixture y sincronización segura.
-6. **Verificación:** integración, trazabilidad, documentación y quality gates.
+1. **Import and validation:** dataset entities, load, validations, and error
+   reporting.
+2. **Transactional application:** apply only valid sets, and record provenance
+   and audit data.
+3. **Reproducible ML and risk:** prepare the dataset, train/evaluate the model,
+   record the experiment, and retain the versioned baseline fallback.
+4. **Alert management:** partially implemented; complete filters, transitions,
+   and evidence.
+5. **Simulated SALMI:** port, fixture adapter, and safe synchronization.
+6. **Verification:** integration, traceability, documentation, and quality gates.
 
 ## Seams
 
-- `DatasetValidator`: contrato de validación independiente de FastAPI.
-- `InventoryImportService`: transacción de validación y aplicación.
-- `RiskEvaluator`: evaluación ML o fallback determinista versionado.
-- `ExperimentRunner`: entrenamiento/evaluación reproducible y síncrono en el
-  MVP, con seam para jobs posteriores.
-- `TemporalEvaluator`: particiones temporales, controles de fuga y métricas
-  comparables contra el fallback.
-- `ExternalInventorySource`: puerto para SALMI y adaptadores.
+- `DatasetValidator`: validation contract independent of FastAPI.
+- `InventoryImportService`: validation and application transaction.
+- `RiskEvaluator`: ML evaluation or versioned deterministic fallback.
+- `ExperimentRunner`: reproducible, synchronous training/evaluation in the MVP,
+  with a seam for later jobs.
+- `TemporalEvaluator`: temporal splits, leakage controls, and metrics
+  comparable with the fallback.
+- `ExternalInventorySource`: port for SALMI and adapters.
 
-## Estrategia de datos
+## Data Strategy
 
-Los conjuntos importados son inmutables. La aplicación a inventario se ejecuta
-solo desde un conjunto válido y deja un actor y una fuente. Los errores son
-consultables y no se mezclan con el inventario operativo.
+Imported datasets are immutable. Applying data to inventory is performed only
+from a valid set and records an actor and a source. Errors are queryable and are
+not mixed with operational inventory.
 
-## Riesgos
+## Risks
 
-- El contrato de entrada puede cambiar: versionar esquema.
-- Datos insuficientes: usar fixtures sintéticos y declarar limitaciones.
-- Cargas grandes: empezar con límites explícitos y medir antes de optimizar.
+- The input contract may change: version the schema.
+- Insufficient data: use synthetic fixtures and declare limitations.
+- Large loads: start with explicit limits and measure before optimizing.

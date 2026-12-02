@@ -1,54 +1,54 @@
-# Constitución SDD de DeepPharma
+# DeepPharma SDD Constitution
 
-**Versión:** 0.1
-**Estado:** Línea base propuesta
-**Fecha:** 2026-11-25
+**Version:** 0.1
+**Status:** Proposed baseline
+**Date:** 2026-11-25
 
-## 1. Alcance
+## 1. Scope
 
-El MVP ejecutable cubre inventario, validación e importación de datos,
-predicción baseline, alertas auditables, RBAC y un adaptador SALMI simulado.
-El entrenamiento ML reproducible con datos sintéticos o públicos autorizados
-forma parte del MVP. Quedan fuera los datos institucionales no autorizados y
-la integración SALMI real sin contrato autorizado.
+The executable MVP covers inventory, data validation and import, baseline
+prediction, auditable alerts, RBAC, and a simulated SALMI adapter. Reproducible
+ML training with synthetic or authorized public data is part of the MVP.
+Unauthorized institutional data and real SALMI integration without an
+authorized contract are out of scope.
 
-## 2. Invariantes arquitectónicos
+## 2. Architectural Invariants
 
-1. El dominio no depende de frameworks ni de integraciones externas.
-2. Las operaciones mutantes dejan evidencia auditable.
-3. Los datos externos pasan validación antes de afectar inventario o riesgo.
-4. El baseline determinista no se presenta como modelo ML validado.
-5. SALMI permanece detrás de un puerto y un adaptador sustituible.
-6. Los permisos se derivan del rol y se verifican en el backend.
-7. Las migraciones son reproducibles y no se sustituyen por cambios manuales.
+1. The domain does not depend on frameworks or external integrations.
+2. Mutating operations leave auditable evidence.
+3. External data passes validation before affecting inventory or risk.
+4. The deterministic baseline is not presented as a validated ML model.
+5. SALMI remains behind a port and a replaceable adapter.
+6. Permissions are derived from the role and verified in the backend.
+7. Migrations are reproducible and are not replaced by manual changes.
 
-## 3. Calidad obligatoria
+## 3. Required Quality
 
-- Pruebas automatizadas para cada slice.
-- Lint y typecheck/build del frontend.
+- Automated tests for each slice.
+- Frontend lint and typecheck/build.
 - `git diff --check`.
-- No se inventan métricas, datos institucionales ni resultados de modelos.
-- No se almacenan secretos en el repositorio.
-- Las interfaces de usuario deben conservar estados de carga, error y vacío.
+- Metrics, institutional data, and model results are not fabricated.
+- Secrets are not stored in the repository.
+- User interfaces must preserve loading, error, and empty states.
 
-## 4. Trazabilidad
+## 4. Traceability
 
-Cada cambio debe enlazar requisito, caso de uso, tarea, código, prueba y
-evidencia. Las divergencias entre spec, plan, tareas e implementación bloquean
-el cierre del slice.
+Each change must link a requirement, use case, task, code, test, and evidence.
+Divergences among the spec, plan, tasks, and implementation block slice
+completion.
 
-## 5. Datos y privacidad
+## 5. Data and Privacy
 
-El desarrollo usa datos sintéticos, públicos o autorizados. La procedencia,
-versión y estado de validación se conservan. Los secretos se suministran por
-variables de entorno o un gestor externo.
+Development uses synthetic, public, or authorized data. Provenance, version,
+and validation status are retained. Secrets are supplied through environment
+variables or an external manager.
 
 ## 6. Definition of Done
 
-Un slice está terminado cuando:
+A slice is complete when:
 
-- cumple sus criterios de aceptación;
-- tiene pruebas automatizadas;
-- actualiza la documentación y trazabilidad;
-- pasa los quality gates;
-- declara riesgos o pendientes residuales.
+- it meets its acceptance criteria;
+- it has automated tests;
+- it updates documentation and traceability;
+- it passes the quality gates;
+- it declares residual risks or pending items.
