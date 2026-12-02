@@ -1,1 +1,0 @@
-{"id":"divergent-environment","environment":"staging","variant":{"path":"logging.level","value":"debug","approved":true,"policy":"staging-debug-v1"}}
