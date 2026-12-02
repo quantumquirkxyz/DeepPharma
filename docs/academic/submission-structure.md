@@ -1,44 +1,44 @@
-# Estructura formal de entrega académica
+# Formal academic submission structure
 
-**Estado:** Plantilla preparada; pendiente de completar con evidencia final.
+**Status:** Prepared template; pending completion with final evidence.
 
-## Portada y control
+## Cover page and control
 
-1. Institución, asignatura, proyecto e integrantes.
-2. Versión, fecha y control de cambios.
-3. Declaración de alcance y limitaciones.
+1. Institution, course, project, and members.
+2. Version, date, and change control.
+3. Scope and limitations statement.
 
-## Cuerpo del trabajo
+## Main body
 
-1. Introducción y problema.
-2. Contexto y posicionamiento.
-3. Fuentes y supuestos.
-4. Requisitos, actores y objetivos.
-5. Modelo de casos de uso.
-6. Especificaciones de casos de uso.
-7. Escenarios y reglas de negocio.
-8. Prototipos.
-9. Análisis BCE/VOPC.
-10. Diagramas de secuencia y colaboración.
-11. Clases de diseño.
-12. Arquitectura RUP y vistas.
-13. Modelo de datos.
-14. Plan, catálogo y evidencia de pruebas.
-15. Implementación MVP y limitaciones.
-16. Conclusiones y trabajo futuro.
+1. Introduction and problem.
+2. Context and positioning.
+3. Sources and assumptions.
+4. Requirements, actors, and goals.
+5. Use-case model.
+6. Use-case specifications.
+7. Scenarios and business rules.
+8. Prototypes.
+9. BCE/VOPC analysis.
+10. Sequence and collaboration diagrams.
+11. Design classes.
+12. RUP architecture and views.
+13. Data model.
+14. Test plan, catalog, and evidence.
+15. MVP implementation and limitations.
+16. Conclusions and future work.
 
-## Anexos
+## Appendices
 
-- Matriz de trazabilidad.
-- Registro de fuentes.
+- Traceability matrix.
+- Source register.
 - ADRs.
-- Diagramas PlantUML y SVG.
-- Casos de prueba ejecutados.
-- Coevaluación.
-- Glosario.
+- PlantUML and SVG diagrams.
+- Executed test cases.
+- Co-evaluation.
+- Glossary.
 
-## Regla de evidencia
+## Evidence rule
 
-Los resultados ejecutados deben distinguirse de los casos diseñados. No se
-deben incluir métricas, encuestas, resultados ML o afirmaciones institucionales
-sin evidencia verificable.
+Executed results must be distinguished from designed cases. Do not include
+metrics, surveys, ML results, or institutional claims without verifiable
+evidence.

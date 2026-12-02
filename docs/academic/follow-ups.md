@@ -1,92 +1,93 @@
-# Plan de seguimientos académicos
+# Academic follow-up plan
 
-**Versión:** 0.1
-**Estado:** Plan inicial basado en las fuentes académicas registradas
+**Version:** 0.1
+**Status:** Initial plan based on the registered academic sources
 
-## Seguimiento 1 — Casos de uso y escenarios
+## Follow-up 1 — Use cases and scenarios
 
-### Objetivo
+### Objective
 
-Refinar los requisitos funcionales y describir el comportamiento esperado del sistema.
+Refine the functional requirements and describe the expected system behavior.
 
-### Entregables
+### Deliverables
 
-- Informe del problema.
-- Posicionamiento del producto.
-- Actores y objetivos.
-- Modelo de casos de uso.
-- Mínimo seis especificaciones de casos de uso.
-- Flujos básicos.
-- Flujos alternos.
-- Flujos de excepción.
-- Precondiciones y postcondiciones cuando sean necesarias.
-- Escenarios principales, alternos y críticos.
-- Escenarios de calidad.
-- Prototipos.
-- Matriz de trazabilidad.
+- Problem statement.
+- Product positioning.
+- Actors and goals.
+- Use-case model.
+- At least six use-case specifications.
+- Basic flows.
+- Alternate flows.
+- Exception flows.
+- Preconditions and postconditions where necessary.
+- Main, alternate, and critical scenarios.
+- Quality scenarios.
+- Prototypes.
+- Traceability matrix.
 
-### Gate de salida
+### Exit gate
 
-- Los actores están fuera del límite del sistema.
-- Los casos de uso representan objetivos de valor.
-- Los flujos están numerados y son verificables.
-- No existen contradicciones entre requisitos, casos de uso y escenarios.
+- Actors are outside the system boundary.
+- Use cases represent value goals.
+- Flows are numbered and verifiable.
+- No contradictions exist between requirements, use cases, and scenarios.
 
-## Seguimiento 2 — Diagramas de interacción
+## Follow-up 2 — Interaction diagrams
 
-### Objetivo
+### Objective
 
-Realizar escenarios seleccionados mediante análisis y diseño orientado a objetos.
+Realize selected scenarios through object-oriented analysis and design.
 
-### Entregables
+### Deliverables
 
-- Caso de uso seleccionado.
-- Mínimo dos escenarios.
-- Clases `Boundary`, `Control` y `Entity`.
-- VOPC o vista de clases participantes.
-- Mínimo dos diagramas de secuencia.
-- Mínimo dos diagramas de colaboración/comunicación.
-- Mínimo dos diagramas de clases de diseño.
-- Responsabilidades y operaciones.
-- Correspondencia entre secuencia y colaboración.
+- Selected use case.
+- At least two scenarios.
+- `Boundary`, `Control`, and `Entity` classes.
+- VOPC or participating-classes view.
+- At least two sequence diagrams.
+- At least two collaboration/communication diagrams.
+- At least two design-class diagrams.
+- Responsibilities and operations.
+- Correspondence between sequence and collaboration.
 
-### Gate de salida
+### Exit gate
 
-- Cada mensaje tiene receptor y responsabilidad.
-- Las interacciones corresponden al escenario.
-- Secuencia y colaboración representan el mismo comportamiento.
-- Las clases de diseño soportan las operaciones modeladas.
-- Los diagramas cumplen UML 2.5.1 y la convención gráfica del proyecto.
+- Each message has a receiver and a responsibility.
+- Interactions correspond to the scenario.
+- Sequence and collaboration represent the same behavior.
+- Design classes support the modeled operations.
+- Diagrams comply with UML 2.5.1 and the project's graphical convention.
 
-## Seguimiento 3 — Casos de prueba
+## Follow-up 3 — Test cases
 
-### Objetivo
+### Objective
 
-Verificar requisitos mediante casos de prueba diseñados antes y durante la implementación.
+Verify requirements through test cases designed before and during implementation.
 
-### Entregables
+### Deliverables
 
-- Estrategia de pruebas.
-- Casos de prueba funcionales.
-- Casos de prueba de calidad.
-- Técnicas de caja negra y caja blanca según corresponda.
-- Pruebas unitarias, integración, validación y regresión según alcance.
-- Evidencias y resultados.
-- Defectos asociados.
-- Matriz de trazabilidad de pruebas.
+- Testing strategy.
+- Functional test cases.
+- Quality test cases.
+- Black-box and white-box techniques, as appropriate.
+- Unit, integration, validation, and regression tests, as in scope.
+- Evidence and results.
+- Associated defects.
+- Test traceability matrix.
 
-### Gate de salida
+### Exit gate
 
-- Cada prueba referencia un requisito o escenario.
-- Cada resultado reportado fue ejecutado.
-- Los defectos están registrados.
-- Las limitaciones están documentadas.
-- La trazabilidad está actualizada.
+- Each test references a requirement or scenario.
+- Each reported result was executed.
+- Defects are recorded.
+- Limitations are documented.
+- Traceability is up to date.
 
-## Dependencias
+## Dependencies
 
 ```text
-Fuentes → Requisitos → Seguimiento 1 → Seguimiento 2 → Seguimiento 3
+Sources → Requirements → Follow-up 1 → Follow-up 2 → Follow-up 3
 ```
 
-El proceso es iterativo: un defecto o cambio posterior puede reabrir un seguimiento y exigir actualizar sus artefactos dependientes.
+The process is iterative: a later defect or change may reopen a follow-up and
+require its dependent artifacts to be updated.

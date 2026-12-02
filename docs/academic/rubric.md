@@ -1,63 +1,67 @@
-# Rúbrica y entregables académicos
+# Academic rubric and deliverables
 
-**Versión:** 0.1
-**Fuente principal:** `SRC-01`, `SRC-02`, `SRC-03`
-**Estado:** Línea base académica inicial
+**Version:** 0.1
+**Primary source:** `SRC-01`, `SRC-02`, `SRC-03`
+**Status:** Initial academic baseline
 
-## 1. Evaluación identificada
+## 1. Assessment breakdown
 
-| Componente | Peso |
+| Component | Weight |
 |---|---:|
-| Parciales | 35% |
-| Asignaciones, investigación y charlas | 30% |
-| Proyecto final | 35% |
+| Midterm exams | 35% |
+| Assignments, research, and talks | 30% |
+| Final project | 35% |
 
-La calificación oficial corresponde a la profesora y no será sustituida por métricas técnicas internas.
+The official grade is determined by the instructor and will not be replaced by
+internal technical metrics.
 
-## 2. Proyecto final
+## 2. Final project
 
-| Componente | Puntos |
+| Component | Points |
 |---|---:|
-| Matriz de trazabilidad | 5 |
-| Modelo de casos de uso | 5 |
-| Especificaciones de casos de uso | 20 |
-| Escenarios de uso y calidad | 5 |
-| Prototipos de pantallas | 5 |
-| Descripción de arquitectura | 5 |
-| Vista de casos de uso: clases, secuencia y colaboración | 25 |
-| Vista lógica | 5 |
-| Vista de puesta en marcha/despliegue | 5 |
-| Casos de prueba | 10 |
-| Coevaluación individual | 5 |
-| Estructura formal del trabajo | 5 |
+| Traceability matrix | 5 |
+| Use-case model | 5 |
+| Use-case specifications | 20 |
+| Use and quality scenarios | 5 |
+| Screen prototypes | 5 |
+| Architecture description | 5 |
+| Use-case view: classes, sequence, and collaboration | 25 |
+| Logical view | 5 |
+| Startup/deployment view | 5 |
+| Test cases | 10 |
+| Individual co-evaluation | 5 |
+| Formal structure of the work | 5 |
 | **Total** | **100** |
 
-## 3. Mínimos identificados
+## 3. Identified minimum requirements
 
-- Una matriz de trazabilidad.
-- Un modelo general de casos de uso.
-- Mínimo seis especificaciones de casos de uso.
-- Un caso de uso seleccionado para realización detallada.
-- Mínimo dos escenarios del caso seleccionado.
-- Mínimo dos diagramas de secuencia.
-- Mínimo dos diagramas de colaboración/comunicación.
-- Mínimo dos diagramas de clases de diseño.
-- Un documento de arquitectura RUP.
-- Vista lógica.
-- Vista de despliegue o puesta en marcha.
-- Casos de prueba.
-- Coevaluación por integrante.
+- One traceability matrix.
+- One general use-case model.
+- At least six use-case specifications.
+- One use case selected for detailed realization.
+- At least two scenarios for the selected case.
+- At least two sequence diagrams.
+- At least two collaboration/communication diagrams.
+- At least two design-class diagrams.
+- One RUP architecture document.
+- Logical view.
+- Deployment or startup view.
+- Test cases.
+- Peer evaluation for each member.
 
-## 4. Separación de alcance
+## 4. Scope separation
 
-### Académico obligatorio
+### Mandatory academic scope
 
-Los elementos de las secciones 1–3 y los mínimos oficiales anteriores.
+The elements in sections 1–3 and the official minimum requirements above.
 
-### Complementario profesional
+### Professional complement
 
-CI/CD, Docker, MLOps, seguridad avanzada, validadores automáticos, despliegue reproducible, métricas técnicas y sistema multiagente. Estos elementos mejoran el proyecto, pero no sustituyen la rúbrica.
+CI/CD, Docker, MLOps, advanced security, automated validators, reproducible
+deployment, technical metrics, and a multi-agent system. These elements enhance
+the project but do not replace the rubric.
 
-## 5. Criterio de interpretación
+## 5. Interpretation criterion
 
-Cuando una propuesta técnica entre en conflicto con una instrucción oficial, se conserva la instrucción oficial y se registra la propuesta como alternativa o ampliación.
+When a technical proposal conflicts with an official instruction, retain the
+official instruction and record the proposal as an alternative or extension.

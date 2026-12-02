@@ -1,19 +1,19 @@
-# Plantilla de coevaluación individual
+# Individual co-evaluation template
 
-**Estado:** Plantilla; no constituye una evaluación completada.
+**Status:** Template; it does not constitute a completed evaluation.
 
-| Integrante | Responsabilidad | Evidencia entregada | Contribución observada | Observaciones |
+| Member | Responsibility | Evidence submitted | Observed contribution | Observations |
 |---|---|---|---|---|
-| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+| Pending | Pending | Pending | Pending | Pending |
 
-## Criterios
+## Criteria
 
-- participación en análisis y refinamiento;
-- contribución a requisitos y trazabilidad;
-- contribución a modelos y arquitectura;
-- contribución a implementación y pruebas;
-- revisión y documentación;
-- cumplimiento de acuerdos y entregas.
+- participation in analysis and refinement;
+- contribution to requirements and traceability;
+- contribution to models and architecture;
+- contribution to implementation and testing;
+- review and documentation;
+- adherence to agreements and deliverables.
 
-La evaluación final debe ser completada por las personas responsables y no
-puede ser inventada por el agente.
+The final evaluation must be completed by the responsible people and must not
+be fabricated by the agent.
