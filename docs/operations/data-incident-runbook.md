@@ -1,17 +1,16 @@
-# Runbook de incidentes de datos
+# Data Incident Runbook
 
-**Estado:** Requisito operativo aceptado; parámetros institucionales pendientes.
+**Status:** Accepted operational requirement; institutional parameters pending.
 
-## Flujo
+## Flow
 
-1. Identificar y registrar el incidente con `traceId` o identificador
-   equivalente.
-2. Contener el acceso, proceso o credencial afectada.
-3. Preservar logs, hashes, versiones y evidencia relevante.
-4. Determinar datasets, usuarios, entornos y operaciones afectados.
-5. Notificar al responsable de datos, seguridad o privacidad correspondiente.
-6. Restaurar desde una copia verificada si aplica.
-7. Documentar impacto, causa, recuperación y acciones preventivas.
+1. Identify and record the incident with `traceId` or an equivalent identifier.
+2. Contain the affected access, process, or credential.
+3. Preserve logs, hashes, versions, and relevant evidence.
+4. Determine the affected datasets, users, environments, and operations.
+5. Notify the appropriate data, security, or privacy owner.
+6. Restore from a verified copy if applicable.
+7. Document impact, cause, recovery, and preventive actions.
 
-No se eliminan evidencias para “limpiar” el entorno ni se publican datos
-afectados en tickets o logs.
+Evidence must not be deleted to “clean up” the environment, and affected data
+must not be published in tickets or logs.

@@ -1,7 +1,7 @@
-# Operación
+# Operations
 
-**Estado:** Propuesta operativa; no es un runbook de producción.
+**Status:** Operational proposal; not a production runbook.
 
-Esta sección documentará configuración, migraciones, despliegue, observabilidad,
-backups, recuperación y respuesta ante incidentes. Incluye
-`observability.md`, `backup-recovery.md` y `data-incident-runbook.md`.
+This section documents configuration, migrations, deployment, observability,
+backups, recovery, and incident response. It includes
+`observability.md`, `backup-recovery.md`, and `data-incident-runbook.md`.

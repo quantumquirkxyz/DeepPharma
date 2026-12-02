@@ -1,33 +1,33 @@
-# Diseño de observabilidad
+# Observability Design
 
-**Estado:** Diseño productivo aceptado; SLOs numéricos pendientes de medición.
+**Status:** Production design accepted; numeric SLOs pending measurement.
 
-## Señales
+## Signals
 
-| Señal | Contenido | Uso |
+| Signal | Content | Use |
 |---|---|---|
-| Logs | evento, nivel, actor anonimizado, `traceId`, duración, resultado | diagnóstico |
-| Métricas | requests, errores, latencia, filas, jobs, alertas | capacidad y salud |
-| Trazas | API, persistencia, importación, ML y adaptadores | causalidad |
-| Auditoría | actor, acción, estado anterior/nuevo, fuente | cumplimiento |
+| Logs | event, level, anonymized actor, `traceId`, duration, result | diagnosis |
+| Metrics | requests, errors, latency, rows, jobs, alerts | capacity and health |
+| Traces | API, persistence, import, ML, and adapters | causality |
+| Audit | actor, action, previous/new status, source | compliance |
 
 ## Dashboards
 
-- salud de API y base de datos;
-- validación/importación;
-- entrenamiento/evaluación ML;
-- alertas y transiciones;
-- fuentes externas;
-- seguridad y errores de autorización.
+- API and database health;
+- validation/import;
+- ML training/evaluation;
+- alerts and transitions;
+- external sources;
+- security and authorization errors.
 
-## Alertas
+## Alerts
 
-Los umbrales deben aprobarse tras medición. Las reglas deben evitar alertas
-duplicadas, incluir contexto y enlazar un runbook.
+Thresholds must be approved after measurement. Rules must avoid duplicate alerts,
+include context, and link to a runbook.
 
-## No hacer
+## Do Not
 
-- registrar secretos;
-- registrar datos sensibles sin clasificación;
-- presentar una métrica de desarrollo como SLO productivo;
-- cerrar un incidente sin evidencia.
+- log secrets;
+- log sensitive data without classification;
+- present a development metric as a production SLO;
+- close an incident without evidence.

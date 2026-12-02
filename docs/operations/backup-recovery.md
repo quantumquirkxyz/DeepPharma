@@ -1,23 +1,23 @@
-# Backup y recuperación
+# Backup and Recovery
 
-**Estado:** Diseño aceptado; parámetros del entorno pendientes.
+**Status:** Accepted design; environment parameters pending.
 
-## Requisitos
+## Requirements
 
-- backup de base de datos y artefactos ML;
-- cifrado y control de acceso;
-- retención documentada;
-- restauración probada;
-- registro de fecha, versión, operador y resultado;
-- separación entre datos sintéticos y datos institucionales.
+- database and ML artifact backup;
+- encryption and access control;
+- documented retention;
+- tested restoration;
+- record of date, version, operator, and result;
+- separation between synthetic and institutional data.
 
-## Evidencia mínima
+## Minimum Evidence
 
-1. crear backup;
-2. restaurar en entorno aislado;
-3. ejecutar migraciones compatibles;
-4. verificar health checks y datos esperados;
-5. registrar resultado y limitaciones.
+1. create a backup;
+2. restore in an isolated environment;
+3. run compatible migrations;
+4. verify health checks and expected data;
+5. record the result and limitations.
 
-Los valores RPO/RTO se determinarán por entorno y no se inventan en la fase
-académica.
+RPO/RTO values will be determined per environment and will not be assumed
+during the academic phase.

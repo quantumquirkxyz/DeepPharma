@@ -1,34 +1,34 @@
-# Runbook de despliegue
+# Deployment Runbook
 
-**Estado:** Propuesta operativa aceptada para entorno local; producción pendiente.
+**Status:** Operational proposal accepted for the local environment; production pending.
 
-## Precondiciones
+## Preconditions
 
-- configuración suministrada fuera del repositorio;
-- `SECRET_KEY` configurada con longitud segura;
-- base de datos accesible;
-- versión de código identificable;
-- backup y rollback definidos.
+- configuration supplied outside the repository;
+- `SECRET_KEY` configured with a secure length;
+- database accessible;
+- identifiable code version;
+- backup and rollback defined.
 
-## Secuencia propuesta
+## Proposed Sequence
 
-1. Validar configuración sin imprimir secretos.
-2. Ejecutar `alembic upgrade head`.
-3. Ejecutar health/readiness checks.
-4. Iniciar API y worker con versiones identificables.
-5. Verificar endpoints y migración aplicada.
-6. Registrar evidencia del despliegue.
+1. Validate configuration without printing secrets.
+2. Run `alembic upgrade head`.
+3. Run health/readiness checks.
+4. Start the API and worker with identifiable versions.
+5. Verify endpoints and the applied migration.
+6. Record deployment evidence.
 
 ## Rollback
 
-No se ejecutará downgrade automático sin una estrategia de datos revisada.
-El rollback debe definir compatibilidad de aplicación, esquema y datos.
+Do not run an automatic downgrade without a reviewed data strategy.
+Rollback must define application, schema, and data compatibility.
 
-## Pendientes
+## Pending Work
 
-- entorno objetivo;
-- Docker/Compose o plataforma;
-- health/readiness separados;
-- observabilidad;
-- backups y RPO/RTO;
-- política de rollback.
+- target environment;
+- Docker/Compose or platform;
+- separate health/readiness checks;
+- observability;
+- backups and RPO/RTO;
+- rollback policy.
