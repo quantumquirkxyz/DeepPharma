@@ -1,4 +1,4 @@
-# ADR-024 — Auditable fallback when ML is unavailable
+# ADR-024 - Auditable fallback when ML is unavailable
 
 **Estado:** Accepted for MVP
 **Fecha:** 2026-11-25
@@ -7,14 +7,18 @@
 ## Decision
 
 If the approved ML model is unavailable, fails to load, or has been withdrawn,
-DeepPharma may execute `baseline-rules-1`. Each degraded result must record the
-cause, timestamp, baseline version, and `traceId`.
+DeepPharma may execute `baseline-rules-1` only when that fallback is approved and
+configured. Each degraded result records cause, timestamp, baseline version,
+origin `FALLBACK_DETERMINISTA`, and `traceId`.
 
-The result must be identified as `FALLBACK_DETERMINISTA`; it must never be
-presented as an ML inference or as evidence of model performance.
+If no approved/configured fallback exists, the run is `BLOQUEADO` or `FALLIDO`
+and no new result is published. The last valid result is retained and marked
+`DESACTUALIZADO`; inventory is not silently changed. Persistence failure also
+prevents publication of a new result.
 
 ## Consequences
 
-- The system maintains controlled continuity.
-- Operators can distinguish degraded operation from normal operation.
-- Tests must cover model loading failure, withdrawal, and recovery.
+- Operators distinguish degraded operation from normal ML inference.
+- Tests cover model loading failure, withdrawal, fallback approval/configuration,
+  persistence failure and recovery.
+- This policy is shared with ADR-004, `ESC-CU03-01`, QA-03/07 and the catalogue.

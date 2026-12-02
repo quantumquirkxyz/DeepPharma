@@ -1,4 +1,4 @@
-# ADR-018 — Alert State Machine
+# ADR-018 - Alert State Machine
 
 **Status:** Accepted for MVP
 **Date:** 2026-11-25
@@ -7,23 +7,24 @@
 ## States
 
 ```text
-NUEVA → RECONOCIDA → EN_REVISION → RESUELTA
-  └──────────────→ DESCARTADA
-  └────→ EN_REVISION
+NUEVA -> RECONOCIDA -> EN_REVISION -> RESUELTA
+  |                    |
+  +--------------------+-> DESCARTADA
+  +-> EN_REVISION
 ```
 
-`DESCARTADA` can be reached from open states. `RESUELTA` and
-`DESCARTADA` are terminal.
+`DESCARTADA` can be reached from open states. `RESUELTA` and `DESCARTADA` are
+terminal.
 
 ## Rules
 
-- Every valid transition preserves the actor, date, comment, and states.
+- Every valid transition persists `estadoAnterior`, `estadoNuevo`, `actor`,
+  `fecha`, and `observacion` through `RevisionAlerta`.
 - Invalid transitions are rejected without mutating the alert.
 - A terminal alert cannot be modified.
 - Acknowledging is not equivalent to resolving.
+- Consequences include explicit transition tests, visible actions for valid/invalid transitions, and reopening only through a documented non-terminal transition; no new canonical state is introduced.
+- The UI must preserve visible previous/new state, actor, date, observation, and rejection/error feedback for every attempted transition.
 
-## Consequences
-
-- Transition tests use tables and state coverage.
-- The frontend must display actions according to the state.
-- Reopened alerts require an explicit subsequent decision.
+Current architecture and API use `RevisionAlerta`; historical naming is isolated
+in the [migration note](../architecture/notes/alerta-revision-migracion.md).

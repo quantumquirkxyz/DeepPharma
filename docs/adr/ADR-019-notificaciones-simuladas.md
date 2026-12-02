@@ -6,7 +6,7 @@
 
 ## Decision
 
-Critical alerts may activate a simulated notification adapter.
+Critical alerts may activate a simulated/logging notification adapter in the MVP. Institutional notification and real delivery are outside MVP and require an explicit contract, authorization, and external configuration.
 The adapter will record the logical recipient, event, attempt, result,
 error, `traceId`, and retry status without sending real messages.
 
