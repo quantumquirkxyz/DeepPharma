@@ -1,0 +1,1873 @@
+{
+  "manifest_version": "1.1",
+  "generated": "2026-12-02",
+  "root": "docs/",
+  "canonical_index": "docs/README.md",
+  "source_register": "docs/sources/source-register.md",
+  "books_policy": "Preserve original binary books; do not convert to Markdown.",
+  "implementation_boundary": "Academic documentation and code implementation remain separate.",
+  "counts": {
+    "files": 304,
+    "by_format": {
+      "md": 202,
+      "pdf": 17,
+      "pptx": 8,
+      "docx": 2,
+      "doc": 4,
+      "puml": 30,
+      "svg": 38,
+      "html": 1,
+      "json": 1,
+      "mjs": 1
+    },
+    "by_area": {
+      "README.md": 1,
+      "academic": 7,
+      "academic_docs": 29,
+      "adr": 62,
+      "analysis": 8,
+      "architecture": 29,
+      "design": 28,
+      "documentation-manifest.json": 1,
+      "engineering": 9,
+      "explanation": 4,
+      "follow-ups": 26,
+      "glossary.md": 1,
+      "how-to": 11,
+      "implementation": 2,
+      "operations": 5,
+      "quality": 4,
+      "reference": 37,
+      "requirements": 34,
+      "security": 1,
+      "sources": 1,
+      "spec": 4
+    }
+  },
+  "entries": [
+    {
+      "path": "docs/README.md",
+      "area": "README.md",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/academic/README.md",
+      "area": "academic",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/academic/coevaluation-template.md",
+      "area": "academic",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/academic/follow-ups.md",
+      "area": "academic",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/academic/knowledge-base.md",
+      "area": "academic",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/academic/rubric.md",
+      "area": "academic",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/academic/source-catalog.md",
+      "area": "academic",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/academic/submission-structure.md",
+      "area": "academic",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/academic_docs/books/bruegge-dutoit-object-oriented-software-engineering.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/books/fowler-scott-uml-gota-a-gota.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/books/larman-applying-uml-and-patterns.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/books/lethbridge-object-oriented-software-engineering.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/books/pfleeger-software-engineering-theory-and-practice.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/books/pressman-ingenieria-del-software.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/books/programacion-orientada-a-objetos.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/books/schach-classical-object-oriented-software-engineering.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/books/sommerville-ingenieria-de-software.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/analysis-and-software-design.pptx",
+      "area": "academic_docs",
+      "format": "pptx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/architecture-final-project.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/architecture-guide-2.3.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/architecture-overview.pptx",
+      "area": "academic_docs",
+      "format": "pptx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/design-model-construction.pptx",
+      "area": "academic_docs",
+      "format": "pptx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/interaction-diagrams.pptx",
+      "area": "academic_docs",
+      "format": "pptx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/requirements-refinement.pptx",
+      "area": "academic_docs",
+      "format": "pptx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/software-quality.pptx",
+      "area": "academic_docs",
+      "format": "pptx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/software-testing.pptx",
+      "area": "academic_docs",
+      "format": "pptx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/course-materials/use-case-scenarios.pptx",
+      "area": "academic_docs",
+      "format": "pptx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/feedback/Proyecto Final Arquitectura - Ejemplo de Proyecto Final.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/feedback/Proyecto Final Ing de Soft - Ejemplo de Proyecto Final.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/feedback/follow-up-1-feedback.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/official/course-plan-2026.docx",
+      "area": "academic_docs",
+      "format": "docx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/official/course-syllabus-8457-2026.doc",
+      "area": "academic_docs",
+      "format": "doc",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/official/final-project-assignment-isa-2s26.docx",
+      "area": "academic_docs",
+      "format": "docx",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/official/rup-architecture-template-2006-2007.doc",
+      "area": "academic_docs",
+      "format": "doc",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/official/rup-use-case-specification-template-2006.doc",
+      "area": "academic_docs",
+      "format": "doc",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/official/traceability-matrix-template.doc",
+      "area": "academic_docs",
+      "format": "doc",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/academic_docs/supplementary/feismo-ingenieria-del-software-2.pdf",
+      "area": "academic_docs",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/adr/ADR-001-monolito-modular-en-capas.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-002-validacion-de-datasets.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-003-baseline-de-riesgo.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-004-salmi-adaptable.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-005-jobs-y-evaluacion-asincrona.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-006-autorizacion-por-ambito.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-007-migraciones-y-despliegue.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-008-retencion-de-datasets.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-009-ciclo-de-vida-ml.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-010-estrategia-de-pruebas.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-011-contrato-api-versionado.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-012-despliegue-local-reproducible.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-013-observabilidad-productiva.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-014-backup-y-recuperacion.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-015-dataset-sintetico-ml.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-016-metricas-evaluacion-ml.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-017-validacion-temporal-ml.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-018-maquina-estados-alertas.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-019-notificaciones-simuladas.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-020-denegacion-por-defecto.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-021-gobernanza-de-datos-institucionales.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-022-medicion-de-rendimiento.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-023-evaluacion-sus-separada.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-024-fallback-auditable-ml.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-025-trazabilidad-de-resultados-de-riesgo.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-026-monitoreo-de-deriva-ml.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-027-reproducibilidad-de-experimentos-ml.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-028-explicabilidad-operativa-ml.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-029-revision-humana-obligatoria.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-030-auditoria-inmutable.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-031-acceso-restringido-auditoria.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-032-dataset-original-restringido.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-033-proteccion-de-datasets-restringidos.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-034-incidentes-de-datos.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-035-kill-switch-y-rollback.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-036-labels-de-spec-y-sub-spec.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-037-estados-alineados-project-issues.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-038-taxonomia-de-riesgo-tracker.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-039-area-requirements-para-jerarquia.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-040-sub-issues-obligatorios.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-041-milestones-como-entregas.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-042-metadata-compartida-issues-prs-project.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-043-identidad-del-project-mvp.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-044-milestones-del-mvp.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-045-contrato-de-labels-por-nivel.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-046-dependencias-explicitas.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-047-linkage-ticket-branch-pr.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-048-idioma-del-tracker.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-049-labels-como-fuente-de-tipos.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-050-sincronizacion-status-project.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-051-readiness-jerarquico.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-052-especificacion-por-niveles.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-053-orden-de-publicacion-del-tracker.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-054-status-needs-info.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-055-ciclo-sincronizado-ticket-pr.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-056-mapeo-de-issue-types-nativos.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-057-formula-consumo-cobertura.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-058-slos-iniciales-mvp.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-059-estados-minimos-de-dominio.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-060-excepcion-gobernada-refinement.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/ADR-061-project-public-visibility.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/adr/README.md",
+      "area": "adr",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/analysis/current-process-audit.md",
+      "area": "analysis",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/analysis/use-case-catalog-review.md",
+      "area": "analysis",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.md",
+      "area": "analysis",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.puml",
+      "area": "analysis",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.svg",
+      "area": "analysis",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.md",
+      "area": "analysis",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.puml",
+      "area": "analysis",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.svg",
+      "area": "analysis",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/ADR-001-monolito-modular-en-capas.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/api-data-security-consistency.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/architecture-baseline-review.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/architecture-document.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/architecture-risks.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/notes/alerta-revision-migracion.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/notes/diagram-validation-2026-12-02.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/physical-data-model.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/quality-scenarios.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/views/data-model.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/data-model.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/data-view.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/data-view.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/deployment-view.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/deployment-view.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/implementation-view.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/implementation-view.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/logical-view.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/logical-view.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/process-cu03-01.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/process-cu03-01.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/process-cu04-01.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/process-cu04-01.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/process-cu04-02.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/process-cu04-02.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/process-view.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/architecture/views/process-view.svg",
+      "area": "architecture",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU04-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU04-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU05-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU05-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-02.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-02.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU05-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU05-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/prototypes/README.md",
+      "area": "design",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/design/prototypes/dashboard-prototype.html",
+      "area": "design",
+      "format": "html",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-02.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-02.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU05-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU05-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-ACADEMIC-VALIDATION-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-ACADEMIC-VALIDATION-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-02.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-02.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-02.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-02.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/documentation-manifest.json",
+      "area": "documentation-manifest.json",
+      "format": "json",
+      "kind": "source-artifact"
+    },
+    {
+      "path": "docs/engineering/baseline-closure-checklist.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/engineering/baseline-decision.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/engineering/document-control.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/engineering/documentation-audit.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/engineering/final-consistency-review.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/engineering/governance-evidence-baseline-provenance.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/engineering/refinement-baseline.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/engineering/refinement-reconciliation-20261126.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/engineering/tracker-design.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/explanation/README.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/explanation/agent-engineering-methodologies-2026.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/explanation/provenance.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/explanation/quirk-method.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/follow-ups/README.md",
+      "area": "follow-ups",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/follow-ups/feedback-follow-up-1.pdf",
+      "area": "follow-ups",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/follow-ups/feedback-follow-up-2.pdf",
+      "area": "follow-ups",
+      "format": "pdf",
+      "kind": "academic-source"
+    },
+    {
+      "path": "docs/follow-ups/prototipos/prototipo-cu03.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/prototipos/prototipo-cu04.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-1-casos-de-uso.md",
+      "area": "follow-ups",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-1-modelo-casos-uso.puml",
+      "area": "follow-ups",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-1-modelo-casos-uso.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-clases-diseno.puml",
+      "area": "follow-ups",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-clases-diseno.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-comunicacion-escenario-1.puml",
+      "area": "follow-ups",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-comunicacion-escenario-1.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-comunicacion-escenario-2.puml",
+      "area": "follow-ups",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-comunicacion-escenario-2.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-diagramas-interaccion.md",
+      "area": "follow-ups",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-1-confirmacion.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-1-dashboard-critico.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-1-detalle.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-2-error.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-2-resultados-medio.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-2-vacio.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-secuencia-escenario-1.puml",
+      "area": "follow-ups",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-secuencia-escenario-1.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-secuencia-escenario-2.puml",
+      "area": "follow-ups",
+      "format": "puml",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-2-secuencia-escenario-2.svg",
+      "area": "follow-ups",
+      "format": "svg",
+      "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/follow-ups/seguimiento-3-vistas-arquitectura.md",
+      "area": "follow-ups",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/glossary.md",
+      "area": "glossary.md",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/README.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/adoption.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/generated-views.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/installation-options.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/installation-prompts.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/installation.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/release.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/repository-code-audits.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/skill-lab.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/skill-style.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/workflows.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/implementation/README.md",
+      "area": "implementation",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/implementation/api-contracts.md",
+      "area": "implementation",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/operations/README.md",
+      "area": "operations",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/operations/backup-recovery.md",
+      "area": "operations",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/operations/data-incident-runbook.md",
+      "area": "operations",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/operations/deployment-runbook.md",
+      "area": "operations",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/operations/observability.md",
+      "area": "operations",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/quality/README.md",
+      "area": "quality",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/quality/evidence-register.md",
+      "area": "quality",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/quality/test-catalog.md",
+      "area": "quality",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/quality/test-plan.md",
+      "area": "quality",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/adr/README.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/artifact-alias-matrix.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/conflict-matrix.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/domain.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/engineering-evolution-2026.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/examples/pr-body-good.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/examples/review-fix-plan-good.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/examples/spec-good.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/examples/ticket-good.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/implementation-status-2026.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/index.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/issue-tracker.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/label-readiness-validator.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/label-readiness-validator.mjs",
+      "area": "reference",
+      "format": "mjs",
+      "kind": "source-artifact"
+    },
+    {
+      "path": "docs/reference/agents/multi-agent-protocol.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/project-product-applicability.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/provenance-inventory.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/skill-contract-overrides.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/skill-inventory.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/skill-output-integration.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/skill-output-modernization-plan.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/skill-templates.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/skills-map.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/slash-command-map.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/stack-matrix.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/strategic-implementation-plan-2026.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/triage-labels.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/agents/work-item-format.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/artifact-contracts.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/edge-contract.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/evidence-policy.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/ka-matrix.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/lifecycle-graph.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/migration-policy.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/risk-profiles.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/standards-registry.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/reference/software-engineering/workflow-state-model.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/README.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/acceptance-traceability-mvp.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/actors-and-goals.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/artifact-provenance.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/business-rules.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/clarifications.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/decision-log.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/functional-requirements.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/non-functional-requirements.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/rbac-matrix.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/requirements-review.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/scenario-catalog.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/traceability-matrix.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-case-catalog.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-case-review.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-01.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-02.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-03.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-04.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-05.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-06.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-07.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-08.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-09.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-10.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-11.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-12.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-13.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-14.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-15.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-16.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-17.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-18.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-19.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/security/security-model.md",
+      "area": "security",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/sources/source-register.md",
+      "area": "sources",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/spec/constitution.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/spec/mvp-inventory-risk.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/spec/plan-mvp-inventory-risk.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/spec/tasks-mvp-inventory-risk.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "documentation"
+    }
+  ]
+}

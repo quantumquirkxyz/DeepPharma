@@ -1,0 +1,43 @@
+@startuml seguimiento-2-comunicacion-escenario-2
+title ESC-CU04-02 — Comunicación de consulta vacía y cambio explícito a MEDIO
+allowmixing
+left to right direction
+skinparam shadowing false
+
+actor "ACT-02\nFarmacéutico" as Farmaceutico
+actor "ACT-05\nAdministrador de farmacia" as Administrador
+class Dashboard <<boundary>>
+class Control <<control>>
+class Alertas <<service>>
+class Prioridad <<service>>
+class Repo <<repository>>
+
+Dashboard --> Farmaceutico : 1: mostrarFiltros()
+Farmaceutico --> Dashboard : 2: aplicarFiltros(FiltrosAlerta[CRITICO], ActorContexto)
+Dashboard --> Control : 2.1: consultarAlertas(FiltrosAlerta, ActorContexto)
+Control --> Alertas : 2.1.1: consultar(FiltrosAlerta, ActorContexto)
+Alertas --> Repo : 2.1.1.1: obtenerPorFiltros(FiltrosAlerta, ActorContexto)
+Repo ..> Alertas : 2.1.1.2: vacio ResultadoConsulta
+Alertas ..> Control : 2.1.2: vacio
+Control --> Dashboard : 2.2: mostrarEstadoVacio(ResultadoConsulta)
+Dashboard ..> Farmaceutico : 2.3: presentarEstadoVacio(String, FiltrosAlerta)
+Farmaceutico --> Dashboard : 3: cambiarNivel(NivelRiesgo=MEDIO, ActorContexto)
+Dashboard --> Control : 3.1: consultarAlertas(FiltrosAlerta, ActorContexto)
+Control --> Alertas : 3.1.1: consultar(FiltrosAlerta, ActorContexto)
+Alertas --> Repo : 3.1.1.1: obtenerPorFiltros(FiltrosAlerta, ActorContexto)
+Repo ..> Alertas : 3.1.1.2: lista ResultadoConsulta
+Alertas --> Prioridad : 3.1.2: priorizarAlertas(ResultadoConsulta)
+Prioridad ..> Alertas : 3.1.3: resultadoPriorizado
+Alertas ..> Control : 3.1.4: listaPriorizada
+Control --> Dashboard : 3.2: mostrarAlertasPriorizadas(ResultadoConsulta)
+Control --> Dashboard : 3.2e: ERROR consulta/cambio MEDIO
+Dashboard ..> Farmaceutico : 3.3: presentarError(String)
+note right of Control
+La rama 3.2e ERROR es distinta de VACIO y se activa si falla la consulta MEDIO.
+end note
+note bottom
+  Mismo orden semántico que la secuencia. Las líneas discontinuas son retornos.
+  El actor cambia explícitamente CRITICO a MEDIO; no se fusionan IDs.
+  ACT-02/ACT-05 consultan solo dentro de su autorización por ámbito.
+end note
+@enduml

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Prototipo conceptual CU-03</title>
+  <desc id="desc">Estados de una corrida de generación de riesgo, con trazabilidad a escenarios, reglas y requisitos.</desc>
+  <style>
+    .bg{fill:#f4f1ea}.panel{fill:#fff;stroke:#243447;stroke-width:2}.head{fill:#243447}.title{font:700 22px sans-serif;fill:#fff}.h{font:700 23px sans-serif;fill:#243447}.label{font:700 13px sans-serif;fill:#536475}.text{font:15px sans-serif;fill:#243447}.small{font:12px sans-serif;fill:#536475}.chip{font:700 12px sans-serif;fill:#243447}.primary{fill:#d9edc2;stroke:#668f3c;stroke-width:1}.warn{fill:#fff0c2;stroke:#bd8a16;stroke-width:1}.danger{fill:#f7d1d1;stroke:#ad4545;stroke-width:1}.muted{fill:#edf0f2;stroke:#81909c;stroke-width:1}.ml{fill:#d8e8ff;stroke:#3774b8;stroke-width:1}.fallback{fill:#f0ddff;stroke:#8751a8;stroke-width:1}.arrow{stroke:#536475;stroke-width:2;marker-end:url(#m)}</style>
+  <defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#536475"/></marker></defs>
+  <rect width="1440" height="900" class="bg"/>
+  <text x="40" y="42" class="h">CU-03 · Generar predicciones de riesgo operativo</text>
+  <text x="40" y="66" class="small">Actor manual: ACT-01 Administrador del sistema · programación: evento interno · datos ilustrativos</text>
+  <rect x="40" y="95" width="420" height="330" rx="10" class="panel"/><rect x="40" y="95" width="420" height="48" rx="10" class="head"/><text x="62" y="126" class="title">1. Inicial / configuración</text>
+  <text x="65" y="177" class="label">Origen</text><rect x="65" y="188" width="160" height="34" class="muted"/><text x="80" y="210" class="text">MANUAL / PROGRAMADA</text>
+  <text x="65" y="252" class="label">Horizonte ilustrativo</text><text x="65" y="275" class="text">30 días · validar CL-02/CL-09</text>
+  <text x="65" y="315" class="label">Datos y controles</text><text x="65" y="338" class="text">inventario · fecha de corte · versión</text><text x="65" y="362" class="text">fórmula ADR-057 · alcance autorizado</text>
+  <rect x="65" y="382" width="170" height="30" rx="5" class="primary"/><text x="87" y="402" class="chip">Confirmar y ejecutar</text>
+  <rect x="490" y="95" width="420" height="330" rx="10" class="panel"/><rect x="490" y="95" width="420" height="48" rx="10" class="head"/><text x="512" y="126" class="title">2. Estados de corrida</text>
+  <rect x="520" y="170" width="165" height="45" rx="8" class="ml"/><text x="540" y="198" class="chip">EJECUTANDO</text><rect x="715" y="170" width="165" height="45" rx="8" class="primary"/><text x="733" y="198" class="chip">COMPLETADO</text>
+  <rect x="520" y="245" width="165" height="45" rx="8" class="warn"/><text x="530" y="273" class="chip">COMPLETADA_CON_LIMITACIONES</text><rect x="715" y="245" width="165" height="45" rx="8" class="danger"/><text x="760" y="273" class="chip">FALLIDO</text>
+  <rect x="520" y="320" width="165" height="45" rx="8" class="danger"/><text x="560" y="348" class="chip">BLOQUEADO</text><rect x="715" y="320" width="165" height="45" rx="8" class="muted"/><text x="754" y="348" class="chip">PENDIENTE</text>
+  <text x="520" y="400" class="small">Cada estado conserva causa, alcance y corrida.</text>
+  <rect x="940" y="95" width="460" height="330" rx="10" class="panel"/><rect x="940" y="95" width="460" height="48" rx="10" class="head"/><text x="962" y="126" class="title">3. Resultado y origen</text>
+  <text x="970" y="178" class="label">Ruta normal</text><rect x="970" y="190" width="185" height="42" rx="8" class="ml"/><text x="1004" y="216" class="chip">MODELO_ML</text><text x="1175" y="216" class="text">CALCULADO</text>
+  <text x="970" y="270" class="label">Degradación explícita</text><rect x="970" y="282" width="245" height="42" rx="8" class="fallback"/><text x="988" y="308" class="chip">FALLBACK_DETERMINISTA</text><text x="1240" y="308" class="text">limitación visible</text>
+  <text x="970" y="360" class="label">Nivel independiente</text><text x="970" y="385" class="text">CRITICO · MEDIO · OK · INDETERMINADO</text>
+  <rect x="40" y="465" width="1360" height="270" rx="10" class="panel"/><text x="65" y="505" class="h">4. Error, bloqueo y confirmación</text>
+  <rect x="65" y="535" width="260" height="120" rx="8" class="danger"/><text x="85" y="565" class="chip">Configuración inválida</text><text x="85" y="592" class="text">No inicia; indica campo</text><text x="85" y="615" class="text">a corregir; BLOQUEADO</text>
+  <rect x="355" y="535" width="260" height="120" rx="8" class="warn"/><text x="375" y="565" class="chip">Datos insuficientes</text><text x="375" y="592" class="text">INDETERMINADO con causa</text><text x="375" y="615" class="text">no equivale a OK</text>
+  <rect x="645" y="535" width="260" height="120" rx="8" class="danger"/><text x="665" y="565" class="chip">Falla de inferencia</text><text x="665" y="592" class="text">FALLIDO o limitaciones</text><text x="665" y="615" class="text">no publica incompletos</text>
+  <rect x="935" y="535" width="425" height="120" rx="8" class="primary"/><text x="955" y="565" class="chip">Confirmación de cierre</text><text x="955" y="592" class="text">Resumen + versión + fecha + origen</text><text x="955" y="615" class="text">Enlace: ESC-CU03-01..05 → RF-03, RNF-03/12/14</text>
+  <text x="40" y="790" class="small">Reglas: ADR-057; hipótesis HIP-01/HIP-02 para umbrales; objetivo de 10 min sujeto a volumen, entorno, percentil y evidencia (no SLO).</text>
+  <text x="40" y="820" class="small">Trazabilidad visual: caso → escenarios → pasos 1–11 → estados/reglas → RF-03 · RNF-03 · RNF-12 · RNF-14.</text>
+</svg>

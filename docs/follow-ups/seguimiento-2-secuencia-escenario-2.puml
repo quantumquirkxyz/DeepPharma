@@ -1,0 +1,45 @@
+@startuml seguimiento-2-secuencia-escenario-2
+title ESC-CU04-02 — Consulta vacía y cambio explícito a MEDIO
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "ACT-02\nFarmacéutico" as Farmaceutico
+actor "ACT-05\nAdministrador de farmacia" as Administrador
+boundary "VistaDashboardAlertas" as Dashboard
+control "ControladorAlertas" as Control
+control "ServicioAlertas" as Alertas
+control "ServicioPriorizacionAlertas" as Prioridad
+participant "RepositorioAlertas\n<<repository>>" as Repo
+
+Dashboard -> Farmaceutico : 1 mostrarFiltros()
+Farmaceutico -> Dashboard : 2 aplicarFiltros(filtros:FiltrosAlerta[nivel=CRITICO], contexto:ActorContexto)
+Dashboard -> Control : 2.1 consultarAlertas(filtros:FiltrosAlerta, contexto:ActorContexto)
+Control -> Alertas : 2.1.1 consultar(filtros:FiltrosAlerta, contexto:ActorContexto)
+Alertas -> Repo : 2.1.1.1 obtenerPorFiltros(filtros:FiltrosAlerta, contexto:ActorContexto)
+Repo --> Alertas : 2.1.1.2 vacio:ResultadoConsulta
+Alertas --> Control : 2.1.2 vacio:ResultadoConsulta
+Control --> Dashboard : 2.2 mostrarEstadoVacio(resultado:ResultadoConsulta)
+Dashboard --> Farmaceutico : 2.3 presentarEstadoVacio(mensaje:String, filtros:FiltrosAlerta)
+
+Farmaceutico -> Dashboard : 3 cambiarNivel(nivel:NivelRiesgo=MEDIO, contexto:ActorContexto)
+Dashboard -> Control : 3.1 consultarAlertas(nuevosFiltros:FiltrosAlerta, contexto:ActorContexto)
+Control -> Alertas : 3.1.1 consultar(nuevosFiltros:FiltrosAlerta, contexto:ActorContexto)
+Alertas -> Repo : 3.1.1.1 obtenerPorFiltros(nuevosFiltros:FiltrosAlerta, contexto:ActorContexto)
+Repo --> Alertas : 3.1.1.2 lista:ResultadoConsulta
+alt Consulta MEDIO exitosa
+Alertas -> Prioridad : 3.1.2 priorizarAlertas(resultado:ResultadoConsulta)
+Prioridad --> Alertas : 3.1.3 resultadoPriorizado:ResultadoConsulta
+Alertas --> Control : 3.1.4 listaPriorizada:ResultadoConsulta
+Control --> Dashboard : 3.2 mostrarAlertasPriorizadas(resultado:ResultadoConsulta)
+else ERROR de consulta/cambio MEDIO
+Alertas --> Control : 3.1.2 ERROR:ResultadoConsulta
+Control --> Dashboard : 3.2 mostrarError(error:ErrorConsulta)
+Dashboard --> Farmaceutico : 3.3 presentarError(mensaje:String)
+end
+
+note bottom
+  ESC-CU04-02 permanece una consulta vacía seguida por un cambio explícito;
+  no invoca ESC-CU04-03/04. Vacío, error y MEDIO son estados distintos.
+  ACT-02/ACT-05 consultan solo dentro de su autorización por ámbito.
+end note
+@enduml

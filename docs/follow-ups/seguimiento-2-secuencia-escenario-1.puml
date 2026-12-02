@@ -1,0 +1,68 @@
+@startuml seguimiento-2-secuencia-escenario-1
+title ESC-CU04-01 — Consulta/priorización con subflujos ESC-CU04-03 y ESC-CU04-04
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "ACT-02\nFarmacéutico" as Farmaceutico
+actor "ACT-05\nAdministrador de farmacia" as Administrador
+boundary "VistaDashboardAlertas" as Dashboard
+boundary "VistaDetalleAlerta" as Detalle
+control "ControladorAlertas" as Control
+control "ServicioAlertas" as Alertas
+control "ServicioPriorizacionAlertas" as Prioridad
+participant "RepositorioAlertas\n<<repository>>" as Repo
+participant "RepositorioRevision\n<<repository>>" as RepoRevision
+
+Dashboard -> Farmaceutico : 1 mostrarFiltros()
+Farmaceutico -> Dashboard : 2 aplicarFiltros(filtros:FiltrosAlerta, contexto:ActorContexto)
+Dashboard -> Control : 2.1 consultarAlertas(filtros:FiltrosAlerta, contexto:ActorContexto)
+Control -> Alertas : 2.1.1 consultar(filtros:FiltrosAlerta, contexto:ActorContexto)
+Alertas -> Repo : 2.1.1.1 obtenerPorFiltros(filtros:FiltrosAlerta, contexto:ActorContexto)
+Repo --> Alertas : 2.1.1.2 lista:ResultadoConsulta
+Alertas -> Prioridad : 2.1.2 priorizarAlertas(resultado:ResultadoConsulta)
+Prioridad --> Alertas : 2.1.3 resultadoPriorizado:ResultadoConsulta
+Alertas --> Control : 2.1.4 listaPriorizada:ResultadoConsulta
+Control --> Dashboard : 2.2 mostrarAlertasPriorizadas(resultado:ResultadoConsulta)
+
+== Subflujo trazado: ESC-CU04-03 ==
+Farmaceutico -> Dashboard : 3 seleccionarAlerta(alertaId:UUID, contexto:ActorContexto)
+Dashboard -> Control : 3.1 obtenerDetalle(alertaId:UUID, contexto:ActorContexto)
+Control -> Alertas : 3.1.1 obtenerDetalle(alertaId:UUID, contexto:ActorContexto)
+Alertas -> Repo : 3.1.1.1 obtenerPorId(alertaId:UUID, contexto:ActorContexto)
+Repo --> Alertas : 3.1.1.2 detalle:DetalleAlerta
+Alertas --> Control : 3.1.2 detalle:DetalleAlerta
+Control --> Detalle : 3.2 mostrarDetalle(detalle:DetalleAlerta)
+note right of Detalle
+  Incluye origen, estado del resultado, nivel, vigencia,
+  corte, modelo/versión, explicación, limitaciones y
+  acción sugerida informativa.
+end note
+
+== Subflujo trazado: ESC-CU04-04 ==
+Farmaceutico -> Detalle : 4 solicitarRevision(datos:DatosRevision, contexto:ActorContexto)
+Detalle -> Control : 4.1 registrarRevision(datos:DatosRevision, contexto:ActorContexto)
+Control -> Alertas : 4.1.1 registrarRevision(datos:DatosRevision, contexto:ActorContexto)
+Alertas -> RepoRevision : 4.1.1.1 obtenerEstadoActual(alertaId:UUID)
+RepoRevision --> Alertas : 4.1.1.2 estadoAnterior:EstadoAlerta
+Alertas -> Alertas : 4.1.2 validarTransicionADR018(estadoAnterior, estadoNuevo, contexto)
+alt válida y autorizada por ámbito
+  Alertas -> RepoRevision : 4.1.3 guardarRevision(revision:RevisionAlerta)
+  RepoRevision --> Alertas : 4.1.4 persistencia:PersistenciaRevision[confirmada]
+  Alertas --> Control : 4.1.5 resultado:ConfirmacionRevision[persistida]
+  Control --> Detalle : 4.2 mostrarConfirmacion(resultado:ConfirmacionRevision)
+else inválida o sin permiso de ámbito
+  Alertas --> Control : 4.1.3 resultado:ConfirmacionRevision[rechazada]
+  Control --> Detalle : 4.2 mostrarError(resultado.error)
+  note right of Detalle
+    No se invoca guardarRevision;
+    no hay persistencia.
+  end note
+end
+
+note over Dashboard
+  Secuencia compuesta: ESC-CU04-01 realiza la consulta y enlaza
+  las realizaciones independientes ESC-CU04-03 y ESC-CU04-04.
+  La transición concreta queda condicionada a autorización por ámbito y tabla ADR-018;
+  no existe estado REVISADA. Retornos discontinuos son datos mínimos.
+end note
+@enduml

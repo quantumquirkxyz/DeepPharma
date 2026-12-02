@@ -1,0 +1,201 @@
+@startuml seguimiento-2-clases-diseno
+title CU-04 — Clases de diseño canónicas para ESC-CU04-01 y ESC-CU04-02
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class VistaDashboardAlertas <<boundary>> {
+  +mostrarFiltros(): void
+  +aplicarFiltros(filtros: FiltrosAlerta): void
+  +mostrarAlertasPriorizadas(resultado: ResultadoConsulta): void
+  +mostrarEstadoVacio(resultado: ResultadoConsulta): void
+}
+class VistaDetalleAlerta <<boundary>> {
+  +mostrarDetalle(detalle: DetalleAlerta): void
+  +solicitarRevision(datos: DatosRevision): void
+  +mostrarConfirmacion(resultado: ConfirmacionRevision): void
+  +mostrarError(mensaje: String): void
+}
+class ControladorAlertas <<control>> {
+  +consultarAlertas(filtros: FiltrosAlerta, contexto: ActorContexto): ResultadoConsulta
+  +obtenerDetalle(alertaId: UUID, contexto: ActorContexto): DetalleAlerta
+  +registrarRevision(datos: DatosRevision, contexto: ActorContexto): ConfirmacionRevision
+}
+class ServicioAlertas <<service>> {
+  +consultar(filtros: FiltrosAlerta, contexto: ActorContexto): ResultadoConsulta
+  +obtenerDetalle(alertaId: UUID, contexto: ActorContexto): DetalleAlerta
+  +registrarRevision(datos: DatosRevision, contexto: ActorContexto): ConfirmacionRevision
+  -validarAutorizacionPorAmbito(alertaId: UUID, contexto: ActorContexto): boolean
+  -validarTransicionADR018(anterior: EstadoAlerta, nuevo: EstadoAlerta, contexto: ActorContexto): boolean
+}
+class ServicioPriorizacionAlertas <<service>> {
+  +priorizarAlertas(resultado: ResultadoConsulta): ResultadoConsulta
+  -ordenarPorNivelPendiente(alertas: ResultadoConsulta): ResultadoConsulta
+  -usarCoberturaYProbabilidadComoSecundarios(alertas: ResultadoConsulta): ResultadoConsulta
+}
+class RepositorioAlertas <<repository>> {
+  +obtenerPorFiltros(filtros: FiltrosAlerta, contexto: ActorContexto): ResultadoConsulta
+  +obtenerPorId(alertaId: UUID, contexto: ActorContexto): DetalleAlerta
+}
+class RepositorioRevision <<repository>> {
+  +obtenerEstadoActual(alertaId: UUID): EstadoAlerta
+  +guardarRevision(revision: RevisionAlerta): PersistenciaRevision
+}
+
+class AlertaDesabastecimiento <<entity>> {
+  -id: UUID
+  -estado: EstadoAlerta
+  -vigencia: DateTime
+  +esVigente(): boolean
+}
+class PrediccionRiesgo <<entity>> {
+  -id: UUID
+  -nivel: NivelRiesgo
+  -estadoResultado: EstadoResultado
+  -origen: OrigenRiesgo
+  -probabilidad: Decimal
+  -fechaCorte: DateTime
+  -modeloVersion: String
+}
+class InventarioActual <<entity>> {
+  -estado: EstadoInventario
+  -stockActual: Decimal
+  -diasCobertura: Decimal
+  -fechaCorte: DateTime
+}
+class Medicamento <<entity>> {
+  -id: UUID
+  -nombre: String
+}
+class CentroSalud <<entity>> {
+  -id: UUID
+  -nombre: String
+}
+class RevisionAlerta <<entity>> {
+  -id: UUID
+  -estadoAnterior: EstadoAlerta
+  -estadoNuevo: EstadoAlerta
+  -actor: Usuario
+  -fecha: DateTime
+  -observacion: String
+}
+class Usuario <<entity>> {
+  -id: UUID
+  -rol: RolUsuario
+}
+
+class FiltrosAlerta <<value object>> {
+  +centroId: UUID
+  +medicamentoId: UUID
+  +nivel: NivelRiesgo
+  +estado: EstadoAlerta
+  +fechaDesde: DateTime
+  +fechaHasta: DateTime
+}
+class ResultadoConsulta <<value object>> {
+  +alertas: List<AlertaDesabastecimiento>
+  +fechaConsulta: DateTime
+  +esVacio(): boolean
+}
+class DetalleAlerta <<value object>> {
+  +nivel: NivelRiesgo
+  +estadoResultado: EstadoResultado
+  +origen: OrigenRiesgo
+  +vigencia: DateTime
+  +fechaCorte: DateTime
+  +modeloVersion: String
+  +explicacion: String
+  +limitaciones: String
+  +accionSugeridaInformativa: String
+}
+class DatosRevision <<value object>> {
+  +alertaId: UUID
+  +estadoNuevo: EstadoAlerta
+  +observacion: String
+}
+class ActorContexto <<value object>> {
+  +usuarioId: UUID
+  +rol: RolUsuario
+  +centrosAutorizados: Set<UUID>
+  +ambito: String
+}
+class ConfirmacionRevision <<value object>> {
+  +actor: ActorContexto
+  +fecha: DateTime
+  +estadoAnterior: EstadoAlerta
+  +estadoNuevo: EstadoAlerta
+  +observacion: String
+  +resultadoPersistencia: PersistenciaRevision
+  +persistida: boolean
+  +error: String
+}
+class PersistenciaRevision <<value object>> {
+  +confirmada: boolean
+  +revisionId: UUID
+  +error: String
+}
+
+enum NivelRiesgo {
+  CRITICO
+  MEDIO
+  OK
+  INDETERMINADO
+}
+enum EstadoResultado {
+  PENDIENTE
+  CALCULADO
+  INDETERMINADO
+  FALLBACK_DETERMINISTA
+}
+enum OrigenRiesgo {
+  MODELO_ML
+  FALLBACK_DETERMINISTA
+}
+enum EstadoAlerta {
+  NUEVA
+  RECONOCIDA
+  EN_REVISION
+  RESUELTA
+  DESCARTADA
+}
+enum EstadoInventario {
+  ACTUAL
+  DESACTUALIZADO
+}
+enum RolUsuario {
+  FARMACEUTICO
+  ADMINISTRADOR_FARMACIA
+}
+
+VistaDashboardAlertas --> ControladorAlertas
+VistaDetalleAlerta --> ControladorAlertas
+ControladorAlertas --> ServicioAlertas
+ServicioAlertas --> ServicioPriorizacionAlertas
+ServicioAlertas --> RepositorioAlertas
+ServicioAlertas --> RepositorioRevision
+RepositorioAlertas --> AlertaDesabastecimiento
+RepositorioAlertas --> DetalleAlerta
+RepositorioRevision --> RevisionAlerta
+
+AlertaDesabastecimiento "1" -- "1" Medicamento
+AlertaDesabastecimiento "1" -- "1" CentroSalud
+AlertaDesabastecimiento "1" -- "1" PrediccionRiesgo
+AlertaDesabastecimiento "1" -- "0..*" RevisionAlerta
+RevisionAlerta "*" -- "1" Usuario
+PrediccionRiesgo "1" -- "1" InventarioActual
+ResultadoConsulta "1" o-- "0..*" AlertaDesabastecimiento
+AlertaDesabastecimiento --> EstadoAlerta
+PrediccionRiesgo --> NivelRiesgo
+PrediccionRiesgo --> EstadoResultado
+PrediccionRiesgo --> OrigenRiesgo
+InventarioActual --> EstadoInventario
+Usuario --> RolUsuario
+
+note bottom
+  Dirección normativa: boundary → control → service → repository → entity.
+  autorización por ámbito via ActorContexto; ACT-02/ACT-05 son variantes autorizadas,
+  sin permisos adicionales inventados.
+  DTO/value objects no son entidades. No existe REVISADA.
+  Orden de prioridad aprobado/provisional y sus umbrales siguen pendientes de
+  validación; cobertura/probabilidad son criterios secundarios, no decisión cerrada.
+end note
+@enduml

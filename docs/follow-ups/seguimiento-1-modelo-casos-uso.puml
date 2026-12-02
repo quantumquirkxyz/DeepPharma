@@ -1,0 +1,56 @@
+@startuml seguimiento-1-modelo-casos-uso
+title Modelo general de casos de uso — DeepPharma (Seguimiento 1)
+
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "ACT-01\nAdministrador del sistema" as ACT01
+actor "ACT-02\nFarmacéutico" as ACT02
+actor "ACT-03\nIngeniero ML" as ACT03
+actor "ACT-04\nEvaluador de usabilidad" as ACT04
+actor "ACT-05\nAdministrador de farmacia" as ACT05
+actor "EXT-01\nSALMI/fuente externa autorizada" as EXT01
+actor "EXT-02\nPortal de datos públicos" as EXT02
+actor "EXT-03\nServicio de notificaciones" as EXT03
+
+rectangle "DeepPharma" {
+  usecase "CU-01\nRegistrar datos históricos" as CU01
+  usecase "CU-02\nEntrenar y evaluar\nmodelos ML" as CU02
+  usecase "CU-03\nGenerar predicciones\nde riesgo operativo" as CU03
+  usecase "CU-04\nVisualizar y revisar\nalertas priorizadas" as CU04
+  usecase "CU-05\nGestionar inventario\nen tiempo real" as CU05
+  usecase "CU-06\nEvaluar usabilidad\nmediante SUS" as CU06
+  usecase "CU-09\nSincronizar fuente\nexterna" as CU09
+  usecase "CU-16\nNotificar riesgo\ncrítico" as CU16
+}
+
+ACT01 --> CU01
+ACT01 --> CU03
+ACT01 --> CU09
+ACT02 --> CU04
+ACT02 --> CU05
+ACT03 --> CU02
+ACT04 --> CU06
+ACT05 --> CU04
+ACT05 --> CU05
+EXT01 --> CU09
+EXT02 --> CU01
+EXT03 --> CU16
+
+note right of CU03
+  Realización académica actual: ejecución manual
+  por ACT-01. ACT-02/ACT-05 son variantes
+  autorizables solo con RBAC institucional.
+  Ejecución programada: evento interno,
+  no actor UML.
+end note
+
+note bottom of CU04
+  La revisión registra una acción y usa
+  una transición válida de ADR-018;
+  no existe estado REVISADA.
+end note
+
+@enduml
