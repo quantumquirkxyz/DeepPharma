@@ -1,6 +1,6 @@
 # SDD Specification — Inventory and Risk MVP
 
-**Status:** Baseline approved for planning; not published on GitHub
+**Status:** MVP baseline approved for planning; not published on GitHub
 **Scope:** Executable MVP
 
 > **Handoff status:** `blocked` until the approved benchmark and formal baseline
