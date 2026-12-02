@@ -1,62 +1,62 @@
-# Registro de fuentes
+# Source Register
 
-**Versión:** 0.1
-**Estado:** Línea base documental inicial
-**Fecha:** 2026-11-25
+**Version:** 0.1
+**Status:** Initial documentation baseline
+**Date:** 2026-11-25
 
-## 1. Jerarquía de autoridad
+## 1. Authority Hierarchy
 
-1. Enunciado y rúbrica oficial del proyecto final.
-2. Instrucciones explícitas de la profesora.
-3. Material académico oficial de Ingeniería de Software II.
-4. Plantillas oficiales RUP.
-5. Documentación aprobada de DeepPharma.
-6. Bibliografía académica.
-7. Estándares y documentación oficial externa.
-8. Propuestas técnicas del equipo o agentes.
+1. Official final project assignment and rubric.
+2. Explicit instructions from the professor.
+3. Official academic material for Software Engineering II.
+4. Official RUP templates.
+5. Approved DeepPharma documentation.
+6. Academic bibliography.
+7. External standards and official documentation.
+8. Technical proposals from the team or agents.
 
-Ante conflictos, prevalece la fuente de mayor prioridad y el conflicto debe registrarse.
+In the event of conflicts, the higher-priority source prevails, and the conflict must be recorded.
 
-## 2. Fuentes oficiales y artefactos gobernados
+## 2. Official Sources and Governed Artifacts
 
-| ID | Fuente | Tipo | Autoridad | Gobierna |
+| ID | Source | Type | Authority | Governs |
 |---|---|---|---|---|
-| SRC-01 | `TrabajoFinal ISA-2s26.docx` | Enunciado/rúbrica | Máxima | Entregables, mínimos y evaluación final |
-| SRC-02 | `PlanIS-2sem2026.docx` | Plan de asignatura | Máxima | Calendario, seguimientos y evaluación |
-| SRC-03 | `8457 Sintético Ing de Software II 2026.doc` | Programa académico | Alta | Contenidos y bibliografía de la asignatura |
-| SRC-04 | `Matriz de Trazabilidad.doc` | Plantilla académica | Alta | Estructura de trazabilidad académica |
-| SRC-05 | `Cap. 1 Refinamiento...pptx` | Material académico | Alta | Requisitos y casos de uso |
-| SRC-06 | `Escenarios de Casos de Uso.pptx` | Material académico | Alta | Escenarios y flujos |
-| SRC-07 | `RUP_Especificaciones de Caso de Uso 2006_ISoftI.doc` | Plantilla RUP | Alta | Estructura de especificaciones |
-| SRC-08 | `Capitulo 2. Análisis y Diseño del Software.pptx` | Material académico | Alta | Análisis, BCE, VOPC y realización |
-| SRC-09 | `Diagramas de Interaccion.pptx` | Material académico | Alta | Secuencia, colaboración y responsabilidades |
-| SRC-10 | `Elaboracion Modelo Diseño.pptx` | Material académico | Alta | Clases y diseño orientado a objetos |
-| SRC-11 | `Arquitectura-N.pptx` | Material académico | Alta | Arquitectura, RUP y 4+1 |
-| SRC-12 | `Rup_arquitectura_2006-2007.doc` | Plantilla RUP | Alta | Documento de arquitectura |
-| SRC-13 | `Doc_Arquitectura_2.3.pdf` | Guía de arquitectura | Alta | Estructura arquitectónica complementaria |
-| SRC-14 | `Cap 4. Calidad del Software.pptx` | Material académico | Alta | QA, QC, métricas y calidad |
-| SRC-15 | `Cap 4. PRUEBAS.pptx` | Material académico | Alta | Estrategia y técnicas de pruebas |
-| SRC-16 | `Proyecto Final Arquitectura.pdf` | Guía académica | Alta | Requisitos de arquitectura del proyecto |
+| SRC-01 | `../academic_docs/official/final-project-assignment-isa-2s26.docx` | Assignment/rubric | Highest | Deliverables, minimum requirements, and final evaluation |
+| SRC-02 | `../academic_docs/official/course-plan-2026.docx` | Course plan | Highest | Schedule, progress reviews, and evaluation |
+| SRC-03 | `../academic_docs/official/course-syllabus-8457-2026.doc` | Academic syllabus | High | Course content and bibliography |
+| SRC-04 | `../academic_docs/official/traceability-matrix-template.doc` | Academic template | High | Academic traceability structure |
+| SRC-05 | `../academic_docs/course-materials/requirements-refinement.pptx` | Academic material | High | Requirements and use cases |
+| SRC-06 | `../academic_docs/course-materials/use-case-scenarios.pptx` | Academic material | High | Scenarios and flows |
+| SRC-07 | `../academic_docs/official/rup-use-case-specification-template-2006.doc` | RUP template | High | Specification structure |
+| SRC-08 | `../academic_docs/course-materials/analysis-and-software-design.pptx` | Academic material | High | Analysis, BCE, VOPC, and realization |
+| SRC-09 | `../academic_docs/course-materials/interaction-diagrams.pptx` | Academic material | High | Sequence, collaboration, and responsibilities |
+| SRC-10 | `../academic_docs/course-materials/design-model-construction.pptx` | Academic material | High | Classes and object-oriented design |
+| SRC-11 | `../academic_docs/course-materials/architecture-overview.pptx` | Academic material | High | Architecture, RUP, and 4+1 |
+| SRC-12 | `../academic_docs/official/rup-architecture-template-2006-2007.doc` | RUP template | High | Architecture document |
+| SRC-13 | `../academic_docs/course-materials/architecture-guide-2.3.pdf` | Architecture guide | High | Supplementary architectural structure |
+| SRC-14 | `../academic_docs/course-materials/software-quality.pptx` | Academic material | High | QA, QC, metrics, and quality |
+| SRC-15 | `../academic_docs/course-materials/software-testing.pptx` | Academic material | High | Testing strategy and techniques |
+| SRC-16 | `../academic_docs/course-materials/architecture-final-project.pdf` | Academic guide | High | Project architecture requirements |
 
-## 3. Bibliografía complementaria
+## 3. Supplementary Bibliography
 
-Larman, Bruegge/Dutoit, Schach, Sommerville, Pressman, Pfleeger, Lethbridge/Laganière, Fowler/Scott y el material de programación orientada a objetos respaldan conceptos, pero no sustituyen las instrucciones oficiales.
+Larman, Bruegge/Dutoit, Schach, Sommerville, Pressman, Pfleeger, Lethbridge/Laganière, Fowler/Scott, and the object-oriented programming material support concepts but do not replace the official instructions.
 
-## 4. Fuentes externas pendientes
+## 4. Pending External Sources
 
 - UML 2.5.1.
 - ISO/IEC/IEEE 29148.
 - ISO/IEC/IEEE 29119.
-- ISO/IEC 25010, edición seleccionada.
-- Documentación y contrato autorizado de SALMI.
-- Fuente y licencia del dataset histórico.
+- ISO/IEC 25010, selected edition.
+- Authorized SALMI documentation and contract.
+- Source and license for the historical dataset.
 
-Estas fuentes no se considerarán requisitos académicos hasta documentar su uso y autoridad.
+These sources will not be considered academic requirements until their use and authority are documented.
 
-## 5. Reglas de uso
+## 5. Usage Rules
 
-- Registrar toda afirmación académica con `SRC-*`.
-- No atribuir a una fuente contenido que no contiene.
-- Marcar como propuesta cualquier decisión técnica no exigida.
-- Registrar conflictos y resolverlos según la jerarquía.
-- Mantener la fecha y estado de revisión de cada fuente.
+- Record every academic claim with `SRC-*`.
+- Do not attribute content to a source that it does not contain.
+- Mark any non-mandated technical decision as a proposal.
+- Record conflicts and resolve them according to the hierarchy.
+- Maintain the review date and status of each source.

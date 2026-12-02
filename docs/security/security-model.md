@@ -1,37 +1,37 @@
-# Modelo de seguridad y privacidad
+# Security and Privacy Model
 
-**Estado:** Propuesta; pendiente de validación institucional.
+**Status:** Proposed; pending institutional validation.
 
-## Identidad y autorización
+## Identity and Authorization
 
-- OAuth2 Bearer/JWT para el tracer bullet.
-- RBAC en backend, no solo en la interfaz.
-- Separar rol de ámbito de centro de salud.
-- Aplicar mínimo privilegio y denegar por defecto.
-- Auditar cambios de roles, asignaciones y acciones sensibles.
+- OAuth2 Bearer/JWT for the tracer bullet.
+- RBAC in the backend, not only in the interface.
+- Separate the role from the health-center scope.
+- Apply least privilege and deny by default.
+- Audit role changes, assignments, and sensitive actions.
 
-## Datos
+## Data
 
-- No almacenar secretos en código, logs ni fixtures.
-- Clasificar datos como sintéticos, públicos o institucionales autorizados.
-- No usar datos institucionales hasta contar con autorización y retención
-  aprobada.
-- No presentar ausencia de datos como riesgo cero.
+- Do not store secrets in code, logs, or fixtures.
+- Classify data as synthetic, public, or authorized institutional data.
+- Do not use institutional data until authorization and an approved retention
+  policy are in place.
+- Do not present the absence of data as zero risk.
 
-## Amenazas a revisar
+## Threats to Review
 
-- acceso cruzado entre centros;
-- elevación de privilegios;
-- tokens expirados o reutilizados;
-- exposición de datasets;
-- inyección en archivos importados;
-- filtración en errores y logs;
-- abuso de endpoints de evaluación.
+- cross-center access;
+- privilege escalation;
+- expired or reused tokens;
+- dataset exposure;
+- injection through imported files;
+- leakage through errors and logs;
+- abuse of evaluation endpoints.
 
-## Evidencia requerida
+## Required Evidence
 
-- pruebas de autorización positiva y negativa;
-- revisión de secretos;
-- pruebas de alcance por centro;
-- política de retención aprobada;
-- registro de incidentes y respuesta.
+- positive and negative authorization tests;
+- secret review;
+- per-center scope tests;
+- approved retention policy;
+- incident and response records.
