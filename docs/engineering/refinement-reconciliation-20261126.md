@@ -1,27 +1,27 @@
-# Reconciliación de refinamiento — 2026-11-26
+# Refinement Reconciliation — 2026-11-26
 
-**Estado:** `blocked` con excepción manual aprobada por `ADR-060`
+**Status:** `blocked` with a manual exception approved by `ADR-060`
 
-La revisión independiente invalidó la primera versión de los artefactos por
-trazabilidad incompleta, estados contradictorios y digests no verificables.
-La versión actual incorpora cada criterio AC-01–AC-14, owners, estados,
-oráculos, riesgos y hashes de fixed point.
+The independent review invalidated the first artifact version because of
+incomplete traceability, contradictory statuses, and unverifiable digests. The
+current version incorporates every AC-01–AC-14 criterion, owners, statuses,
+oracles, risks, and fixed-point hashes.
 
-## Decisión
+## Decision
 
-- Los artefactos `*-approved.json` históricos quedan `superseded`.
-- Los artefactos `*-final.json` son la única versión candidata vigente.
-- No se crea Project, Milestone, Issue, Sub-Spec, Ticket, rama ni PR.
-- No se emite `refined-awaiting-review`.
-- La excepción manual de `ADR-060` permite planificación y publicación
-  jerárquica, pero no convierte el refinamiento automático en exitoso.
+- Historical `*-approved.json` artifacts remain `superseded`.
+- `*-final.json` artifacts are the only current candidate version.
+- No Project, Milestone, Issue, Sub-Spec, Ticket, branch, or PR is created.
+- `refined-awaiting-review` is not emitted.
+- The manual exception in `ADR-060` permits hierarchical planning and
+  publication, but does not make automatic refinement successful.
 
-## Trabajo requerido
+## Required work
 
-1. Reconciliar la spec con `requirements-review.md`.
-2. Completar requisitos, criterios, pruebas y trazabilidad bidireccional
-   (la matriz AC-01–AC-14 ya fue consolidada; la evidencia ejecutable sigue
-   incompleta).
-3. Obtener aprobación formal de requisitos y arquitectura.
-4. Generar nuevos artefactos con fixed point y digests verificables.
-5. Reejecutar critic, verifier y `automatic-refinement`.
+1. Reconcile the spec with `requirements-review.md`.
+2. Complete requirements, criteria, tests, and bidirectional traceability
+   (the AC-01–AC-14 matrix is already consolidated; executable evidence remains
+   incomplete).
+3. Obtain formal approval of requirements and architecture.
+4. Generate new artifacts with a fixed point and verifiable digests.
+5. Re-run critic, verifier, and `automatic-refinement`.

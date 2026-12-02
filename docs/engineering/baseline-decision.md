@@ -1,117 +1,116 @@
-# Decisión de línea base de Ingeniería de Software
+# Software Engineering Baseline Decision
 
-**Fecha:** 2026-11-25
-**Estado:** Borrador para grill-with-docs; no aprobado
-**Autoridad:** propietario del proyecto y documentación académica registrada
+**Date:** 2026-11-25
+**Status:** Draft for grill-with-docs; not approved
+**Authority:** project owner and recorded academic documentation
 
-## Decisión
+## Decision
 
-Este documento propone una línea base técnica para discusión. No afirma que
-existan datos institucionales, resultados ML, integración SALMI real ni
-evidencia SUS.
+This document proposes a technical baseline for discussion. It does not claim
+that institutional data, ML results, real SALMI integration, or SUS evidence
+exist.
 
-## Decisiones técnicas cerradas
+## Closed Technical Decisions
 
-- RUP y UML 2.5.1 para el paquete académico.
-- SDD para spec, plan, tareas y verificación.
-- Monolito modular en capas para el MVP.
-- FastAPI/SQLAlchemy/Alembic para API y persistencia.
-- Next.js/TypeScript para frontend.
-- Alembic como autoridad única de esquema.
-- Stock entero no negativo en unidades para el MVP.
-- Validación antes de aplicar datos.
-- Datasets inmutables por versión.
-- Pipeline ML reproducible con datos sintéticos/públicos autorizados.
-- Variable objetivo ML basada en riesgo futuro simulado, no en el umbral del
-  fallback.
-- Fallback ML explícito, determinista y auditable ante indisponibilidad del
-  modelo.
-- Linaje completo de cada resultado de riesgo y no recalculación silenciosa de
-  históricos.
-- Monitoreo ML de calidad, distribución y deriva con fixtures sintéticos de
-  cambio controlado.
-- Reproducibilidad completa de experimentos ML mediante código, dependencias,
-  semilla, configuración, datos y entorno.
-- Explicabilidad operativa con limitaciones explícitas, sin afirmar causalidad
-  ni justificación clínica.
-- Revisión humana obligatoria para cualquier acción posterior a un resultado de
-  riesgo o alerta.
-- Auditoría append-only de eventos de dominio y decisiones humanas con
-  integridad verificable.
-- Acceso a auditoría restringido por rol y ámbito.
-- Dataset fuente completo restringido y proyección operativa mínima.
-- Protección de originales con cifrado, mínimo privilegio, auditoría y
-  rotación de credenciales.
-- Respuesta documentada ante incidentes de datos, con contención y
-  preservación de evidencia.
-- Kill switch y rollback auditables para modelo, notificaciones e integraciones.
-- Taxonomías separadas de prioridad y riesgo para work items.
-- Cadena Parent Spec/Sub-Spec/Ticket unificada bajo `area:requirements`.
-- Relaciones Parent Spec → Sub-Spec → Ticket representadas mediante
-  sub-issues nativos obligatorios.
-- Milestones usados como entregas, no como fases ni sustitutos de jerarquía.
-- Labels como metadata común entre Issues, PRs y Project, con sincronización
-  documentada del Status.
-- Sincronización Status/labels mediante automatización verificable, no
-  asumida por GraphQL.
-- `status:needs-info` separado de `area:requirements`, con `status:blocked`
-  transversal.
-- Readiness jerárquico desde Parent Spec hasta Ticket ejecutable.
-- Especificación por niveles: Parent Spec aprobado, luego Sub-Spec aprobado,
-  luego Tickets mediante `to-tickets`.
-- Orden remoto: Project, Milestones, Parent Specs, Sub-Specs y finalmente
+- RUP and UML 2.5.1 for the academic package.
+- SDD for the spec, plan, tasks, and verification.
+- Layered modular monolith for the MVP.
+- FastAPI/SQLAlchemy/Alembic for the API and persistence.
+- Next.js/TypeScript for the frontend.
+- Alembic as the sole schema authority.
+- Non-negative integer stock in units for the MVP.
+- Validation before applying data.
+- Immutable datasets by version.
+- Reproducible ML pipeline using authorized synthetic/public data.
+- ML target variable based on simulated future risk, not on the fallback
+  threshold.
+- Explicit, deterministic, and auditable ML fallback when the model is
+  unavailable.
+- Complete lineage for every risk result, with no silent recalculation of
+  historical results.
+- ML monitoring of quality, distribution, and drift using synthetic fixtures
+  with controlled change.
+- Full reproducibility of ML experiments through code, dependencies, seed,
+  configuration, data, and environment.
+- Operational explainability with explicit limitations, without claiming
+  causality or clinical justification.
+- Mandatory human review for any action following a risk result or alert.
+- Append-only audit of domain events and human decisions with verifiable
+  integrity.
+- Audit access restricted by role and scope.
+- Complete source dataset restricted, with a minimal operational projection.
+- Protection of originals through encryption, least privilege, auditing, and
+  credential rotation.
+- Documented response to data incidents, including containment and
+  preservation of evidence.
+- Auditable kill switch and rollback for the model, notifications, and
+  integrations.
+- Separate priority and risk taxonomies for work items.
+- Parent Spec/Sub-Spec/Ticket chain unified under `area:requirements`.
+- Parent Spec → Sub-Spec → Ticket relationships represented through mandatory
+  native sub-issues.
+- Milestones used as deliverables, not as phases or substitutes for hierarchy.
+- Labels as shared metadata across Issues, PRs, and Project, with documented
+  Status synchronization.
+- Status/labels synchronization through verifiable automation, not assumed to
+  be provided by GraphQL.
+- `status:needs-info` separate from `area:requirements`, with
+  cross-cutting `status:blocked`.
+- Hierarchical readiness from Parent Spec to executable Ticket.
+- Layered specification: approved Parent Spec, then approved Sub-Spec, then
+  Tickets through `to-tickets`.
+- Remote order: Project, Milestones, Parent Specs, Sub-Specs, and finally
   Tickets.
-- Project objetivo `DeepPharma — MVP` sobre `quantumquirkxyz/DeepPharma`;
-  privado inicialmente y con creación remota pendiente.
-- Partición inicial en cinco Milestones: baseline/gobierno, datos/inventario,
-  riesgo ML/fallback, alertas/auditoría/notificaciones y
-  seguridad/operación/verificación.
-- Contrato uniforme de labels para Parent Specs, Sub-Specs, Tickets y PRs.
-- Dependencias nativas `blocked_by` explícitas y separadas de la jerarquía.
-- Trazabilidad controlada Ticket → rama `issue/<number>-<slug>` → PR.
-- Tracker y PRs en inglés; documentación académica y técnica existente puede
-  conservar el español.
-- Labels como fuente canónica de tipos, con Issue Types nativos solo si son
-  compatibles sin duplicación semántica.
+- Target Project `DeepPharma — MVP` on `quantumquirkxyz/DeepPharma`;
+  private initially, with remote creation pending.
+- Initial partition into five Milestones: baseline/governance, data/inventory,
+  ML risk/fallback, alerts/audit/notifications, and
+  security/operations/verification.
+- Uniform label contract for Parent Specs, Sub-Specs, Tickets, and PRs.
+- Explicit native `blocked_by` dependencies kept separate from the hierarchy.
+- Controlled traceability Ticket → branch `issue/<number>-<slug>` → PR.
+- Tracker and PRs in English; existing academic and technical documentation may
+  remain in Spanish.
+- Labels as the canonical source of types, with native Issue Types only if they
+  are compatible without semantic duplication.
 
-El diseño consolidado del tracker se encuentra en
+The consolidated tracker design is in
 `docs/engineering/tracker-design.md`.
-- Baseline determinista versionado `baseline-rules-1` como fallback y
-  referencia.
-- Ciclo ML con estados `ENTRENADO`, `EVALUADO`, `APROBADO` y `RETIRADO`.
-- Alertas separadas de predicciones.
-- RBAC separado de ámbito de centro.
-- SALMI detrás de puerto y adaptador.
-- Jobs como seam para procesamiento pesado futuro.
-- Evidencia ejecutada separada de casos diseñados.
-- Pruebas unitarias, integración, sistema y aceptación con trazabilidad.
-- Despliegue local reproducible mediante Docker/Compose.
-- Observabilidad productiva diseñada y recuperación con backup/restauración
-  verificable.
-- Notificaciones mediante adaptador simulado e idempotente.
-- Retención provisional de fixtures sintéticos durante desarrollo/evaluación,
-  con eliminación documentada; retención institucional pendiente.
-- Rendimiento definido como benchmark reproducible; SLO numéricos pendientes
-  de entorno representativo y medición.
-- SUS definido como evaluación académica separada, sujeta a protocolo y
-  evidencia de ejecución.
+- Versioned deterministic baseline `baseline-rules-1` as fallback and
+  reference.
+- ML lifecycle with `ENTRENADO`, `EVALUADO`, `APROBADO`, and `RETIRADO` states.
+- Alerts separate from predictions.
+- RBAC separate from center scope.
+- SALMI behind a port and adapter.
+- Jobs as a seam for future heavy processing.
+- Executed evidence separate from designed cases.
+- Unit, integration, system, and acceptance tests with traceability.
+- Reproducible local deployment through Docker/Compose.
+- Production observability designed, with verifiable backup/restore recovery.
+- Notifications through a simulated, idempotent adapter.
+- Temporary retention of synthetic fixtures during development/evaluation, with
+  documented deletion; institutional retention pending.
+- Performance defined as a reproducible benchmark; numeric SLOs pending a
+  representative environment and measurement.
+- SUS defined as a separate academic evaluation, subject to a protocol and
+  execution evidence.
 
-## Decisiones externas pendientes
+## Pending External Decisions
 
-- permisos institucionales por centro;
-- fuente y licencia de datos históricos;
-- definición institucional de desabastecimiento;
-- fórmula de consumo y días de cobertura;
-- protocolo, muestra y resultado SUS;
-- contrato SALMI;
-- retención de datos institucionales;
-- objetivos de rendimiento medidos.
+- institutional permissions by center;
+- source and license for historical data;
+- institutional definition of stockout;
+- consumption and days-of-coverage formula;
+- SUS protocol, sample, and result;
+- SALMI contract;
+- institutional data retention;
+- measured performance objectives.
 
-Estas decisiones permanecen en `docs/requirements/clarifications.md`.
+These decisions remain in `docs/requirements/clarifications.md`.
 
-## Criterio de cierre
+## Closure Criterion
 
-El refinamiento documental se cerrará mediante
-`docs/engineering/baseline-closure-checklist.md`. El cierre requiere
-consistencia documental y no permite convertir pruebas no ejecutadas ni
-decisiones externas pendientes en evidencia o aprobación.
+The documentation refinement will be closed through
+`docs/engineering/baseline-closure-checklist.md`.
+The closure requires documentation consistency and does not allow unexecuted
+tests or pending external decisions to be converted into evidence or approval.

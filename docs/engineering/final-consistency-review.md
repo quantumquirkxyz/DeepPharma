@@ -1,62 +1,62 @@
-# Revisión final de consistencia documental
+# Final Documentation Consistency Review
 
-**Estado:** Revisión ejecutada; cierre documental condicionado a aprobación del usuario
-**Fecha:** 2026-11-25
+**Status:** Review executed; documentation closure conditional on user approval
+**Date:** 2026-11-25
 
-## Resultado
+## Result
 
-La documentación mantiene una separación coherente entre:
+The documentation maintains a coherent separation between:
 
-- decisiones técnicas aceptadas para el MVP;
-- propuestas sujetas a validación;
-- decisiones institucionales pendientes;
-- pruebas diseñadas;
-- evidencia ejecutada;
-- gaps de implementación.
+- technical decisions accepted for the MVP;
+- proposals subject to validation;
+- pending institutional decisions;
+- designed tests;
+- executed evidence;
+- implementation gaps.
 
-## Verificaciones ejecutadas
+## Executed verifications
 
-- 19 especificaciones de casos de uso presentes.
-- 35 ADRs registrados en el índice.
-- 11 fuentes PlantUML presentes.
-- Backend: 12 pruebas aprobadas.
-- Frontend: lint y build aprobados.
-- JSON del artefacto `grill-with-docs` válido.
-- `git diff --check` correcto.
-- referencias documentales verificadas: 0 rutas rotas detectadas;
-- matriz de trazabilidad técnica consolidada;
-- las 19 especificaciones contienen las secciones RUP esenciales.
+- 19 use-case specifications present.
+- 35 ADRs registered in the index.
+- 11 PlantUML sources present.
+- Backend: 12 tests passed.
+- Frontend: lint and build passed.
+- `grill-with-docs` artifact JSON valid.
+- `git diff --check` passed.
+- documentation references verified: 0 broken paths detected;
+- technical traceability matrix consolidated;
+- all 19 specifications contain the essential RUP sections.
 
-## Bloqueadores por nivel
+## Blockers by level
 
-### Implementación
+### Implementation
 
-- pipeline ML reproducible todavía no implementado;
-- máquina completa de estados de alertas pendiente de aplicar en código;
-- notificaciones simuladas pendientes;
-- API versionada, paginación, límites e idempotencia pendientes;
-- protección de endpoints de datos pendiente de completar.
+- reproducible ML pipeline not yet implemented;
+- complete alert state machine still pending application in code;
+- simulated notifications pending;
+- versioned API, pagination, limits, and idempotency pending;
+- protection of data endpoints not yet complete.
 
-### Publicación académica
+### Academic publication
 
-- protocolo, muestra y ejecución SUS pendientes;
-- benchmarks de rendimiento pendientes;
-- evidencia final de coevaluación pendiente;
-- validación institucional y evidencia semántica externa de casos pendiente.
+- SUS protocol, sample, and execution pending;
+- performance benchmarks pending;
+- final co-evaluation evidence pending;
+- institutional validation and external semantic evidence for use cases pending.
 
-### Producción institucional
+### Institutional production
 
-- contrato SALMI;
-- autorización y clasificación de datos;
-- permisos concretos por centro;
-- retención institucional;
-- entorno representativo y SLO/RPO/RTO;
-- criterios cuantitativos de aprobación ML.
+- SALMI contract;
+- data authorization and classification;
+- specific permissions by center;
+- institutional retention;
+- representative environment and SLO/RPO/RTO;
+- quantitative ML approval criteria.
 
-## Veredicto
+## Verdict
 
-`CONSISTENTE-CON-PENDIENTES`: la documentación puede pasar a una revisión de
-aprobación de línea base. La trazabilidad documental está consolidada, pero la
-evidencia de implementación y las decisiones externas siguen pendientes. No
-debe declararse todavía `BASELINE-APROBADA` ni crear artefactos de GitHub hasta
-que el usuario confirme ese paso.
+`CONSISTENTE-CON-PENDIENTES`: the documentation may proceed to a baseline
+approval review. Documentation traceability is consolidated, but implementation
+evidence and external decisions remain pending. `BASELINE-APROBADA` must not yet
+be declared, and GitHub artifacts must not be created until the user confirms
+that step.

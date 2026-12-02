@@ -1,36 +1,36 @@
-# Checklist de cierre del refinamiento documental
+# Documentation Refinement Closure Checklist
 
-**Estado:** Criterio aceptado; ejecución del checklist pendiente
-**Fecha:** 2026-11-25
+**Status:** Criterion accepted; checklist execution pending
+**Date:** 2026-11-25
 
-## Condición de cierre
+## Closure condition
 
-El refinamiento documental puede cerrarse cuando exista consistencia entre:
+Documentation refinement may close when there is consistency among:
 
 - `CONTEXT.md`;
-- ADRs aceptados y propuestas explícitamente marcadas;
-- requisitos, reglas, actores y casos de uso;
-- arquitectura, datos, seguridad y operación;
-- constitución, spec, plan y tareas SDD;
-- matriz de trazabilidad;
-- catálogo y registro de evidencia.
+- accepted ADRs and explicitly marked proposals;
+- requirements, rules, actors, and use cases;
+- architecture, data, security, and operations;
+- constitution, spec, plan, and SDD tasks;
+- traceability matrix;
+- evidence catalog and register.
 
-## Reglas del veredicto
+## Verdict rules
 
-1. Una decisión externa pendiente no invalida la consistencia técnica si está
-   identificada, asignada y vinculada a su impacto.
-2. Una prueba no ejecutada no puede marcarse como aprobada.
-3. Un gap de implementación debe distinguirse de un defecto documental.
-4. El veredicto debe listar bloqueadores para implementación, publicación y
-   producción por separado.
-5. El cierre documental no autoriza por sí mismo Issues, Milestones,
-   Projects, ramas o PRs; esos pasos requieren una decisión posterior.
+1. A pending external decision does not invalidate technical consistency if it is
+   identified, assigned, and linked to its impact.
+2. An unexecuted test cannot be marked as passed.
+3. An implementation gap must be distinguished from a documentation defect.
+4. The verdict must list blockers for implementation, publication, and
+   production separately.
+5. Documentation closure does not by itself authorize Issues, Milestones,
+   Projects, branches, or PRs; those steps require a subsequent decision.
 
-## Evidencia mínima
+## Minimum evidence
 
 - `git diff --check`;
-- validación JSON de artefactos;
-- renderización de fuentes PlantUML;
-- gates del backend y frontend;
-- revisión de referencias y estados;
-- informe final con pendientes, responsables e impacto.
+- JSON artifact validation;
+- rendering of PlantUML sources;
+- backend and frontend gates;
+- review of references and statuses;
+- final report with open items, owners, and impact.

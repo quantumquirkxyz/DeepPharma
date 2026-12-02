@@ -1,119 +1,117 @@
-# Línea base de refinamiento de Ingeniería de Software
+# Software Engineering Refinement Baseline
 
-**Estado:** Aprobada para planificación del MVP; no certifica producción
-**Regla:** este documento no autoriza implementación ni publicación en GitHub.
+**Status:** Approved for MVP planning; does not certify production
+**Rule:** this document does not authorize implementation or publication on GitHub.
 
-## Bloqueadores de decisión
+## Decision blockers
 
-Estos puntos siguen abiertos y no se resolverán por suposición:
+These points remain open and will not be resolved by assumption:
 
-- Resuelto por `ADR-057`: ventana móvil de 30 días, consumo diario promedio y
-  cobertura indeterminada cuando no existe denominador válido.
-- Resuelto por `ADR-059`: estados mínimos de Dataset, Riesgo, Inventario y
-  Alertas.
-- Resuelto por `ADR-058`: objetivos iniciales de benchmark, no productivos.
-- Resuelto por decisión explícita: Project privado y repositorio público.
+- Resolved by `ADR-057`: 30-day rolling window, average daily consumption, and
+  undefined coverage when no valid denominator exists.
+- Resolved by `ADR-059`: minimum statuses for Dataset, Risk, Inventory, and
+  Alerts.
+- Resolved by `ADR-058`: initial, non-production benchmark objectives.
+- Resolved by explicit decision: private Project and public repository.
 
-Los gaps de evidencia permanecen como trabajo trazable. No autorizan afirmar
-cumplimiento productivo, institucional o clínico.
+Evidence gaps remain as traceable work. They do not authorize claims of
+production, institutional, or clinical compliance.
 
-## Objetivo
+## Objective
 
-Cerrar el contexto, decisiones, requisitos, arquitectura, modelos, calidad,
-riesgos y documentación necesarios para que una futura spec sea publicable y
-sus tickets sean implementables sin suposiciones.
+Close the context, decisions, requirements, architecture, models, quality,
+risks, and documentation needed for a future spec to be publishable and its
+tickets implementable without assumptions.
 
-## Orden de cierre
+## Closure order
 
-### R-01 Contexto y dominio
+### R-01 Context and domain
 
-- [x] Propósito y alcance provisional del MVP.
-- [x] Actores y vocabulario inicial.
-- [x] Separación entre baseline, predicción ML y alerta operativa.
-- [x] Stock entero no negativo para el MVP.
-- [x] Confirmar unidades enteras para el MVP.
-- [x] Confirmar fórmula de consumo y días de cobertura (`ADR-057`).
+- [x] Purpose and provisional scope of the MVP.
+- [x] Actors and initial vocabulary.
+- [x] Separation between the baseline, ML prediction, and operational alert.
+- [x] Non-negative integer stock for the MVP.
+- [x] Confirm integer units for the MVP.
+- [x] Confirm the consumption formula and coverage days (`ADR-057`).
 
-### R-02 Requisitos
+### R-02 Requirements
 
-- [x] Requisitos funcionales iniciales.
-- [x] Requisitos no funcionales iniciales.
-- [x] Casos de uso y escenarios preliminares.
-- [x] Criterios iniciales del MVP.
-- [x] Auditar estructura, duplicados preliminares y estados de requisitos.
-- [x] Documentar revisión de requisitos y clasificar académico/MVP/futuro.
-- [x] Registrar conflictos, requisitos sin evidencia y responsables en
-  aclaraciones.
-- [x] Consolidar matriz requisito–caso–escenario–prueba–código–evidencia
-  documental.
+- [x] Initial functional requirements.
+- [x] Initial non-functional requirements.
+- [x] Preliminary use cases and scenarios.
+- [x] Initial MVP criteria.
+- [x] Audit the structure, preliminary duplicates, and requirement statuses.
+- [x] Document the requirements review and classify items as academic/MVP/future.
+- [x] Record conflicts, requirements without evidence, and owners in
+  clarifications.
+- [x] Consolidate the requirement–use case–scenario–test–code–documentary
+  evidence matrix.
 
-### R-03 Decisiones y arquitectura
+### R-03 Decisions and architecture
 
-- [x] ADR de monolito modular en capas como propuesta.
-- [x] ADR de validación antes de aplicar datos.
-- [x] ADR de baseline determinista.
-- [x] ADR de adaptador SALMI.
-- [x] ADRs propuestos para jobs, autorización por ámbito, migraciones y
-  retención.
-- [x] Autorizar la arquitectura candidata como decisión técnica del MVP;
-  aprobación de línea base completa pendiente.
-- [x] Consolidar ADRs duplicados bajo `docs/adr/`.
-- [x] Documentar límites de módulos, puertos y adaptadores; implementación
-  pendiente.
+- [x] ADR for a layered modular monolith as the proposal.
+- [x] ADR for validation before applying data.
+- [x] ADR for a deterministic baseline.
+- [x] ADR for a SALMI adapter.
+- [x] Proposed ADRs for jobs, scope-based authorization, migrations, and
+  retention.
+- [x] Authorize the candidate architecture as an MVP technical decision;
+  full baseline approval pending.
+- [x] Consolidate duplicate ADRs under `docs/adr/`.
+- [x] Document module, port, and adapter boundaries; implementation pending.
 
-### R-04 Modelos
+### R-04 Models
 
-- [x] BCE/VOPC y realizaciones seleccionadas.
-- [x] Modelo lógico de datos preliminar.
-- [x] Modelo API preliminar.
-- [x] Revisión API–datos–seguridad.
-- [x] Revisión de línea base arquitectónica.
-- [ ] Revisar consistencia entre modelo conceptual, lógico y físico en código.
-- [x] Completar modelo de dominio y estados (`ADR-059`).
-- [x] Definir contratos documentales de importación y errores; implementación
-  pendiente.
-- [x] Registrar modelo físico propuesto e índices candidatos.
+- [x] BCE/VOPC and selected realizations.
+- [x] Preliminary logical data model.
+- [x] Preliminary API model.
+- [x] API–data–security review.
+- [x] Architectural baseline review.
+- [ ] Review consistency between the conceptual, logical, and physical models in code.
+- [x] Complete the domain model and states (`ADR-059`).
+- [x] Define documented import and error contracts; implementation pending.
+- [x] Record the proposed physical model and candidate indexes.
 
-### R-05 Calidad y operación
+### R-05 Quality and operations
 
-- [x] Escenarios de calidad y riesgos iniciales.
-- [x] Pruebas automatizadas del tracer bullet.
-- [x] Registro explícito de evidencia ejecutada y no ejecutada.
-- [x] Runbook operativo y modelo de seguridad propuestos.
-- [x] Registro de evidencia y gaps de calidad.
-- [x] Cerrar seguridad, privacidad, auditoría y retención como propuestas técnicas.
-- [x] Definir estrategia de integración, contrato y despliegue.
-- [x] Definir evidencia requerida para cada requisito.
-- [x] Cumplir los umbrales iniciales de benchmark en el entorno de evaluación
-  HTTP corregido (`.reports/execution/20261126/benchmark-approved-http-final.txt`);
-  la medición anterior fue superseded por un arnés inválido.
+- [x] Initial quality and risk scenarios.
+- [x] Automated tracer-bullet tests.
+- [x] Explicit record of executed and unexecuted evidence.
+- [x] Proposed operational runbook and security model.
+- [x] Evidence log and quality gaps.
+- [x] Close out security, privacy, audit, and retention as technical proposals.
+- [x] Define the integration, contract, and deployment strategy.
+- [x] Define the evidence required for each requirement.
+- [x] Meet the initial benchmark thresholds in the corrected HTTP evaluation
+  environment (`.reports/execution/20261126/benchmark-approved-http-final.txt`);
+  the previous measurement was superseded by an invalid harness.
 
-### R-06 SDD y tracker
+### R-06 SDD and tracker
 
-- [x] Constitución SDD local.
-- [x] Spec, plan y tareas locales.
-- [x] Índice de gobernanza y formato de work items.
-- [x] Revisar artefactos con análisis de consistencia.
-- [x] Aprobar la spec para planificación del MVP.
-- [ ] Crear Milestone y GitHub Project.
-- [ ] Publicar Spec Issue.
-- [ ] Derivar tickets con dependencias.
+- [x] Local SDD constitution.
+- [x] Local spec, plan, and tasks.
+- [x] Governance index and work item format.
+- [x] Review artifacts with a consistency analysis.
+- [x] Approve the spec for MVP planning.
+- [ ] Create the Milestone and GitHub Project.
+- [ ] Publish the Spec Issue.
+- [ ] Derive tickets with dependencies.
 
-## Gate de salida
+## Exit gate
 
-La fase de refinamiento termina solo cuando:
+The refinement phase ends only when:
 
-1. no existen conflictos críticos entre documentos;
-2. toda ambigüedad tiene decisión o marcador `[NEEDS CLARIFICATION]`;
-3. cada tarea futura tiene un requisito y evidencia;
-4. los ADRs tienen estado y decisor;
-5. la arquitectura y los modelos están alineados;
-6. el usuario aprueba la línea base;
-7. recién entonces se publican tracker artifacts.
+1. no critical conflicts exist between documents;
+2. every ambiguity has a decision or `[NEEDS CLARIFICATION]` marker;
+3. every future task has a requirement and evidence;
+4. ADRs have a status and decision-maker;
+5. the architecture and models are aligned;
+6. the user approves the baseline;
+7. only then are tracker artifacts published.
 
-## No hacer todavía
+## Do not do yet
 
-- No crear Issues, Milestones, Projects ni PRs.
-- No crear ramas de implementación.
-- No presentar el código actual como producto terminado.
-- No afirmar métricas ML, integración SALMI ni evidencia institucional.
+- Do not create Issues, Milestones, Projects, or PRs.
+- Do not create implementation branches.
+- Do not present the current code as a finished product.
+- Do not claim ML metrics, SALMI integration, or institutional evidence.

@@ -1,28 +1,28 @@
-# Diseño del tracker del MVP
+# MVP Tracker Design
 
-**Estado:** Diseño cerrado y publicado en el GitHub Project MVP
-**Fecha:** 2026-11-25
+**Status:** Design closed and published in the MVP GitHub Project
+**Date:** 2026-11-25
 
 ## Project
 
 - **Owner:** `quantumquirkxyz`
 - **Repository:** `quantumquirkxyz/DeepPharma`
 - **Title:** `DeepPharma — MVP`
-- **Visibility:** pública
-- **Views:** `Board Delivery`, `Delivery Table`, `Blocked and Triage` y
+- **Visibility:** public
+- **Views:** `Board Delivery`, `Delivery Table`, `Blocked and Triage`, and
   `Traceability`
 
 ## Milestones
 
-1. `M0 — Baseline y gobierno`
-2. `M1 — Datos e inventario`
-3. `M2 — Riesgo ML y fallback`
-4. `M3 — Alertas, auditoría y notificaciones`
-5. `M4 — Seguridad, operación y verificación`
+1. `M0 — Baseline and governance`
+2. `M1 — Data and inventory`
+3. `M2 — ML risk and fallback`
+4. `M3 — Alerts, audit, and notifications`
+5. `M4 — Security, operations, and verification`
 
-Cada Milestone tendrá un Parent Spec.
+Each Milestone will have a Parent Spec.
 
-## Jerarquía
+## Hierarchy
 
 ```text
 Milestone
@@ -33,58 +33,58 @@ Milestone
                 └── Pull Request
 ```
 
-Las relaciones Parent Spec → Sub-Spec → Ticket deben usar sub-issues nativos.
-Las dependencias de ejecución se expresan aparte mediante `blocked_by`.
+Parent Spec → Sub-Spec → Ticket relationships must use native sub-issues.
+Execution dependencies are expressed separately through `blocked_by`.
 
-## Labels canónicos
+## Canonical Labels
 
-Cada work item usa:
+Each work item uses:
 
-- un `status:*`;
-- un `type:*`;
+- one `status:*`;
+- one `type:*`;
 - `area:requirements`;
-- un `priority:*`;
-- un `risk:*`.
+- one `priority:*`;
+- one `risk:*`.
 
 Priority and Risk are mandatory for publishable MVP work items; use
 `risk:unknown` when risk has not yet been evaluated.
 
-### Tipos
+### Types
 
 - Parent Spec: `type:spec`;
 - Sub-Spec: `type:sub-spec`;
-- Ticket: tipo específico;
-- documentación no especulativa: `type:documentation`.
+- Ticket: specific type;
+- non-speculative documentation: `type:documentation`.
 
 Native GitHub Issue Types are optional. If available, they must map exactly to
 these labels; otherwise labels remain the only classification mechanism.
 
-### Riesgo
+### Risk
 
 `risk:critical`, `risk:high`, `risk:medium`, `risk:low`,
 `risk:unknown`.
 
-### Sincronización
+### Synchronization
 
-Issues y PRs poseen los labels. El Project proyecta Labels y mantiene su
-campo nativo `Status` alineado con `status:*`. Priority y Risk no se duplican
-como campos personalizados.
+Issues and PRs carry these labels. The Project mirrors the Labels and keeps
+its native `Status` field aligned with `status:*`. Priority and Risk are not
+duplicated as custom fields.
 
 Status also includes `status:needs-info`; it is distinct from
-`area:requirements`. `status:blocked` remains transversal and
-`status:out-of-scope` terminal.
+`area:requirements`. `status:blocked` remains cross-cutting and
+`status:out-of-scope` is terminal.
 
-La sincronización se implementará mediante una automatización verificable de
-GitHub Actions o reglas de la UI; no se asumirá que GraphQL la crea.
+Synchronization will be implemented through verifiable GitHub Actions
+automation or UI rules; it will not be assumed that GraphQL creates it.
 
-## Reglas de entrega
+## Delivery Rules
 
-- Tracker y PRs en inglés.
-- Máximo un PR por Ticket.
-- Rama: `issue/<number>-<slug>`.
-- El PR copia labels y Milestone del Ticket.
-- `Closes #N` solo cuando el cierre automático sea intencional.
-- PR abierto: Ticket y PR en `status:review`; merge verificado: ambos en
-  `status:done`; cierre sin merge no completa el Ticket.
-- No crear nada remotamente hasta aprobar la línea base y ejecutar el flujo
-  de publicación correspondiente.
+- Tracker and PRs in English.
+- Maximum one PR per Ticket.
+- Branch: `issue/<number>-<slug>`.
+- The PR copies the Ticket's labels and Milestone.
+- `Closes #N` only when automatic closure is intentional.
+- Open PR: Ticket and PR in `status:review`; verified merge: both in
+  `status:done`; closure without a merge does not complete the Ticket.
+- Do not create anything remotely until the baseline is approved and the
+  corresponding publication workflow is executed.
