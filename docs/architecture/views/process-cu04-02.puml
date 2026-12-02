@@ -1,0 +1,36 @@
+@startuml process-cu04-02
+title ESC-CU04-02 - Consulta vacia y cambio explicito a MEDIO
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+start
+:ACT-02 Farmaceutico solicita CRITICO (variante autorizable);
+:ACT-05 Administrador de farmacia solicita CRITICO (variante autorizable);
+note right
+Variantes autorizables sujetas a autorización institucional/RBAC.
+end note
+:Autorizar rol y ambito (segun RBAC institucional pendiente);
+:Consultar resultados PUBLICADOS y VIGENTES;
+if (Hay alertas CRITICO?) then (si)
+  :Mostrar resultados priorizados;
+else (no)
+  :Mostrar estado vacio;
+  :No inventar alertas ni cambiar el filtro;
+  :Actor cambia explicitamente a MEDIO;
+  :Reautorizar y consultar MEDIO;
+  if (Consulta MEDIO exitosa?) then (si)
+    if (Hay alertas MEDIO?) then (si)
+      :Mostrar MEDIO y separar INDETERMINADO de OK;
+    else (no)
+      :Mostrar estado vacio MEDIO;
+    endif
+  else (ERROR)
+    :Mostrar ERROR de consulta/cambio MEDIO;
+    :No confundir ERROR con VACIO;
+  endif
+endif
+stop
+@enduml

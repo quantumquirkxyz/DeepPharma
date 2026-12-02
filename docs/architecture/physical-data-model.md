@@ -22,7 +22,7 @@
 | `registro_inventario` | `(inventario_id, registrado_en)` | history |
 | `predicciones_riesgo` | `(inventario_id, generado_en)` | latest prediction |
 | `alertas_desabastecimiento` | `(estado, nivel, creada_en)` | alert queue |
-| `gestion_alerta` | `(alerta_id, gestionada_en)` | audit |
+| `revision_alerta` | `(alerta_id, revisada_en)` | audit |
 | `conjuntos_datos` | `(fuente, version, recibido_en)` | provenance |
 | `experimentos` | `(conjunto_datos_id, creado_en)` | reproducibility |
 | `modelos` | `(estado, creado_en)` | lifecycle |

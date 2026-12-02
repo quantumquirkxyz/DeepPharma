@@ -1,52 +1,100 @@
 @startuml logical-view
-title Vista lógica — DeepPharma
-
+title Vista logica - DeepPharma (monolito modular en capas)
+left to right direction
 skinparam componentStyle rectangle
 skinparam shadowing false
+skinparam packageStyle rectangle
 
-package "Presentación" {
-  [Dashboard]
-  [API]
+package "Presentacion / puertos de entrada" {
+  [VistaDashboardAlertas] as dashboard
+  [VistaDetalleAlerta] as detailView
+  [API] as api
+}
+package "Aplicacion" {
+  [ControladorAlertas] as alertController
+  [CasoUsoGenerarPredicciones] as predictionUseCase
+  [ServicioPriorizacionAlertas] as priority
+  [AutorizacionPorAmbito] as auth
+  [OrquestadorDeCorridas] as orchestrator
+  [GeneradorAlerta] as alertGenerator
+  [PublicadorEventoCritico] as eventPublisher
+  [AdaptadorNotificacion] as notificationAdapter
+}
+package "Dominio puro" {
+  [Usuario] as user
+  [CentroSalud] as center
+  [Medicamento] as medicine
+  [InventarioActual] as inventory
+  [PrediccionRiesgo] as prediction
+  [AlertaDesabastecimiento] as alert
+  [RevisionAlerta] as review
+  [ReglasDeClasificacion] as rules
+}
+package "Puertos de salida" {
+  () PuertoInventarioExterno as inventoryPort
+  () PuertoInferencia as inferencePort
+  () PuertoPersistenciaAlertas as alertStorePort
+  () PuertoPersistenciaRevision as reviewStorePort
+  () PuertoPersistenciaCorridas as runStorePort
+  () PuertoAlmacenamientoModelos as modelStorePort
+  () PuertoNotificaciones as notificationPort
+  () PuertoCanalEventos as eventPort
+}
+package "Adaptadores / infraestructura" {
+  [AdaptadorSALMISimulado] as salmi
+  [RuntimeInferencia] as inference
+  [RepositorioAlertasSQL] as alertRepo
+  [RepositorioRevisionSQL] as reviewRepo
+  [RepositorioCorridasSQL] as runRepo
+  [RepositorioModelos] as modelRepo
+  [AdaptadorCanalAlertas] as eventAdapter
+  [AdaptadorNotificacionesSimuladas] as notifications
 }
 
-package "Aplicación" {
-  [Casos de uso]
-  [Autorización]
-  [Orquestación de tareas]
-}
+dashboard --> api
+detailView --> api
+api --> alertController
+alertController --> auth
+alertController --> priority
+alertController --> alertStorePort
+alertController --> reviewStorePort
+predictionUseCase --> orchestrator
+predictionUseCase --> auth
+predictionUseCase --> inventoryPort
+predictionUseCase --> inferencePort
+predictionUseCase --> runStorePort
+predictionUseCase --> modelStorePort
+orchestrator --> rules
+orchestrator --> alertGenerator
+alertGenerator --> eventPublisher
+eventPublisher --> eventPort
+notificationAdapter --> notificationPort
 
-package "Dominio" {
-  [Inventario]
-  [Predicciones]
-  [Alertas]
-  [Reportes]
-  [Modelos y experimentos]
-}
+salmi ..|> inventoryPort
+inference ..|> inferencePort
+alertRepo ..|> alertStorePort
+reviewRepo ..|> reviewStorePort
+runRepo ..|> runStorePort
+modelRepo ..|> modelStorePort
+eventAdapter ..|> eventPort
+notifications ..|> notificationPort
 
-package "Infraestructura" {
-  [Persistencia]
-  [Adaptador SALMI]
-  [Adaptador Portal Datos]
-  [Servicio Notificaciones]
-  [Almacenamiento de modelos]
-}
+alertGenerator --> alert
+alertGenerator --> prediction
+priority --> alert
+review --> alert
+auth --> user
+user --> center
+center --> inventory
+medicine --> inventory
+inventory --> prediction
 
-[Dashboard] --> [API]
-[API] --> [Casos de uso]
-[Casos de uso] --> [Autorización]
-[Casos de uso] --> [Orquestación de tareas]
-[Casos de uso] --> [Inventario]
-[Casos de uso] --> [Predicciones]
-[Casos de uso] --> [Alertas]
-[Casos de uso] --> [Reportes]
-[Casos de uso] --> [Modelos y experimentos]
-[Inventario] --> [Persistencia]
-[Predicciones] --> [Persistencia]
-[Alertas] --> [Persistencia]
-[Reportes] --> [Persistencia]
-[Modelos y experimentos] --> [Almacenamiento de modelos]
-[Inventario] ..> [Adaptador SALMI]
-[Inventario] ..> [Adaptador Portal Datos]
-[Alertas] ..> [Servicio Notificaciones]
-
+note bottom
+  Layered Architecture: entrada -> aplicacion -> dominio puro.
+  Ports and Adapters: el dominio/aplicacion dependen de contratos,
+  incluido PuertoAlmacenamientoModelos, nunca de SQL o runtime concreto.
+  GeneradorAlerta produce una sola vez EventoCondicionCritica;
+  PublicadorEventoCritico y AdaptadorNotificacion separan evento de entrega.
+  RevisionAlerta es el nombre canonico para el historial de transiciones.
+end note
 @enduml

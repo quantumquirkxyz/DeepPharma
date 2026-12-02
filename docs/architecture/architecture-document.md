@@ -1,57 +1,56 @@
 # Software Architecture Document
 
-**Version:** 0.1
-**Status:** MVP technical baseline; external decisions pending
-**Methodology:** RUP
+**Version:** 0.2
+**Status:** Propuesta conceptual para planificación; no baseline aprobada ni producción
+**Methodology:** RUP / UML 2.5.1 / 4+1 parcial
 **Primary ADR:** `ADR-001-monolito-modular-en-capas.md`
 
 ## 1. Purpose
 
-Describe the candidate DeepPharma architecture and its relationships to requirements, use cases, quality, and deployment.
+Describe the candidate DeepPharma architecture and its relationships to
+requirements, use cases, quality, data and deployment. This is an academic
+architecture projection, not evidence of implementation.
 
 ## 2. Architectural goals
 
 - Traceability between use cases and modules.
-- High cohesion and low coupling.
-- Data and model validation and reproducibility.
-- Decoupled external integration.
+- High cohesion and low coupling through layers and ports.
+- Data/model validation and reproducibility.
+- Decoupled external integration and model storage.
 - Role- and scope-based security.
-- Automated testing capability.
-- Reproducible deployment.
+- Reproducible deployment planning.
 
-## 3. Constraints
+## 3. Architectural style and state contract
 
-- Compliance with the academic rubric.
-- SALMI does not yet have a confirmed technical contract.
-- The MVP must run with public, synthetic, or authorized data.
-- Secrets and restricted data will not be published.
+DeepPharma remains a layered modular monolith. The MVP synchronous contract uses
+`PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, and `FALLIDO` when applicable (ADR-005).
+`COMPLETADA_CON_LIMITACIONES`, `BLOQUEADO`, scheduler, queue and worker are a
+`<<propuesto>>`/`<<diferido>>` conceptual extension, not an implementation claim;
+the current MVP is synchronous and uses only the four states above. Run state is kept
+separate from risk level/origin/result, alert state, inventory state and
+publication/vigencia.
 
-## 4. Architectural style
+## 4. RUP / 4+1 views
 
-A layered modular monolith, with ports and adapters wherever isolation from external sources and models is required.
+- **Use cases:** `ESC-CU03-01`, `ESC-CU04-01`, `ESC-CU04-02`; F2 `ESC-CU04-03/04` remain subflows.
+- **Logic:** domain entities, application responsibilities, input/output ports and adapters.
+- **Processes:** general event relationship plus three detailed diagrams.
+- **Implementation:** modular monolith and API contracts; implementation remains out of scope.
+- **Deployment:** current/proposed Browser, Frontend/API and PostgreSQL; deferred scheduler/queue/worker/runtime.
+- **Data:** inventory, predictions, alerts, users, experiments and models.
 
-## 5. Candidate modules
+This is a partial 4+1 delivery: logic, processes, deployment and scenarios are
+provided; implementation/development/data physicalization are pending or merely
+referenced.
 
-- Identity and authorization.
-- Inventory.
-- Data ingestion and quality.
-- ML training and evaluation.
-- Inference and predictions.
-- Alerts and notifications.
-- Reports.
-- Integrations.
+## 5. Canonical naming
 
-## 6. RUP views
+`RevisionAlerta` is the current name for human transition history. The historical
+naming correspondence is retained only in the [migration note](notes/alerta-revision-migracion.md)
+and does not define current API, diagrams or models.
 
-- **Use cases:** realizations `ESC-CU05-01` and `ESC-CU04-01`.
-- **Logic:** domain, application, and interfaces.
-- **Processes:** API, scheduled tasks, training, and inference.
-- **Implementation:** monolith modules and contracts.
-- **Deployment:** client, application, database, and model storage.
-- **Data:** inventory, predictions, alerts, users, experiments, and models.
+## 6. Status
 
-## 7. Status
-
-The architecture remains a proposal. The consistency review is in
-`architecture-baseline-review.md` and `api-data-security-consistency.md`. Its
-approval will be decided through `grill-with-docs`.
+Follow-up 3 and its SVG views are proposals for planning. Approval, production
+availability, measured quality and real broker/worker/SALMI integration remain
+unclaimed.

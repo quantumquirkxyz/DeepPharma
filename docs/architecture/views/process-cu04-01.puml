@@ -1,0 +1,49 @@
+@startuml process-cu04-01
+title ESC-CU04-01 - Consulta critica y priorizacion
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+start
+:ACT-02 Farmaceutico solicita CRITICO (variante autorizable);
+:ACT-05 Administrador de farmacia solicita CRITICO (variante autorizable);
+note right
+Variantes autorizables sujetas a autorización institucional/RBAC.
+end note
+:Autorizar rol y ambito de CentroSalud;
+if (Autorizado?) then (si)
+  :Consultar solo resultados PUBLICADOS y VIGENTES;
+  if (Consulta exitosa?) then (si)
+    :Aplicar criterio candidato de prioridad;
+  else (ERROR)
+    :Mostrar ERROR de consulta;
+    :No confundir ERROR con VACIO;
+    stop
+  endif
+note right
+Nivel/cobertura/probabilidad: criterio candidato pendiente de validación.
+ADR-057 acepta fórmula base; parámetros operativos pendientes.
+end note
+  :Mostrar dashboard y fecha de actualizacion;
+  :Abrir detalle como subflujo ESC-CU04-03;
+  :Mostrar procedencia, evidencia y limitaciones;
+  :Confirmar revision como subflujo ESC-CU04-04;
+  :Estado actual NUEVA, RECONOCIDA o EN_REVISION;
+  :Destino RESUELTA o DESCARTADA;
+  :Validar transicion ADR-018;
+  if (Transicion valida?) then (si)
+    :Persistir estadoAnterior, estadoNuevo,
+    actor, fecha y observacion;
+    :Actualizar alert_state;
+    :Auditar y conservar alerta visible;
+  else (no)
+    :Rechazar transicion sin mutacion;
+    :Informar error de estado;
+  endif
+else (no)
+  :Denegar sin revelar datos fuera de ambito;
+endif
+stop
+@enduml

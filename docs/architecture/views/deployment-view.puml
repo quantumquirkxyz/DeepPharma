@@ -1,36 +1,53 @@
 @startuml deployment-view
-title Vista de despliegue — DeepPharma
-
+title Vista de despliegue - DeepPharma (propuesta conceptual)
+left to right direction
 skinparam shadowing false
+skinparam componentStyle rectangle
 
-node "Dispositivo del usuario" as Client {
-  artifact "Navegador" as Browser
+node "Maquina usuario\n<<actual>>" as userMachine {
+  artifact "frontend-build\n<<actual>>" as frontend
+  artifact "Browser\n<<actual>>" as browser
 }
-
-node "Entorno de aplicación" as App {
-  artifact "Frontend / Dashboard" as Frontend
-  artifact "API DeepPharma" as Api
-  artifact "Worker de tareas" as Worker
-  artifact "Runtime de inferencia" as Inference
+node "Servicio aplicacion\n<<actual>>" as app {
+  artifact "api-service\n<<actual>>" as api
+  artifact "scheduler-process\n<<diferido>>" as scheduler
+  artifact "worker-package\n<<diferido>>" as worker
+  artifact "inference-runtime\n<<propuesto>>" as runtime
 }
+database "PostgreSQL\n<<actual>>" as postgres {
+  artifact "esquemas PostgreSQL\n<<actual>>" as schemas
+}
+node "Model storage\n<<propuesto>>" as modelStorage {
+  artifact "approved-model-artifact\n<<propuesto>>" as approved
+  artifact "baseline-artifact\n<<simulado>>" as baseline
+  artifact "evaluation-report\n<<propuesto>>" as report
+}
+cloud "SALMI\n<<simulado>>" as salmi
+cloud "Canal de eventos/notificaciones\n<<propuesto>>\nconceptual, sin broker afirmado" as channel
+rectangle "Dashboard\n<<actual>>" as dashboard
+rectangle "Notificaciones\n<<simulado>>" as notifications
+rectangle "Auditoria\n<<propuesto>>" as audit
 
-database "PostgreSQL" as Database
-node "Almacenamiento de modelos" as ModelStore
-cloud "SALMI / fuente externa\n(adaptador)" as External
-cloud "Servicio de notificaciones" as Notifications
+browser --> frontend : HTTPS
+frontend --> api : HTTPS/API
+api --> schemas : transacciones
+api --> scheduler : solicitud conceptual
+scheduler --> worker : Producer -> cola conceptual
+worker --> runtime : invocacion
+worker --> salmi : PuertoInventarioExterno
+worker --> schemas : corrida/resultados
+runtime --> approved : lee modelo aprobado
+runtime --> baseline : fallback aprobado
+runtime --> report : evidencia de evaluacion
+worker --> channel : productor unico\nEventoCondicionCritica
+channel --> dashboard : suscriptor
+channel --> notifications : suscriptor
+channel --> audit : suscriptor
 
-Browser --> Frontend : HTTPS
-Frontend --> Api : HTTPS / API
-Api --> Database : SQL
-Worker --> Database : SQL
-Worker --> ModelStore : modelos / reportes
-Inference --> Database : predicciones
-Inference --> ModelStore : modelo aprobado
-Worker --> External : contrato/adaptador
-Api --> Notifications : canal autorizado
-
-note bottom
-  Despliegue candidato para el MVP.
-  SALMI permanece simulado hasta disponer de contrato autorizado.
+note bottom of app
+  MVP actual/propuesto: Browser + Frontend/API + PostgreSQL.
+  Objetivo diferido: Scheduler, cola, Worker y Runtime separados.
+  Producer-Consumer es conceptual/diferido y conserva PENDIENTE,
+  EJECUTANDO, COMPLETADO, FALLIDO; extensiones quedan documentadas.
 end note
 @enduml

@@ -1,6 +1,5 @@
 @startuml data-view
-title Vista de datos — DeepPharma
-
+title Vista de datos - DeepPharma
 skinparam shadowing false
 
 entity Usuario
@@ -14,10 +13,11 @@ entity Experimento
 entity Modelo
 entity PrediccionRiesgo
 entity AlertaDesabastecimiento
-entity GestionAlerta
+entity RevisionAlerta
+entity FuenteIntegracion
 
-Usuario }o--o{ Rol : asignación
-Usuario }o--o{ CentroSalud : ámbito
+Usuario }o--o{ Rol : asignacion
+Usuario }o--o{ CentroSalud : ambito
 CentroSalud ||--o{ InventarioActual : contiene
 Medicamento ||--o{ InventarioActual : identifica
 InventarioActual ||--o{ RegistroInventario : historial
@@ -26,11 +26,15 @@ Experimento ||--o{ Modelo : produce
 Modelo ||--o{ PrediccionRiesgo : genera
 InventarioActual ||--o{ PrediccionRiesgo : contextualiza
 PrediccionRiesgo ||--o{ AlertaDesabastecimiento : puede generar
-AlertaDesabastecimiento ||--o{ GestionAlerta : registra
-Usuario ||--o{ GestionAlerta : ejecuta
+AlertaDesabastecimiento ||--o{ RevisionAlerta : revisiones
+Usuario ||--o{ RevisionAlerta : ejecuta
+FuenteIntegracion ||--o{ ConjuntoDatos : origina
 
 note bottom
-  Modelo conceptual preliminar.
-  Claves, restricciones y normalización se definirán en el modelo lógico.
+  Conceptual para planificacion. RevisionAlerta registra
+  estadoAnterior/estadoNuevo, actor, fecha y observacion.
+  run_state, risk_level, risk_origin, risk_result_state,
+  alert_state, inventory_state y publication/vigencia son
+  dimensiones separadas.
 end note
 @enduml

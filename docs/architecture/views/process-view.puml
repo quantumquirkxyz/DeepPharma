@@ -1,26 +1,35 @@
 @startuml process-view
-title Vista de procesos — DeepPharma
-
+title Vista general de procesos - DeepPharma
+left to right direction
 skinparam shadowing false
+skinparam componentStyle rectangle
 
-start
-:Recibir actualización o datos;
-:Validar esquema y permisos;
-if (Datos válidos?) then (sí)
-  :Persistir inventario;
-  fork
-    :Programar o ejecutar inferencia;
-  fork again
-    :Actualizar consultas y reportes;
-  end fork
-  if (Riesgo crítico?) then (sí)
-    :Crear alerta;
-    :Notificar por canal autorizado;
-  else (no)
-    :Conservar resultado sin notificación crítica;
-  endif
-else (no)
-  :Registrar rechazo y evidencia;
-endif
-stop
+rectangle "Scheduler/API\n<<producer>>" as producer
+rectangle "Corrida CU-03\nrun_state independiente" as run
+rectangle "Publicacion\nresultado + vigencia" as publication
+rectangle "Consulta CU-04\nsolo publicado/vigente" as query
+rectangle "RevisionAlerta\ntransicion ADR-018" as review
+rectangle "CanalAlertas\nconceptual" as channel
+rectangle "Dashboard" as dashboard
+rectangle "Notificaciones\n<<simulado>>" as notifications
+rectangle "Auditoria" as audit
+
+producer --> run : dispara ESC-CU03-01
+run --> publication : evento solo tras persistencia
+publication --> query : precondicion de lectura
+query --> review : subflujo ESC-CU04-03/04
+publication --> channel : EventoCondicionCritica
+channel --> dashboard : suscriptor
+channel --> notifications : suscriptor
+channel --> audit : suscriptor
+review --> audit : estado y actor
+
+note bottom
+  Los escenarios son flujos independientes, no un fork global.
+  ESC-CU04-01 consulta/prioriza; ESC-CU04-03 detalle y
+  ESC-CU04-04 revision son subflujos posteriores explicitos.
+  Los fallos de fuente/modelo, datos, persistencia y notificacion
+  se detallan en process-cu03-01.puml, process-cu04-01.puml
+  y process-cu04-02.puml.
+end note
 @enduml

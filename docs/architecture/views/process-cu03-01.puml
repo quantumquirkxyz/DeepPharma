@@ -1,0 +1,141 @@
+@startuml process-cu03-01
+title ESC-CU03-01 - Corrida programada
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+start
+:Evento programado / solicitud autorizada;
+:Crear corrida síncrona y registrar origen;
+note right
+MVP: no idempotencyKey ni cola/worker.
+Scheduler/cola/worker son <<propuesto>>/<<diferido>>.
+end note
+:run_state = PENDIENTE;
+:FiltroEsquema;
+if (Esquema valido?) then (si)
+else (rechazo)
+  :Rechazar salida del FiltroEsquema;
+  :Rechazar sin mutar inventario;
+  :run_state = FALLIDO;
+  :No publicar nuevo resultado;
+  stop
+endif
+:FiltroReferencias;
+if (Referencias validas?) then (si)
+else (rechazo)
+  :Rechazar salida del FiltroReferencias;
+  :Rechazar sin mutar inventario;
+  :run_state = FALLIDO;
+  :No publicar nuevo resultado;
+  stop
+endif
+:FiltroFechas;
+if (Fechas validas?) then (si)
+else (rechazo)
+  :Rechazar salida del FiltroFechas;
+  :Rechazar sin mutar inventario;
+  :run_state = FALLIDO;
+  :No publicar nuevo resultado;
+  stop
+endif
+:FiltroDuplicados;
+if (Sin duplicados?) then (si)
+else (rechazo)
+  :Rechazar salida del FiltroDuplicados;
+  :Rechazar sin mutar inventario;
+  :run_state = FALLIDO;
+  :No publicar nuevo resultado;
+  stop
+endif
+:Validar alcance y permisos;
+if (Alcance y permisos validos?) then (si)
+else (rechazo)
+  :Rechazar sin mutar inventario;
+  :run_state = FALLIDO;
+  :No publicar nuevo resultado;
+  stop
+endif
+  :run_state = EJECUTANDO;
+  :Resolver fuente y modelo aprobados;
+  if (Fuente disponible?) then (si)
+    :Leer inventario por PuertoInventarioExterno;
+  else (no)
+    :Conservar ultimo resultado valido;
+    :Marcar resultado anterior DESACTUALIZADO;
+    if (Fallback autorizado y configurado?) then (si)
+      :Identificar FALLBACK_DETERMINISTA,
+      version, causa y traceId;
+    else (no)
+      :Registrar fuente no disponible;
+      :run_state = FALLIDO;
+note right
+BLOQUEADO es estado <<diferido>>, no MVP.
+end note
+      :No publicar nuevo resultado;
+      stop
+    endif
+  endif
+  if (Modelo disponible?) then (si)
+    :Ejecutar evaluación síncrona;
+note right
+Inference runtime futuro es <<propuesto>>.
+end note
+  else (no)
+    :Conservar ultimo resultado valido y DESACTUALIZADO;
+    if (Fallback autorizado y configurado?) then (si)
+      :Ejecutar baseline aprobada e identificar origen;
+    else (no)
+      :Registrar modelo no disponible;
+      :run_state = FALLIDO;
+note right
+BLOQUEADO es estado <<diferido>>, no MVP.
+end note
+      :No publicar nuevo resultado;
+      stop
+    endif
+  endif
+  :FiltroDatosCalculables;
+  if (Datos insuficientes?) then (salida INDETERMINADO)
+    :Crear risk_result_state = INDETERMINADO;
+    :Registrar causa y limitaciones;
+  else (calculables)
+    :FiltroClasificacion;
+    if (Clasificacion valida?) then (salida)
+      :Aplicar filtros y clasificar CRITICO/MEDIO/OK;
+    else (rechazo)
+      :Rechazar salida del FiltroClasificacion;
+      :Registrar clasificacion no valida;
+      :run_state = FALLIDO;
+      :Conservar ultimo resultado valido DESACTUALIZADO;
+      :No publicar nuevo resultado;
+      stop
+    endif
+  endif
+  :Persistir corrida, predicciones, procedencia y vigencia;
+  if (Persistencia exitosa?) then (si)
+    if (Limitaciones o fallback?) then (si)
+      :Registrar limitaciones en el resultado;
+      :run_state = COMPLETADO;
+    else (no)
+      :run_state = COMPLETADO;
+    endif
+    :Publicar resultado persistido como vigente;
+    :Emitir EventoCondicionCritica si aplica;
+    if (Registro de notificacion simulada?) then (si)
+      :Registrar intento y resultado sin entrega real;
+      :alert_state no cambia por notificacion;
+    else (no)
+      :Registrar intento y error sin reintento real;
+      :alert_state no cambia silenciosamente;
+    endif
+  else (no)
+    :Registrar persistencia fallida;
+    :run_state = FALLIDO;
+    :Conservar ultimo resultado valido DESACTUALIZADO;
+    :No publicar nuevo resultado;
+  endif
+stop
+@enduml

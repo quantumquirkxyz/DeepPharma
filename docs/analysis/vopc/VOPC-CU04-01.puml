@@ -1,39 +1,58 @@
 @startuml VOPC-CU04-01
 allowmixing
-title VOPC-CU04-01 — Consultar alertas críticas
-
-left to right direction
-skinparam shadowing false
-
-actor "Farmacéutico" as Actor
-
-package "Boundary" {
-  class PantallaAlertasPriorizadas
-}
-
-package "Control" {
-  class ControlConsultaAlertas
-}
-
-package "Entity" {
-  class AlertaDesabastecimiento
-  class PrediccionRiesgo
-  class InventarioActual
-  class Medicamento
-  class CentroSalud
-}
-
-Actor --> PantallaAlertasPriorizadas
-PantallaAlertasPriorizadas --> ControlConsultaAlertas
-ControlConsultaAlertas --> AlertaDesabastecimiento
-ControlConsultaAlertas --> PrediccionRiesgo
-ControlConsultaAlertas --> InventarioActual
-ControlConsultaAlertas --> Medicamento
-ControlConsultaAlertas --> CentroSalud
-
+title VOPC-CU04-01 — BCE canónico para consulta compuesta
+actor "ACT-02\nFarmacéutico" as Farmaceutico
+actor "ACT-05\nAdministrador de farmacia" as Administrador
+class Contexto <<value object>>
+boundary "VistaDashboardAlertas" as Dashboard
+boundary "VistaDetalleAlerta" as Detalle
+control "ControladorAlertas" as Control
+control "ServicioAlertas" as Servicio
+control "ServicioPriorizacionAlertas" as Priorizador
+class "RepositorioAlertas" as Repo <<repository>>
+class "RepositorioRevision" as RepoRevision <<repository>>
+entity "AlertaDesabastecimiento" as Alerta
+entity "PrediccionRiesgo" as Prediccion
+entity "InventarioActual" as Inventario
+entity "RevisionAlerta" as Revision
+Farmaceutico --> Dashboard : consultar(FiltrosAlerta, ActorContexto)
+Administrador --> Dashboard : consultar(FiltrosAlerta, ActorContexto)
+Dashboard --> Control : consultar(FiltrosAlerta, ActorContexto)
+Control --> Servicio : consultar(FiltrosAlerta, ActorContexto)
+Servicio --> Servicio : validarAutorizacionPorAmbito(ActorContexto)
+Servicio --> Repo : obtenerPorFiltros(FiltrosAlerta, ActorContexto)
+Repo --> Alerta : carga alertas en ámbito
+Servicio --> Priorizador : priorizarAlertas(...)
+Control --> Dashboard : mostrarAlertasPriorizadas(...)
+Dashboard --> Control : obtenerPorId(UUID, ActorContexto)
+Control --> Servicio : obtenerPorId(UUID, ActorContexto)
+Servicio --> Servicio : validarAutorizacionPorAmbito(ActorContexto)
+Servicio --> Repo : obtenerPorId(UUID, ActorContexto)
+Repo --> Prediccion : carga evidencia
+Repo --> Inventario : carga cobertura/estado
+Control --> Detalle : mostrarDetalle(DetalleAlerta)
+Detalle --> Control : registrarRevision(DatosRevision, ActorContexto)
+Control --> Servicio : registrarRevision(DatosRevision, ActorContexto)
+Servicio --> Servicio : validarAutorizacionPorAmbito(ActorContexto)
+Servicio --> RepoRevision : obtenerEstadoActual(UUID, ActorContexto)
+RepoRevision --> Servicio : estadoAnterior
+Servicio --> Servicio : validarTransicionADR018(ActorContexto)
+' Rama válida y autorizada
+  Servicio --> RepoRevision : guardarRevision(RevisionAlerta, ActorContexto)
+  RepoRevision --> Servicio : PersistenciaRevision[confirmada]
+  Servicio --> Control : ConfirmacionRevision[persistida]
+  Control --> Detalle : mostrarConfirmacion(actor, fecha, estados, observacion, resultadoPersistencia)
+' Rama inválida o sin permiso
+  Servicio --> Control : ConfirmacionRevision[rechazada, error]
+  Control --> Detalle : mostrarError(error)
+  note right of RepoRevision
+    No se llama guardarRevision;
+    no hay persistencia.
+  end note
 note bottom
-  VOPC: vista de clases participantes de ESC-CU04-01.
-  No contiene mensajes numerados; esos pertenecen a DCOL-CU04-01.
-  La priorización debe derivarse de reglas aprobadas.
+  ActorContexto identifica actor, RolUsuario y ámbito autorizado.
+  ACT-02 y ACT-05 son variantes explícitas; no se asumen permisos equivalentes.
+  La flecha de repositorio a entidad representa carga/persistencia; ninguna
+  entidad coordina a otra.  ESC-CU04-03/04 son realizaciones independientes.
 end note
 @enduml
