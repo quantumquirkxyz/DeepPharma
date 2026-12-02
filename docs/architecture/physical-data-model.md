@@ -1,37 +1,37 @@
-# Modelo físico de datos
+# Physical Data Model
 
-**Estado:** Propuesta técnica; pendiente de aprobación de arquitectura.
+**Status:** Technical proposal; pending architecture approval.
 
-## Reglas físicas propuestas
+## Proposed physical rules
 
-- Todas las entidades tienen clave primaria estable.
-- Las relaciones usan claves foráneas y restricciones explícitas.
-- `inventario_actual` tiene unicidad por medicamento y centro.
-- `stock_actual` es entero no negativo en el MVP.
-- Historiales y gestiones son append-only.
-- Consultas de inventario, alertas y predicciones requieren índices por
-  centro, estado, entidad y fecha.
-- Los datasets grandes no deben depender indefinidamente de un JSON único;
-  la decisión de partición u object storage depende de mediciones y retención.
+- All entities have a stable primary key.
+- Relationships use foreign keys and explicit constraints.
+- `inventario_actual` is unique per medicine and center.
+- `stock_actual` is a non-negative integer in the MVP.
+- Histories and management records are append-only.
+- Inventory, alert, and prediction queries require indexes by center, status,
+  entity, and date.
+- Large datasets must not depend indefinitely on a single JSON file;
+  the partitioning or object-storage decision depends on measurements and retention.
 
-## Índices candidatos
+## Candidate indexes
 
-| Tabla | Índice | Motivo |
+| Table | Index | Rationale |
 |---|---|---|
-| `inventario_actual` | `(centro_salud_id, medicamento_id)` | consulta operativa |
-| `registro_inventario` | `(inventario_id, registrado_en)` | historial |
-| `predicciones_riesgo` | `(inventario_id, generado_en)` | última predicción |
-| `alertas_desabastecimiento` | `(estado, nivel, creada_en)` | bandeja de alertas |
-| `gestion_alerta` | `(alerta_id, gestionada_en)` | auditoría |
-| `conjuntos_datos` | `(fuente, version, recibido_en)` | procedencia |
-| `experimentos` | `(conjunto_datos_id, creado_en)` | reproducibilidad |
-| `modelos` | `(estado, creado_en)` | ciclo de vida |
+| `inventario_actual` | `(centro_salud_id, medicamento_id)` | operational query |
+| `registro_inventario` | `(inventario_id, registrado_en)` | history |
+| `predicciones_riesgo` | `(inventario_id, generado_en)` | latest prediction |
+| `alertas_desabastecimiento` | `(estado, nivel, creada_en)` | alert queue |
+| `gestion_alerta` | `(alerta_id, gestionada_en)` | audit |
+| `conjuntos_datos` | `(fuente, version, recibido_en)` | provenance |
+| `experimentos` | `(conjunto_datos_id, creado_en)` | reproducibility |
+| `modelos` | `(estado, creado_en)` | lifecycle |
 
-## Pendientes de aprobación
+## Pending approval
 
-- tipos físicos finales;
-- índices medidos;
-- retención y archivado;
-- clasificación de datos;
-- estrategia para datasets grandes;
-- migración y rollback por entorno.
+- final physical types;
+- measured indexes;
+- retention and archiving;
+- data classification;
+- strategy for large datasets;
+- migration and rollback per environment.

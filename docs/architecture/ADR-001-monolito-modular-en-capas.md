@@ -1,51 +1,51 @@
-# ADR-001 — Monolito modular en capas (compatibility view)
+# ADR-001 — Layered modular monolith (compatibility view)
 
-> La versión canónica se encuentra en
+> The canonical version is in
 > [`../adr/ADR-001-monolito-modular-en-capas.md`](../adr/ADR-001-monolito-modular-en-capas.md).
-> Este archivo se conserva temporalmente para no romper referencias existentes.
+> This file is retained temporarily to avoid breaking existing references.
 
-**Estado:** Propuesta
-**Fecha:** 2026-11-25
-**Decisor:** Equipo DeepPharma
+**Status:** Proposal
+**Date:** 2026-11-25
+**Decision-maker:** DeepPharma team
 
-## Contexto
+## Context
 
-DeepPharma necesita integrar inventario, datos históricos, predicción, alertas, dashboard y evaluación académica. El equipo debe demostrar trazabilidad, pruebas y una arquitectura reproducible con recursos limitados.
+DeepPharma needs to integrate inventory, historical data, prediction, alerts, dashboard, and academic evaluation. The team must demonstrate traceability, testing, and a reproducible architecture with limited resources.
 
-## Decisión
+## Decision
 
-Utilizar un **monolito modular en capas** para el primer MVP:
+Use a **layered modular monolith** for the first MVP:
 
-- presentación;
-- aplicación;
-- dominio;
-- infraestructura;
-- módulo de datos y ML mediante contratos internos;
-- adaptadores para SALMI y fuentes externas.
+- presentation;
+- application;
+- domain;
+- infrastructure;
+- data and ML module through internal contracts;
+- adapters for SALMI and external sources.
 
-La base de datos será PostgreSQL cuando se confirme el stack de implementación. El entrenamiento y la inferencia se separarán mediante interfaces y artefactos versionados.
+The database will be PostgreSQL once the implementation stack is confirmed. Training and inference will be separated through interfaces and versioned artifacts.
 
-## Alternativas descartadas inicialmente
+## Initially rejected alternatives
 
-- **Microservicios:** complejidad operacional y de despliegue innecesaria para el primer MVP.
-- **Serverless:** introduce decisiones de plataforma y observabilidad fuera del alcance académico inicial.
-- **Lógica en la base de datos:** aumenta acoplamiento y dificulta pruebas.
+- **Microservices:** unnecessary operational and deployment complexity for the first MVP.
+- **Serverless:** introduces platform and observability decisions outside the initial academic scope.
+- **Database logic:** increases coupling and makes testing harder.
 
-## Consecuencias
+## Consequences
 
-### Positivas
+### Positive
 
-- Menor complejidad de despliegue.
-- Trazabilidad directa entre casos de uso y módulos.
-- Pruebas de integración más sencillas.
-- Posibilidad de separar módulos posteriormente.
+- Lower deployment complexity.
+- Direct traceability between use cases and modules.
+- Simpler integration tests.
+- Ability to separate modules later.
 
-### Negativas
+### Negative
 
-- El proceso ML puede competir por recursos con la API.
-- Se requiere disciplina modular para evitar un monolito acoplado.
-- La escalabilidad independiente queda limitada inicialmente.
+- The ML process may compete with the API for resources.
+- Modular discipline is required to avoid a coupled monolith.
+- Independent scalability is initially limited.
 
-## Riesgos y revisión
+## Risks and review
 
-Revisar esta decisión si el volumen, latencia, aislamiento de entrenamiento o integración con SALMI exige separar componentes.
+Review this decision if volume, latency, training isolation, or SALMI integration requires separating components.

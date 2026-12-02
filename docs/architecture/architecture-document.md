@@ -1,58 +1,57 @@
-# Documento de arquitectura de software
+# Software Architecture Document
 
-**Versión:** 0.1
-**Estado:** Línea base técnica del MVP; decisiones externas pendientes
-**Metodología:** RUP
-**ADR principal:** `ADR-001-monolito-modular-en-capas.md`
+**Version:** 0.1
+**Status:** MVP technical baseline; external decisions pending
+**Methodology:** RUP
+**Primary ADR:** `ADR-001-monolito-modular-en-capas.md`
 
-## 1. Propósito
+## 1. Purpose
 
-Describir la arquitectura candidata de DeepPharma y sus relaciones con requisitos, casos de uso, calidad y despliegue.
+Describe the candidate DeepPharma architecture and its relationships to requirements, use cases, quality, and deployment.
 
-## 2. Metas arquitectónicas
+## 2. Architectural goals
 
-- Trazabilidad entre casos de uso y módulos.
-- Alta cohesión y bajo acoplamiento.
-- Validación y reproducibilidad de datos y modelos.
-- Integración externa desacoplada.
-- Seguridad por roles y ámbitos.
-- Capacidad de pruebas automatizadas.
-- Despliegue reproducible.
+- Traceability between use cases and modules.
+- High cohesion and low coupling.
+- Data and model validation and reproducibility.
+- Decoupled external integration.
+- Role- and scope-based security.
+- Automated testing capability.
+- Reproducible deployment.
 
-## 3. Restricciones
+## 3. Constraints
 
-- Cumplimiento de la rúbrica académica.
-- SALMI no tiene todavía un contrato técnico confirmado.
-- El MVP debe poder ejecutarse con datos públicos, sintéticos o autorizados.
-- No se publicarán secretos ni datos restringidos.
+- Compliance with the academic rubric.
+- SALMI does not yet have a confirmed technical contract.
+- The MVP must run with public, synthetic, or authorized data.
+- Secrets and restricted data will not be published.
 
-## 4. Estilo arquitectónico
+## 4. Architectural style
 
-Monolito modular en capas, con puertos y adaptadores donde se requiera aislamiento de fuentes externas y modelos.
+A layered modular monolith, with ports and adapters wherever isolation from external sources and models is required.
 
-## 5. Módulos candidatos
+## 5. Candidate modules
 
-- Identidad y autorización.
-- Inventario.
-- Ingesta y calidad de datos.
-- Entrenamiento y evaluación ML.
-- Inferencia y predicciones.
-- Alertas y notificaciones.
-- Reportes.
-- Integraciones.
+- Identity and authorization.
+- Inventory.
+- Data ingestion and quality.
+- ML training and evaluation.
+- Inference and predictions.
+- Alerts and notifications.
+- Reports.
+- Integrations.
 
-## 6. Vistas RUP
+## 6. RUP views
 
-- **Casos de uso:** realizaciones `ESC-CU05-01` y `ESC-CU04-01`.
-- **Lógica:** dominio, aplicación e interfaces.
-- **Procesos:** API, tareas programadas, entrenamiento e inferencia.
-- **Implementación:** módulos del monolito y contratos.
-- **Despliegue:** cliente, aplicación, base de datos y almacenamiento de modelos.
-- **Datos:** inventario, predicciones, alertas, usuarios, experimentos y modelos.
+- **Use cases:** realizations `ESC-CU05-01` and `ESC-CU04-01`.
+- **Logic:** domain, application, and interfaces.
+- **Processes:** API, scheduled tasks, training, and inference.
+- **Implementation:** monolith modules and contracts.
+- **Deployment:** client, application, database, and model storage.
+- **Data:** inventory, predictions, alerts, users, experiments, and models.
 
-## 7. Estado
+## 7. Status
 
-La arquitectura sigue siendo una propuesta. La revisión de consistencia se
-encuentra en `architecture-baseline-review.md` y
-`api-data-security-consistency.md`. Su aprobación se decidirá mediante
-`grill-with-docs`.
+The architecture remains a proposal. The consistency review is in
+`architecture-baseline-review.md` and `api-data-security-consistency.md`. Its
+approval will be decided through `grill-with-docs`.

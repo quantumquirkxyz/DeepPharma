@@ -1,45 +1,45 @@
-# Modelo lógico de datos
+# Logical Data Model
 
-**Versión:** 0.1
-**Estado:** Propuesta arquitectónica en refinamiento
-**Fuente:** glosario, casos de uso, vista de datos y trazabilidad
+**Version:** 0.1
+**Status:** Architectural proposal under refinement
+**Source:** glossary, use cases, data view, and traceability
 
-## Entidades principales
+## Main entities
 
-| Entidad | Propósito |
+| Entity | Purpose |
 |---|---|
-| `Usuario` | Identidad y acceso |
-| `Rol` | Capacidades autorizadas |
-| `CentroSalud` | Ámbito operativo |
-| `Medicamento` | Catálogo de medicamentos |
-| `InventarioActual` | Estado actual por medicamento y centro |
-| `RegistroInventario` | Historial de actualizaciones |
-| `ConjuntoDatos` | Dataset recibido y versionado |
-| `Experimento` | Ejecución de entrenamiento/evaluación |
-| `Modelo` | Artefacto predictivo versionado |
-| `PrediccionRiesgo` | Resultado de inferencia |
-| `AlertaDesabastecimiento` | Condición operativa accionable |
-| `GestionAlerta` | Historial de acciones sobre alertas |
-| `FuenteIntegracion` | Configuración y procedencia externa |
+| `Usuario` | Identity and access |
+| `Rol` | Authorized capabilities |
+| `CentroSalud` | Operational scope |
+| `Medicamento` | Medicine catalog |
+| `InventarioActual` | Current state by medicine and center |
+| `RegistroInventario` | Update history |
+| `ConjuntoDatos` | Received and versioned dataset |
+| `Experimento` | Training/evaluation run |
+| `Modelo` | Versioned predictive artifact |
+| `PrediccionRiesgo` | Inference result |
+| `AlertaDesabastecimiento` | Actionable operational condition |
+| `GestionAlerta` | Alert action history |
+| `FuenteIntegracion` | External configuration and provenance |
 
-## Reglas de integridad
+## Integrity rules
 
-- `InventarioActual` identifica un medicamento y un centro.
-- `RegistroInventario` no elimina historial.
-- `PrediccionRiesgo` referencia el modelo y versión utilizados.
-- `AlertaDesabastecimiento` referencia una predicción o condición operativa.
-- `GestionAlerta` conserva actor, estado anterior, estado nuevo y fecha.
-- `ConjuntoDatos`, `Experimento` y `Modelo` conservan versiones y procedencia.
-- Un `Experimento` registra configuración, semilla, métricas, limitaciones y
-  referencia al conjunto de datos.
-- Un `Modelo` no se habilita para inferencia solo por haber sido entrenado;
-  requiere evaluación y aprobación explícita.
-- `FuenteIntegracion` no almacena secretos en texto plano.
+- `InventarioActual` identifies a medicine and a center.
+- `RegistroInventario` does not delete history.
+- `PrediccionRiesgo` references the model and version used.
+- `AlertaDesabastecimiento` references a prediction or operational condition.
+- `GestionAlerta` retains the actor, previous status, new status, and date.
+- `ConjuntoDatos`, `Experimento`, and `Modelo` retain versions and provenance.
+- An `Experimento` records configuration, seed, metrics, limitations, and a
+  reference to the dataset.
+- A `Modelo` is not enabled for inference merely because it was trained;
+  evaluation and explicit approval are required.
+- `FuenteIntegracion` does not store secrets in plain text.
 
-## Pendientes
+## Open items
 
-- Definir claves y tipos físicos.
-- Definir normalización.
-- Definir índices.
-- Definir política de retención.
-- Definir migraciones.
+- Define physical keys and types.
+- Define normalization.
+- Define indexes.
+- Define the retention policy.
+- Define migrations.

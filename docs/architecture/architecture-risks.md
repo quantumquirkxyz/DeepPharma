@@ -1,24 +1,24 @@
-# Registro de riesgos arquitectónicos
+# Architectural Risk Register
 
-**Versión:** 0.1
-**Estado:** Registro inicial; riesgos abiertos hasta evidencia
+**Version:** 0.1
+**Status:** Initial register; risks remain open until evidence
 
-| ID | Riesgo | Probabilidad | Impacto | Mitigación | Evidencia de cierre |
+| ID | Risk | Probability | Impact | Mitigation | Closure evidence |
 |---|---|---:|---:|---|---|
-| RSK-01 | El contrato de SALMI no está disponible | Alta | Alta | Adaptador simulado y puerto estable | Contrato autorizado o simulación documentada |
-| RSK-02 | Datos históricos insuficientes o no autorizados | Media | Alta | Dataset público/sintético, procedencia y validación | Registro de fuente y calidad |
-| RSK-03 | El modelo predictivo no alcanza desempeño útil | Media | Alta | Modelo base, métricas y límites explícitos | Reporte reproducible |
-| RSK-04 | El monolito se vuelve altamente acoplado | Media | Media | Módulos, contratos, revisión de dependencias | Revisión arquitectónica |
-| RSK-05 | Documentación, diagramas y código divergen | Alta | Alta | Trazabilidad y quality gates | Matriz actualizada y revisión |
-| RSK-06 | Exposición de datos sensibles | Baja | Alta | Datos autorizados, RBAC y revisión de secretos | Scan y evidencia de permisos |
-| RSK-07 | Entrenamiento compite con la API | Media | Media | Worker separado y límite operativo | Prueba de carga |
-| RSK-08 | Requisitos académicos y MVP entran en conflicto | Media | Alta | Separar obligatorio y complementario | Auditoría contra rúbrica |
+| RSK-01 | SALMI contract is unavailable | High | High | Simulated adapter and stable port | Authorized contract or documented simulation |
+| RSK-02 | Historical data is insufficient or unauthorized | Medium | High | Public/synthetic dataset, provenance, and validation | Source and quality record |
+| RSK-03 | Predictive model does not achieve useful performance | Medium | High | Baseline model, metrics, and explicit limits | Reproducible report |
+| RSK-04 | Monolith becomes highly coupled | Medium | Medium | Modules, contracts, dependency review | Architecture review |
+| RSK-05 | Documentation, diagrams, and code diverge | High | High | Traceability and quality gates | Updated matrix and review |
+| RSK-06 | Sensitive data is exposed | Low | High | Authorized data, RBAC, and secret review | Scan and permission evidence |
+| RSK-07 | Training competes with the API | Medium | Medium | Separate worker and operational limit | Load test |
+| RSK-08 | Academic requirements and the MVP conflict | Medium | High | Separate mandatory and supplementary work | Rubric audit |
 
-## Estados
+## Statuses
 
-- `abierto`
-- `mitigado`
-- `aceptado`
-- `cerrado`
+- `open`
+- `mitigated`
+- `accepted`
+- `closed`
 
-Todos los riesgos comienzan en estado `abierto` hasta presentar evidencia.
+All risks begin in `open` status until evidence is presented.
