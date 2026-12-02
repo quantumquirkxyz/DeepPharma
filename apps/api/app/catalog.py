@@ -1,20 +1,34 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Security
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .auth import authorized_center_ids, get_current_user
 from .database import get_db
-from .models import CentroSalud, Medicamento
+from .models import CentroSalud, Medicamento, Usuario
 
 router = APIRouter(prefix="/api/v1/catalog", tags=["catalog"])
 
 
 @router.get("/medicamentos")
-def list_medicamentos(db: Session = Depends(get_db)) -> list[dict[str, int | str]]:
+def list_medicamentos(
+    db: Session = Depends(get_db),
+    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+) -> list[dict[str, int | str]]:
+    if not authorized_center_ids(user):
+        return []
     items = db.scalars(select(Medicamento).order_by(Medicamento.nombre))
     return [{"id": item.id, "nombre": item.nombre} for item in items]
 
 
 @router.get("/centros-salud")
-def list_centros_salud(db: Session = Depends(get_db)) -> list[dict[str, int | str]]:
-    items = db.scalars(select(CentroSalud).order_by(CentroSalud.nombre))
+def list_centros_salud(
+    db: Session = Depends(get_db),
+    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+) -> list[dict[str, int | str]]:
+    centers = authorized_center_ids(user)
+    if not centers:
+        return []
+    items = db.scalars(
+        select(CentroSalud).where(CentroSalud.id.in_(centers)).order_by(CentroSalud.nombre)
+    )
     return [{"id": item.id, "nombre": item.nombre} for item in items]

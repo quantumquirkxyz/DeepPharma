@@ -1,18 +1,20 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, StrictInt
 
 
 class InventoryCreate(BaseModel):
-    medicamento_id: int = Field(gt=0)
-    centro_salud_id: int = Field(gt=0)
-    stock_actual: int = Field(ge=0)
+    medicamento_id: StrictInt = Field(gt=0)
+    centro_salud_id: StrictInt = Field(gt=0)
+    stock_actual: StrictInt = Field(ge=0)
+    expected_version: StrictInt | None = Field(default=None, ge=1)
 
 
 class InventoryRead(InventoryCreate):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    version: int
     actualizado_en: datetime
 
 
@@ -26,6 +28,9 @@ class InventoryHistoryRead(BaseModel):
     fuente: str
     actor: str
     registrado_en: datetime
+    trace_id: str | None = Field(default=None, serialization_alias="traceId")
+    previous_hash: str | None = None
+    integrity_hash: str | None = None
 
 
 class PredictionRead(BaseModel):
@@ -38,6 +43,9 @@ class PredictionRead(BaseModel):
     horizonte_dias: int
     modelo_version: str
     generado_en: datetime
+    dias_cobertura: float | None = None
+    origen: str
+    trace_id: str | None = Field(default=None, serialization_alias="traceId")
 
 
 class AlertRead(BaseModel):
@@ -52,8 +60,20 @@ class AlertRead(BaseModel):
 
 
 class AlertUpdate(BaseModel):
-    estado: str
-    comentario: str | None = None
+    model_config = ConfigDict(populate_by_name=True)
+
+    estado: str = Field(min_length=1, max_length=30)
+    observacion: str | None = Field(
+        default=None,
+        max_length=500,
+        validation_alias=AliasChoices("observacion", "comentario"),
+    )
+    correlation_id: str | None = Field(default=None, max_length=100)
+
+    @property
+    def comentario(self) -> str | None:
+        """Historical request alias; RevisionAlerta stores observacion."""
+        return self.observacion
 
 
 class AlertManagementRead(BaseModel):
@@ -64,5 +84,7 @@ class AlertManagementRead(BaseModel):
     estado_anterior: str
     estado_nuevo: str
     actor: str
-    comentario: str | None
-    gestionada_en: datetime
+    observacion: str | None
+    fecha: datetime
+    trace_id: str | None = Field(default=None, serialization_alias="traceId")
+    correlation_id: str | None = Field(default=None, serialization_alias="correlationId")

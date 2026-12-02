@@ -1,11 +1,19 @@
-from fastapi import APIRouter, Depends, HTTPException, Security, status
-from sqlalchemy import select
+from uuid import uuid4
+
+from fastapi import APIRouter, Depends, Header, HTTPException, Security, status
+from sqlalchemy import func, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .auth import authorized_center_ids, get_current_user
 from .database import get_db
-from .auth import get_current_user, require_scope
-from .models import CentroSalud, InventarioActual, Medicamento, RegistroInventario
-from .models import Usuario
+from .models import (
+    CentroSalud,
+    InventarioActual,
+    Medicamento,
+    RegistroInventario,
+    Usuario,
+)
 from .schemas import InventoryCreate, InventoryHistoryRead, InventoryRead
 
 router = APIRouter(prefix="/api/v1/inventory", tags=["inventory"])
@@ -14,9 +22,12 @@ router = APIRouter(prefix="/api/v1/inventory", tags=["inventory"])
 @router.get("", response_model=list[InventoryRead])
 def list_inventory(
     db: Session = Depends(get_db),
-    _: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
 ) -> list[InventarioActual]:
-    return list(db.scalars(select(InventarioActual).order_by(InventarioActual.id)))
+    centers = authorized_center_ids(user)
+    if not centers:
+        return []
+    return list(db.scalars(select(InventarioActual).where(InventarioActual.centro_salud_id.in_(centers)).order_by(InventarioActual.id)))
 
 
 @router.post("", response_model=InventoryRead, status_code=status.HTTP_201_CREATED)
@@ -24,11 +35,15 @@ def create_inventory(
     payload: InventoryCreate,
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:write"]),
+    trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
 ) -> InventarioActual:
+    trace_id = trace_id or str(uuid4())
     if db.get(Medicamento, payload.medicamento_id) is None:
         raise HTTPException(status_code=404, detail="Medicamento no encontrado")
     if db.get(CentroSalud, payload.centro_salud_id) is None:
         raise HTTPException(status_code=404, detail="Centro de salud no encontrado")
+    if payload.centro_salud_id not in authorized_center_ids(user):
+        raise HTTPException(status_code=403, detail="Centro fuera del ámbito autorizado")
 
     inventory = (
         db.query(InventarioActual)
@@ -39,23 +54,51 @@ def create_inventory(
         .one_or_none()
     )
     previous_stock = inventory.stock_actual if inventory else 0
-    if inventory is None:
-        inventory = InventarioActual(**payload.model_dump())
-        db.add(inventory)
-        db.flush()
-    else:
-        inventory.stock_actual = payload.stock_actual
+    try:
+        if inventory is None:
+            inventory = InventarioActual(
+                medicamento_id=payload.medicamento_id,
+                centro_salud_id=payload.centro_salud_id,
+                stock_actual=payload.stock_actual,
+            )
+            db.add(inventory)
+            db.flush()
+        else:
+            if payload.expected_version is None:
+                db.rollback()
+                raise HTTPException(status_code=422, detail="expected_version es obligatorio para actualizar inventario")
+            expected_version = payload.expected_version
+            result = db.execute(
+                update(InventarioActual)
+                .where(
+                    InventarioActual.id == inventory.id,
+                    InventarioActual.version == expected_version,
+                )
+                .values(
+                    stock_actual=payload.stock_actual,
+                    version=InventarioActual.version + 1,
+                    actualizado_en=func.now(),
+                )
+            )
+            if result.rowcount != 1:
+                db.rollback()
+                raise HTTPException(status_code=409, detail="Conflicto de versión de inventario")
+            db.refresh(inventory)
 
-    db.add(
-        RegistroInventario(
-            inventario_id=inventory.id,
-            stock_anterior=previous_stock,
-            stock_nuevo=payload.stock_actual,
-            fuente="MANUAL",
-            actor=user.username,
+        db.add(
+            RegistroInventario(
+                inventario_id=inventory.id,
+                stock_anterior=previous_stock,
+                stock_nuevo=payload.stock_actual,
+                fuente="MANUAL",
+                actor=user.username,
+                trace_id=trace_id,
+            )
         )
-    )
-    db.commit()
+        db.commit()
+    except IntegrityError as error:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Conflicto de inventario; reintente con la versión actual") from error
     db.refresh(inventory)
     return inventory
 
@@ -64,10 +107,14 @@ def create_inventory(
 def inventory_history(
     inventory_id: int,
     db: Session = Depends(get_db),
-    _: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+    trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
 ) -> list[RegistroInventario]:
-    if db.get(InventarioActual, inventory_id) is None:
+    inventory = db.get(InventarioActual, inventory_id)
+    if inventory is None:
         raise HTTPException(status_code=404, detail="Inventario no encontrado")
+    if inventory.centro_salud_id not in authorized_center_ids(user):
+        raise HTTPException(status_code=403, detail="Centro fuera del ámbito autorizado")
     return list(
         db.scalars(
             select(RegistroInventario)

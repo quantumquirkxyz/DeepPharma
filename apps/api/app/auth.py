@@ -63,10 +63,13 @@ def get_current_user(
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         username = payload.get("sub")
         token_scopes = str(payload.get("scope", "")).split()
-        if not username or any(
-            scope not in token_scopes for scope in security_scopes.scopes
-        ):
+        if not username:
             raise credentials_exception
+        if any(scope not in token_scopes for scope in security_scopes.scopes):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Permiso insuficiente",
+            )
     except InvalidTokenError as error:
         raise credentials_exception from error
 
@@ -83,6 +86,11 @@ def require_scope(scope: str):
         return current_user
 
     return dependency
+
+
+def authorized_center_ids(user: Usuario) -> set[int]:
+    """Return only explicitly assigned centers; no assignment means no access."""
+    return {center.id for center in user.centros}
 
 
 def _token_response(user: Usuario) -> dict[str, str]:

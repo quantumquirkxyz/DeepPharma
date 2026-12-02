@@ -4,10 +4,8 @@ import os
 
 from pwdlib import PasswordHash
 
-from app.database import Base, SessionLocal, engine
+from app.database import SessionLocal
 from app.models import CentroSalud, InventarioActual, Medicamento, Usuario
-
-Base.metadata.create_all(bind=engine)
 
 with SessionLocal() as db:
     demo_user = db.query(Usuario).filter_by(username="farmaceutico.demo").one_or_none()
