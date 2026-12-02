@@ -1,33 +1,33 @@
-# Requisitos funcionales
+# Functional requirements
 
-**Versión:** 0.1
-**Estado:** Propuesta de línea base
-**Fuente:** casos de uso `CU-01` a `CU-19`, `SRC-01`, `SRC-04`, `SRC-05`
+**Version:** 0.1
+**Status:** Baseline proposal
+**Source:** use cases`CU-01`to`CU-19`,`SRC-01`,`SRC-04`,`SRC-05`
 
-| ID | Requisito | Caso de uso | Estado |
+| ID | Requirement | Use case | Status |
 |---|---|---|---|
-| RF-01 | El sistema debe registrar conjuntos históricos de inventario con procedencia, versión, período y estado. | CU-01 | Propuesto |
-| RF-02 | El sistema debe entrenar y evaluar modelos utilizando conjuntos validados y configuraciones registradas. | CU-02 | Propuesto |
-| RF-03 | El sistema debe generar predicciones de riesgo mediante un modelo aprobado y registrar su trazabilidad. | CU-03 | Propuesto |
-| RF-04 | El sistema debe permitir consultar, filtrar y gestionar alertas priorizadas dentro del ámbito autorizado. | CU-04, CU-14, CU-15 | Propuesto |
-| RF-05 | El sistema debe registrar y consultar inventario actual por medicamento y centro de salud. | CU-05, CU-13 | Propuesto |
-| RF-06 | El proyecto debe ejecutar una evaluación SUS documentada sobre el prototipo. | CU-06 | Académico |
-| RF-07 | El sistema debe validar conjuntos de datos contra un esquema versionado. | CU-07 | Propuesto |
-| RF-08 | El sistema debe generar versiones reproducibles de datos preprocesados. | CU-08 | Propuesto |
-| RF-09 | El sistema debe sincronizar inventario mediante adaptadores de fuentes externas autorizadas. | CU-09 | Propuesto |
-| RF-10 | El sistema debe producir reportes de evaluación de modelos. | CU-10 | Propuesto |
-| RF-11 | El sistema debe registrar el ciclo de vida de modelos aprobados. | CU-11 | Propuesto |
-| RF-12 | El sistema debe mostrar explicaciones disponibles de predicciones con su modelo y versión. | CU-12 | Candidato |
-| RF-13 | El sistema debe mostrar el detalle y la procedencia de una alerta. | CU-14 | Candidato |
-| RF-14 | El sistema debe registrar reconocimiento, escalamiento y resolución de alertas. | CU-15 | Candidato |
-| RF-15 | El sistema debe notificar condiciones críticas mediante canales autorizados. | CU-16 | Propuesto |
-| RF-16 | El sistema debe generar reportes de inventario, riesgo y gestión. | CU-17 | Candidato |
-| RF-17 | El sistema debe administrar usuarios, roles y ámbitos de acceso. | CU-18 | Candidato |
-| RF-18 | El sistema debe permitir configurar fuentes e integraciones versionadas. | CU-19 | Candidato |
+|RF-01| The system must record historical sets of inventory with provenance, version, period, and status. |CU-01| Proposed |
+|RF-02| The system must train and evaluate models using validated sets and registered configurations. |CU-02| Proposed |
+|RF-03| The system must generate risk predictions using an approved model and record its traceability. |CU-03| Proposed |
+|RF-04| The system must allow you to consult, filter and manage prioritized alerts within the authorized scope. |CU-04,CU-14,CU-15| Proposed |
+|RF-05| The system must record and consult current inventory by medication and health center. |CU-05,CU-13| Proposed |
+|RF-06| The project must execute a documented SUS assessment on the prototype. |CU-06| Academic |
+|RF-07| The system must validate data sets against a versioned schema. |CU-07| Proposed |
+|RF-08| The system must generate reproducible versions of preprocessed data. |CU-08| Proposed |
+|RF-09| The system must synchronize inventory using adapters from authorized external sources. |CU-09| Proposed |
+|RF-10| The system must produce model evaluation reports. |CU-10| Proposed |
+|RF-11| The system must record the life cycle of approved models. |CU-11| Proposed |
+|RF-12| The system must show available explanations of predictions with its model and version. |CU-12| Candidate |
+|RF-13| The system must show the details and origin of an alert. |CU-14| Candidate |
+|RF-14| The system must record recognition, escalation and resolution of alerts. |CU-15| Candidate |
+|RF-15| The system must notify critical conditions through authorized channels. |CU-16| Proposed |
+|RF-16| The system must generate inventory, risk and management reports. |CU-17| Candidate |
+|RF-17| The system must manage users, roles and access scopes. |CU-18| Candidate |
+|RF-18| The system must allow configuring versioned sources and integrations. |CU-19| Candidate |
 
-## Criterios
+## Criteria
 
-- Cada requisito debe mantenerse atómico, verificable y trazable.
-- “Propuesto” no significa aprobado por stakeholders.
-- Los requisitos candidatos se consolidarán después de revisar duplicaciones y alcance del MVP.
-- `CU-06` es una exigencia académica de validación, no necesariamente una funcionalidad del MVP.
+- Each requirement must be kept atomic, verifiable and traceable.
+- “Proposed” does not mean approved by stakeholders.
+- Candidate requirements will be consolidated after reviewing duplications and scope of the MVP.
+-`CU-06`It is an academic validation requirement, not necessarily a functionality of the MVP.

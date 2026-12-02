@@ -1,58 +1,58 @@
-# Catálogo de casos de uso
+# Catalog of use cases
 
-**Versión:** 0.1
-**Estado:** Catálogo provisional en refinamiento; no aprobado
-**Fuente:** `SRC-01`, `SRC-04`, `SRC-05` y decisiones de grill-with-docs
+**Version:** 0.1
+**Status:** Provisional catalog under refinement; not approved
+**Fountain:**`SRC-01`,`SRC-04`,`SRC-05`and grill-with-docs decisions
 
-## Casos de uso académicos base
+## Base academic use cases
 
-| ID | Nombre | Clasificación | Estado |
+| ID | Name | Classification | Status |
 |---|---|---|---|
-| CU-01 | Registrar datos históricos de inventario | Funcional principal | Especificación en refinamiento |
-| CU-02 | Entrenar y evaluar modelos de aprendizaje automático | Funcional principal | Especificación en refinamiento |
-| CU-03 | Generar predicciones de riesgo de desabastecimiento | Funcional principal | Especificación en refinamiento |
-| CU-04 | Visualizar y gestionar alertas priorizadas | Funcional principal | Especificación en refinamiento |
-| CU-05 | Gestionar inventario en tiempo real | Funcional principal | Especificación en refinamiento |
-| CU-06 | Evaluar usabilidad del sistema mediante escala SUS | Académico / validación externa | Especificación académica en refinamiento |
+|CU-01| Record historical inventory data | Main functional | Specification in refinement |
+|CU-02| Train and evaluate machine learning models | Main functional | Specification in refinement |
+|CU-03| Generate shortage risk predictions | Main functional | Specification in refinement |
+|CU-04| View and manage prioritized alerts | Main functional | Specification in refinement |
+|CU-05| Manage inventory in real time | Main functional | Specification in refinement |
+|CU-06| Evaluate system usability using SUS scale | Academic / external validation | Academic specification in refinement |
 
-## Casos de uso adicionales candidatos
+## Additional candidate use cases
 
-Los casos siguientes amplían el modelo sin renumerar ni modificar los seis casos académicos base:
+The following cases expand the model without renumbering or modifying the six base academic cases:
 
-| ID | Nombre | Actor principal | Estado |
+| ID | Name | Main actor | Status |
 |---|---|---|---|
-| CU-07 | Validar datos de inventario | Administrador del sistema / Ingeniero ML | Candidato |
-| CU-08 | Preprocesar datos históricos | Ingeniero ML | Candidato |
-| CU-09 | Sincronizar inventario con fuente externa | Administrador del sistema | Candidato |
-| CU-10 | Evaluar modelos predictivos | Ingeniero ML | Candidato |
-| CU-11 | Registrar modelo aprobado | Ingeniero ML | Candidato |
-| CU-12 | Consultar explicación de una predicción | Farmacéutico / Ingeniero ML | Candidato |
-| CU-13 | Consultar inventario actual | Farmacéutico / Administrador de farmacia | Candidato |
-| CU-14 | Consultar detalle de alerta | Farmacéutico / Administrador de farmacia | Candidato |
-| CU-15 | Reconocer o gestionar una alerta | Farmacéutico / Administrador de farmacia | Candidato |
-| CU-16 | Notificar riesgo crítico | Servicio de correo/notificaciones | Candidato |
-| CU-17 | Generar reportes de inventario y riesgo | Administrador de farmacia | Candidato |
-| CU-18 | Administrar usuarios y roles | Administrador del sistema | Candidato |
-| CU-19 | Configurar fuentes e integraciones | Administrador del sistema | Candidato |
+|CU-07| Validate inventory data | System Administrator / ML Engineer | Candidate |
+|CU-08| Preprocess historical data | ML Engineer | Candidate |
+|CU-09| Synchronize inventory with external source | System Administrator | Candidate |
+|CU-10| Evaluate predictive models | ML Engineer | Candidate |
+|CU-11| Register approved model | ML Engineer | Candidate |
+|CU-12| Consult explanation of a prediction | Pharmacist/ML Engineer | Candidate |
+|CU-13| Check current inventory | Pharmacist / Pharmacy Manager | Candidate |
+|CU-14| Check alert details | Pharmacist / Pharmacy Manager | Candidate |
+|CU-15| Recognize or manage an alert | Pharmacist / Pharmacy Manager | Candidate |
+|CU-16| Report critical risk | mail service/notificaciones| Candidate |
+|CU-17| Generate inventory and risk reports | Pharmacy Manager | Candidate |
+|CU-18| Manage users and roles | System Administrator | Candidate |
+|CU-19| Set up fonts and integrations | System Administrator | Candidate |
 
-## Reglas de nomenclatura
+## Naming rules
 
-- Los identificadores son estables y no se reutilizan.
-- Los nombres expresan objetivos mediante verbo en infinitivo.
-- Los refinamientos internos no cambian el identificador del caso de uso de alto nivel.
-- Los escenarios usarán `ESC-CUxx-nn`.
-- Los diagramas usarán el prefijo correspondiente al tipo de modelo.
-- Los casos de uso se especificarán con la plantilla RUP registrada como `SRC-07`.
+- Identifiers are stable and are not reused.
+- Names express objectives through infinitive verbs.
+- Internal refinements do not change the high-level use case identifier.
+- The scenarios will use`ESC-CUxx-nn`.
+- The diagrams will use the prefix corresponding to the type of model.
+- Use cases will be specified with the RUP template registered as`SRC-07`.
 
-## Clasificación de CU-06
+## Classification ofCU-06
 
-`CU-06` se conserva para cumplir el mínimo académico de seis especificaciones. Se documentará con flujo, escenarios y trazabilidad, pero no se incluirá como funcionalidad operativa principal de DeepPharma salvo que se apruebe un requisito explícito para implementar un módulo SUS.
+`CU-06`is retained to meet the academic minimum of six specifications. It will be documented with flow, scenarios and traceability, but will not be included as core operational functionality of DeepPharma unless an explicit requirement to implement an SUS module is approved.
 
-## Dependencias preliminares
+## Preliminary dependencies
 
-- `CU-01` proporciona datos para `CU-02`.
-- `CU-02` produce modelos aprobados para `CU-03`.
-- `CU-03` produce predicciones que alimentan `CU-04`.
-- `CU-05` proporciona datos operativos para `CU-03` y puede recibir acciones derivadas de `CU-04`.
-- `CU-06` evalúa el producto y sus interfaces, no el proceso operativo de inventario.
-- Los casos `CU-07` a `CU-19` solo se consolidarán después de verificar que tienen objetivo propio y no son pasos internos de los casos base.
+-`CU-01`provides data for`CU-02`.
+-`CU-02`produces approved models for`CU-03`.
+-`CU-03`produces predictions that feed`CU-04`.
+-`CU-05`provides operational data for`CU-03`and may receive shares derived from`CU-04`.
+-`CU-06`evaluates the product and its interfaces, not the operational inventory process.
+- The cases`CU-07`to`CU-19`They will only be consolidated after verifying that they have their own objective and are not internal steps of the base cases.

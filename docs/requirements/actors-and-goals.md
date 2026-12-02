@@ -1,68 +1,68 @@
-# Catálogo de actores y objetivos
+# Catalog of actors and objectives
 
-**Estado:** Borrador validado por grill-with-docs
-**Versión:** 0.1
-**Fuente:** Baseline académico de DeepPharma y decisiones confirmadas del equipo
-**Última actualización:** 2026-11-25
+**Status:** Draft validated by grill-with-docs
+**Version:** 0.1
+**Source:** DeepPharma academic baseline and confirmed team decisions
+**Last update:** 2026-11-25
 
-## 1. Propósito
+## 1. Purpose
 
-Este catálogo identifica los actores externos que interactúan con DeepPharma, sus objetivos y sus límites de responsabilidad. Es la fuente previa al modelo general de casos de uso.
+This catalog identifies the external actors that interact with DeepPharma, their objectives and their limits of responsibility. It is the prior source to the general use case model.
 
-DeepPharma incluye la ingesta y validación de inventario, el entrenamiento y uso operativo de modelos predictivos, la generación de riesgos y alertas, la consulta del dashboard y la actualización del inventario. No incluye la operación interna de SALMI, la decisión administrativa de compra, la entrega física de medicamentos ni la atención clínica al paciente.
+DeepPharma includes inventory ingestion and validation, training and operational use of predictive models, risk and alert generation, dashboard consultation, and inventory updating. It does not include SALMI's internal operation, the administrative purchasing decision, the physical delivery of medications or clinical patient care.
 
-## 2. Actores humanos
+## 2. Human actors
 
-| ID | Actor | Objetivo principal | Responsabilidades |
+| ID | Actor | Main objective | Responsibilities |
 | --- | --- | --- | --- |
-| ACT-01 | Administrador del sistema | Mantener la configuración y operación técnica de DeepPharma | Usuarios, configuración, integraciones y soporte operativo |
-| ACT-02 | Farmacéutico | Anticipar y responder al riesgo de desabastecimiento | Actualizar inventario, consultar alertas, revisar riesgos y actuar según procedimientos |
-| ACT-03 | Ingeniero de Machine Learning | Entrenar, evaluar y registrar modelos predictivos | Preparar datos, ejecutar entrenamiento, evaluar modelos y aprobar versiones |
-| ACT-04 | Evaluador de usabilidad | Evaluar la usabilidad del producto | Coordinar y analizar la evaluación SUS como actividad externa |
-| ACT-05 | Administrador de farmacia | Administrar la operación de inventario y alertas de farmacia | Supervisar inventario, alertas y reportes de su ámbito |
+|ACT-01| System Administrator | Maintain DeepPharma technical configuration and operation | Users, configuration, integrations and operational support |
+|ACT-02| Pharmacist | Anticipate and respond to the risk of shortages | Update inventory, consult alerts, review risks and act according to procedures |
+|ACT-03| Machine Learning Engineer | Train, evaluate and record predictive models | Prepare data, run training, evaluate models and approve releases |
+|ACT-04| Usability evaluator | Evaluate the usability of the product | Coordinate and analyze the SUS evaluation as an external activity |
+|ACT-05| Pharmacy Manager | Manage inventory operation and pharmacy alerts | Monitor inventory, alerts and reports in your area |
 
-`ACT-01` y `ACT-05` son actores independientes. No se establece generalización hasta disponer de evidencia de que uno hereda las capacidades del otro.
+`ACT-01` and `ACT-05` are independent actors. Generalization is not established until there is evidence that one inherits the capabilities of the other.
 
-El actor principal de valor es `ACT-02 Farmacéutico`.
+The main value actor is `ACT-02` Pharmacist.
 
-## 3. Sistemas externos
+## 3. External systems
 
-| ID | Actor | Interacción | Estado |
+| ID | Actor | Interaction | Status |
 | --- | --- | --- | --- |
-| EXT-01 | SALMI | Fuente o destino potencial de sincronización de inventario | Integración objetivo; contrato técnico pendiente |
-| EXT-02 | Portal de Datos Abiertos de Panamá | Proporciona datos históricos para `CU-01` | Fuente objetivo; API o formato estable pendiente de verificación |
-| EXT-03 | Servicio de correo/notificaciones | Entrega notificaciones de riesgo crítico | Alcance funcional inicial |
+|EXT-01| SALMI | Potential Inventory Sync Source or Destination | Target integration; pending technical contract |
+|EXT-02| Panama Open Data Portal | Provides historical data for`CU-01`| target source; API or stable format pending verification |
+|EXT-03| mail service/notifications| Deliver critical risk notifications | Initial functional scope |
 
-La falta de contrato técnico de SALMI es un riesgo y una restricción. El primer MVP no asumirá acceso directo a SALMI; podrá utilizar adaptadores y datos sintéticos o públicos autorizados.
+SALMI's lack of technical contract is a risk and a restriction. The first MVP will not assume direct access to SALMI; You may use authorized synthetic or public data and adapters.
 
-Los datos del Portal de Datos Abiertos deberán registrar procedencia, versión, fecha de descarga y controles de calidad. Se distinguirán datos públicos, sintéticos e institucionales.
+The data from the Open Data Portal must record origin, version, download date and quality controls. Public, synthetic and institutional data will be distinguished.
 
-## 4. Casos de uso de alto nivel
+## 4. High-level use cases
 
-| ID | Caso de uso | Actor iniciador | Objetivo |
+| ID | Use case | Initiating actor | Objective |
 | --- | --- | --- | --- |
-| CU-01 | Registrar datos históricos de inventario | ACT-01 | Cargar, validar y preparar datos históricos |
-| CU-02 | Entrenar y evaluar modelos de ML | ACT-03 | Comparar y registrar un modelo aprobado |
-| CU-03 | Generar predicciones de riesgo | DeepPharma / actor autorizado bajo demanda | Producir predicciones diarias con horizonte definido |
-| CU-04 | Visualizar alertas priorizadas | ACT-02 / ACT-05 | Consultar y gestionar alertas accionables |
-| CU-05 | Gestionar inventario en tiempo real | ACT-02 / ACT-05 | Registrar, validar y consultar inventario |
+|CU-01| Record historical inventory data |ACT-01| Load, validate and prepare historical data |
+|CU-02| Train and evaluate ML models |ACT-03| Compare and register an approved model |
+|CU-03| Generate risk predictions | DeepPharma / authorized actor on demand | Produce daily forecasts with defined horizon |
+|CU-04| View prioritized alerts |ACT-02/ACT-05| View and manage actionable alerts |
+|CU-05| Manage inventory in real time |ACT-02/ACT-05| Register, validate and consult inventory |
 
-`CU-06 Evaluar usabilidad con SUS` se conserva como caso de uso académico de evaluación externa para cumplir el mínimo de seis especificaciones. No forma parte del modelo funcional principal ni implica que DeepPharma implemente un módulo SUS.
+`CU-06 Evaluate usability with SUS` is retained as an external academic assessment use case to meet the minimum of six specifications. It is not part of the main functional model, nor does it imply that DeepPharma implements a SUS module.
 
-Esta separación es una decisión académica explícita: `CU-06` tendrá especificación, escenarios y trazabilidad propios, pero se clasificará como actividad de validación del producto.
+This separation is an explicit academic decision: `CU-06` will have its own specification, scenarios and traceability, but will be classified as a product validation activity.
 
-## 5. Refinamientos confirmados
+## 5. Confirmed refinements
 
-- `CU-05` se refinará en registro, validación, consulta, sincronización y detección de umbral según objetivos reales. La detección automática no se convertirá artificialmente en actor o caso de uso independiente.
-- `CU-02` separa entrenamiento y evaluación de modelos de `CU-03`, que representa inferencia operativa.
-- `CU-04` se refinará en consulta, filtros, detalle, reconocimiento y exportación cuando cada elemento represente un objetivo reutilizable y trazable.
-- La notificación de riesgo crítico forma parte del alcance funcional inicial y se relaciona con `EXT-03`.
-- Los temporizadores y automatizaciones internas no son actores externos.
+- `CU-05` will be refined into registration, validation, querying, synchronization and threshold detection according to actual objectives. Auto-discovery will not artificially become a stand-alone actor or use case.
+- `CU-02` separates model training and evaluation from `CU-03`, which represents operational inference.
+- `CU-04` will be refined into querying, filtering, detail, acknowledgment and export when each element represents a reusable and traceable objective.
+- Critical risk notification is part of the initial functional scope and is related to`EXT-03`.
+- Internal timers and automations are not external actors.
 
-## 6. Pendientes y evidencia requerida
+## 6. Pending and required evidence
 
-- Confirmar permisos, contrato y formato de integración de SALMI.
-- Verificar disponibilidad, estabilidad y licencia de la fuente histórica del Portal de Datos Abiertos.
-- Confirmar la matriz de roles y permisos con stakeholders.
-- Validar si `ACT-01` y `ACT-05` tienen capacidades superpuestas.
-- Derivar el diagrama general de casos de uso a partir de este catálogo.
+- Confirm permissions, contract and SALMI integration format.
+- Verify availability, stability and license of the historical source of the Open Data Portal.
+- Confirm the matrix of roles and permissions with stakeholders.
+- Validate whether `ACT-01` and `ACT-05` have overlapping capabilities.
+- Derive the general diagram of use cases from this catalog.

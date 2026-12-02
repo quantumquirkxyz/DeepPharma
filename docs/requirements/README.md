@@ -1,19 +1,18 @@
-# Requisitos
+# Requirements
 
-Esta sección contiene los artefactos de requisitos del proyecto:
+This section contains the project's requirements artifacts:
 
-- actores y objetivos;
-- requisitos funcionales y no funcionales;
-- reglas de negocio;
-- catálogo y especificaciones de casos de uso;
-- escenarios;
+- actors and goals;
+- functional and non-functional requirements;
+-business rules;
+- use-case catalog and specifications;
+- scenarios;
 - RBAC;
-- matriz de trazabilidad.
-- registro de aclaraciones y decisiones.
+- traceability matrix;
+- clarification and decision log.
 
-Los casos de uso siguen una estructura RUP y permanecen en refinamiento hasta
-que sus fuentes, precondiciones, flujos, excepciones, reglas y pruebas estén
-cerrados.
+Use cases follow a RUP structure and remain under refinement until their
+sources, preconditions, flows, exceptions, rules, and tests are closed.
 
-Las preguntas que requieren conocimiento institucional están en
-`clarifications.md`; no deben resolverse inventando datos.
+Questions requiring institutional knowledge are in`clarifications.md`; they
+must not be resolved by inventing data.

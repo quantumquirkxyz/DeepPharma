@@ -1,55 +1,55 @@
-# Revisión de requisitos
+# Requirements review
 
-**Estado:** Baseline MVP aprobada para planificación; no constituye
-certificación institucional ni productiva.
+**Status:** Baseline MVP approved for planning; does not constitute
+institutional or productive certification.
 
-## Cobertura documental
+## Documentary coverage
 
-| Artefacto | Cobertura | Estado |
+| Artifact | Coverage | Status |
 |---|---|---|
-| Necesidades y características | 10 necesidades / características | Presente |
-| Requisitos funcionales | RF-01–RF-18 | Baseline MVP aprobada; ejecución parcial |
-| Requisitos no funcionales | RNF-01–RNF-22 | Aprobados como objetivos; medición parcial |
-| Reglas de negocio | RN-01–RN-22 | Baseline MVP aprobada; evidencia pendiente |
-| Actores y objetivos | ACT/EXT catalogados | En refinamiento |
-| Casos de uso | CU-01–CU-19 | Especificaciones estructuradas |
-| Escenarios | 87 escenarios | Diseñados, no ejecutados |
-| Pruebas | CP-CU01–CP-CU19 | Diseñadas, evidencia parcial |
+| Needs and characteristics | 10 needs/characteristics | Present |
+| Functional requirements |RF-01–RF-18| Baseline MVP approved; partial execution |
+| Non-functional requirements |RNF-01–RNF-22| Approved as objectives; partial measurement |
+| Business rules |RN-01–RN-22| Baseline MVP approved; pending evidence |
+| Actors and objectives | ACT/EXTcataloged | In refinement |
+| Use cases |CU-01–CU-19| Structured specifications |
+| Scenarios | 87 scenarios | Designed, not executed |
+| Tests |CP-CU01–CP-CU19| Designed, partial evidence |
 
-## Reglas de calidad aplicadas
+## Quality rules applied
 
-- Cada requisito usa un identificador estable.
-- Cada requisito debe tener caso, escenario y prueba.
-- Las metas de rendimiento no se consideran cumplidas sin medición.
-- Las capacidades institucionales no se convierten en hechos sin fuente.
-- Los requisitos candidatos no se confunden con requisitos aprobados.
+- Each requirement uses a stable identifier.
+- Each requirement must have a case, scenario and test.
+- Performance goals are not considered met without measurement.
+- Institutional capacities do not become facts without a source.
+- Candidate requirements are not confused with approved requirements.
 
-## Hallazgos
+## Findings
 
-1. La matriz inicial relaciona necesidades con requisitos y escenarios, pero la
-   columna de código/evidencia debe completarse por slice.
-2. RNF-02, RNF-03, RNF-04, RNF-05, RNF-13, RNF-16 y RNF-17 requieren entorno,
-   volumen y medición antes de fijar objetivos.
-3. RF-02, RF-10, RF-11 y RF-12 pertenecen al futuro ciclo ML y no deben
-   presentarse como implementados por el baseline determinista.
-4. RF-09 y RF-18 dependen del contrato y configuración de fuentes; SALMI
-   continúa simulado y queda como seam explícito.
-5. La trazabilidad detallada de AC-01–AC-14 está en
-   `docs/requirements/acceptance-traceability-mvp.md`; los criterios no
-   ejecutados siguen siendo trabajo de verificación y bloquean cualquier
-   afirmación de cumplimiento.
+1. The initial matrix relates needs to requirements and scenarios, but the
+   code column/evidence must be completed per slice.
+2. RNF-02, RNF-03, RNF-04, RNF-05, RNF-13, RNF-16 and RNF-17 require environment,
+   volume and measurement before setting goals.
+3. RF-02, RF-10, RF-11 and RF-12 belong to the future ML cycle and should not
+   present themselves as implemented by the deterministic baseline.
+4. RF-09 and RF-18 depend on the contract and source configuration; SALMI
+   remains simulated and continues as an explicit seam.
+5. Detailed traceability for AC-01–AC-14 is in
+   `docs/requirements/acceptance-traceability-mvp.md`; criteria that have not
+   been executed remain verification tasks and block any
+   affirmation of compliance.
 
-## Aprobación
+## Approval
 
-El propietario del proyecto autoriza esta baseline para derivar arquitectura,
-specs y tickets del MVP. Los criterios `Partial` y `Not executed` son trabajo
-futuro trazable; no se presentan como comportamiento ya implementado.
+The project owner authorizes this baseline to derive architecture,
+MVP specifications and tickets. The `Partial` and `Not executed` criteria are
+future traceable work; they are not presented as already implemented behavior.
 
-## Decisión de refinamiento
+## Refinement decision
 
-Los requisitos se clasifican en:
+The requirements are classified into:
 
-- `académico`: exigido por la rúbrica;
-- `MVP`: necesario para el tracer bullet funcional;
-- `futuro`: depende de datos, contratos o decisiones no disponibles;
-- `candidato`: requiere aprobación antes de entrar al alcance.
+- `academic`: required by the rubric;
+-`MVP`: required for functional bullet tracer;
+-`future`: depends on unavailable data, contracts or decisions;
+-`candidate` - requires approval before entering scope.

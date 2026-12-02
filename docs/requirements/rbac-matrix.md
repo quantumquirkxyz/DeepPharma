@@ -1,52 +1,52 @@
-# Matriz RBAC inicial
+# Initial RBAC matrix
 
-**Estado:** Propuesta pendiente de validación con stakeholders
-**Versión:** 0.1
-**Fuente:** Catálogo de actores y decisiones confirmadas en grill-with-docs
+**Status:** Proposal pending validation with stakeholders
+**Version:** 0.1
+**Source:** Catalog of actors and decisions confirmed in grill-with-docs
 
-## 1. Propósito
+## 1. Purpose
 
-Definir provisionalmente qué capacidades puede ejecutar cada actor humano. Esta matriz orienta requisitos, casos de uso y seguridad; no sustituye la validación de permisos institucionales.
+Provisionally define which capabilities each human actor may exercise. This matrix guides requirements, use cases, and security; it does not replace validation of institutional permissions.
 
-## 2. Matriz de capacidades
+## 2. Capabilities matrix
 
-| Capacidad | ACT-01 Administrador del sistema | ACT-02 Farmacéutico | ACT-03 Ingeniero ML | ACT-04 Evaluador SUS | ACT-05 Administrador de farmacia |
+| Capacity | ACT-01 System Administrator | ACT-02 Pharmacist | ACT-03 ML Engineer | ACT-04 SUS Evaluator | ACT-05 Pharmacy Manager |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Cargar datos históricos | Sí | No | Sí | No | No |
-| Entrenar modelos | No | No | Sí | No | No |
-| Evaluar y registrar modelos | No | No | Sí | No | No |
-| Consultar predicciones | Sí | Sí | Sí | No | Sí |
-| Actualizar inventario | Configurable | Sí | No | No | Sí |
-| Consultar inventario | Sí | Sí | Sí | No | Sí |
-| Gestionar alertas | Sí | Sí | No | No | Sí |
-| Ejecutar predicción bajo demanda | Sí | Configurable | Sí | No | Configurable |
-| Configurar integraciones | Sí | No | No | No | No |
-| Administrar usuarios | Sí | No | No | No | No |
-| Evaluar usabilidad | No | Participa | No | Sí | Participa |
+| Load historical data | Yes | No | Yes | No | No |
+| Train models | No | No | Yes | No | No |
+| Evaluate and register models | No | No | Yes | No | No |
+| Check predictions | Yes | Yes | Yes | No | Yes |
+| Update inventory | Configurable | Yes | No | No | Yes |
+| Check inventory | Yes | Yes | Yes | No | Yes |
+| Manage alerts | Yes | Yes | No | No | Yes |
+| Run prediction on demand | Yes | Configurable | Yes | No | Configurable |
+| Set up integrations | Yes | No | No | No | No |
+| Manage users | Yes | No | No | No | No |
+| Evaluate usability | No | Participate | No | Yes | Participate |
 
-## 3. Reglas provisionales
+## 3. Provisional rules
 
-- `ACT-01` administra configuración, usuarios e integraciones, pero no es responsable del entrenamiento científico de modelos.
-- `ACT-03` administra el ciclo de entrenamiento y evaluación de modelos, pero no modifica inventario operativo.
-- `ACT-02` es el actor principal de valor y puede actualizar inventario, consultar riesgos y gestionar alertas.
-- `ACT-05` administra inventario y alertas dentro de su ámbito de farmacia.
-- `ACT-04` coordina la evaluación SUS; la aplicación de la encuesta sigue siendo una actividad externa salvo que se defina un módulo específico.
-- Las capacidades marcadas como `Configurable` requieren una decisión de autorización antes de convertirse en requisitos normativos.
+- `ACT-01` manages configuration, users, and integrations, but is not responsible for scientific model training.
+- `ACT-03` manages the model training and evaluation cycle, but does not modify operational inventory.
+- `ACT-02` is the primary value actor and can update inventory, query risks, and manage alerts.
+- `ACT-05` manages inventory and alerts within its pharmacy scope.
+- `ACT-04` coordinates the SUS assessment; administering the survey remains an external activity unless a specific module is defined.
+- Capacities marked as `Configurable` require an authorization decision before becoming regulatory requirements.
 
-## 4. Pendientes de validación
+## 4. Pending validation
 
-- Confirmar permisos reales por rol con stakeholders.
-- Determinar si la ejecución manual de predicciones se permite al farmacéutico.
-- Definir alcance de farmacia para `ACT-02` y `ACT-05`.
-- Definir segregación de funciones para datos, modelos e inventario.
-- Derivar requisitos de autorización y casos de prueba de seguridad.
+- Confirm real permissions by role with stakeholders.
+- Determine if manual execution of predictions is allowed for the pharmacist.
+- Define the pharmacy scope for `ACT-02` and `ACT-05`.
+- Define segregation of duties for data, models and inventory.
+- Derive authorization requirements and security test cases.
 
-## 5. Principio aceptado de seguridad
+## 5. Accepted security principle
 
-Todos los endpoints de datos requieren autenticación y autorización. Solo
-health/readiness y token quedan fuera de la autorización de datos. Los roles y
-ámbitos se aplican en backend y se deniega por defecto.
+All data endpoints require authentication and authorization. Only
+health/readiness and token are outside data authorization. Roles and
+scopes are enforced in the backend and access is denied by default.
 
-La consulta de auditoría también está protegida por rol y ámbito. Los usuarios
-operativos solo consultan operaciones autorizadas; la auditoría completa queda
-reservada a roles administrativos o de auditoría.
+The audit query is also protected by role and scope. Operational users
+may only view authorized operations; the complete audit remains
+reserved for administrative or audit roles.
