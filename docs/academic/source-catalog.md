@@ -39,8 +39,8 @@
 
 | File | Use |
 |---|---|
-| [`feedback-follow-up-1.pdf`](../Follow-ups/feedback-follow-up-1.pdf) | Instructor comments on Follow-up 1 |
-| [`feedback-follow-up-2.pdf`](../Follow-ups/feedback-follow-up-2.pdf) | Instructor comments on Follow-up 2 |
+| [`feedback-follow-up-1.pdf`](../follow-ups/feedback-follow-up-1.pdf) | Instructor comments on Follow-up 1 |
+| [`feedback-follow-up-2.pdf`](../follow-ups/feedback-follow-up-2.pdf) | Instructor comments on Follow-up 2 |
 
 ## 5. Bibliography and books
 

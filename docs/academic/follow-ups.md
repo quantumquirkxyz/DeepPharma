@@ -1,93 +1,60 @@
 # Academic follow-up plan
 
-**Version:** 0.1
-**Status:** Initial plan based on the registered academic sources
+**Version:** 0.2
+**Status:** Seguimiento 3 establecido como vistas arquitectónicas
 
-## Follow-up 1 — Use cases and scenarios
+## Follow-up 1 - Use cases and scenarios
 
 ### Objective
-
-Refine the functional requirements and describe the expected system behavior.
+Refine functional requirements and expected observable behavior.
 
 ### Deliverables
-
-- Problem statement.
-- Product positioning.
-- Actors and goals.
-- Use-case model.
-- At least six use-case specifications.
-- Basic flows.
-- Alternate flows.
-- Exception flows.
-- Preconditions and postconditions where necessary.
-- Main, alternate, and critical scenarios.
-- Quality scenarios.
-- Prototypes.
-- Traceability matrix.
+- Problem, actors, goals, use-case model, specifications, flows, scenarios, quality scenarios, prototypes, and traceability.
 
 ### Exit gate
+Actors are external, use cases express value goals, flows are numbered, and no contradictions exist between requirements, use cases, and scenarios.
 
-- Actors are outside the system boundary.
-- Use cases represent value goals.
-- Flows are numbered and verifiable.
-- No contradictions exist between requirements, use cases, and scenarios.
-
-## Follow-up 2 — Interaction diagrams
+## Follow-up 2 - Interaction diagrams
 
 ### Objective
-
 Realize selected scenarios through object-oriented analysis and design.
 
 ### Deliverables
-
-- Selected use case.
-- At least two scenarios.
-- `Boundary`, `Control`, and `Entity` classes.
-- VOPC or participating-classes view.
-- At least two sequence diagrams.
-- At least two collaboration/communication diagrams.
-- At least two design-class diagrams.
-- Responsibilities and operations.
-- Correspondence between sequence and collaboration.
+- Selected use case and scenarios.
+- `Boundary`, `Control`, `Entity`, service, and repository classes.
+- Sequence, communication, design-class, and participating-classes views.
+- Responsibility and message traceability.
 
 ### Exit gate
+Messages have receivers and responsibilities, diagrams realize the same scenario, and entities do not coordinate other entities directly.
 
-- Each message has a receiver and a responsibility.
-- Interactions correspond to the scenario.
-- Sequence and collaboration represent the same behavior.
-- Design classes support the modeled operations.
-- Diagrams comply with UML 2.5.1 and the project's graphical convention.
-
-## Follow-up 3 — Test cases
+## Follow-up 3 - Architecture views
 
 ### Objective
-
-Verify requirements through test cases designed before and during implementation.
+Advance the RUP/4+1 architecture through logical, deployment, and process views, using selected scenarios as architectural tracers and identifying applicable patterns.
 
 ### Deliverables
-
-- Testing strategy.
-- Functional test cases.
-- Quality test cases.
-- Black-box and white-box techniques, as appropriate.
-- Unit, integration, validation, and regression tests, as in scope.
-- Evidence and results.
-- Associated defects.
-- Test traceability matrix.
+- Logical view with layers, modules, ports, and adapters.
+- Deployment view with logical nodes and physical-node distinction.
+- Process view with concurrency, failures, and scenario flows.
+- Pattern-to-scenario rationale and limits.
+- Scenario-to-architecture consistency matrix.
+- Risks, pending decisions, scope, and references.
 
 ### Exit gate
+- `CU-03`, `ESC-CU04-01`, and `ESC-CU04-02` are explicit architectural tracers.
+- Logical, deployment, and process views do not conflate responsibilities.
+- Proposed nodes and integrations are not presented as implemented or measured.
+- Architecture links and traceability are valid.
 
-- Each test references a requirement or scenario.
-- Each reported result was executed.
-- Defects are recorded.
-- Limitations are documented.
-- Traceability is up to date.
+## Testing after Follow-up 3
+
+The previously planned testing material is retained as a later follow-up or appendix. Test design must reference stable requirement and scenario IDs; designed cases are not execution evidence, and no result may be fabricated.
 
 ## Dependencies
 
 ```text
-Sources → Requirements → Follow-up 1 → Follow-up 2 → Follow-up 3
+Sources -> Requirements -> Follow-up 1 -> Follow-up 2 -> Follow-up 3 (architecture) -> Testing appendix/follow-up
 ```
 
-The process is iterative: a later defect or change may reopen a follow-up and
-require its dependent artifacts to be updated.
+The process is iterative: later feedback or a requirements change may reopen a follow-up and require dependent artifacts to be updated.

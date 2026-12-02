@@ -105,7 +105,7 @@ test design and expected evidence, not fabricated results.
 | 2 | Two realizations of CU-04, sequence, communication, classes, and responsibilities |
 | 3 | Logical, deployment, and process views, and applicable patterns |
 
-The complete documents are located in [`../Follow-ups/`](../Follow-ups/).
+The complete documents are located in [`../follow-ups/`](../follow-ups/).
 
 ## 5. Maintenance rules
 

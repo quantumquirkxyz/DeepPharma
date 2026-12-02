@@ -12,7 +12,7 @@ the content of specialized documents.
 | Need | Read first | Then |
 |---|---|---|
 | Understand academic authority | [`sources/source-register.md`](sources/source-register.md) | [`academic/knowledge-base.md`](academic/knowledge-base.md) |
-| Review the assignment | [`academic/README.md`](academic/README.md) | [`Follow-ups/README.md`](Follow-ups/README.md) |
+| Review the assignment | [`academic/README.md`](academic/README.md) | [`follow-ups/README.md`](follow-ups/README.md) |
 | Understand the problem and actors | [`CONTEXT.md`](../CONTEXT.md) | [`requirements/actors-and-goals.md`](requirements/actors-and-goals.md) |
 | Review requirements | [`requirements/README.md`](requirements/README.md) | Requirements, rules, cases, and traceability |
 | Review OO analysis | [`analysis/`](analysis/) | VOPC and responsibilities |
@@ -28,7 +28,7 @@ the content of specialized documents.
 |---|---|---|---|
 | `academic/` | Summarized academic authority and deliverables | Canonical for the course | Student/instructor/agent |
 | `academic_docs/` | Original binary sources, organized without converting books | Local, ignored by Git | Academic reference |
-| `Follow-ups/` | Follow-ups 1, 2, and 3, editable sources, and artifacts | Reconstructed deliverables | Instructor/team |
+| `follow-ups/` | Follow-ups 1, 2, and 3, editable sources, and artifacts | Reconstructed deliverables | Instructor/team |
 | `sources/` | Hierarchy, IDs, and source register | Canonical | Everyone |
 | `requirements/` | Actors, requirements, rules, cases, scenarios, and traceability | Proposed baseline | Analysis/design |
 | `analysis/` | BCE, VOPC, audits, and responsibilities | Under refinement | Design |
