@@ -1,23 +1,23 @@
-# Catálogo de casos de prueba
+# Test Case Catalog
 
-**Versión:** 0.1
-**Estado:** Índice trazable diseñado; ejecución pendiente
+**Version:** 0.1
+**Status:** Traceable index designed; execution pending
 
-## 1. Convención
+## 1. Convention
 
-Cada escenario `ESC-CUxx-nn` tiene un caso de prueba primario `CP-CUxx-nn`.
+Each `ESC-CUxx-nn` scenario has a primary test case `CP-CUxx-nn`.
 
-| Campo | Regla |
+| Field | Rule |
 |---|---|
 | ID | `CP-CUxx-nn` |
-| Fuente | Escenario correspondiente |
-| Estado inicial | Diseñada, no ejecutada |
-| Resultado | Se registra después de ejecutar |
-| Evidencia | Obligatoria para aprobar |
+| Source | Corresponding scenario |
+| Initial status | Designed, not executed |
+| Result | Recorded after execution |
+| Evidence | Required for approval |
 
-## 2. Índice completo
+## 2. Complete Index
 
-| Caso de uso | Escenarios y casos de prueba |
+| Use case | Scenarios and test cases |
 |---|---|
 | CU-01 | `ESC-CU01-01` → `CP-CU01-01`; `ESC-CU01-02` → `CP-CU01-02`; `ESC-CU01-03` → `CP-CU01-03`; `ESC-CU01-04` → `CP-CU01-04` |
 | CU-02 | `ESC-CU02-01` → `CP-CU02-01`; `ESC-CU02-02` → `CP-CU02-02`; `ESC-CU02-03` → `CP-CU02-03`; `ESC-CU02-04` → `CP-CU02-04` |
@@ -39,6 +39,7 @@ Cada escenario `ESC-CUxx-nn` tiene un caso de prueba primario `CP-CUxx-nn`.
 | CU-18 | `ESC-CU18-01` → `CP-CU18-01`; `ESC-CU18-02` → `CP-CU18-02`; `ESC-CU18-03` → `CP-CU18-03`; `ESC-CU18-04` → `CP-CU18-04` |
 | CU-19 | `ESC-CU19-01` → `CP-CU19-01`; `ESC-CU19-02` → `CP-CU19-02`; `ESC-CU19-03` → `CP-CU19-03`; `ESC-CU19-04` → `CP-CU19-04`; `ESC-CU19-05` → `CP-CU19-05` |
 
-## 3. Estado inicial
+## 3. Initial Status
 
-Los 87 casos están `Pendientes`. El índice no afirma que el sistema esté implementado ni que las pruebas hayan sido ejecutadas.
+The 87 cases are `Pending`. The index does not claim that the system is
+implemented or that the tests have been executed.

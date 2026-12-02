@@ -1,7 +1,7 @@
-# Calidad y pruebas
+# Quality and Testing
 
-Aquí se mantienen la estrategia, el catálogo y la evidencia de pruebas.
+This section maintains the testing strategy, catalog, and evidence.
 
-Una prueba solo puede marcarse como aprobada cuando existe una ejecución
-reproducible con entorno, versión, datos, resultado y evidencia. Los casos
-catalogados no equivalen a pruebas ejecutadas.
+A test may be marked as passed only when a reproducible execution exists with
+its environment, version, data, result, and evidence. Cataloged cases are not
+equivalent to executed tests.

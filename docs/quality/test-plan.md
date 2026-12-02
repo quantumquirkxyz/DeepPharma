@@ -1,68 +1,69 @@
-# Plan de pruebas
+# Test Plan
 
-**Versión:** 0.1
-**Estado:** Estrategia propuesta; catálogo diseñado y ejecución pendiente
-**Fuentes:** `SRC-01`, `SRC-15`, requisitos y catálogo de escenarios
+**Version:** 0.1
+**Status:** Proposed strategy; catalog designed and execution pending
+**Sources:** `SRC-01`, `SRC-15`, requirements, and scenario catalog
 
-## 1. Objetivo
+## 1. Objective
 
-Verificar que DeepPharma cumple requisitos funcionales, reglas de negocio y atributos de calidad mediante pruebas trazables y ejecutadas con evidencia.
+Verify that DeepPharma meets functional requirements, business rules, and
+quality attributes through traceable tests executed with evidence.
 
-## 2. Niveles
+## 2. Levels
 
-- **Unitaria:** funciones, clases y reglas aisladas.
-- **Integración:** interacción entre persistencia, servicios, adaptadores y componentes.
-- **Sistema:** flujos completos de casos de uso.
-- **Aceptación:** cumplimiento de escenarios y necesidades de actores.
+- **Unit:** isolated functions, classes, and rules.
+- **Integration:** interaction among persistence, services, adapters, and components.
+- **System:** complete use-case flows.
+- **Acceptance:** fulfillment of scenarios and actor needs.
 
-La selección del nivel se rige por `docs/adr/ADR-010-estrategia-de-pruebas.md`.
+Level selection is governed by `docs/adr/ADR-010-estrategia-de-pruebas.md`.
 
-## 3. Técnicas
+## 3. Techniques
 
-- Partición de equivalencia.
-- Análisis de valores límite.
-- Tablas de decisión.
-- Transición de estados.
-- Caja negra.
-- Caja blanca.
-- Cobertura de ramas.
-- Pruebas de regresión.
-- Pruebas exploratorias.
+- Equivalence partitioning.
+- Boundary-value analysis.
+- Decision tables.
+- State transition.
+- Black-box testing.
+- White-box testing.
+- Branch coverage.
+- Regression testing.
+- Exploratory testing.
 
-## 4. Tipos adicionales
+## 4. Additional Types
 
-- Integridad de datos.
-- Rendimiento.
-- Seguridad y autorización.
-- Accesibilidad.
-- Usabilidad.
-- Compatibilidad.
-- Recuperación ante fallos.
-- Calidad de datos.
-- Evaluación de modelos ML.
-- Reproducibilidad de experimentos.
+- Data integrity.
+- Performance.
+- Security and authorization.
+- Accessibility.
+- Usability.
+- Compatibility.
+- Failure recovery.
+- Data quality.
+- ML model evaluation.
+- Experiment reproducibility.
 
-## 5. Prioridad
+## 5. Priority
 
-1. Escenarios principales de `CU-01` a `CU-05`.
-2. Excepciones de datos, autorización, predicción y alertas.
-3. Escenarios de integración y modelos.
-4. `CU-06` y evaluación SUS.
-5. Casos candidatos de ampliación.
+1. Main scenarios from `CU-01` to `CU-05`.
+2. Data, authorization, prediction, and alert exceptions.
+3. Integration and model scenarios.
+4. `CU-06` and SUS evaluation.
+5. Candidate extension cases.
 
-## 6. Evidencia mínima
+## 6. Minimum Evidence
 
-Cada ejecución debe conservar:
+Each execution must retain:
 
-- identificador;
-- fecha y entorno;
-- versión del código;
-- datos de entrada;
-- pasos;
-- resultado esperado;
-- resultado obtenido;
-- estado;
-- evidencia;
-- defecto asociado, si existe.
+- identifier;
+- date and environment;
+- code version;
+- input data;
+- steps;
+- expected result;
+- actual result;
+- status;
+- evidence;
+- associated defect, if any.
 
-No se marcará una prueba como aprobada sin ejecución verificable.
+A test will not be marked as passed without verifiable execution.
