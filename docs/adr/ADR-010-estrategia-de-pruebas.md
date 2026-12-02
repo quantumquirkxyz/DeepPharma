@@ -1,24 +1,24 @@
-# ADR-010 — Estrategia de pruebas trazables
+# ADR-010 — Traceable Testing Strategy
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted
+**Date:** 2026-11-25
+**Decision-maker:** Project Owner
 
-## Decisión
+## Decision
 
-Cada requisito se verificará mediante una combinación adecuada de:
+Each requirement will be verified through an appropriate combination of:
 
-1. pruebas unitarias para reglas y unidades de dominio;
-2. pruebas de integración para persistencia, migraciones y adaptadores;
-3. pruebas de sistema para flujos completos;
-4. pruebas de aceptación para escenarios y objetivos de actores.
+1. unit tests for rules and domain units;
+2. integration tests for persistence, migrations, and adapters;
+3. system tests for complete workflows;
+4. acceptance tests for actor scenarios and objectives.
 
-Cada prueba conservará requisito, escenario, versión, entorno, entrada,
-resultado esperado, resultado obtenido, estado y evidencia. Un caso diseñado
-no se marca aprobado sin ejecución verificable.
+Each test will retain the requirement, scenario, version, environment, input,
+expected result, actual result, status, and evidence. A designed test case is
+not marked as approved without verifiable execution.
 
-## Consecuencias
+## Consequences
 
-- La cobertura se evalúa por riesgo y trazabilidad, no solo por porcentaje.
-- CU-06/SUS conserva evidencia separada de pruebas automatizadas.
-- Los defectos y limitaciones se registran sin ocultarlos.
+- Coverage is assessed by risk and traceability, not only by percentage.
+- CU-06/SUS retains evidence separate from automated tests.
+- Defects and limitations are recorded without concealing them.

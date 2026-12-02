@@ -1,23 +1,23 @@
-# ADR-050 — Sincronización verificable de Status
+# ADR-050 — Verifiable Status Synchronization
 
-**Estado:** Aceptada como diseño; automatización pendiente
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted as design; automation pending
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-La correspondencia entre labels `status:*` y el campo nativo `Status` del
-Project se implementará mediante una automatización verificable, usando
-GitHub Actions o reglas configuradas en la interfaz de GitHub según las
-capacidades disponibles.
+The correspondence between `status:*` labels and the Project's native
+`Status` field will be implemented through verifiable automation, using
+GitHub Actions or rules configured in the GitHub interface according to the
+available capabilities.
 
-`make-project` no afirmará crear automatizaciones mediante GraphQL cuando la
-API no las soporte. Mientras la automatización no esté verificada, la
-sincronización se marcará como pendiente y no se presentará como garantizada.
+`make-project` will not claim to create automation through GraphQL when the
+API does not support it. Until the automation is verified, synchronization
+will be marked as pending and will not be presented as guaranteed.
 
-## Consecuencias
+## Consequences
 
-- La automatización necesita pruebas de ida y vuelta y manejo de duplicados.
-- Los cambios manuales incompatibles deben detectarse o rechazarse.
-- La configuración de Actions o UI será un artefacto operativo separado del
-  Project base.
+- The automation requires round-trip tests and duplicate handling.
+- Incompatible manual changes must be detected or rejected.
+- The Actions or UI configuration will be a separate operational artifact
+  from the base Project.

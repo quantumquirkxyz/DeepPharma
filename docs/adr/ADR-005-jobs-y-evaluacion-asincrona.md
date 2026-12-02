@@ -1,31 +1,31 @@
-# ADR-005 — Jobs para evaluación y procesamiento pesado
+# ADR-005 — Jobs for asynchronous evaluation and heavy processing
 
-**Estado:** Aceptada con alcance diferido
+**Estado:** Accepted with deferred scope
 **Fecha:** 2026-11-25
-**Decisor:** Pendiente de aprobación de arquitectura
+**Decisor:** Pending architecture approval
 
-## Contexto
+## Context
 
-La evaluación de riesgo, el preprocesamiento y el futuro entrenamiento pueden
-procesar muchos registros y no deben bloquear la API ni depender de una
-petición HTTP larga.
+Risk evaluation, preprocessing, and future training may process many records and
+must not block the API or depend on a long-running HTTP request.
 
-## Decisión
+## Decision
 
-El MVP ejecutará entrenamiento y evaluación de forma síncrona y controlada,
-con límites explícitos de tamaño y tiempo. Se mantendrá un seam de servicio
-para poder introducir un worker posteriormente. La separación mediante jobs con:
+The MVP will run training and evaluation synchronously and under control, with
+explicit size and time limits. A service seam will be maintained so that a
+worker can be introduced later. Job-based separation with:
 
-- solicitud idempotente;
-- estado `PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, `FALLIDO`;
-- progreso y error persistidos;
-- worker separado del proceso web;
-- endpoint de creación y consulta de estado.
+- idempotent request;
+- status `PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, `FALLIDO`;
+- persisted progress and error;
+- worker separate from the web process;
+- creation and status-query endpoint.
 
-queda como evolución posterior, no como requisito de infraestructura inicial.
+is deferred to a later evolution and is not an initial infrastructure
+requirement.
 
-## Consecuencias
+## Consequences
 
-- Mejor aislamiento de API y procesamiento.
-- Requiere persistencia de jobs, reintentos y observabilidad.
-- El MVP debe declarar límites de tamaño y tiempo mientras el worker no exista.
+- Better isolation between the API and processing.
+- Requires job persistence, retries, and observability.
+- The MVP must declare size and time limits while the worker does not exist.

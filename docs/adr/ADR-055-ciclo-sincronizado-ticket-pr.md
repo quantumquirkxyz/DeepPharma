@@ -1,23 +1,23 @@
-# ADR-055 — Ciclo sincronizado Ticket–PR
+# ADR-055 — Synchronized Ticket–PR Cycle
 
-**Estado:** Aceptada para el flujo de entrega
-**Fecha:** 2026-11-26
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the delivery workflow
+**Date:** 2026-11-26
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-| Evento | Ticket | PR | Project |
+| Event | Ticket | PR | Project |
 |---|---|---|---|
-| PR abierto | `status:review` | `status:review` | `Review` |
-| Cambios solicitados | `status:review` | `status:review` | `Review` |
-| Merge y criterios verificados | `status:done` | `status:done` | `Done` |
-| PR cerrado sin merge | `status:in-progress` o `status:blocked` | estado cerrado | proyección correspondiente |
+| PR opened | `status:review` | `status:review` | `Review` |
+| Changes requested | `status:review` | `status:review` | `Review` |
+| Merge and criteria verified | `status:done` | `status:done` | `Done` |
+| PR closed without merge | `status:in-progress` or `status:blocked` | closed state | corresponding projection |
 
-El PR copia los labels del Ticket. El cierre final requiere verificación de
-criterios y evidencia; el merge por sí solo no sustituye la verificación.
+The PR copies the Ticket labels. Final closure requires verification of
+criteria and evidence; the merge alone does not replace verification.
 
-## Consecuencias
+## Consequences
 
-- Ticket, PR y Project mantienen una narrativa única de entrega.
-- La automatización debe ser idempotente y detectar divergencias.
-- Un PR cerrado sin merge no completa el Ticket automáticamente.
+- Ticket, PR, and Project maintain a single delivery narrative.
+- Automation must be idempotent and detect divergences.
+- A PR closed without merge does not automatically complete the Ticket.

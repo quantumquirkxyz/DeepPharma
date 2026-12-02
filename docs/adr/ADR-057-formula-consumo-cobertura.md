@@ -1,24 +1,24 @@
-# ADR-057 — Fórmula de consumo y días de cobertura
+# ADR-057 — Consumption Formula and Coverage Days
 
-**Estado:** Aceptada para el MVP
-**Fecha:** 2026-11-26
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the MVP
+**Date:** 2026-11-26
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-El consumo diario promedio será el total de unidades consumidas dividido por
-los días válidos de una ventana móvil de 30 días.
+The average daily consumption will be the total number of consumed units divided
+by the valid days in a rolling 30-day window.
 
 ```text
 consumo_diario_promedio = unidades_consumidas / días_válidos
 días_de_cobertura = stock_disponible / consumo_diario_promedio
 ```
 
-Si no existe consumo válido o el denominador es cero, cobertura y riesgo serán
-`INDETERMINATE`; nunca se interpretarán como riesgo cero.
+If no valid consumption exists or the denominator is zero, coverage and risk will
+be `INDETERMINATE`; they will never be interpreted as zero risk.
 
-## Consecuencias
+## Consequences
 
-- La ventana y las unidades quedan versionadas y auditables.
-- Los datos insuficientes producen incertidumbre explícita.
-- Los umbrales de riesgo se mantienen separados de la fórmula.
+- The window and units are versioned and auditable.
+- Insufficient data produces explicit uncertainty.
+- Risk thresholds remain separate from the formula.

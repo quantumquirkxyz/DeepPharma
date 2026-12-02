@@ -1,27 +1,26 @@
-# ADR-016 — Métricas de evaluación ML
+# ADR-016 — ML Evaluation Metrics
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-Cada experimento de clasificación de riesgo reportará, cuando corresponda:
+Each risk-classification experiment will report, where applicable:
 
-- precisión;
+- precision;
 - recall;
 - F1;
-- matriz de confusión;
+- confusion matrix;
 - PR-AUC;
-- comparación contra `baseline-rules-1`;
-- distribución de clases y limitaciones.
+- comparison against `baseline-rules-1`;
+- class distribution and limitations.
 
-No se usará accuracy como única métrica. Los umbrales para aprobar un modelo
-quedan abiertos hasta contar con datos, contexto y criterio de dominio
-suficientes.
+Accuracy will not be used as the sole metric. Thresholds for approving a model
+remain open until sufficient data, context, and domain judgment are available.
 
-## Consecuencias
+## Consequences
 
-- Los experimentos serán comparables.
-- Los resultados deben conservar dataset, partición y configuración.
-- Las métricas no prueban validez clínica ni institucional.
+- Experiments will be comparable.
+- Results must retain the dataset, split, and configuration.
+- The metrics do not prove clinical or institutional validity.

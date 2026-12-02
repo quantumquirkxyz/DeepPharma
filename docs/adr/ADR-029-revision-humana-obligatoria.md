@@ -1,22 +1,22 @@
-# ADR-029 — Revisión humana obligatoria
+# ADR-029 — Mandatory human review
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-DeepPharma solo generará información de inventario, resultados de riesgo y
-alertas para revisión humana autorizada. No ejecutará automáticamente acciones
-clínicas, reposiciones institucionales ni cambios operativos irreversibles a
-partir de un resultado ML o del fallback.
+DeepPharma will only generate inventory information, risk results, and alerts
+for authorized human review. It will not automatically execute clinical actions,
+institutional restocking, or irreversible operational changes based on an ML
+result or the fallback.
 
-Una acción posterior debe conservar actor, autorización, contexto del resultado
-y auditoría de la decisión.
+Any subsequent action must retain the actor, authorization, result context, and
+decision audit trail.
 
-## Consecuencias
+## Consequences
 
-- El sistema es apoyo operativo, no decisor autónomo.
-- Las alertas deben mostrar contexto y limitaciones.
-- Las pruebas deben verificar que una predicción no muta por sí sola el
-  inventario ni produce una reposición.
+- The system provides operational support; it is not an autonomous decision-maker.
+- Alerts must show context and limitations.
+- Tests must verify that a prediction does not independently mutate the inventory
+  or trigger restocking.

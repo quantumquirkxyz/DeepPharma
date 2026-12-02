@@ -1,24 +1,23 @@
-# ADR-032 — Original restringido y proyección operativa mínima
+# ADR-032 — Restricted Original and Minimal Operational Projection
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-Cuando sea necesario conservar un dataset fuente completo para
-reproducibilidad, se almacenará en un repositorio restringido, versionado y
-con controles de acceso separados. La aplicación operativa utilizará una
-proyección mínima con los campos necesarios para inventario, riesgo,
-auditoría y evaluación.
+When a complete source dataset must be retained for reproducibility, it will
+be stored in a restricted, versioned repository with separate access controls.
+The operational application will use a minimal projection containing the
+fields required for inventory, risk, audit, and evaluation.
 
-Los usuarios operativos no tendrán acceso automático al original completo.
-Toda extracción o consulta excepcional requiere autorización, finalidad,
-registro y cumplimiento de la política de datos aplicable.
+Operational users will not have automatic access to the complete original.
+Any exceptional extraction or query requires authorization, a stated purpose,
+logging, and compliance with the applicable data policy.
 
-## Consecuencias
+## Consequences
 
-- Se preserva la reproducibilidad sin exponer datos innecesarios.
-- El hash y la referencia del original deben quedar ligados al experimento.
-- La retención y eliminación del original siguen sujetas a la política
-  institucional.
+- Reproducibility is preserved without exposing unnecessary data.
+- The original's hash and reference must be linked to the experiment.
+- Retention and deletion of the original remain subject to institutional
+  policy.

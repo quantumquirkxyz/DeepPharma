@@ -1,26 +1,26 @@
-# ADR-039 — Área de requisitos para la jerarquía de trabajo
+# ADR-039 — Requirements Area for the Work Hierarchy
 
-**Estado:** Aceptada para el flujo inicial del MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the initial MVP workflow
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-Parent Specs, Sub-Specs y Tickets del MVP usarán `area:requirements` para
-mantener visible su pertenencia a la cadena de requisitos.
+Parent Specs, Sub-Specs, and MVP Tickets will use `area:requirements` to keep
+their membership in the requirements chain visible.
 
-El `type:*` seguirá expresando la naturaleza del work item:
+The `type:*` label will continue to express the nature of the work item:
 
-- `type:spec` para Parent Specs;
-- `type:sub-spec` para Sub-Specs;
-- `type:feature`, `type:bug`, `type:architecture` u otro tipo válido para
-  Tickets según corresponda.
+- `type:spec` for Parent Specs;
+- `type:sub-spec` for Sub-Specs;
+- `type:feature`, `type:bug`, `type:architecture`, or another valid type for
+  Tickets, as appropriate.
 
-La clasificación más detallada de módulos, pruebas o seguridad permanecerá en
-el cuerpo, criterios, referencias y Project, no en otra área obligatoria.
+More detailed classification of modules, tests, or security will remain in the
+body, criteria, references, and Project, rather than in another required area.
 
-## Consecuencias
+## Consequences
 
-- La jerarquía se puede filtrar de forma uniforme.
-- Se evita dividir artificialmente la cadena de requisitos entre áreas.
-- La taxonomía `area:*` podrá ampliarse después mediante una decisión separada.
+- The hierarchy can be filtered uniformly.
+- Artificially splitting the requirements chain across areas is avoided.
+- The `area:*` taxonomy can be expanded later through a separate decision.

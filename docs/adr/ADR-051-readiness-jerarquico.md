@@ -1,22 +1,22 @@
-# ADR-051 — Readiness jerárquico
+# ADR-051 — Hierarchical Readiness
 
-**Estado:** Aceptada para el flujo del tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker workflow
+**Date:** 2026-11-25
+**Decision-maker:** Project Owner
 
-## Decisión
+## Decision
 
-- Parent Spec inicia en `status:triage` y pasa a `status:ready` solo después de
-  aprobación.
-- Sub-Spec no puede pasar a `status:ready` antes que su Parent Spec.
-- Ticket solo puede pasar a `status:ready` cuando tiene criterios concretos,
-  seam explícito, pruebas, evidencia y blockers resueltos.
+- Parent Spec starts in `status:triage` and moves to `status:ready` only after
+  approval.
+- Sub-Spec cannot move to `status:ready` before its Parent Spec.
+- A Ticket can move to `status:ready` only when it has concrete criteria, an
+  explicit seam, tests, evidence, and resolved blockers.
 
-La jerarquía de readiness no sustituye las dependencias nativas; ambas deben
-ser coherentes.
+The readiness hierarchy does not replace native dependencies; both must be
+consistent.
 
-## Consecuencias
+## Consequences
 
-- `implement` solo recibe Tickets listos y trazables.
-- El Project puede mostrar la frontera real de trabajo ejecutable.
-- Un Issue bloqueado permanece en `status:blocked`, aunque su padre esté listo.
+- `implement` receives only ready and traceable Tickets.
+- The Project can show the actual boundary of executable work.
+- A blocked Issue remains in `status:blocked`, even when its parent is ready.

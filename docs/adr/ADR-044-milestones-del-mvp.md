@@ -1,28 +1,27 @@
-# ADR-044 — Milestones del MVP
+# ADR-044 — MVP Milestones
 
-**Estado:** Aceptada para preparación del tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for tracker preparation
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-El MVP se organizará en cinco Milestones:
+The MVP will be organized into five Milestones:
 
-1. `M0 — Baseline y gobierno`;
-2. `M1 — Datos e inventario`;
-3. `M2 — Riesgo ML y fallback`;
-4. `M3 — Alertas, auditoría y notificaciones`;
-5. `M4 — Seguridad, operación y verificación`.
+1. `M0 — Baseline and governance`;
+2. `M1 — Data and inventory`;
+3. `M2 — ML risk and fallback`;
+4. `M3 — Alerts, audit, and notifications`;
+5. `M4 — Security, operations, and verification`.
 
-Cada Milestone tendrá exactamente un Parent Spec, sus Sub-Specs y sus Tickets
-relacionados. La creación remota queda pendiente del cierre de
-`grill-with-docs`, revisión de `automatic-refinement` y aprobación de la línea
-base.
+Each Milestone will have exactly one Parent Spec, its Sub-Specs, and its related
+Tickets. Remote creation remains pending completion of `grill-with-docs`, review
+of `automatic-refinement`, and approval of the baseline.
 
-## Consecuencias
+## Consequences
 
-- El trabajo tiene entregas verticales y trazables.
-- M0 puede contener trabajo documental y de gobernanza sin confundirse con
-  implementación.
-- Las dependencias entre Milestones deben ser explícitas y no asumirse solo
-  por el orden numérico.
+- The work has vertical, traceable deliverables.
+- M0 may contain documentation and governance work without being confused with
+  implementation.
+- Dependencies between Milestones must be explicit and must not be assumed
+  solely from the numerical order.

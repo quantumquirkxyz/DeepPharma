@@ -1,29 +1,29 @@
-# ADR-022 — Medición reproducible de rendimiento
+# ADR-022 — Reproducible Performance Measurement
 
-**Estado:** Aceptada; objetivos iniciales fijados por ADR-058
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted; initial objectives established by ADR-058
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-El MVP tratará latencia, throughput, tamaño de carga y tiempo de
-entrenamiento como hipótesis medibles. Los benchmarks deberán registrar:
+The MVP will treat latency, throughput, payload size, and training time as
+measurable hypotheses. Benchmarks must record:
 
-- versión del código;
-- entorno y recursos;
-- dataset y volumen;
-- configuración;
-- carga aplicada;
-- percentiles y errores;
-- resultado y limitaciones.
+- code version;
+- environment and resources;
+- dataset and volume;
+- configuration;
+- applied workload;
+- percentiles and errors;
+- result and limitations.
 
-Los resultados solo se convertirán en SLO productivos después de seleccionar
-un entorno representativo y revisar la evidencia. ADR-058 fija únicamente
-objetivos iniciales de evaluación; no se presentan como disponibilidad
-productiva.
+Results will only be converted into production SLOs after a representative
+environment has been selected and the evidence reviewed. ADR-058 establishes
+only initial evaluation objectives; they are not presented as production
+availability.
 
-## Consecuencias
+## Consequences
 
-- Las comparaciones entre ejecuciones requieren condiciones equivalentes.
-- El rendimiento local no se presenta como rendimiento productivo.
-- Los límites operativos deben documentarse junto con las respuestas de error.
+- Comparisons between runs require equivalent conditions.
+- Local performance is not presented as production performance.
+- Operational limits must be documented together with error responses.

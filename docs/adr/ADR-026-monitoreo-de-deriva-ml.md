@@ -1,26 +1,26 @@
-# ADR-026 — Monitoreo de calidad y deriva ML
+# ADR-026 — ML Quality and Drift Monitoring
 
-**Estado:** Aceptada para MVP sintético
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for synthetic MVP
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-El MVP incluirá un seam de monitoreo para registrar:
+The MVP will include a monitoring seam to record:
 
-- calidad y completitud de entradas;
-- distribución de variables;
-- distribución de la variable objetivo cuando esté disponible;
-- cambios entre dataset de referencia y dataset de ejecución;
-- métricas de desempeño por partición;
-- estado del modelo y alertas de degradación.
+- input quality and completeness;
+- feature distributions;
+- target-variable distribution when available;
+- changes between the reference dataset and the runtime dataset;
+- performance metrics by partition;
+- model status and degradation alerts.
 
-Con datos sintéticos se validará el flujo técnico y las reglas de comparación,
-sin presentar sus resultados como deriva institucional. Los umbrales
-operativos deberán ser configurables y no se inventarán como evidencia real.
+Synthetic data will be used to validate the technical flow and comparison rules,
+without presenting its results as evidence of institutional drift. Operational
+thresholds must be configurable and must not be fabricated as real evidence.
 
-## Consecuencias
+## Consequences
 
-- La evaluación ML incorpora calidad de datos, no solo métricas del modelo.
-- El monitoreo debe conservar dataset, referencia y timestamp.
-- El MVP requiere fixtures de cambio controlado para probar detección.
+- ML evaluation incorporates data quality, not only model metrics.
+- Monitoring must retain the dataset, reference, and timestamp.
+- The MVP requires controlled-change fixtures to test detection.

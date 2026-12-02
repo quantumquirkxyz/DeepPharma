@@ -1,42 +1,42 @@
-# ADR-003 — ML reproducible y baseline de riesgo operativo
+# ADR-003 — Reproducible ML and operational risk baseline
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Contexto
+## Context
 
-El MVP debe demostrar el flujo ML, pero no dispone de una base institucional
-autorizada ni puede afirmar validez clínica. Se necesita separar el modelo ML
-reproducible del fallback determinista.
+The MVP must demonstrate the ML workflow, but it has no authorized institutional
+dataset and cannot claim clinical validity. The reproducible ML model must be
+separated from the deterministic fallback.
 
-## Decisión
+## Decision
 
-El MVP incluirá un pipeline ML reproducible con datos sintéticos o públicos
-autorizados, registro de dataset, configuración, semillas, métricas, versión
-del modelo y limitaciones. También conservará `baseline-rules-1` como fallback
-determinista y referencia de comparación:
+The MVP will include a reproducible ML pipeline using authorized synthetic or
+public data, with records of the dataset, configuration, seeds, metrics, model
+version, and limitations. It will also retain `baseline-rules-1` as a
+deterministic fallback and comparison reference:
 
-- `0–10`: `CRITICA`, probabilidad operativa `0.95`;
-- `11–30`: `MEDIA`, probabilidad operativa `0.65`;
-- mayor que `30`: `BAJA`, probabilidad operativa `0.15`.
+- `0–10`: `CRITICA`, operational probability `0.95`;
+- `11–30`: `MEDIA`, operational probability `0.65`;
+- greater than `30`: `BAJA`, operational probability `0.15`.
 
-Estas cifras son parámetros operativos del fallback, no métricas de precisión
-ni afirmaciones clínicas. El objetivo del modelo ML será clasificar riesgo
-futuro simulado de desabastecimiento en un horizonte configurable, registrado
-en cada ejecución. La etiqueta se construirá desde escenarios sintéticos de
-demanda, stock y reposición, no desde el mismo umbral del fallback. El modelo
-ML solo podrá declararse evaluado con resultados efectivamente ejecutados y
-archivados.
+These figures are operational parameters of the fallback, not accuracy metrics
+or clinical claims. The ML model's objective will be to classify simulated
+future stockout risk over a configurable horizon, recorded for each run. The
+label will be constructed from synthetic demand, stock, and replenishment
+scenarios, not from the fallback's threshold itself. The ML model may be
+declared evaluated only when the results have actually been executed and
+archived.
 
-Cuando un modelo ML aprobado no esté disponible, falle su carga o sea retirado,
-el sistema podrá usar explícitamente `baseline-rules-1` como fallback. La
-degradación deberá registrar causa, momento, versión del baseline y `traceId`;
-nunca se presentará el resultado como inferencia ML.
+When an approved ML model is unavailable, fails to load, or is withdrawn, the
+system may explicitly use `baseline-rules-1` as the fallback. The degradation
+must record the cause, time, baseline version, and `traceId`; the result must
+never be presented as an ML inference.
 
-## Consecuencias
+## Consequences
 
-- El flujo es reproducible y testeable sin datos institucionales.
-- El fallback permite operar el tracer bullet si el modelo no está disponible.
-- Las métricas ML no se interpretan como validez clínica.
-- La degradación es visible y auditable para operadores y revisores.
+- The workflow is reproducible and testable without institutional data.
+- The fallback allows the tracer bullet to operate when the model is unavailable.
+- ML metrics are not interpreted as clinical validity.
+- Degradation is visible and auditable to operators and reviewers.

@@ -1,42 +1,43 @@
-# ADR-060 — Excepción gobernada para automatic-refinement
+# ADR-060 — Governed Exception for automatic-refinement
 
-**Estado:** Aceptada como excepción temporal
-**Fecha:** 2026-11-26
-**Decisor:** Propietario del proyecto
+**Status:** Accepted as a temporary exception
+**Date:** 2026-11-26
+**Decision-maker:** Project owner
 
-## Contexto
+## Context
 
-El host no proporciona leasing aislado ni handoffs tipados suficientes para
-emitir el `RefinementArtifact` automático en estado
-`refined-awaiting-review`. La skill debe permanecer `blocked` y no puede
-simular una ejecución exitosa.
+The host does not provide isolated leasing or sufficient typed handoffs to
+emit the automatic `RefinementArtifact` in the
+`refined-awaiting-review` state. The skill must remain `blocked` and may not
+simulate a successful execution.
 
-Existen dos revisiones independientes read-only del fixed point final. Ambas
-confirman que los artefactos son coherentes para planificación, pero mantienen
-explícitos los criterios parciales/no ejecutados y los límites del benchmark.
+There are two independent read-only reviews of the final fixed point. Both
+confirm that the artifacts are coherent for planning, but keep the partial/not
+executed criteria and benchmark limits explicit.
 
-## Decisión
+## Decision
 
-Se acepta una excepción manual y temporal:
+A manual, temporary exception is accepted:
 
-1. `automatic-refinement` conserva estado `blocked`; no se renombra ni se
-   presenta como ejecutado correctamente.
-2. Las dos revisiones independientes y sus resultados se usan como gate manual
-   de planificación.
-3. Se permite continuar con `work-item-router`, `make-project`, Milestones y
-   Parent Specs.
-4. Cada Sub-Spec y Ticket debe conservar requisitos, criterios, evidencia
-   esperada y riesgos; no se permite implementar desde criterios
-   `not-executed` sin un Ticket `status:ready`.
-5. La excepción no autoriza claims de cumplimiento productivo ni sustituye
-   pruebas, seguridad, ML, auditoría o verificación de operación.
-6. La excepción caduca cuando el host proporcione el runtime requerido o al
-   cerrar el MVP, lo que ocurra primero.
+1. `automatic-refinement` retains the `blocked` status; it is neither renamed nor
+   presented as having executed successfully.
+2. The two independent reviews and their results are used as a manual planning
+   gate.
+3. Proceeding with `work-item-router`, `make-project`, Milestones, and
+   Parent Specs is permitted.
+4. Each Sub-Spec and Ticket must retain requirements, criteria, expected
+   evidence, and risks; implementation from `not-executed` criteria is not
+   permitted without a Ticket with `status:ready`.
+5. The exception does not authorize claims of production compliance and does
+   not replace testing, security, ML, auditing, or operational verification.
+6. The exception expires when the host provides the required runtime or when
+   the MVP is closed, whichever comes first.
 
-## Consecuencias
+## Consequences
 
-- El flujo queda trazable y reversible sin falsear el estado automático.
-- La publicación remota puede comenzar por el Project y la jerarquía de Specs.
-- `to-tickets` debe registrar esta ADR como excepción upstream y mantener
-  bloqueados los tickets sin handoff verificable.
-- Toda implementación continúa obligada a pasar pruebas y revisión.
+- The workflow remains traceable and reversible without misrepresenting the
+  automatic status.
+- Remote publication can begin with the Project and the Specs hierarchy.
+- `to-tickets` must record this ADR as an upstream exception and keep tickets
+  without a verifiable handoff blocked.
+- Every implementation remains required to pass testing and review.

@@ -1,26 +1,26 @@
-# ADR-027 — Reproducibilidad completa de experimentos ML
+# ADR-027 — Complete Reproducibility of ML Experiments
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-Cada experimento ML conservará:
+Each ML experiment will retain:
 
-- versión del código;
-- dependencias fijadas;
-- semilla;
-- configuración;
-- esquema y hash del dataset;
-- particiones;
-- entorno documentado o contenedorizado;
-- métricas y artefactos generados.
+- code version;
+- pinned dependencies;
+- seed;
+- configuration;
+- dataset schema and hash;
+- partitions;
+- documented or containerized environment;
+- generated metrics and artifacts.
 
-Un resultado no se considera reproducible solo por conservar la semilla.
+An outcome is not considered reproducible merely because the seed is retained.
 
-## Consecuencias
+## Consequences
 
-- Los experimentos pueden repetirse y compararse.
-- Los cambios de dependencia requieren registrar una nueva versión.
-- El almacenamiento de artefactos debe distinguir modelos, datasets y reportes.
+- Experiments can be repeated and compared.
+- Dependency changes require recording a new version.
+- Artifact storage must distinguish models, datasets, and reports.

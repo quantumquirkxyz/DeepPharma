@@ -1,47 +1,47 @@
-# ADR-001 — Monolito modular en capas
+# ADR-001 — Layered modular monolith
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Contexto
+## Context
 
-DeepPharma integra inventario, datos, predicción, alertas, dashboard y
-evaluación académica. El primer MVP necesita trazabilidad y despliegue
-reproducible con complejidad operacional limitada.
+DeepPharma integrates inventory, data, prediction, alerts, a dashboard, and
+academic evaluation. The first MVP requires traceability and reproducible
+deployment with limited operational complexity.
 
-## Decisión propuesta
+## Proposed decision
 
-Usar un monolito modular en capas:
+Use a layered modular monolith:
 
-- presentación;
-- aplicación;
-- dominio;
-- infraestructura;
-- datos/ML mediante contratos internos;
-- adaptadores para fuentes externas.
+- presentation;
+- application;
+- domain;
+- infrastructure;
+- data/ML through internal contracts;
+- adapters for external sources.
 
-## Alternativas
+## Alternatives
 
-- Microservicios: complejidad operacional prematura para el MVP.
-- Serverless: introduce decisiones de plataforma fuera del alcance actual.
-- Lógica principal en la base de datos: aumenta acoplamiento y dificulta
-  pruebas.
+- Microservices: premature operational complexity for the MVP.
+- Serverless: introduces platform decisions outside the current scope.
+- Core logic in the database: increases coupling and makes testing more
+  difficult.
 
-## Consecuencias
+## Consequences
 
-La propuesta reduce complejidad inicial y facilita trazabilidad, pero requiere
-disciplina modular, límites de API, workers para cargas futuras y una política
-de escalamiento explícita.
+The proposal reduces initial complexity and facilitates traceability, but
+requires modular discipline, API boundaries, workers for future workloads, and
+an explicit scaling policy.
 
-## Condición de aceptación
+## Acceptance condition
 
-La propuesta se convertirá en línea base únicamente después de cerrar:
+The proposal will become the baseline only after the following are finalized:
 
-- vistas RUP;
-- contratos API;
-- datos, índices y retención;
-- autorización por ámbito;
+- RUP views;
+- API contracts;
+- data, indexes, and retention;
+- scope-based authorization;
 - workers/jobs;
-- despliegue y migraciones;
-- escenarios de calidad medibles.
+- deployment and migrations;
+- measurable quality scenarios.

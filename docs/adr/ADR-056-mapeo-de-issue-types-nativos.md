@@ -1,22 +1,22 @@
-# ADR-056 — Mapeo opcional de Issue Types nativos
+# ADR-056 — Optional Mapping of Native Issue Types
 
-**Estado:** Aceptada como política de compatibilidad
-**Fecha:** 2026-11-26
-**Decisor:** Propietario del proyecto
+**Status:** Accepted as a compatibility policy
+**Date:** 2026-11-26
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-Los labels `type:*` son obligatorios y canónicos. Los Issue Types nativos de
-GitHub son opcionales:
+The `type:*` labels are mandatory and canonical. GitHub native Issue Types are
+optional:
 
-- se usan solo si están disponibles;
-- requieren un mapeo exacto y documentado;
-- no pueden contradecir el label;
-- un mapeo parcial o ambiguo bloquea el dry-run;
-- si no están disponibles, no se inventa una sustitución.
+- use them only if they are available;
+- require an exact, documented mapping;
+- they must not contradict the label;
+- a partial or ambiguous mapping blocks the dry-run;
+- if they are unavailable, do not invent a substitute.
 
-## Consecuencias
+## Consequences
 
-- La taxonomía local permanece portable.
-- `make-project` y la publicación deben verificar capacidades antes de mutar.
-- La ausencia de Issue Types nativos no bloquea la jerarquía de labels.
+- The local taxonomy remains portable.
+- `make-project` and publication must verify capabilities before mutating.
+- The absence of native Issue Types does not block the label hierarchy.

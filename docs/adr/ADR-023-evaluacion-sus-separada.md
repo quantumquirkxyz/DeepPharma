@@ -1,27 +1,27 @@
-# ADR-023 — Evaluación SUS separada del producto operativo
+# ADR-023 — SUS Evaluation Separate from the Operational Product
 
-**Estado:** Aceptada como protocolo académico
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto; aprobación académica pendiente
+**Status:** Accepted as an academic protocol
+**Date:** 2026-11-25
+**Decision-maker:** Project owner; academic approval pending
 
-## Decisión
+## Decision
 
-La evaluación SUS se realizará como actividad académica separada de la lógica
-operativa del sistema. El protocolo debe definir:
+The SUS evaluation will be conducted as an academic activity separate from the
+system's operational logic. The protocol must define:
 
-- participantes y criterios de inclusión;
-- tareas representativas;
-- consentimiento y condiciones de aplicación;
-- instrumento SUS estándar;
-- procedimiento de puntuación;
-- tratamiento y resguardo de respuestas;
-- evidencia de ejecución.
+- participants and inclusion criteria;
+- representative tasks;
+- consent and administration conditions;
+- standard SUS instrument;
+- scoring procedure;
+- handling and safeguarding of responses;
+- evidence of execution.
 
-Los resultados solo se reportarán después de ejecutar el protocolo. El diseño
-del caso de uso no constituye evidencia SUS.
+Results will be reported only after the protocol has been executed. The use-case
+design does not constitute SUS evidence.
 
-## Consecuencias
+## Consequences
 
-- El MVP no necesita administrar cuestionarios internamente.
-- Las tareas deben evaluar flujos reales del prototipo.
-- Los resultados no se inventan ni se extrapolan a usuarios institucionales.
+- The MVP does not need to administer questionnaires internally.
+- The tasks must evaluate real flows in the prototype.
+- Results must not be fabricated or extrapolated to institutional users.

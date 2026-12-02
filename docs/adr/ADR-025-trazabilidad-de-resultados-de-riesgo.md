@@ -1,27 +1,27 @@
-# ADR-025 — Trazabilidad de resultados de riesgo
+# ADR-025 — Risk Result Traceability
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision-maker:** Project Owner
 
-## Decisión
+## Decision
 
-Cada resultado de riesgo registrará:
+Each risk result will record:
 
-- origen: `MODELO_ML` o `FALLBACK_DETERMINISTA`;
-- versión del artefacto;
-- dataset y experimento cuando corresponda;
-- horizonte;
+- origin: `MODELO_ML` or `FALLBACK_DETERMINISTA`;
+- artifact version;
+- dataset and experiment where applicable;
+- horizon;
 - timestamp;
 - `traceId`;
-- configuración relevante y limitaciones.
+- relevant configuration and limitations.
 
-Los resultados históricos no se recalculan silenciosamente cuando cambia el
-modelo, el dataset o la configuración. Toda recalculación debe ser una nueva
-ejecución identificable.
+Historical results are not recalculated silently when the model, dataset, or
+configuration changes. Every recalculation must be a new identifiable
+execution.
 
-## Consecuencias
+## Consequences
 
-- Se puede reconstruir qué produjo una alerta.
-- Las comparaciones entre modelos conservan su contexto.
-- El almacenamiento y los contratos API deben incluir metadatos de linaje.
+- It is possible to reconstruct what produced an alert.
+- Comparisons between models retain their context.
+- Storage and API contracts must include lineage metadata.

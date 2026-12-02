@@ -1,31 +1,31 @@
-# ADR-009 — Ciclo de vida de modelos ML
+# ADR-009 — ML Model Lifecycle
 
-**Estado:** Aceptada
+**Estado:** Accepted
 **Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Decisor:** Project owner
 
-## Decisión
+## Decision
 
-Todo modelo debe conservar dataset, configuración, semilla, métricas,
-limitaciones y versión. Sus estados son:
+Every model must retain its dataset, configuration, seed, metrics,
+limitations, and version. Its states are:
 
 ```text
 ENTRENADO → EVALUADO → APROBADO → RETIRADO
 ```
 
-Solo un modelo `APROBADO` puede utilizarse para inferencia operativa. El
-baseline determinista se mantiene como fallback separado y no se registra como
-modelo ML aprobado.
+Only an `APROBADO` model may be used for operational inference. The
+deterministic baseline is maintained as a separate fallback and is not recorded
+as an approved ML model.
 
-La transición `EVALUADO → APROBADO` exige un reporte reproducible con métricas,
-comparación contra el fallback, validación temporal, limitaciones y revisión
-humana explícita. No se fijan umbrales numéricos universales hasta disponer de
-datos y criterio de dominio suficientes.
+The `EVALUADO → APROBADO` transition requires a reproducible report with
+metrics, comparison against the fallback, temporal validation, limitations, and
+explicit human review. No universal numerical thresholds are defined until
+sufficient data and domain judgment are available.
 
-## Consecuencias
+## Consequences
 
-- Se evita activar automáticamente un modelo no evaluado.
-- Las métricas deben provenir de ejecuciones reales.
-- Retirar un modelo no elimina su historial ni predicciones anteriores.
-- El MVP necesita entidades o contratos para experimentos y modelos aunque el
-  entrenamiento inicial use fixtures.
+- Automatically activating an unevaluated model is prevented.
+- Metrics must come from actual runs.
+- Retiring a model does not delete its history or previous predictions.
+- The MVP needs entities or contracts for experiments and models even if the
+  initial training uses fixtures.

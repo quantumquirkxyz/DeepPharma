@@ -1,26 +1,26 @@
-# ADR-034 — Respuesta a incidentes de datos
+# ADR-034 — Data Incident Response
 
-**Estado:** Aceptada como requisito operativo
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto; obligaciones legales externas pendientes
+**Status:** Accepted as an operational requirement
+**Date:** 2026-11-25
+**Decision maker:** Project owner; external legal obligations pending
 
-## Decisión
+## Decision
 
-Todo acceso no autorizado, pérdida, corrupción o exposición de datasets activa:
+Any unauthorized access, loss, corruption, or exposure of datasets triggers:
 
-1. registro del incidente;
-2. contención;
-3. preservación de evidencia;
-4. evaluación de alcance e impacto;
-5. comunicación al responsable correspondiente;
-6. recuperación y verificación;
-7. revisión posterior y acciones correctivas.
+1. incident logging;
+2. containment;
+3. evidence preservation;
+4. scope and impact assessment;
+5. communication to the responsible party;
+6. recovery and verification;
+7. post-incident review and corrective actions.
 
-El proceso no inventa plazos ni obligaciones legales; estos se incorporarán
-cuando el responsable institucional y el marco aplicable estén confirmados.
+The process does not invent deadlines or legal obligations; these will be
+added once the institutional owner and applicable framework are confirmed.
 
-## Consecuencias
+## Consequences
 
-- La respuesta no depende únicamente de logs técnicos.
-- Las copias y exportaciones forman parte del alcance del incidente.
-- La restauración debe verificar integridad antes de reanudar el uso.
+- Response does not depend solely on technical logs.
+- Copies and exports are within the incident scope.
+- Restoration must verify integrity before use resumes.

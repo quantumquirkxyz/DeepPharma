@@ -1,28 +1,28 @@
-# ADR-036 — Labels explícitos para Specs y Sub-Specs
+# ADR-036 — Explicit Labels for Specs and Sub-Specs
 
-**Estado:** Aceptada para el flujo del tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker workflow
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-DeepPharma extiende la familia canónica `type:*` con:
+DeepPharma extends the canonical `type:*` family with:
 
-- `type:spec` para Parent Specs;
-- `type:sub-spec` para Sub-Specs.
+- `type:spec` for Parent Specs;
+- `type:sub-spec` for Sub-Specs.
 
-Ambos usan `area:requirements` y un único label `status:*`. `type:documentation`
-queda reservado para documentación que no sea una especificación.
+Both use `area:requirements` and a single `status:*` label. `type:documentation`
+is reserved for documentation that is not a specification.
 
-No se asignarán simultáneamente `type:documentation` y `type:spec` o
-`type:sub-spec`, porque cada work item debe tener un único tipo principal.
+`type:documentation` will not be assigned together with `type:spec` or
+`type:sub-spec`, because each work item must have one primary type.
 
-## Consecuencias
+## Consequences
 
-- La jerarquía de Issues es visible sin depender únicamente de la relación
-  nativa de sub-issues.
-- `to-spec` debe usar la taxonomía local de DeepPharma, aunque su valor
-  genérico mencione `type:documentation`.
-- La creación remota de labels requiere una operación posterior y aprobada.
-- Las diferencias frente a defaults genéricos se consolidan en
+- The Issue hierarchy is visible without relying solely on the native
+  sub-issue relationship.
+- `to-spec` must use DeepPharma's local taxonomy even though its generic
+  value mentions `type:documentation`.
+- Remote label creation requires a separate approved operation.
+- Differences from generic defaults are consolidated in
   `docs/reference/agents/skill-contract-overrides.md`.

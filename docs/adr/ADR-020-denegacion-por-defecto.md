@@ -1,23 +1,22 @@
-# ADR-020 — Denegación por defecto de endpoints de datos
+# ADR-020 — Default Denial for Data Endpoints
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-Todo endpoint que exponga o modifique datos requiere autenticación y
-autorización. Esto incluye catálogos, inventario, datasets, predicciones,
-alertas, auditoría e integraciones.
+Every endpoint that exposes or modifies data requires authentication and
+authorization. This includes catalogs, inventory, datasets, predictions,
+alerts, auditing, and integrations.
 
-Solo se consideran públicos:
+Only the following are considered public:
 
-- health/readiness mínimos;
-- emisión de token, con protección contra abuso y credenciales externas.
+- minimal health/readiness endpoints;
+- token issuance, with protection against abuse and external credentials.
 
-## Consecuencias
+## Consequences
 
-- La interfaz no puede usarse como única barrera de seguridad.
-- Las pruebas deben cubrir acceso anónimo, rol insuficiente y ámbito
-  incorrecto.
-- El catálogo deja de ser una excepción implícita.
+- The interface cannot be used as the sole security barrier.
+- Tests must cover anonymous access, insufficient roles, and incorrect scope.
+- The catalog is no longer an implicit exception.

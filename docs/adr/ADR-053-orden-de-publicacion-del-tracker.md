@@ -1,24 +1,24 @@
-# ADR-053 — Orden de publicación del tracker
+# ADR-053 — Tracker Publication Order
 
-**Estado:** Aceptada para preparación; mutaciones remotas pendientes
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for preparation; remote mutations pending
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-Después de aprobar la línea base:
+After the baseline is approved:
 
-1. `make-project` crea y configura `DeepPharma — MVP`;
-2. se crean los cinco Milestones;
-3. `to-spec` publica un Parent Spec por Milestone;
-4. se publican los Sub-Specs como sub-issues nativos;
-5. `to-tickets` publica los Tickets como sub-issues de Sub-Specs;
-6. `implement` trabaja únicamente Tickets `status:ready`.
+1. `make-project` creates and configures `DeepPharma — MVP`;
+2. the five Milestones are created;
+3. `to-spec` publishes one Parent Spec per Milestone;
+4. the Sub-Specs are published as native sub-issues;
+5. `to-tickets` publishes the Tickets as Sub-Spec sub-issues;
+6. `implement` works only on Tickets with `status:ready`.
 
-Cada operación conserva su propia aprobación, checkpoint y evidencia.
+Each operation retains its own approval, checkpoint, and evidence.
 
-## Consecuencias
+## Consequences
 
-- El Project existe antes de poblar la jerarquía de trabajo.
-- Un fallo parcial no autoriza repetir mutaciones a ciegas.
-- La publicación sigue separada de implementación y PRs.
+- The Project exists before the work hierarchy is populated.
+- A partial failure does not authorise repeating mutations blindly.
+- Publication remains separate from implementation and PRs.

@@ -1,23 +1,23 @@
-# ADR-031 — Acceso restringido a auditoría
+# ADR-031 — Restricted Audit Access
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-La auditoría se protege mediante rol y ámbito:
+Audit access is protected by role and scope:
 
-- un farmacéutico consulta únicamente el historial de operaciones autorizadas;
-- administradores o auditores consultan la auditoría completa de su ámbito;
-- ningún usuario puede modificar ni eliminar eventos;
-- las consultas de auditoría también generan trazabilidad.
+- a pharmacist may view only the history of authorized operations;
+- administrators or auditors may view the complete audit history within their scope;
+- no user may modify or delete events;
+- audit queries also generate traceability.
 
-El acceso administrativo concreto por centro queda sujeto a las asignaciones
-institucionales pendientes.
+Specific administrative access by facility remains subject to pending
+institutional assignments.
 
-## Consecuencias
+## Consequences
 
-- La auditoría no se convierte en una fuente de exposición lateral de datos.
-- Las pruebas deben cubrir lectura fuera de ámbito y rol insuficiente.
-- El sistema debe distinguir auditoría operativa de logs técnicos.
+- The audit trail does not become a source of lateral data exposure.
+- Tests must cover reads outside the permitted scope and insufficient roles.
+- The system must distinguish operational audit data from technical logs.

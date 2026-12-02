@@ -1,23 +1,23 @@
-# ADR-035 — Kill switch y rollback auditable
+# ADR-035 — Auditable Kill Switch and Rollback
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-El MVP tendrá mecanismos explícitos para desactivar:
+The MVP will have explicit mechanisms to disable:
 
-- un modelo ML;
-- el envío de notificaciones;
-- una integración externa defectuosa.
+- an ML model;
+- notification delivery;
+- a faulty external integration.
 
-Cuando se desactive una capacidad, el sistema deberá aplicar el fallback
-correspondiente o dejar el flujo en estado seguro. Cada acción registrará
-autorización, motivo, timestamp, actor, alcance y resultado.
+When a capability is disabled, the system must apply the corresponding
+fallback or leave the flow in a safe state. Each action will record
+authorization, reason, timestamp, actor, scope, and outcome.
 
-## Consecuencias
+## Consequences
 
-- La contención puede ejecutarse sin modificar código.
-- El rollback no borra resultados históricos ni evidencia.
-- Las pruebas deben cubrir activación, desactivación, recuperación y permisos.
+- Containment can be executed without changing code.
+- Rollback does not delete historical results or evidence.
+- Tests must cover activation, deactivation, recovery, and permissions.

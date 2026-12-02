@@ -1,18 +1,17 @@
-# ADR-061 — Project público
+# ADR-061 — Public Project
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-26
-**Decisor:** Propietario del proyecto
+**Status:** Accepted
+**Date:** 2026-11-26
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-El GitHub Project `DeepPharma — MVP` será público. El repositorio mantiene su
-visibilidad actual independiente del Project.
+The GitHub Project `DeepPharma — MVP` will be public. The repository retains its
+current visibility independently of the Project.
 
-## Consecuencias
+## Consequences
 
-- La visibilidad del board facilita la revisión externa del trabajo.
-- Los datos sensibles o institucionales no deben almacenarse en Issues,
-  comentarios ni campos del Project.
-- La información operativa debe seguir las reglas de minimización y privacidad
-  del MVP.
+- The board's visibility facilitates external review of the work.
+- Sensitive or institutional data must not be stored in Issues, comments, or
+  Project fields.
+- Operational information must follow the MVP's minimization and privacy rules.

@@ -1,19 +1,19 @@
-# ADR-012 — Despliegue local reproducible
+# ADR-012 — Reproducible local deployment
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-El MVP tendrá un entorno local reproducible mediante Docker/Compose con web,
-API y base de datos. Las migraciones Alembic se ejecutarán como paso explícito.
-No se fija todavía una plataforma productiva ni se presentan resultados
-locales como disponibilidad productiva.
+The MVP will have a reproducible local environment using Docker/Compose with web,
+API, and database services. Alembic migrations will run as an explicit step.
+No production platform is being established yet, and local results will not be
+presented as evidence of production availability.
 
-## Consecuencias
+## Consequences
 
-- El equipo podrá ejecutar una instalación consistente.
-- Los secretos se suministran por entorno y nunca se incluyen en Compose.
-- La configuración local debe distinguirse de producción.
-- CI podrá reutilizar el mismo entorno para pruebas de integración.
+- The team will be able to run a consistent setup.
+- Secrets are provided per environment and are never included in Compose.
+- Local configuration must be distinguished from production configuration.
+- CI can reuse the same environment for integration tests.

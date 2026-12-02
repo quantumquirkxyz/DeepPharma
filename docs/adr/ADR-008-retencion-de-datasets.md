@@ -1,30 +1,30 @@
-# ADR-008 — Retención y versionado de datasets
+# ADR-008 — Dataset Retention and Versioning
 
-**Estado:** Aceptada para fixtures sintéticos; retención institucional pendiente
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto; responsable de privacidad pendiente para datos institucionales
+**Status:** Accepted for synthetic fixtures; institutional retention pending
+**Date:** 2026-11-25
+**Decision-maker:** Project owner; privacy officer pending for institutional data
 
-## Contexto
+## Context
 
-Los datasets necesitan procedencia y reproducibilidad, pero no se ha definido
-retención, archivado, eliminación ni clasificación de datos.
+Datasets require provenance and reproducibility, but retention, archiving, deletion,
+and data classification have not been defined.
 
-## Decisión
+## Decision
 
-Los datasets serán inmutables por versión y conservarán fuente, esquema,
-estado, hash, actor y fecha. La política de retención, clasificación y
-eliminación deberá aprobarse antes de usar datos institucionales.
+Datasets will be immutable by version and will retain their source, schema,
+status, hash, actor, and date. The retention, classification, and deletion policy
+must be approved before institutional data is used.
 
-Para el MVP con fixtures sintéticos se permitirá almacenamiento local
-controlado únicamente durante el ciclo de desarrollo/evaluación. Cada dataset
-podrá eliminarse mediante una operación documentada; esto no define el plazo
-de retención de producción ni de datos institucionales.
+For the MVP with synthetic fixtures, controlled local storage will be permitted
+only during the development/evaluation cycle. Each dataset may be deleted through
+a documented operation; this does not define the production or institutional-data
+retention period.
 
-## Consecuencias
+## Consequences
 
-- Se puede reproducir una validación.
-- La retención no se inventa sin dueño de datos.
-- Se requiere un registro de hash y un mecanismo de consulta antes de
-  declarar trazabilidad completa.
-- La reproducibilidad de un experimento sintético requiere conservar su
-  configuración, semilla y hash antes de eliminar el dataset.
+- A validation can be reproduced.
+- Retention is not defined ad hoc without a data owner.
+- A hash registry and query mechanism are required before declaring complete
+  traceability.
+- Reproducing a synthetic experiment requires retaining its configuration, seed,
+  and hash before deleting the dataset.

@@ -1,12 +1,12 @@
-# ADR-038 — Taxonomía de riesgo del tracker
+# ADR-038 — Tracker Risk Taxonomy
 
-**Estado:** Aceptada para el flujo del tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker workflow
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-Los work items podrán llevar exactamente un label `risk:*`:
+Work items may carry exactly one `risk:*` label:
 
 - `risk:critical`;
 - `risk:high`;
@@ -14,12 +14,12 @@ Los work items podrán llevar exactamente un label `risk:*`:
 - `risk:low`;
 - `risk:unknown`.
 
-`risk:unknown` se usa cuando todavía no existe evaluación suficiente. La
-prioridad (`priority:*`) y el riesgo (`risk:*`) son dimensiones independientes.
+`risk:unknown` is used when sufficient assessment is not yet available.
+Priority (`priority:*`) and risk (`risk:*`) are independent dimensions.
 
-## Consecuencias
+## Consequences
 
-- La prioridad expresa urgencia o precedencia.
-- El riesgo expresa impacto o incertidumbre técnica/operativa.
-- El Project puede filtrar ambas dimensiones sin mezclarlas.
-- Todo riesgo deberá explicarse también en el cuerpo del Issue.
+- Priority expresses urgency or precedence.
+- Risk expresses impact or technical/operational uncertainty.
+- The Project can filter both dimensions without conflating them.
+- Every risk must also be explained in the Issue body.

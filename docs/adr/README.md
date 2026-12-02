@@ -13,7 +13,7 @@ notes under `docs/architecture/` remain compatibility views until migrated.
 
 - `ADR-001-monolito-modular-en-capas.md`
 - `ADR-002-validacion-de-datasets.md`
-- `ADR-003-baseline-de-riesgo.md` — ML reproducible y fallback operativo
+- `ADR-003-baseline-de-riesgo.md` — reproducible ML and operational fallback
 - `ADR-004-salmi-adaptable.md`
 - `ADR-005-jobs-y-evaluacion-asincrona.md`
 - `ADR-006-autorizacion-por-ambito.md`

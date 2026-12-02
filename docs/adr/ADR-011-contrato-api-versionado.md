@@ -1,19 +1,18 @@
-# ADR-011 — Contrato API versionado
+# ADR-011 — Versioned API Contract
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-La API pública del MVP usa `/api/v1`, OpenAPI como contrato, errores
-estructurados con `traceId`, paginación y límites máximos en colecciones, y
-claves de idempotencia para operaciones mutantes que puedan reintentarse.
+The MVP public API uses `/api/v1`, OpenAPI as its contract, structured errors
+with `traceId`, pagination and maximum collection limits, and idempotency keys
+for mutating operations that may be retried.
 
-## Consecuencias
+## Consequences
 
-- Los cambios incompatibles requieren nueva versión o período de
-  compatibilidad.
-- Los consumidores no dependen de mensajes de error libres.
-- La API debe rechazar cargas que excedan límites documentados.
-- El contrato se prueba con validación de esquema y pruebas de integración.
+- Breaking changes require a new version or a compatibility period.
+- Consumers do not depend on free-form error messages.
+- The API must reject payloads that exceed documented limits.
+- The contract is tested through schema validation and integration tests.

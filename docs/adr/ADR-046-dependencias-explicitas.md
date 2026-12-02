@@ -1,24 +1,24 @@
-# ADR-046 — Dependencias explícitas separadas de la jerarquía
+# ADR-046 — Explicit Dependencies Separate from Hierarchy
 
-**Estado:** Aceptada para el tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-La relación Parent Spec → Sub-Spec → Ticket expresa jerarquía y no implica
-bloqueo. Solo se crearán dependencias nativas `blocked_by` cuando exista una
-precondición real de ejecución.
+The Parent Spec → Sub-Spec → Ticket relationship expresses hierarchy and does
+not imply blocking. Native `blocked_by` dependencies will be created only when
+a genuine execution precondition exists.
 
-El cuerpo de cada work item conservará también:
+The body of each work item will also retain:
 
 - `Blocked by`;
 - `Blocks`;
-- explicación de la precondición;
-- evidencia necesaria para liberar el bloqueo.
+- an explanation of the precondition;
+- the evidence required to release the block.
 
-## Consecuencias
+## Consequences
 
-- El DAG de implementación no se infiere artificialmente desde la jerarquía.
-- `to-tickets` debe justificar cada arista de bloqueo.
-- El Project puede mostrar jerarquía y bloqueo como dimensiones distintas.
+- The implementation DAG is not inferred artificially from the hierarchy.
+- `to-tickets` must justify each blocking edge.
+- The Project can display hierarchy and blocking as separate dimensions.

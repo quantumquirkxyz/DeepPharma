@@ -1,27 +1,26 @@
-# ADR-045 — Contrato de labels por nivel
+# ADR-045 — Labels-by-level contract
 
-**Estado:** Aceptada para el tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-La metadata mínima por nivel será:
+The minimum metadata per level will be:
 
-| Nivel | Labels obligatorios |
+| Level | Required labels |
 |---|---|
 | Parent Spec | `type:spec`, `area:requirements`, `status:*`, `priority:*`, `risk:*` |
 | Sub-Spec | `type:sub-spec`, `area:requirements`, `status:*`, `priority:*`, `risk:*` |
-| Ticket | `type:*` específico, `area:requirements`, `status:*`, `priority:*`, `risk:*` |
-| PR | Labels del Ticket vinculado; estado de revisión actualizado cuando aplique |
+| Ticket | Specific `type:*`, `area:requirements`, `status:*`, `priority:*`, `risk:*` |
+| PR | Labels from the linked Ticket; review status updated when applicable |
 
-El cuerpo de cada Issue conserva requisitos, alcance, dependencias, criterios,
-validación, evidencia y referencias documentales. Los labels no sustituyen el
-contenido trazable.
+The body of each Issue retains requirements, scope, dependencies, criteria,
+validation, evidence, and documentary references. Labels do not replace
+traceable content.
 
-## Consecuencias
+## Consequences
 
-- La taxonomía puede validarse automáticamente antes de publicar.
-- Un Ticket sin `risk:*` o `priority:*` no está listo para publicación.
-- Un PR no puede convertirse en una fuente de metadata independiente del
-  Ticket.
+- The taxonomy can be validated automatically before publication.
+- A Ticket without `risk:*` or `priority:*` is not ready for publication.
+- A PR cannot become a metadata source independent of the Ticket.

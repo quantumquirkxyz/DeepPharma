@@ -1,23 +1,23 @@
-# ADR-040 — Sub-issues obligatorios para la jerarquía
+# ADR-040 — Mandatory sub-issues for the hierarchy
 
-**Estado:** Aceptada para el tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-Cada Sub-Spec será un sub-issue nativo de su Parent Spec y cada Ticket será un
-sub-issue nativo de su Sub-Spec. La jerarquía Issue será la fuente de verdad
-para la relación padre-hijo.
+Each Sub-Spec will be a native sub-issue of its Parent Spec, and each Ticket will
+be a native sub-issue of its Sub-Spec. The Issue hierarchy will be the source of
+truth for the parent-child relationship.
 
-Si la capacidad o profundidad disponible de GitHub no permite representar la
-jerarquía acordada, la publicación se bloqueará. No se sustituirá
-silenciosamente por listas Markdown, títulos o enlaces informales.
+If GitHub's available capacity or depth does not allow the agreed hierarchy to
+be represented, publication will be blocked. It will not be silently replaced
+with Markdown lists, titles, or informal links.
 
-## Consecuencias
+## Consequences
 
-- La publicación debe verificar primero la capacidad de sub-issues.
-- Cada Issue conservará además referencias textuales al Parent Spec y
-  Sub-Spec para trazabilidad humana.
-- Las dependencias `blocked_by` se modelan aparte; ser hijo no implica estar
-  bloqueado.
+- Publication must first verify sub-issue capacity.
+- Each Issue will also retain textual references to the Parent Spec and
+  Sub-Spec for human traceability.
+- `blocked_by` dependencies are modeled separately; being a child does not imply
+  being blocked.

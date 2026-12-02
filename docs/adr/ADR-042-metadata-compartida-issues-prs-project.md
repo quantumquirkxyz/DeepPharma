@@ -1,12 +1,12 @@
-# ADR-042 — Metadata compartida entre Issues, PRs y Project
+# ADR-042 — Shared Metadata Across Issues, PRs, and Project
 
-**Estado:** Aceptada para el tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-La metadata común de Issues, PRs y elementos del Project se expresará mediante
+The common metadata for Issues, PRs, and Project items will be expressed through
 labels:
 
 - `status:*`;
@@ -15,18 +15,17 @@ labels:
 - `priority:*`;
 - `risk:*`.
 
-Issues y PRs son los objetos que poseen los labels. El campo nativo `Labels`
-del Project los proyecta. El campo nativo `Status` del Project se mantendrá
-sincronizado con `status:*`; no se duplicarán Priority o Risk como campos
-personalizados.
+Issues and PRs are the objects that own the labels. The Project's native `Labels`
+field projects them. The Project's native `Status` field will remain synchronized
+with `status:*`; Priority or Risk will not be duplicated as custom fields.
 
-La sincronización será una regla operativa verificable, no una afirmación de
-que GitHub comparte físicamente el mismo campo entre objetos.
+Synchronization will be a verifiable operational rule, not a claim that GitHub
+physically shares the same field between objects.
 
-## Consecuencias
+## Consequences
 
-- Issues, PRs y Project pueden filtrarse con la misma semántica.
-- Los cambios de estado deben actualizar el Issue/PR y el Project.
-- La automatización de sincronización debe verificarse; no se presume que
-  GraphQL la cree automáticamente.
-- El ciclo específico Ticket–PR está definido en `ADR-055`.
+- Issues, PRs, and Project can be filtered with the same semantics.
+- Status changes must update the Issue/PR and the Project.
+- Synchronization automation must be verified; it must not be assumed that
+  GraphQL creates it automatically.
+- The specific Ticket–PR cycle is defined in `ADR-055`.

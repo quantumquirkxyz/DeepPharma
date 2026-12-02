@@ -1,26 +1,26 @@
-# ADR-006 — Autorización por ámbito de centro de salud
+# ADR-006 — Health Center Scope Authorization
 
-**Estado:** Aceptada como principio técnico; asignaciones institucionales pendientes
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto; responsable institucional pendiente
+**Status:** Accepted as a technical principle; institutional assignments pending
+**Date:** 2026-11-25
+**Decision-maker:** Project owner; institutional owner pending
 
-## Contexto
+## Context
 
-RBAC define capacidades, pero no determina qué centros de salud puede
-consultar o modificar cada usuario.
+RBAC defines capabilities, but does not determine which health centers each user
+may view or modify.
 
-## Decisión propuesta
+## Proposed Decision
 
-Separar:
+Separate:
 
-1. **rol:** qué operación puede ejecutar;
-2. **ámbito:** sobre qué centros puede ejecutarla.
+1. **role:** which operation the user may execute;
+2. **scope:** which centers the user may execute it against.
 
-Las consultas y mutaciones deben filtrar por asignaciones explícitas de usuario
-a centro. La ausencia de asignación debe producir rechazo, no acceso global.
+Queries and mutations must be filtered by explicit user-to-center assignments.
+The absence of an assignment must result in denial, not global access.
 
-## Consecuencias
+## Consequences
 
-- Evita exposición entre centros.
-- Requiere asignaciones, pruebas de acceso cruzado y administración de ámbito.
-- La matriz RBAC seguirá provisional hasta recibir confirmación institucional.
+- Prevents exposure between centers.
+- Requires assignments, cross-center access tests, and scope administration.
+- The RBAC matrix will remain provisional until institutional confirmation is received.

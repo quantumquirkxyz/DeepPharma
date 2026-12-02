@@ -1,21 +1,22 @@
-# ADR-048 — Idioma del tracker y entrega
+# ADR-048 — Tracker Language and Delivery
 
-**Estado:** Aceptada para el flujo del tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker workflow
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-Los títulos y cuerpos de Parent Specs, Sub-Specs, Tickets y PRs se redactarán
-en inglés, conforme al contrato de las Skills de publicación y entrega. La
-documentación académica y técnica existente puede permanecer en español.
+The titles and bodies of Parent Specs, Sub-Specs, Tickets, and PRs will be
+written in English, in accordance with the contract of the publication and
+delivery Skills. Existing academic and technical documentation may remain in
+Spanish.
 
-Los identificadores, labels, estados y nombres de campos conservarán la
-taxonomía canónica definida por el repositorio.
+Identifiers, labels, statuses, and field names will retain the canonical
+taxonomy defined by the repository.
 
-## Consecuencias
+## Consequences
 
-- Los work items remotos tendrán una convención lingüística uniforme.
-- Las referencias a documentos locales conservarán sus rutas y nombres
-  originales.
-- Las decisiones no se traducen de forma que cambien su significado técnico.
+- Remote work items will follow a uniform language convention.
+- References to local documents will retain their original paths and names.
+- Decisions will not be translated in a way that changes their technical
+  meaning.

@@ -1,21 +1,21 @@
-# ADR-052 — Especificación por niveles
+# ADR-052 — Layered Specification
 
-**Estado:** Aceptada para el flujo SDD/tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the SDD/tracker workflow
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-Cada Parent Spec se publicará primero mediante `to-spec` con un
-`RequirementsArtifact` válido, aprobado y no stale. Después de aprobar el
-Parent Spec, sus Sub-Specs se derivarán con el mismo contrato de requisitos y
-se vincularán mediante sub-issues nativos.
+Each Parent Spec will first be published through `to-spec` with a valid,
+approved, non-stale `RequirementsArtifact`. After the Parent Spec is approved,
+its Sub-Specs will be derived under the same requirements contract and linked
+through native sub-issues.
 
-`to-tickets` solo generará Tickets después de que el Sub-Spec correspondiente
-sea concreto, aprobado y tenga su arquitectura/diseño handoff válido.
+`to-tickets` will generate Tickets only after the corresponding Sub-Spec is
+concrete, approved, and has a valid architecture/design handoff.
 
-## Consecuencias
+## Consequences
 
-- La jerarquía remota conserva provenance por nivel.
-- No se crean Tickets desde una conversación sin spec aprobada.
-- Cada nivel puede tener criterios, riesgos y evidencia propios.
+- The remote hierarchy preserves provenance at each level.
+- Tickets are not created from a conversation without an approved spec.
+- Each level can have its own criteria, risks, and evidence.

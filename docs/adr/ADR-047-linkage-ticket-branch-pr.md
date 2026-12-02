@@ -1,25 +1,25 @@
-# ADR-047 — Trazabilidad Ticket → rama → PR
+# ADR-047 — Ticket → branch → PR traceability
 
-**Estado:** Aceptada para el flujo de entrega
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the delivery workflow
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-Cada Ticket tendrá como máximo un PR de implementación vinculado. La rama
-seguirá la convención:
+Each Ticket may have at most one linked implementation PR. The branch
+will follow the convention:
 
 ```text
 issue/<number>-<slug>
 ```
 
-El PR copiará los labels y Milestone del Ticket. `Closes #N` solo se usará
-cuando el cierre automático sea deseado y compatible con el flujo de
-verificación y `ship-subissue`.
+The PR will copy the Ticket's labels and Milestone. `Closes #N` will be used
+only when automatic closure is desired and compatible with the verification
+workflow and `ship-subissue`.
 
-## Consecuencias
+## Consequences
 
-- Un PR no puede ocultar cambios de múltiples Tickets sin justificación.
-- La rama no sustituye el vínculo Issue–PR.
-- La publicación del PR sigue siendo responsabilidad separada de
+- A PR must not conceal changes from multiple Tickets without justification.
+- The branch does not replace the Issue–PR link.
+- Publishing the PR remains a separate responsibility from
   `implement`.

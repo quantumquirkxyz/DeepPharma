@@ -1,20 +1,19 @@
-# ADR-014 — Backup y recuperación verificable
+# ADR-014 — Verifiable Backup and Recovery
 
-**Estado:** Aceptada como diseño; objetivos numéricos pendientes
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted as design; numerical objectives pending
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-El sistema debe diseñar backup, restauración verificada y recuperación ante
-fallos. Cada entorno definirá RPO/RTO, retención, cifrado, acceso y pruebas de
-restauración. Un backup no se considera válido hasta comprobar que puede
-restaurarse.
+The system must provide backup, verified restoration, and failure recovery.
+Each environment will define RPO/RTO, retention, encryption, access, and
+restoration testing. A backup is not considered valid until its ability to be
+restored has been verified.
 
-## Consecuencias
+## Consequences
 
-- La operación debe conservar evidencia de backups y restauraciones.
-- Las pruebas de recuperación no deben modificar datos productivos sin
-  autorización.
-- El MVP local tendrá un procedimiento documentado, sin presentarlo como
-  capacidad productiva.
+- Operations must retain evidence of backups and restorations.
+- Recovery tests must not modify production data without authorization.
+- The local MVP will have a documented procedure and must not be presented as
+  production capability.

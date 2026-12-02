@@ -1,25 +1,25 @@
-# ADR-019 — Notificaciones simuladas
+# ADR-019 — Simulated Notifications
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision-maker:** Project Owner
 
-## Decisión
+## Decision
 
-Las alertas críticas podrán activar un adaptador de notificaciones simulado.
-El adaptador registrará destinatario lógico, evento, intento, resultado,
-error, `traceId` y estado de reintento, sin enviar mensajes reales.
+Critical alerts may activate a simulated notification adapter.
+The adapter will record the logical recipient, event, attempt, result,
+error, `traceId`, and retry status without sending real messages.
 
-## Reglas
+## Rules
 
-- Una alerta no equivale a una notificación enviada.
-- Un reintento debe ser idempotente.
-- Los fallos no cambian silenciosamente el estado de la alerta.
-- Los canales institucionales requieren contrato, autorización y configuración
-  externa.
+- An alert is not equivalent to a sent notification.
+- A retry must be idempotent.
+- Failures must not silently change the alert's state.
+- Institutional channels require a contract, authorization, and external
+  configuration.
 
-## Consecuencias
+## Consequences
 
-- El flujo puede probarse sin credenciales ni proveedores reales.
-- Se requiere un puerto de notificación sustituible.
-- Las métricas de entrega del fixture no se presentan como disponibilidad real.
+- The flow can be tested without credentials or real providers.
+- A replaceable notification port is required.
+- Fixture delivery metrics are not presented as real availability.

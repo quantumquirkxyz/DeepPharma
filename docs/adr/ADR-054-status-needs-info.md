@@ -1,16 +1,16 @@
-# ADR-054 — Estado `status:needs-info`
+# ADR-054 — Status `status:needs-info`
 
-**Estado:** Aceptada para el tracker
-**Fecha:** 2026-11-26
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for the tracker
+**Date:** 2026-11-26
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-`status:needs-info` será un estado canónico separado de `area:requirements`.
-Representará un work item que espera aclaraciones o información antes de poder
-continuar.
+`status:needs-info` will be a canonical status separate from `area:requirements`.
+It will represent a work item awaiting clarification or information before it can
+proceed.
 
-La máquina de estados será:
+The state machine will be:
 
 ```text
 status:triage → status:needs-info → status:ready
@@ -18,12 +18,12 @@ status:triage → status:ready
 status:ready → status:in-progress → status:review → status:done
 ```
 
-`status:blocked` es transversal y `status:out-of-scope` es terminal. La razón
-de `needs-info` o `blocked` debe constar en el cuerpo del Issue.
+`status:blocked` is cross-cutting and `status:out-of-scope` is terminal. The reason
+for `needs-info` or `blocked` must be recorded in the Issue body.
 
-## Consecuencias
+## Consequences
 
-- `area:requirements` conserva su significado disciplinar.
-- Los filtros del Project pueden distinguir triage, espera de información y
-  bloqueo real.
-- Un work item no pasa a `status:ready` sin resolver la información requerida.
+- `area:requirements` retains its disciplinary meaning.
+- Project filters can distinguish triage, waiting for information, and actual
+  blocking.
+- A work item does not move to `status:ready` without resolving the required information.

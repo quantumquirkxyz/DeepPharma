@@ -1,26 +1,26 @@
-# ADR-033 — Protección de datasets restringidos
+# ADR-033 — Protection of Restricted Datasets
 
-**Estado:** Aceptada como requisito técnico; parámetros institucionales pendientes
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted as a technical requirement; institutional parameters pending
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-El repositorio de datasets originales restringidos debe exigir:
+The restricted original-dataset repository must require:
 
-- cifrado en reposo;
-- cifrado en tránsito;
-- mínimo privilegio;
-- registro de accesos;
-- rotación documentada de credenciales;
-- separación de secretos por entorno;
-- prohibición de secretos dentro del repositorio Git.
+- encryption at rest;
+- encryption in transit;
+- least privilege;
+- access logging;
+- documented credential rotation;
+- separation of secrets by environment;
+- prohibition of secrets in the Git repository.
 
-Los algoritmos, proveedor y períodos concretos se definirán según el entorno
-aprobado y la política institucional.
+The specific algorithms, provider, and periods will be defined according to the
+approved environment and institutional policy.
 
-## Consecuencias
+## Consequences
 
-- Los fixtures locales no deben normalizar prácticas inseguras.
-- Las restauraciones y exportaciones requieren controles equivalentes.
-- La evidencia de acceso debe respetar la clasificación del dataset.
+- Local fixtures must not normalize unsafe practices.
+- Restores and exports require equivalent controls.
+- Access evidence must respect the dataset classification.

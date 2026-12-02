@@ -1,30 +1,30 @@
-# ADR-021 — Gobernanza de datos institucionales
+# ADR-021 — Institutional Data Governance
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-Ningún dato institucional entra al sistema sin:
+No institutional data may enter the system without:
 
-- autorización documentada;
-- clasificación;
-- fuente y licencia o permiso;
-- responsable de datos;
-- finalidad de uso;
-- política de retención;
-- controles de acceso;
-- registro de procedencia.
+- documented authorization;
+- classification;
+- source and license or permission;
+- data owner;
+- purpose of use;
+- retention policy;
+- access controls;
+- provenance record.
 
-Hasta cumplir esas condiciones se usan fixtures sintéticos o datos públicos
-autorizados.
+Until these conditions are met, synthetic fixtures or authorized public data
+must be used.
 
-Cuando se requiera conservar el dataset fuente completo, se aplicará la
-separación de `ADR-032`: original restringido y proyección operativa mínima.
+When the complete source dataset must be retained, the separation defined in
+`ADR-032` applies: restricted original and minimal operational projection.
 
-## Consecuencias
+## Consequences
 
-- La ausencia de datos institucionales no se oculta como fallo del modelo.
-- Los datasets sintéticos deben permanecer identificados.
-- La incorporación posterior requiere revisión de privacidad y seguridad.
+- The absence of institutional data must not be concealed as a model failure.
+- Synthetic datasets must remain identified.
+- Subsequent incorporation requires a privacy and security review.

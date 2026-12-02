@@ -1,24 +1,23 @@
-# ADR-004 — SALMI detrás de un adaptador sustituible
+# ADR-004 — SALMI Behind a Replaceable Adapter
 
-**Estado:** Aceptada
-**Fecha:** 2026-11-25
-**Decisión:** Equipo DeepPharma
+**Status:** Accepted
+**Date:** 2026-11-25
+**Decision:** DeepPharma Team
 
-## Contexto
+## Context
 
-No existe todavía un contrato técnico autorizado para conectar SALMI. Acoplar
-el dominio a una API hipotética produciría una falsa integración y riesgo de
-datos.
+There is not yet an authorized technical contract for connecting SALMI. Coupling
+the domain to a hypothetical API would create a false integration and data risk.
 
-## Decisión
+## Decision
 
-El MVP define un puerto `ExternalInventorySource` y usa un adaptador simulado
-con fixtures sintéticos. Los errores de la fuente se registran y no modifican
-el inventario silenciosamente.
+The MVP defines an `ExternalInventorySource` port and uses a simulated adapter
+with synthetic fixtures. Source errors are logged and do not silently modify
+inventory.
 
-## Consecuencias
+## Consequences
 
-- El dominio puede probarse sin SALMI.
-- El contrato real podrá sustituir el adaptador sin rediseñar el dominio.
-- La integración real permanece bloqueada hasta recibir autorización y
-  contrato verificable.
+- The domain can be tested without SALMI.
+- The real contract can replace the adapter without redesigning the domain.
+- The real integration remains blocked until authorization and a verifiable
+  contract are received.

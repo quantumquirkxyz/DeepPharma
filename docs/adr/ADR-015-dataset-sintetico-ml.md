@@ -1,26 +1,27 @@
-# ADR-015 — Dataset sintético para el primer experimento ML
+# ADR-015 — Synthetic dataset for the first ML experiment
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-El primer experimento ML utilizará un dataset sintético reproducible que simule
-stock, demanda, reposición y ocurrencia futura de desabastecimiento. La
-variable objetivo será el riesgo futuro dentro de un horizonte configurable.
+The first ML experiment will use a reproducible synthetic dataset that simulates
+inventory, demand, replenishment, and future stockout occurrence. The target
+variable will be future risk within a configurable horizon.
 
-La etiqueta no se derivará directamente de las clases del fallback
-`baseline-rules-1`; el fallback se utilizará como referencia comparativa.
+The label will not be derived directly from the classes produced by the
+fallback `baseline-rules-1`; the fallback will be used as a comparative
+reference.
 
-## Reproducibilidad
+## Reproducibility
 
-Cada dataset conservará semilla, generador y versión, parámetros de simulación,
-versión de esquema, fecha de generación, hash y particiones de entrenamiento,
-validación y prueba.
+Each dataset will retain the seed, generator and version, simulation parameters,
+schema version, generation date, hash, and training, validation, and test
+partitions.
 
-## Limitaciones
+## Limitations
 
-El dataset sintético permite probar ingeniería, flujo y evaluación
-reproducible, pero no demuestra validez institucional, clínica ni capacidad de
-generalización a datos reales.
+The synthetic dataset supports testing engineering, workflow, and reproducible
+evaluation, but it does not demonstrate institutional or clinical validity, or
+the ability to generalize to real-world data.

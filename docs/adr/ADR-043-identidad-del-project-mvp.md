@@ -1,26 +1,26 @@
-# ADR-043 — Identidad del GitHub Project del MVP
+# ADR-043 — MVP GitHub Project Identity
 
-**Estado:** Aceptada para preparación; creación remota pendiente
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for preparation; remote creation pending
+**Date:** 2026-11-25
+**Decision-maker:** Project owner
 
-## Decisión
+## Decision
 
-El Project del MVP tendrá:
+The MVP Project will have:
 
 - **Owner:** `quantumquirkxyz`;
-- **Repositorio:** `quantumquirkxyz/DeepPharma`;
-- **Título:** `DeepPharma — MVP`;
-- **Visibilidad inicial:** privada.
+- **Repository:** `quantumquirkxyz/DeepPharma`;
+- **Title:** `DeepPharma — MVP`;
+- **Initial visibility:** private.
 
-El alcance incluirá el board, sus campos/vistas aprobados, Milestones,
-Parent Specs, Sub-Specs, Tickets y relaciones de Development que existan
-después de implementar.
+The scope will include the board, its approved fields/views, Milestones,
+Parent Specs, Sub-Specs, Tickets, and Development relationships that exist
+after implementation.
 
-## Consecuencias
+## Consequences
 
-- El board no se crea hasta aprobar la visibilidad y el alcance completo.
-- Debe ejecutarse primero un dry-run que detecte proyectos existentes con el
-  mismo título.
-- La creación de Project, campos, vínculos e ítems requiere aprobaciones
-  separadas según `make-project`.
+- The board will not be created until the visibility and complete scope are approved.
+- A dry run must first be executed to detect existing projects with the
+  same title.
+- Creating the Project, fields, links, and items requires separate approvals
+  according to `make-project`.

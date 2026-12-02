@@ -1,19 +1,18 @@
-# ADR-059 — Estados mínimos de dominio del MVP
+# ADR-059 — Minimal MVP Domain States
 
-**Estado:** Aceptada para el MVP
+**Estado:** Accepted for the MVP
 **Fecha:** 2026-11-26
-**Decisor:** Propietario técnico
+**Decisor:** Technical owner
 
-## Decisión
+## Decision
 
-El MVP usará estas máquinas mínimas:
+The MVP will use these minimal state machines:
 
 - Dataset: `PENDIENTE → VALIDANDO → VALIDO | INVALIDO → APLICADO`.
 - Riesgo: `PENDIENTE → CALCULADO | INDETERMINATE | FALLBACK_DETERMINISTA`.
 - Inventario: `ACTUAL | DESACTUALIZADO`.
-- Alertas: `NUEVA → RECONOCIDA → EN_REVISION → RESUELTA` o
-  `DESCARTADA`, conforme a `ADR-018`.
+- Alertas: `NUEVA → RECONOCIDA → EN_REVISION → RESUELTA` or
+  `DESCARTADA`, according to `ADR-018`.
 
-Las transiciones inválidas se rechazan sin mutación y cada transición
-auditable conserva actor, fecha, estado anterior, estado nuevo y motivo cuando
-aplique.
+Invalid transitions are rejected without mutation, and each auditable transition
+retains the actor, date, previous state, new state, and reason when applicable.

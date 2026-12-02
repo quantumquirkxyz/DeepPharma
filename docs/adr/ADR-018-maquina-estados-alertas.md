@@ -1,10 +1,10 @@
-# ADR-018 — Máquina de estados de alertas
+# ADR-018 — Alert State Machine
 
-**Estado:** Aceptada para MVP
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for MVP
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Estados
+## States
 
 ```text
 NUEVA → RECONOCIDA → EN_REVISION → RESUELTA
@@ -12,18 +12,18 @@ NUEVA → RECONOCIDA → EN_REVISION → RESUELTA
   └────→ EN_REVISION
 ```
 
-`DESCARTADA` puede alcanzarse desde estados abiertos. `RESUELTA` y
-`DESCARTADA` son terminales.
+`DESCARTADA` can be reached from open states. `RESUELTA` and
+`DESCARTADA` are terminal.
 
-## Reglas
+## Rules
 
-- Toda transición válida conserva actor, fecha, comentario y estados.
-- Las transiciones inválidas se rechazan sin mutar la alerta.
-- Una alerta terminal no puede modificarse.
-- Reconocer no equivale a resolver.
+- Every valid transition preserves the actor, date, comment, and states.
+- Invalid transitions are rejected without mutating the alert.
+- A terminal alert cannot be modified.
+- Acknowledging is not equivalent to resolving.
 
-## Consecuencias
+## Consequences
 
-- Las pruebas de transición usan tablas y cobertura de estados.
-- El frontend debe mostrar acciones según estado.
-- Las alertas reabiertas requieren una decisión explícita posterior.
+- Transition tests use tables and state coverage.
+- The frontend must display actions according to the state.
+- Reopened alerts require an explicit subsequent decision.

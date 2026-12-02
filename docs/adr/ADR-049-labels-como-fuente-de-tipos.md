@@ -1,21 +1,21 @@
-# ADR-049 — Labels como fuente canónica de tipos
+# ADR-049 — Labels as the canonical source of types
 
-**Estado:** Aceptada para el tracker
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Accepted for use in the tracker
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-Los labels `type:spec`, `type:sub-spec` y los demás `type:*` serán la fuente
-canónica de clasificación de work items. Si GitHub ofrece Issue Types nativos,
-solo se usarán cuando exista un mapeo exacto y no se cree una segunda semántica.
+The `type:spec`, `type:sub-spec`, and other `type:*` labels will be the
+canonical source for classifying work items. If GitHub provides native Issue
+Types, they will be used only when an exact mapping exists and they do not
+introduce a second semantic layer.
 
-No se asignarán automáticamente dos clasificaciones contradictorias al mismo
-Issue o PR.
+Two contradictory classifications will not be assigned automatically to the
+same Issue or PR.
 
-## Consecuencias
+## Consequences
 
-- La taxonomía local sigue siendo portable y verificable.
-- El dry-run debe comprobar la disponibilidad y compatibilidad de Issue Types.
-- Los labels continúan siendo obligatorios aunque exista soporte nativo
-  parcial.
+- The local taxonomy remains portable and verifiable.
+- The dry-run must check the availability and compatibility of Issue Types.
+- Labels remain mandatory even when partial native support exists.

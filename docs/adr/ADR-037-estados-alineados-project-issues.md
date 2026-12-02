@@ -1,28 +1,28 @@
-# ADR-037 — Estados alineados entre Issues y Project
+# ADR-037 — Aligned States Between Issues and Project
 
-**Estado:** Superseded by ADR-054
-**Fecha:** 2026-11-25
-**Decisor:** Propietario del proyecto
+**Status:** Superseded by ADR-054
+**Date:** 2026-11-25
+**Decision maker:** Project owner
 
-## Decisión
+## Decision
 
-Los Issues usarán la máquina de estados:
+Issues will use the following state machine:
 
 ```text
 status:triage → status:ready → status:in-progress → status:review → status:done
                          └──→ status:blocked
 ```
 
-`status:out-of-scope` representa una salida terminal. El campo nativo `Status`
-del GitHub Project reflejará estos estados y no se creará una fase paralela
-que pueda divergir.
+`status:out-of-scope` represents a terminal exit. The native `Status` field
+of the GitHub Project will reflect these states, and no parallel phase that
+could diverge will be created.
 
-> Esta versión queda supersedida por `ADR-054`, que añade
-> `status:needs-info` entre triage y ready.
+> This version is superseded by `ADR-054`, which adds
+> `status:needs-info` between triage and ready.
 
-## Consecuencias
+## Consequences
 
-- El label del Issue es la semántica canónica del tracker.
-- El Project es una proyección operativa y visual.
-- Los cambios de estado deben conservar coherencia entre Issue y Project.
-- Los estados nativos exactos se mapearán durante el dry-run de `make-project`.
+- The Issue label is the tracker's canonical semantic marker.
+- The Project serves as an operational and visual projection.
+- State changes must remain consistent between Issue and Project.
+- Exact native states will be mapped during the `make-project` dry run.
