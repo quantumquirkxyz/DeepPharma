@@ -1,31 +1,52 @@
 @startuml DS-CU04-01
-title DS-CU04-01 — Consultar alertas críticas
-
-skinparam shadowing false
-skinparam sequenceMessageAlign center
-
-actor Farmacéutico as Actor
-boundary PantallaAlertasPriorizadas as Boundary
-control ControlConsultaAlertas as Control
-participant CentroSalud as Centro
-participant AlertaDesabastecimiento as Alerta
-participant PrediccionRiesgo as Prediccion
-participant InventarioActual as Inventario
-participant Medicamento as Medicamento
-
-Actor -> Boundary : solicitarAlertas(filtros)
-Boundary -> Control : consultarAlertas(filtros)
-Control -> Centro : verificarAmbito(actor, filtros)
-Control -> Alerta : obtenerAlertasCriticas(ámbito)
-Control -> Prediccion : consultarPrediccion(alertas)
-Control -> Inventario : consultarCobertura(alertas)
-Control -> Medicamento : identificarMedicamentos(alertas)
-Control -> Boundary : mostrarAlertasPriorizadas()
-
-note right
-  Los resultados se representan mediante
-  la postcondición del escenario.
-  No se dibujan retornos hacia la izquierda.
+title DS-CU04-01 — Consulta/priorización compuesta (ESC-CU04-01)
+' Canonical F2 alignment; independent subflows keep ESC-CU04-03 and ESC-CU04-04.
+actor "ACT-02\nFarmacéutico" as Farmaceutico
+actor "ACT-05\nAdministrador de farmacia" as Administrador
+boundary "VistaDashboardAlertas" as Dashboard
+boundary "VistaDetalleAlerta" as Detalle
+control "ControladorAlertas" as Control
+control "ServicioAlertas" as Servicio
+control "ServicioPriorizacionAlertas" as Prioridad
+participant "RepositorioAlertas" as Repo
+participant "RepositorioRevision" as RepoRevision
+Dashboard -> Farmaceutico : 1 mostrarFiltros()
+Farmaceutico -> Dashboard : 2 aplicarFiltros(FiltrosAlerta, ActorContexto)
+Dashboard -> Control : 2.1 consultarAlertas(FiltrosAlerta, ActorContexto)
+Control -> Servicio : 2.1.1 consultar(FiltrosAlerta, ActorContexto)
+Servicio -> Repo : 2.1.1.1 obtenerPorFiltros(FiltrosAlerta, ActorContexto)
+Repo --> Servicio : 2.1.1.2 lista:ResultadoConsulta
+Servicio -> Prioridad : 2.1.2 priorizarAlertas(ResultadoConsulta)
+Prioridad --> Servicio : 2.1.3 resultadoPriorizado
+Servicio --> Control : 2.1.4 listaPriorizada
+Control --> Dashboard : 2.2 mostrarAlertasPriorizadas(ResultadoConsulta)
+Farmaceutico -> Dashboard : 3 seleccionarAlerta(UUID, ActorContexto)
+Dashboard -> Control : 3.1 obtenerDetalle(UUID, ActorContexto)
+Control -> Servicio : 3.1.1 obtenerDetalle(UUID, ActorContexto)
+Servicio -> Repo : 3.1.1.1 obtenerPorId(UUID, ActorContexto)
+Repo --> Servicio : 3.1.1.2 detalle:DetalleAlerta
+Servicio --> Control : 3.1.2 detalle
+Control --> Detalle : 3.2 mostrarDetalle(DetalleAlerta)
+Farmaceutico -> Detalle : 4 solicitarRevision(DatosRevision, ActorContexto)
+Detalle -> Control : 4.1 registrarRevision(DatosRevision, ActorContexto)
+Control -> Servicio : 4.1.1 registrarRevision(DatosRevision, ActorContexto)
+Servicio -> RepoRevision : 4.1.1.1 obtenerEstadoActual(UUID)
+RepoRevision --> Servicio : 4.1.1.2 estadoAnterior
+Servicio -> Servicio : 4.1.2 validarTransicionADR018(...)
+alt válida y autorizada por ámbito
+  Servicio -> RepoRevision : 4.1.3 guardarRevision(RevisionAlerta)
+  RepoRevision --> Servicio : 4.1.4 PersistenciaRevision[confirmada]
+  Servicio --> Control : 4.1.5 ConfirmacionRevision[persistida]
+  Control --> Detalle : 4.2 mostrarConfirmacion(ConfirmacionRevision)
+else inválida o sin permiso
+  Servicio --> Control : 4.1.3 ConfirmacionRevision[rechazada]
+  Control --> Detalle : 4.2 mostrarError(error)
+  note right of RepoRevision
+    No se persiste.
+  end note
+end
+note bottom
+  BCE canónico. ActorContexto aplica autorización por ámbito; ADR-018 valida la transición.
+No existe REVISADA; rechazo no invoca persistencia.
 end note
-
 @enduml

@@ -1,30 +1,52 @@
 @startuml DCOL-CU04-01
 allowmixing
-title DCOL-CU04-01 — Consultar alertas críticas
-
+title DCOL-CU04-01 — Comunicación compuesta (ESC-CU04-01)
 left to right direction
-skinparam shadowing false
-
-actor "Farmacéutico" as Actor
-class PantallaAlertasPriorizadas
-class ControlConsultaAlertas
-class CentroSalud
-class AlertaDesabastecimiento
-class PrediccionRiesgo
-class InventarioActual
-class Medicamento
-
-Actor --> PantallaAlertasPriorizadas : 1: solicitarAlertas(filtros)
-PantallaAlertasPriorizadas --> ControlConsultaAlertas : 2: consultarAlertas(filtros)
-ControlConsultaAlertas --> CentroSalud : 2.1: verificarAmbito(actor, filtros)
-ControlConsultaAlertas --> AlertaDesabastecimiento : 2.2: obtenerAlertasCriticas(ámbito)
-ControlConsultaAlertas --> PrediccionRiesgo : 2.3: consultarPrediccion(alertas)
-ControlConsultaAlertas --> InventarioActual : 2.4: consultarCobertura(alertas)
-ControlConsultaAlertas --> Medicamento : 2.5: identificarMedicamentos(alertas)
-ControlConsultaAlertas --> PantallaAlertasPriorizadas : 2.6: mostrarAlertasPriorizadas()
-
+actor "ACT-02\nFarmacéutico" as Farmaceutico
+actor "ACT-05\nAdministrador de farmacia" as Administrador
+class Dashboard <<boundary>>
+class Detalle <<boundary>>
+class Control <<control>>
+class Servicio <<service>>
+class Prioridad <<service>>
+class Repo <<repository>>
+class RepoRevision <<repository>>
+Dashboard --> Farmaceutico : 1: mostrarFiltros()
+Farmaceutico --> Dashboard : 2: aplicarFiltros(FiltrosAlerta, ActorContexto)
+Dashboard --> Control : 2.1: consultarAlertas(FiltrosAlerta, ActorContexto)
+Control --> Servicio : 2.1.1: consultar(FiltrosAlerta, ActorContexto)
+Servicio --> Repo : 2.1.1.1: obtenerPorFiltros(FiltrosAlerta, ActorContexto)
+Repo ..> Servicio : 2.1.1.2: lista ResultadoConsulta
+Servicio --> Prioridad : 2.1.2: priorizarAlertas(ResultadoConsulta)
+Prioridad ..> Servicio : 2.1.3: resultadoPriorizado
+Servicio ..> Control : 2.1.4: listaPriorizada
+Control --> Dashboard : 2.2: mostrarAlertasPriorizadas(ResultadoConsulta)
+Farmaceutico --> Dashboard : 3: seleccionarAlerta(UUID, ActorContexto)
+Dashboard --> Control : 3.1: obtenerDetalle(UUID, ActorContexto)
+Control --> Servicio : 3.1.1: obtenerDetalle(UUID, ActorContexto)
+Servicio --> Repo : 3.1.1.1: obtenerPorId(UUID, ActorContexto)
+Repo ..> Servicio : 3.1.1.2: DetalleAlerta
+Servicio ..> Control : 3.1.2: detalle
+Control --> Detalle : 3.2: mostrarDetalle(DetalleAlerta)
+Farmaceutico --> Detalle : 4: solicitarRevision(DatosRevision, ActorContexto)
+Detalle --> Control : 4.1: registrarRevision(DatosRevision, ActorContexto)
+Control --> Servicio : 4.1.1: registrarRevision(DatosRevision, ActorContexto)
+Servicio --> RepoRevision : 4.1.1.1: obtenerEstadoActual(UUID)
+RepoRevision ..> Servicio : 4.1.1.2: estadoAnterior
+Servicio --> Servicio : 4.1.2: validarAutorizacionPorAmbito/ADR018(...)
+' Rama válida y autorizada
+  Servicio --> RepoRevision : 4.1.3: guardarRevision(RevisionAlerta)
+  RepoRevision ..> Servicio : 4.1.4: PersistenciaRevision[confirmada]
+  Servicio ..> Control : 4.1.5: ConfirmacionRevision[persistida]
+  Control --> Detalle : 4.2: mostrarConfirmacion(ConfirmacionRevision)
+' Rama inválida o sin permiso
+  Servicio ..> Control : 4.1.3: ConfirmacionRevision[rechazada]
+  Control --> Detalle : 4.2: mostrarError(error)
+  note right of RepoRevision
+    No se invoca guardarRevision.
+  end note
 note bottom
-  La colaboración representa el mismo comportamiento que DS-CU04-01.
-  La priorización operativa debe provenir de reglas aprobadas.
+  Igual orden semántico que DS-CU04-01; subflujos 3 y 4 son ESC-CU04-03/04.
+  ACT-02 y ACT-05 son variantes autorizadas por ámbito; no se inventan permisos.
 end note
 @enduml

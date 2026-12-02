@@ -1,0 +1,39 @@
+@startuml DS-CU04-02
+title DS-CU04-02 — Consulta vacía y cambio explícito a MEDIO (ESC-CU04-02)
+' Legacy path aligned to the canonical F2 BCE model.
+actor "ACT-02\nFarmacéutico" as Farmaceutico
+actor "ACT-05\nAdministrador de farmacia" as Administrador
+boundary "VistaDashboardAlertas" as Dashboard
+control "ControladorAlertas" as Control
+control "ServicioAlertas" as Servicio
+control "ServicioPriorizacionAlertas" as Prioridad
+participant "RepositorioAlertas" as Repo
+Dashboard -> Farmaceutico : 1 mostrarFiltros()
+Farmaceutico -> Dashboard : 2 aplicarFiltros(FiltrosAlerta[CRITICO], ActorContexto)
+Dashboard -> Control : 2.1 consultarAlertas(FiltrosAlerta, ActorContexto)
+Control -> Servicio : 2.1.1 consultar(FiltrosAlerta, ActorContexto)
+Servicio -> Repo : 2.1.1.1 obtenerPorFiltros(FiltrosAlerta, ActorContexto)
+Repo --> Servicio : 2.1.1.2 vacio:ResultadoConsulta
+Servicio --> Control : 2.1.2 vacio
+Control --> Dashboard : 2.2 mostrarEstadoVacio(ResultadoConsulta)
+Dashboard --> Farmaceutico : 2.3 presentarEstadoVacio(String, FiltrosAlerta)
+Farmaceutico -> Dashboard : 3 cambiarNivel(NivelRiesgo=MEDIO, contexto:ActorContexto)
+Dashboard -> Control : 3.1 consultarAlertas(FiltrosAlerta, ActorContexto)
+Control -> Servicio : 3.1.1 consultar(FiltrosAlerta, ActorContexto)
+Servicio -> Repo : 3.1.1.1 obtenerPorFiltros(FiltrosAlerta, ActorContexto)
+Repo --> Servicio : 3.1.1.2 lista:ResultadoConsulta
+alt Consulta MEDIO exitosa
+Servicio -> Prioridad : 3.1.2 priorizarAlertas(ResultadoConsulta)
+Prioridad --> Servicio : 3.1.3 resultadoPriorizado
+Servicio --> Control : 3.1.4 listaPriorizada
+Control --> Dashboard : 3.2 mostrarAlertasPriorizadas(ResultadoConsulta)
+else Error de consulta/cambio MEDIO
+Servicio --> Control : 3.1.2 ERROR:ResultadoConsulta
+Control --> Dashboard : 3.2 mostrarError(ErrorConsulta)
+Dashboard --> Farmaceutico : 3.3 presentarError(String)
+end
+note bottom
+  Fuente canónica de detalle: seguimiento-2-secuencia-escenario-2.puml.
+  ACT-02/ACT-05 consultan solo dentro de su autorización por ámbito; no se inventan permisos.
+end note
+@enduml

@@ -1,75 +1,83 @@
 @startuml DCD-CU04-01
-title DCD-CU04-01 — Clases de diseño para consulta de alertas críticas
-
-skinparam shadowing false
-
-class PantallaAlertasPriorizadas {
-  +solicitarAlertas(filtros: FiltrosAlerta): void
-  +mostrarAlertasPriorizadas(alertas: ListaAlerta): void
+title DCD-CU04-01 — Clases de diseño canónicas de CU-04
+skinparam classAttributeIconSize 0
+class VistaDashboardAlertas <<boundary>>
+class VistaDetalleAlerta <<boundary>>
+class ControladorAlertas <<control>> {
+  +consultarAlertas(filtros: FiltrosAlerta, contexto: ActorContexto): ResultadoConsulta
+  +obtenerDetalle(alertaId: UUID, contexto: ActorContexto): DetalleAlerta
+  +registrarRevision(datos: DatosRevision, contexto: ActorContexto): ConfirmacionRevision
 }
-
-class ControlConsultaAlertas {
-  +consultarAlertas(filtros: FiltrosAlerta): ListaAlerta
-  -verificarAmbito(actor: Usuario, filtros: FiltrosAlerta): void
-  -priorizar(alertas: ListaAlerta): ListaAlerta
+class ServicioAlertas <<service>> {
+  +registrarRevision(datos: DatosRevision, contexto: ActorContexto): ConfirmacionRevision
+  -validarAutorizacionPorAmbito(alertaId: UUID, contexto: ActorContexto): boolean
+  -validarTransicionADR018(anterior: EstadoAlerta, nuevo: EstadoAlerta, contexto: ActorContexto): boolean
 }
-
-class CentroSalud {
-  -centroSaludId: UUID
-  -nombre: String
-  +permiteConsulta(usuario: Usuario): boolean
+class ServicioPriorizacionAlertas <<service>>
+class RepositorioAlertas <<repository>> {
+  +obtenerPorFiltros(filtros: FiltrosAlerta, contexto: ActorContexto): ResultadoConsulta
+  +obtenerPorId(alertaId: UUID, contexto: ActorContexto): DetalleAlerta
 }
-
-class AlertaDesabastecimiento {
-  -alertaId: UUID
-  -nivel: NivelAlerta
-  -estado: EstadoAlerta
-  -fechaCreacion: DateTime
-  +esCritica(): boolean
-  +estaVigente(): boolean
+class RepositorioRevision <<repository>> {
+  +obtenerEstadoActual(alertaId: UUID): EstadoAlerta
+  +guardarRevision(revision: RevisionAlerta): PersistenciaRevision
 }
-
-class PrediccionRiesgo {
-  -prediccionId: UUID
-  -probabilidad: decimal
-  -horizonteDias: int
-  -modeloVersion: String
-  +estaVigente(): boolean
+class AlertaDesabastecimiento <<entity>>
+class PrediccionRiesgo <<entity>>
+class InventarioActual <<entity>>
+class Medicamento <<entity>>
+class CentroSalud <<entity>>
+class RevisionAlerta <<entity>>
+class Usuario <<entity>>
+class FiltrosAlerta <<value object>>
+class ResultadoConsulta <<value object>>
+class DetalleAlerta <<value object>>
+class DatosRevision <<value object>> {
+  +alertaId: UUID
+  +estadoNuevo: EstadoAlerta
+  +observacion: String
 }
-
-class InventarioActual {
-  -stockActual: decimal
-  -diasCobertura: decimal
-  -fechaActualizacion: DateTime
-  +obtenerCobertura(): decimal
-}
-
-class Medicamento {
-  -medicamentoId: UUID
-  -nombre: String
-  +obtenerDescripcion(): String
-}
-
-class FiltrosAlerta {
-  +centroSaludId: UUID
-  +medicamentoId: UUID
-  +nivel: NivelAlerta
-  +estado: EstadoAlerta
-}
-
-class Usuario {
+class ActorContexto <<value object>> {
   +usuarioId: UUID
   +rol: RolUsuario
-  +puedeConsultar(centro: CentroSalud): boolean
+  +centrosAutorizados: Set<UUID>
+  +ambito: String
 }
-
-enum NivelAlerta {
-  CRITICA
-  MEDIA
+class ConfirmacionRevision <<value object>> {
+  +actor: ActorContexto
+  +fecha: DateTime
+  +estadoAnterior: EstadoAlerta
+  +estadoNuevo: EstadoAlerta
+  +observacion: String
+  +resultadoPersistencia: PersistenciaRevision
+  +persistida: boolean
+  +error: String
+}
+class PersistenciaRevision <<value object>> {
+  +confirmada: boolean
+  +revisionId: UUID
+  +error: String
+}
+enum RolUsuario {
+  FARMACEUTICO
+  ADMINISTRADOR_FARMACIA
+}
+enum NivelRiesgo {
+  CRITICO
+  MEDIO
   OK
-  INDETERMINADA
+  INDETERMINADO
 }
-
+enum EstadoResultado {
+  PENDIENTE
+  CALCULADO
+  INDETERMINADO
+  FALLBACK_DETERMINISTA
+}
+enum OrigenRiesgo {
+  MODELO_ML
+  FALLBACK_DETERMINISTA
+}
 enum EstadoAlerta {
   NUEVA
   RECONOCIDA
@@ -77,28 +85,36 @@ enum EstadoAlerta {
   RESUELTA
   DESCARTADA
 }
-
-enum RolUsuario {
-  ADMINISTRADOR_SISTEMA
-  FARMACEUTICO
-  ADMINISTRADOR_FARMACIA
-  INGENIERO_ML
+enum EstadoInventario {
+  ACTUAL
+  DESACTUALIZADO
 }
-
-PantallaAlertasPriorizadas --> ControlConsultaAlertas
-ControlConsultaAlertas --> CentroSalud
-ControlConsultaAlertas --> AlertaDesabastecimiento
-ControlConsultaAlertas --> PrediccionRiesgo
-ControlConsultaAlertas --> InventarioActual
-ControlConsultaAlertas --> Medicamento
-ControlConsultaAlertas --> FiltrosAlerta
-ControlConsultaAlertas --> Usuario
-AlertaDesabastecimiento --> NivelAlerta
-AlertaDesabastecimiento --> EstadoAlerta
-Usuario --> RolUsuario
-
+VistaDashboardAlertas --> ControladorAlertas
+VistaDetalleAlerta --> ControladorAlertas
+ControladorAlertas --> ServicioAlertas
+ServicioAlertas --> ServicioPriorizacionAlertas
+ServicioAlertas --> RepositorioAlertas
+ServicioAlertas --> RepositorioRevision
+RepositorioAlertas --> AlertaDesabastecimiento
+RepositorioRevision --> RevisionAlerta
+ControladorAlertas ..> ActorContexto
+ControladorAlertas ..> DatosRevision
+ServicioAlertas ..> ActorContexto
+ServicioAlertas ..> ConfirmacionRevision
+ServicioAlertas ..> PersistenciaRevision
+ConfirmacionRevision ..> PersistenciaRevision
+DatosRevision ..> EstadoAlerta
+AlertaDesabastecimiento "1" -- "1" Medicamento
+AlertaDesabastecimiento "1" -- "1" CentroSalud
+AlertaDesabastecimiento "1" -- "1" PrediccionRiesgo
+AlertaDesabastecimiento "1" -- "0..*" RevisionAlerta
+RevisionAlerta "*" -- "1" Usuario
+PrediccionRiesgo "1" -- "1" InventarioActual
+ResultadoConsulta "1" o-- "0..*" AlertaDesabastecimiento
 note bottom
-  Las operaciones corresponden a los mensajes de DS-CU04-01
-  y DCOL-CU04-01. Las entidades no dependen de la interfaz.
+  ActorContexto hace visible autorización por ámbito; ACT-02/ACT-05 son variantes autorizadas.
+  ConfirmacionRevision incluye actor, fecha, estados, observación y resultado de PersistenciaRevision.
+  DTO/value objects no son entidades; no existe REVISADA; invalidación o falta de permiso no persiste.
+  Orden y umbrales de prioridad siguen pendientes de validación.
 end note
 @enduml
