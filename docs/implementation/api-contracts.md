@@ -1,20 +1,20 @@
-# Contratos API iniciales
+# Initial API Contracts
 
-**Versión:** 0.1
-**Estado:** Línea base técnica aceptada; detalles de límites y OpenAPI pendientes de implementación
-**Fuente:** casos de uso y arquitectura
+**Version:** 0.1
+**Status:** Accepted technical baseline; boundary and OpenAPI details pending implementation
+**Source:** use cases and architecture
 
-## Principios
+## Principles
 
-- Los contratos representan recursos y operaciones del dominio.
-- Toda operación requiere autorización según rol y ámbito.
-- Las respuestas no exponen secretos ni datos fuera del permiso.
-- Los errores tienen estructura consistente.
-- Los contratos se versionan antes de romper consumidores.
+- Contracts represent domain resources and operations.
+- Every operation requires authorization according to role and scope.
+- Responses do not expose secrets or data outside the permitted scope.
+- Errors have a consistent structure.
+- Contracts are versioned before breaking consumers.
 
-## Recursos candidatos
+## Candidate Resources
 
-| Recurso | Casos relacionados |
+| Resource | Related use cases |
 |---|---|
 | `/inventory` | CU-05, CU-13 |
 | `/historical-datasets` | CU-01, CU-07, CU-08 |
@@ -23,54 +23,54 @@
 | `/predictions` | CU-03, CU-12 |
 | `/alerts` | CU-04, CU-14, CU-15 |
 | `/reports` | CU-17 |
-| `/users` y `/roles` | CU-18 |
+| `/users` and `/roles` | CU-18 |
 | `/integrations` | CU-09, CU-19 |
 
-## Contrato común de error
+## Common Error Contract
 
 ```json
 {
   "code": "VALIDATION_ERROR",
-  "message": "Descripción accionable",
+  "message": "Actionable description",
   "details": [],
-  "traceId": "identificador-de-correlación"
+  "traceId": "correlation-identifier"
 }
 ```
 
-## Reglas
+## Rules
 
-- `4xx` representa errores del consumidor o autorización.
-- `5xx` representa fallos del servicio o dependencia.
-- Las operaciones mutantes deben definir idempotencia cuando corresponda.
-- Las respuestas de predicción deben incluir modelo, versión, fecha y horizonte.
-- Las respuestas de inventario deben incluir fuente, fecha y estado de actualización.
-- Las respuestas de alertas deben incluir predicción o condición de origen.
+- `4xx` represents consumer or authorization errors.
+- `5xx` represents service or dependency failures.
+- Mutating operations must define idempotency when applicable.
+- Prediction responses must include model, version, date, and horizon.
+- Inventory responses must include source, date, and update status.
+- Alert responses must include the originating prediction or condition.
 
-## Decisiones pendientes de cierre
+## Decisions Pending Closure
 
-- OpenAPI como contrato publicado y versionado.
-- Paginación, filtros y límites máximos de colección.
-- Códigos de dominio y catálogo de errores.
-- Idempotencia de operaciones mutantes.
-- Ámbito de centro de salud en cada consulta.
-- Política de compatibilidad y deprecación.
+- OpenAPI as the published and versioned contract.
+- Pagination, filters, and maximum collection limits.
+- Domain codes and error catalog.
+- Idempotency for mutating operations.
+- Health-center scope for each query.
+- Compatibility and deprecation policy.
 
-## Pendientes
+## Pending Work
 
-- Implementar la especificación OpenAPI versionada.
-- Implementar paginación y filtros.
-- Implementar códigos de dominio.
-- Implementar claves de idempotencia.
+- Implement the versioned OpenAPI specification.
+- Implement pagination and filters.
+- Implement domain codes.
+- Implement idempotency keys.
 
-## Correspondencia de datos
+## Data Mapping
 
-| Recurso | Entidades | Seguridad mínima | Estado |
+| Resource | Entities | Minimum security | Status |
 |---|---|---|---|
-| `/inventory` | `InventarioActual`, `RegistroInventario` | `inventory:read/write` + ámbito | Parcial |
-| `/datasets` | `ConjuntoDatos` | `inventory:write` | Validación inicial |
+| `/inventory` | `InventarioActual`, `RegistroInventario` | `inventory:read/write` + scope | Partial |
+| `/datasets` | `ConjuntoDatos` | `inventory:write` | Initial validation |
 | `/predictions` | `PrediccionRiesgo` | `inventory:read` | Baseline |
-| `/alerts` | `AlertaDesabastecimiento`, `GestionAlerta` | read/manage + ámbito | Baseline parcial |
-| `/integrations` | fuentes externas | administración | No implementado |
+| `/alerts` | `AlertaDesabastecimiento`, `GestionAlerta` | read/manage + scope | Partial baseline |
+| `/integrations` | external sources | administration | Not implemented |
 
-El estado `Parcial` significa que existe un tracer bullet, no que el contrato
-esté aprobado para producción.
+The `Partial` status means that a tracer bullet exists; it does not mean that
+the contract is approved for production.

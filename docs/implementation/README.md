@@ -1,8 +1,7 @@
-# Implementación
+# Implementation
 
-Esta sección documenta contratos y límites de implementación sin reemplazar
-los requisitos ni la arquitectura.
+This section documents implementation contracts and boundaries without replacing
+the requirements or architecture.
 
-El código ejecutable vive en `apps/`. Cada incremento futuro debe relacionar
-un ticket, un requisito, un criterio de aceptación, una prueba y la
-documentación afectada.
+Executable code lives in `apps/`. Each future increment must link a ticket,
+requirement, acceptance criterion, test, and affected documentation.
