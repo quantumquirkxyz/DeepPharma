@@ -1,108 +1,111 @@
-# Auditoría del proceso actual de inventario y reposición
+# Current Inventory and Replenishment Process Audit
 
-**Versión:** 0.1
-**Estado:** Modelo hipotético académico aprobado provisionalmente
-**Fecha:** 2026-11-25
+**Version:** 0.1
+**Status:** Provisionally approved hypothetical academic model
+**Date:** 2026-11-25
 
-## 1. Objetivo
+## 1. Objective
 
-Determinar qué partes del proceso actual de gestión de medicamentos pueden modelarse como hechos respaldados y cuáles siguen siendo supuestos.
+Determine which parts of the current medicine-management process can be
+modeled as supported facts and which remain assumptions.
 
-Este documento precede a la aprobación de `UC-BUSINESS-CURRENT-01.puml`.
+This document precedes approval of `UC-BUSINESS-CURRENT-01.puml`.
 
-## 2. Evidencia revisada
+## 2. Reviewed Evidence
 
-| Fuente | Evidencia útil | Limitación |
+| Source | Useful evidence | Limitation |
 |---|---|---|
-| Contexto inicial de DeepPharma | Describe uso de Excel, sistemas semi-digitales, SALMI, reposición y escenarios de falta | Documento del proyecto; no prueba el procedimiento institucional real |
-| `Cap. 1 Refinamiento...pptx` | Define casos de uso, actores, flujos y requisitos | Material metodológico; no describe MINSA/CSS |
-| `Capitulo 2. Análisis y Diseño...pptx` | Define modelado de análisis, BCE y realización | Material metodológico; no describe el proceso operativo |
-| `TrabajoFinal ISA-2s26.docx` | Define entregables académicos | No constituye evidencia del proceso MINSA/CSS |
-| `PlanIS-2sem2026.docx` | Define plan y evaluación de la asignatura | No constituye evidencia del proceso operativo |
+| Initial DeepPharma context | Describes the use of Excel, semi-digital systems, SALMI, replenishment, and shortage scenarios | Project document; does not prove the actual institutional procedure |
+| `Cap. 1 Refinamiento...pptx` | Defines use cases, actors, flows, and requirements | Methodological material; does not describe MINSA/CSS |
+| `Capitulo 2. Análisis y Diseño...pptx` | Defines analysis modeling, BCE, and realization | Methodological material; does not describe the operational process |
+| `TrabajoFinal ISA-2s26.docx` | Defines academic deliverables | Does not constitute evidence of the MINSA/CSS process |
+| `PlanIS-2sem2026.docx` | Defines the course plan and assessment | Does not constitute evidence of the operational process |
 
-## 3. Hechos actualmente respaldados
+## 3. Currently Supported Facts
 
-- El problema del proyecto es el riesgo de desabastecimiento de medicamentos.
-- DeepPharma pretende trabajar con inventario, predicciones y alertas.
-- El proyecto distingue datos históricos e inventario actual.
-- SALMI aparece como sistema existente o integración objetivo en el material del proyecto.
-- El modelo propuesto debe distinguir el sistema DeepPharma de sistemas externos.
+- The project problem is medicine stockout risk.
+- DeepPharma is intended to work with inventory, predictions, and alerts.
+- The project distinguishes historical data from current inventory.
+- SALMI appears as an existing system or target integration in the project material.
+- The proposed model must distinguish the DeepPharma system from external systems.
 
-## 4. Supuestos no aprobados
+## 4. Unapproved Assumptions
 
-Los siguientes elementos aparecen en el diagrama preliminar, pero no están respaldados por una fuente institucional o entrevista registrada:
+The following elements appear in the preliminary diagram but are not supported
+by an institutional source or a recorded interview:
 
-- El farmacéutico registra directamente todas las existencias.
-- El administrador de farmacia tiene responsabilidades distintas al farmacéutico.
-- Existe un almacén central involucrado en el flujo modelado.
-- Existe un proveedor o proceso de compras con esa interacción exacta.
-- El paciente participa directamente en el proceso de reposición.
-- SALMI registra o consulta exactamente las operaciones dibujadas.
-- La solicitud de reposición sigue el flujo representado.
-- La aprobación de compras y la recepción física ocurren como se dibujaron.
+- The pharmacist directly records all stock levels.
+- The pharmacy administrator has responsibilities distinct from the pharmacist.
+- A central warehouse participates in the modeled flow.
+- A supplier or procurement process exists with that exact interaction.
+- The patient participates directly in the replenishment process.
+- SALMI records or queries exactly the operations shown.
+- The replenishment request follows the represented flow.
+- Procurement approval and physical receipt occur as drawn.
 
-Estos elementos deben permanecer como hipótesis y no como hechos del negocio.
+These elements must remain hypotheses rather than business facts.
 
-## 5. Vacíos de información
+## 5. Information Gaps
 
-Para aprobar el proceso actual se necesita confirmar:
+Approval of the current process requires confirmation of:
 
-1. Actores y cargos reales que registran inventario.
-2. Sistema o documento utilizado en cada paso.
-3. Frecuencia y responsable de cada registro.
-4. Datos obligatorios y validaciones actuales.
-5. Quién detecta el stock bajo.
-6. Quién inicia, revisa y autoriza la reposición.
-7. Participación del almacén central.
-8. Participación de proveedores y compras.
-9. Participación real de SALMI.
-10. Tratamiento de inventario agotado.
-11. Flujo de recepción y actualización de existencias.
-12. Evidencia disponible para cada paso.
+1. The actual actors and roles that record inventory.
+2. The system or document used at each step.
+3. The frequency and owner of each record.
+4. Required data and current validations.
+5. Who detects low stock.
+6. Who initiates, reviews, and authorizes replenishment.
+7. Central-warehouse participation.
+8. Supplier and procurement participation.
+9. SALMI's actual participation.
+10. Handling of depleted inventory.
+11. The receipt and stock-update flow.
+12. Evidence available for each step.
 
-## 6. Criterio de aprobación
+## 6. Approval Criterion
 
-El modelo `UC-BUSINESS-CURRENT-01.puml` solo podrá convertirse en línea base cuando cada actor, actividad y relación tenga:
+The `UC-BUSINESS-CURRENT-01.puml` model may become a baseline only when each
+actor, activity, and relationship has:
 
-- fuente;
-- responsable confirmado;
-- entrada;
-- salida;
-- sistema o documento utilizado;
-- condición de inicio;
-- condición de finalización;
-- validación de un stakeholder o fuente institucional.
+- a source;
+- a confirmed owner;
+- an input;
+- an output;
+- the system or document used;
+- a start condition;
+- an end condition;
+- validation from a stakeholder or institutional source.
 
-## 7. Supuestos académicos provisionales
+## 7. Provisional academic assumptions
 
-| ID | Supuesto | Impacto |
+| ID | Assumption | Impact |
 |---|---|---|
-| ASM-01 | El farmacéutico registra o consulta existencias del centro | Define el punto de entrada operativo |
-| ASM-02 | El administrador de farmacia supervisa inventario y reposición | Define responsabilidades administrativas |
-| ASM-03 | Un almacén central participa en la reposición | Define la salida del proceso |
-| ASM-04 | Un proveedor o proceso de compras interviene cuando se solicita reposición | Define una dependencia externa |
-| ASM-05 | SALMI u otro sistema existente puede apoyar el registro de inventario | Mantiene la integración como hipótesis |
-| ASM-06 | El paciente recibe el impacto del desabastecimiento, pero no gestiona la reposición | Evita modelarlo como actor operativo sin evidencia |
+| ASM-01 | The pharmacist records or queries the center's stock | Defines the operational entry point |
+| ASM-02 | The pharmacy administrator supervises inventory and replenishment | Defines administrative responsibilities |
+| ASM-03 | A central warehouse participates in replenishment | Defines the process output |
+| ASM-04 | A supplier or procurement process intervenes when replenishment is requested | Defines an external dependency |
+| ASM-05 | SALMI or another existing system may support inventory recording | Keeps the integration as a hypothesis |
+| ASM-06 | The patient is affected by stockout but does not manage replenishment | Avoids modeling the patient as an operational actor without evidence |
 
-Estos supuestos solo sirven para construir y discutir el modelo académico. Cada uno debe validarse o reemplazarse antes de declarar que el modelo representa el proceso institucional real.
+These assumptions are used only to build and discuss the academic model. Each must be validated or replaced before claiming that the model represents the actual institutional process.
 
-## 8. Condiciones de reemplazo
+## 8. Replacement conditions
 
-Cuando aparezca evidencia real, se deberá:
+When real evidence becomes available:
 
-1. identificar el supuesto afectado;
-2. registrar la fuente;
-3. actualizar actores y actividades;
-4. revisar casos de uso derivados;
-5. actualizar requisitos y trazabilidad;
-6. revisar diagramas y escenarios;
-7. registrar el cambio;
-8. ejecutar las pruebas afectadas.
+1. identify the affected assumption;
+2. record the source;
+3. update actors and activities;
+4. review derived use cases;
+5. update requirements and traceability;
+6. review diagrams and scenarios;
+7. record the change;
+8. run the affected tests.
 
-## 9. Estado del diagrama actual
+## 9. Current diagram status
 
-`UC-BUSINESS-CURRENT-01.puml` queda como:
+`UC-BUSINESS-CURRENT-01.puml` remains:
 
-> **Modelo hipotético académico provisional, pendiente de validación institucional.**
+> **Provisional hypothetical academic model, pending institutional validation.**
 
-Puede utilizarse para avanzar en el ejercicio académico, pero no debe presentarse como afirmación del proceso real.
+It may be used to advance the academic exercise, but it must not be presented as a claim about the actual process.

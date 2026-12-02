@@ -1,25 +1,25 @@
-# VOPC-CU05-01 — Registrar actualización válida de inventario
+# VOPC-CU05-01 — Record Valid Inventory Update
 
-**Escenario:** `ESC-CU05-01`
-**Caso de uso:** `CU-05`
-**Estado:** Modelo de análisis preliminar
+**Scenario:** `ESC-CU05-01`
+**Use case:** `CU-05`
+**Status:** Preliminary analysis model
 
-## Participantes
+## Participants
 
-| Participante | Estereotipo | Responsabilidad |
+| Participant | Stereotype | Responsibility |
 |---|---|---|
-| `Farmacéutico` | Actor | Iniciar la actualización y proporcionar los datos |
-| `PantallaActualizacionInventario` | Boundary | Capturar datos y mostrar validaciones |
-| `ControlGestionInventario` | Control | Coordinar validación, registro y actualización |
-| `Medicamento` | Entity | Proporcionar identidad y reglas del medicamento |
-| `CentroSalud` | Entity | Proporcionar identidad y ámbito del centro |
-| `InventarioActual` | Entity | Mantener la cantidad actual y estado del inventario |
-| `RegistroInventario` | Entity | Representar la actualización histórica |
+| `Pharmacist` | Actor | Initiate the update and provide the data |
+| `InventoryUpdateScreen` | Boundary | Capture data and display validation results |
+| `InventoryManagementControl` | Control | Coordinate validation, recording, and updating |
+| `Medicine` | Entity | Provide medicine identity and rules |
+| `HealthCenter` | Entity | Provide center identity and scope |
+| `CurrentInventory` | Entity | Maintain the current quantity and inventory status |
+| `InventoryRecord` | Entity | Represent the historical update |
 
-## Responsabilidades y restricciones
+## Responsibilities and constraints
 
-- El actor interactúa con la frontera, no directamente con entidades.
-- La frontera captura y presenta; no contiene reglas de negocio.
-- El control coordina el caso de uso.
-- Las entidades representan información y reglas del dominio.
-- Persistencia técnica y adaptadores se introducirán en el diseño, no en este VOPC.
+- The actor interacts with the boundary, not directly with entities.
+- The boundary captures and presents; it does not contain business rules.
+- The control coordinates the use case.
+- Entities represent domain information and rules.
+- Technical persistence and adapters will be introduced in design, not in this VOPC.

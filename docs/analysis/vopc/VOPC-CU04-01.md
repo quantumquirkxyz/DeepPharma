@@ -1,26 +1,26 @@
-# VOPC-CU04-01 — Consultar alertas críticas
+# VOPC-CU04-01 — View Critical Alerts
 
-**Escenario:** `ESC-CU04-01`
-**Caso de uso:** `CU-04`
-**Estado:** Modelo de análisis preliminar
+**Scenario:** `ESC-CU04-01`
+**Use case:** `CU-04`
+**Status:** Preliminary analysis model
 
-## Participantes
+## Participants
 
-| Participante | Estereotipo | Responsabilidad |
+| Participant | Stereotype | Responsibility |
 |---|---|---|
-| `Farmacéutico` | Actor | Solicitar y revisar alertas de su ámbito |
-| `PantallaAlertasPriorizadas` | Boundary | Recibir filtros y presentar resultados |
-| `ControlConsultaAlertas` | Control | Coordinar permisos, consulta y priorización |
-| `AlertaDesabastecimiento` | Entity | Representar estado y prioridad de una alerta |
-| `PrediccionRiesgo` | Entity | Representar el resultado predictivo asociado |
-| `InventarioActual` | Entity | Proporcionar estado de inventario y cobertura |
-| `Medicamento` | Entity | Identificar el medicamento |
-| `CentroSalud` | Entity | Identificar el centro y ámbito |
+| `Farmacéutico` | Actor | Request and review alerts within their scope |
+| `PantallaAlertasPriorizadas` | Boundary | Receive filters and present results |
+| `ControlConsultaAlertas` | Control | Coordinate permissions, querying, and prioritization |
+| `AlertaDesabastecimiento` | Entity | Represent an alert's status and priority |
+| `PrediccionRiesgo` | Entity | Represent the associated predictive result |
+| `InventarioActual` | Entity | Provide inventory status and coverage |
+| `Medicamento` | Entity | Identify the medicine |
+| `CentroSalud` | Entity | Identify the center and scope |
 
-## Responsabilidades y restricciones
+## Responsibilities and constraints
 
-- El actor interactúa con la frontera.
-- La frontera no decide prioridad ni ejecuta reglas de negocio.
-- El control verifica permisos y coordina la consulta.
-- La alerta conserva referencia a predicción e inventario.
-- La clasificación operativa no se confunde con la salida original del modelo.
+- The actor interacts with the boundary.
+- The boundary does not decide priority or execute business rules.
+- The control verifies permissions and coordinates the query.
+- The alert retains references to the prediction and inventory.
+- The operational classification is not confused with the model's original output.
