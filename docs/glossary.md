@@ -1,59 +1,59 @@
-# Glosario de dominio DeepPharma
+# DeepPharma Domain Glossary
 
-**Estado:** Borrador controlado pendiente de validación con stakeholders
-**Versión:** 0.2
-**Fuente:** Contexto académico, SDD y ADR-002–ADR-004
+**Status:** Controlled draft pending stakeholder validation
+**Version:** 0.2
+**Source:** Academic context, SDD, and ADR-002–ADR-004
 
-| Término | Definición provisional | Estado |
+| Term | Provisional definition | Status |
 | --- | --- | --- |
-| Medicamento | Producto del cuadro básico cuya disponibilidad se controla en un centro de salud | Pendiente de fuente oficial |
-| Centro de salud | Instalación donde se almacena, dispensa o registra inventario de medicamentos | Pendiente de validación |
-| Inventario histórico | Registros fechados de existencias y consumo utilizados para análisis y entrenamiento | Confirmado conceptualmente |
-| Inventario actual | Estado más reciente conocido de existencias por medicamento y centro de salud | Confirmado conceptualmente |
-| Stock | Cantidad disponible de un medicamento en un momento determinado | Pendiente de unidad y reglas |
-| Consumo | Cantidad utilizada o dispensada durante un período | Pendiente de fuente y periodicidad |
-| Días de cobertura | Tiempo estimado durante el cual el stock disponible cubre el consumo esperado | Pendiente de fórmula |
-| Tiempo de reposición / lead time | Tiempo entre la solicitud de reposición y la disponibilidad efectiva del medicamento | Pendiente de fuente normativa |
-| Desabastecimiento | Situación en que la disponibilidad no satisface la demanda o el umbral operativo definido | Requiere criterio verificable |
-| Riesgo crítico | Clasificación de riesgo que requiere atención prioritaria | Umbral pendiente de validación |
-| Riesgo medio | Clasificación intermedia que requiere seguimiento | Umbral pendiente de validación |
-| Riesgo OK | Clasificación sin riesgo operativo según el umbral vigente | Umbral pendiente de validación |
-| Baseline determinista de riesgo operativo | Regla determinista versionada para apoyar la anticipación operativa sin afirmar desempeño ML ni predicción clínica | Aceptado para MVP; no clínico |
-| Conjunto de datos | Carga inmutable de registros con fuente, versión, estado y errores de validación | Aceptado para MVP |
-| Estado de validación | Resultado técnico de revisar un conjunto: `VALIDO` o `RECHAZADO` | Aceptado para MVP |
-| Gestión de alerta | Transición auditada del estado de una alerta ejecutada por un actor autorizado | Aceptado para MVP |
-| Predicción | Resultado calculado por un modelo para un horizonte futuro definido | Confirmado conceptualmente |
-| Alerta | Notificación accionable derivada de una condición de riesgo | Confirmado conceptualmente |
-| Modelo aprobado | Versión de un modelo que cumple los criterios de evaluación y puede usarse para inferencia | Criterios pendientes |
-| Experimento ML | Ejecución reproducible de entrenamiento o evaluación con dataset, configuración, semilla y métricas | Aceptado para MVP |
-| Modelo ML retirado | Modelo que conserva historial pero ya no puede seleccionarse para nueva inferencia | Aceptado para MVP |
-| Entrenamiento | Proceso de ajustar un modelo con datos históricos disponibles | Confirmado conceptualmente |
-| Inferencia | Ejecución de un modelo aprobado sobre datos para producir predicciones | Confirmado conceptualmente |
-| Datos públicos | Datos cuya publicación y reutilización están autorizadas | Requiere verificar licencia |
-| Datos sintéticos | Datos generados artificialmente para desarrollo o demostración sin representar registros reales identificables | Confirmado conceptualmente |
-| Datos institucionales | Datos proporcionados por una institución y sujetos a autorización y restricciones de uso | Confirmado conceptualmente |
+| Medicine | Essential-medicines-list product whose availability is controlled at a health center | Official source pending |
+| Health center | Facility where medicine inventory is stored, dispensed, or recorded | Validation pending |
+| Historical inventory | Dated records of stock and consumption used for analysis and training | Conceptually confirmed |
+| Current inventory | Most recently known stock status by medicine and health center | Conceptually confirmed |
+| Stock | Quantity of a medicine available at a given time | Unit and rules pending |
+| Consumption | Quantity used or dispensed during a period | Source and periodicity pending |
+| Days of coverage | Estimated time during which available stock covers expected consumption | Formula pending |
+| Replenishment time / lead time | Time between a replenishment request and the medicine's effective availability | Regulatory source pending |
+| Stockout | Situation in which availability does not satisfy demand or the defined operational threshold | Verifiable criterion required |
+| Critical risk | Risk classification requiring priority attention | Validation of threshold pending |
+| Medium risk | Intermediate classification requiring follow-up | Validation of threshold pending |
+| OK risk | Classification with no operational risk under the current threshold | Validation of threshold pending |
+| Deterministic operational-risk baseline | Versioned deterministic rule supporting operational anticipation without claiming ML performance or clinical prediction | Accepted for MVP; non-clinical |
+| Dataset | Immutable load of records with source, version, status, and validation errors | Accepted for MVP |
+| Validation status | Technical result of reviewing a dataset: `VALIDO` or `RECHAZADO` | Accepted for MVP |
+| Alert management | Audited transition of an alert's status performed by an authorized actor | Accepted for MVP |
+| Prediction | Result calculated by a model for a defined future horizon | Conceptually confirmed |
+| Alert | Actionable notification derived from a risk condition | Conceptually confirmed |
+| Approved model | Model version that meets evaluation criteria and may be used for inference | Criteria pending |
+| ML experiment | Reproducible training or evaluation run with dataset, configuration, seed, and metrics | Accepted for MVP |
+| Retired ML model | Model that retains its history but can no longer be selected for new inference | Accepted for MVP |
+| Training | Process of fitting a model with available historical data | Conceptually confirmed |
+| Inference | Execution of an approved model on data to produce predictions | Conceptually confirmed |
+| Public data | Data whose publication and reuse are authorized | License verification required |
+| Synthetic data | Artificially generated data for development or demonstration that does not represent identifiable real records | Conceptually confirmed |
+| Institutional data | Data provided by an institution and subject to authorization and use restrictions | Conceptually confirmed |
 
-## Términos que no deben mezclarse
+## Terms that must not be conflated
 
-- **Stock** no es sinónimo de **días de cobertura**.
-- **Predicción** no es sinónimo de **alerta**: una predicción puede no generar una alerta.
-- **Entrenamiento** no es sinónimo de **inferencia**.
-- **Desabastecimiento observado** no es automáticamente igual a **riesgo predicho**.
-- **Actor externo** no es sinónimo de **proceso automático interno**.
-- **Baseline de riesgo** no es sinónimo de **modelo ML aprobado** ni de precisión clínica.
+- **Stock** is not synonymous with **days of coverage**.
+- **Prediction** is not synonymous with **alert**: a prediction may not generate an alert.
+- **Training** is not synonymous with **inference**.
+- **Observed stockout** is not automatically the same as **predicted risk**.
+- **External actor** is not synonymous with **internal automatic process**.
+- **Risk baseline** is not synonymous with an **approved ML model** or clinical accuracy.
 
-## Regla de vocabulario
+## Vocabulary rule
 
-`Medicamento`, `Centro de salud`, `Inventario`, `Stock` y `Desabastecimiento`
-mantienen definiciones operativas provisionales para el MVP sintético. No se
-interpretan como definiciones normativas o institucionales hasta incorporar
-una fuente oficial.
+`Medicamento`, `Centro de salud`, `Inventario`, `Stock`, and `Desabastecimiento`
+retain provisional operational definitions for the synthetic MVP. They must not
+be interpreted as normative or institutional definitions until an official
+source is incorporated.
 
-## Pendientes críticos
+## Critical open items
 
-- Definir formalmente la variable objetivo de desabastecimiento.
-- Confirmar unidades, periodicidad y calidad del consumo.
-- Definir fórmula de días de cobertura.
-- Confirmar umbrales de riesgo y si son configurables.
-- Confirmar horizonte de predicción y tolerancia operacional.
-- Identificar las fuentes institucionales que autorizan medicamentos, centros y tiempos de reposición.
+- Formally define the stockout target variable.
+- Confirm consumption units, periodicity, and quality.
+- Define the days-of-coverage formula.
+- Confirm risk thresholds and whether they are configurable.
+- Confirm the prediction horizon and operational tolerance.
+- Identify the institutional sources that authorize medicines, centers, and replenishment times.
