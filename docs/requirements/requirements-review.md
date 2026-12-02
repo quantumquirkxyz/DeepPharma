@@ -1,7 +1,7 @@
 # Requirements review
 
-**Status:** Baseline MVP approved for planning; does not constitute
-institutional or productive certification.
+**Status:** Documentary baseline for planning under validation; does not constitute
+institutional or productive approval or certification.
 
 ## Documentary coverage
 
@@ -41,9 +41,12 @@ institutional or productive certification.
 
 ## Approval
 
-The project owner authorizes this baseline to derive architecture,
-MVP specifications and tickets. The `Partial` and `Not executed` criteria are
-future traceable work; they are not presented as already implemented behavior.
+The project owner authorizes this documentary baseline to derive architecture,
+MVP specifications and tickets. This authorization does not approve institutional
+requirements. The `Partial` and `Not executed` criteria are future traceable work;
+they are not presented as already implemented behavior. Where only diagrams, ADRs,
+or specifications exist, the status is `designed`, `proposed`, or `documentary
+evidence`, never an execution claim.
 
 ## Refinement decision
 

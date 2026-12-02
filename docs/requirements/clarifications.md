@@ -15,6 +15,9 @@
 | CL-09 | Is the period 2019–2023 confirmed data or just a working hypothesis? | Institutional stakeholder |CU-01and historical dataset | Open |
 | CL-10 | What institutional dataset, if any, will subsequently replace the synthetic dataset and what validation will it have? | Data Manager/ML| Institutional generalization | Open |
 | CL-11 | What minimum numerical evaluation thresholds will be adopted when domain context exists? | Data Manager/ML| Future quantitative policy; the approval process is already defined | Open |
+| HIP-01 | Validate whether the illustrative `<10` day threshold should classify `CRITICO`. | Institutional/domain owner | CU-03 risk level | Open; scenario parameter only |
+| HIP-02 | Validate whether the illustrative `10–20` day threshold should classify `MEDIO` and `>20` `OK`. | Institutional/domain owner | CU-03 risk level | Open; scenario parameter only |
+| CL-12 | Define volume, environment, percentile and evidence for 10-minute, 2-second and 5-minute evaluation objectives. | Technical manager | RNF-03,RNF-04,RNF-13 | Open |
 
 ## Ruler
 

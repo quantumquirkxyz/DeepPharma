@@ -32,10 +32,12 @@
 ## Interpretation
 
 The table is a bidirectional planning index, not a claim that every criterion
-is implemented.`Executed`means the named test provides direct evidence for
-the criterion;`Partial`means the tracer bullet covers only part of the
-criterion;`Not executed`means the design or ADR exists without executable
-evidence.
+is implemented. `Executed` means the named test provides direct evidence for
+the
+criterion; `Partial` means the tracer bullet covers only part of the
+criterion; `Not executed` means the design or ADR exists without executable
+evidence. Diagram, ADR, and specification references are documentary evidence,
+not execution evidence.
 
 Requirements remain blocked for publication until each criterion intended for
 the MVP has an approved owner, executable oracle and evidence reference.
