@@ -985,6 +985,11 @@
       "revision": "working-tree",
       "sourceType": "local"
     },
+    "qslp-autopilot": {
+      "hash": "272e5fd3a021c4986f0d391579628da2822559b97264a1dbd0eeef429848ab4f",
+      "revision": "working-tree",
+      "sourceType": "local"
+    },
     "quant-backtest": {
       "hash": "4a0875c9f42ee71331c78b5d860b9ae01848fd24af9ebed8c0a1e5fcd40df647",
       "revision": "working-tree",
@@ -1432,11 +1437,6 @@
     },
     "zero-trust": {
       "hash": "f4e3f0538b90db3884afbe5e32757689bfb75f6acdfd125f03f42b5f9e8bc481",
-      "revision": "working-tree",
-      "sourceType": "local"
-    },
-    "qslp-autopilot": {
-      "hash": "ff9eadf477b4a6904b48e94eb3e75e627bc9886150684145fe1072beddd2ada2",
       "revision": "working-tree",
       "sourceType": "local"
     }

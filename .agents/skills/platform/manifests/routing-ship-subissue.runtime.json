@@ -1,0 +1,53 @@
+{
+  "skill": "routing/ship-subissue",
+  "version": 1,
+  "generatedFrom": "frontmatter",
+  "frontmatterHash": "165f71b658e5741e29d5d28a84834111b31544f46d3048855c1e32c68a8f45b4",
+  "role": "workflow",
+  "router": {
+    "positive": [],
+    "negative": [],
+    "requiredSignals": []
+  },
+  "execution": {
+    "defaultAgent": "general",
+    "isolation": "none",
+    "maxTurns": 6,
+    "modelTier": "router",
+    "tools": {
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "deny": []
+    }
+  },
+  "guardrails": {
+    "sideEffects": [
+      "merge-pull-request",
+      "close-issue",
+      "update-project"
+    ],
+    "approvalRequired": true,
+    "approvalFor": [
+      "merge-pull-request",
+      "close-issue",
+      "update-project"
+    ],
+    "risk": "high",
+    "trustTier": 4
+  },
+  "verification": {
+    "commands": [],
+    "artifactSchema": ".agents/skills/platform/schemas/ship-subissue-schema.json"
+  },
+  "observability": {
+    "traceEvents": [
+      "skill.route",
+      "skill.execute",
+      "skill.verify"
+    ]
+  }
+}

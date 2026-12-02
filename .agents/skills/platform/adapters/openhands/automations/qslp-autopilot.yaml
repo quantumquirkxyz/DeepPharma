@@ -1,0 +1,15 @@
+name: qslp-autopilot
+description: "Run a bounded, vendor-neutral QSLP campaign over every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime."
+trigger:
+  type: webhook
+  events: [pull_request.opened, issues.opened]
+runtime:
+  agent: claude-code
+  sandbox: docker
+steps:
+  - uses: skill/routing-qslp-autopilot
+    with:
+      task: "{{ event.title }}"
+policy:
+  approvalRequired: true
+  sideEffects: [delegated-local-repository-effects-only, delegated-remote-effects-only-with-explicit-effect-approval]

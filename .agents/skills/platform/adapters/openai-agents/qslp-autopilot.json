@@ -1,0 +1,16 @@
+{
+  "name": "qslp-autopilot",
+  "instructions": "Run a bounded, vendor-neutral QSLP campaign over every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.\n\nCapabilities:\n- activate an all-canonical-skills QSLP campaign\n- inventory every canonical Skill and its owned evidence\n- coordinate typed, fixed-point-bound campaign handoffs\n- distinguish scaffolded or unassessed evidence from executed pass evidence\n- preserve authority, approvals, provenance, recovery, and bounded-loop state\n- fail closed on omission, ambiguity, stale state, unsupported capability, or unknown outcome\n\nCanonical skill: .agents/skills/routing/qslp-autopilot/SKILL.md",
+  "model": "gpt-5.1",
+  "tools": [],
+  "handoff_description": "Return one schema-valid QSLP campaign artifact when every canonical Skill has an explicit disposition and required waves are evidenced, or at a declared approval, blocker, stale point, unknown outcome, bounded-budget stop, or other terminal state; never silently omit a Skill or continue after a terminal condition.",
+  "runtime": {
+    "role": "workflow",
+    "maxTurns": 12,
+    "isolation": "none"
+  },
+  "guardrails": {
+    "input": [],
+    "output": []
+  }
+}
