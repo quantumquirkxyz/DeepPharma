@@ -57,7 +57,7 @@ scenario in the corresponding CU:
 | CU-01, CU-07, CU-08 | JSON/CSV loading, schema checks, hashes, preprocessing and leakage rejection | `tests/test_data_pipeline_modules.py`: 8 passed |
 | CU-03 | Manual risk run and explicit `INDETERMINADO` result | `tests/test_risk_cu03_cu04.py`: focused test passed |
 | CU-04 | Critical dashboard filtering, explicit empty state and API alert transition regressions | `tests/test_risk_cu03_cu04.py` and `tests/test_health.py` |
-| CU-05, CU-13 | Inventory CRUD/history, authorization, version conflicts and idempotency | `tests/test_health.py` within the 102-test API suite; overall API coverage 88%; 2 deprecation warnings are advisory |
+| CU-05, CU-13 | Inventory CRUD/history, authorization, version conflicts and idempotency | `tests/test_health.py` within the 105-test API suite; coverage was not recorded in this baseline; 2 deprecation warnings are advisory |
 | CU-09, CU-19 | Simulated adapter synchronization, failure and stale fallback | `tests/test_data_pipeline_modules.py`: 4 integration-module tests passed |
 | Promotion slice | Start/list, validation, fallback, approval, publish, rollback, scope, idempotency and audit hash chain | Designed only; not executed in issue #59 |
 

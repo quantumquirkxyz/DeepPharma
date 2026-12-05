@@ -8,7 +8,7 @@
 | Contract area | Code/endpoint | CU/scenarios | Evidence and boundary |
 |---|---|---|---|
 | Dataset loading, validation and preprocessing | `apps/api/app/data_pipeline.py` | CU-01, CU-07, CU-08 | Module tests pass within the 102-test API suite; primitives only, not complete institutional ingestion |
-| Inventory and audit | `apps/api/app/inventory.py`, `apps/api/app/risk.py` | CU-05, CU-13; selected `ESC-CU04` audit paths | **102 API tests pass with 88% total coverage** in clean isolated SQLite; **2 advisory deprecation warnings**; PostgreSQL Compose staging migrations `001`–`012` and backup/restore smoke passed with ephemeral credentials, without production assurance |
+| Inventory and audit | `apps/api/app/inventory.py`, `apps/api/app/risk.py` | CU-05, CU-13; selected `ESC-CU04` audit paths | **105 API tests pass** in clean isolated SQLite; coverage was not recorded in this baseline; **2 advisory deprecation warnings**; local validation evidence is recorded without production assurance |
 | Risk run and dashboard | `POST /api/v1/risk/runs`, `GET /api/v1/alerts/dashboard` | CU-03, CU-04; manual/indeterminate and critical/empty scenarios | 2 focused tests pass plus API regression tests; remaining academic scenarios pending |
 | External integration seam | `apps/api/app/integrations.py` | CU-09, CU-19 | 4 module tests pass with a simulated adapter; no real source contract verified |
 | Reports and exports | `apps/api/app/reports.py` | CU-17 | Endpoint code exists; no dedicated report/export acceptance test was executed |
@@ -26,7 +26,7 @@ claimed by this slice.
 
 ## 1. Requirements traceability
 
-The final local validation is verified by the root npm suite (**833 passed**), **102 API tests** with 88% total coverage and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
+The final local validation is verified by the root npm suite (**833 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
 
 | Need | Feature | Requirement | Use case | Scenario | Designed test/evidence |
 |---|---|---|---|---|---|

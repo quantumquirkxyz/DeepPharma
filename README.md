@@ -197,7 +197,7 @@ bun run build
 
 Latest local evidence:
 
-- API: **98 tests passed** in a clean isolated SQLite database with **89% total coverage**,; one LangGraph deprecation warning is recorded in the evidence register.
+- API: **105 tests passed** in a clean isolated SQLite database; coverage was not recorded in this baseline; one LangGraph deprecation warning is recorded in the evidence register.
 - Web: **7 tests passed**; lint, TypeScript check and production build passed.
 - Corrected HTTP benchmark: historical partial evidence only; not rerun in this
   validation and not a production SLO.

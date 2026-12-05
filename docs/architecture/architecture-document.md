@@ -64,7 +64,7 @@ and does not define current API, diagrams or models.
 
 ## 6. Status
 
-The 98 API tests with 89% total coverage and 7 frontend tests, frontend checks, PostgreSQL staging migrations/backup smoke and local infrastructure
+The 105 API tests and 7 frontend tests, with frontend checks and documented local validation evidence
 validation support the implemented-local status. Approval, production
 availability, measured operational SLOs, shared queue/registry infrastructure,
 institutional authorization, clinical validation and real SALMI integration
