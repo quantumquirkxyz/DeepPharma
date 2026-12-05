@@ -4,7 +4,7 @@
     "title": "Freeze the evidence-pinned baseline",
     "issue": "59",
     "branch": "feat/issue-59-freeze-evidence-pinned-baseline",
-    "fixedRevision": "5f204efd56a50e023ff330a758eb3f1257078edf",
+    "fixedRevision": "01d1554a9a479b42df89f70ff4ee068b8574aa22",
     "timestamp": "2026-12-05T16:57:46Z"
   },
   "declaredSources": [
@@ -25,7 +25,7 @@
     },
     {
       "path": "docs/quality/evidence-register.md",
-      "sha256": "c568b7c2145af360bea0903f30b472f54bd83cf6bde3274d5810af20a5477345",
+      "sha256": "f4540a5367a6492e67ce11c608b1bd817208f541d0700f480adea19a9ac53d88",
       "authority": "Quality evidence register"
     },
     {
