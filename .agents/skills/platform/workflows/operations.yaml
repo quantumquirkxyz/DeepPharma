@@ -59,7 +59,7 @@ states:
 
   incident-response:
     type: responder
-    description: "Run incident response: war rooms, runbooks, postmortems"
+    description: Run incident response: war rooms, runbooks, postmortems
     transitions:
       RESOLVED: observability
       ESCALATED: escalate

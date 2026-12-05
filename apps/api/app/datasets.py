@@ -78,95 +78,46 @@ def validate_records(
     for row_number, record in enumerate(records, start=1):
         missing = REQUIRED_FIELDS - record.keys()
         if missing:
-            issues.append(
-                ValidationIssue(
-                    fila=row_number,
-                    codigo="MISSING_FIELD",
-                    mensaje=f"Faltan campos: {', '.join(sorted(missing))}",
-                )
-            )
+            issues.append(ValidationIssue(fila=row_number, codigo="MISSING_FIELD", mensaje=f"Faltan campos: {', '.join(sorted(missing))}"))
             continue
         try:
             medication_id = _strict_integer(record["medicamento_id"])
             center_id = _strict_integer(record["centro_salud_id"])
             stock = _strict_integer(record["stock_actual"])
         except (TypeError, ValueError):
-            issues.append(
-                ValidationIssue(
-                    fila=row_number,
-                    codigo="INVALID_TYPE",
-                    mensaje="Los identificadores y el stock deben ser enteros",
-                )
-            )
+            issues.append(ValidationIssue(fila=row_number, codigo="INVALID_TYPE", mensaje="Los identificadores y el stock deben ser enteros"))
             continue
 
-        normalized_record = {
-            **record,
-            "medicamento_id": medication_id,
-            "centro_salud_id": center_id,
-            "stock_actual": stock,
-        }
+        normalized_record = {**record, "medicamento_id": medication_id, "centro_salud_id": center_id, "stock_actual": stock}
         normalized.append(normalized_record)
         key = (medication_id, center_id)
         if stock < 0:
-            issues.append(
-                ValidationIssue(
-                    fila=row_number,
-                    codigo="NEGATIVE_STOCK",
-                    mensaje="El stock no puede ser negativo",
-                )
-            )
+            issues.append(ValidationIssue(fila=row_number, codigo="NEGATIVE_STOCK", mensaje="El stock no puede ser negativo"))
         if medication_id not in medication_ids:
-            issues.append(
-                ValidationIssue(
-                    fila=row_number,
-                    codigo="UNKNOWN_MEDICINE",
-                    mensaje="El medicamento no existe",
-                )
-            )
+            issues.append(ValidationIssue(fila=row_number, codigo="UNKNOWN_MEDICINE", mensaje="El medicamento no existe"))
         if center_id not in center_ids:
-            issues.append(
-                ValidationIssue(
-                    fila=row_number,
-                    codigo="UNKNOWN_CENTER",
-                    mensaje="El centro de salud no existe",
-                )
-            )
+            issues.append(ValidationIssue(fila=row_number, codigo="UNKNOWN_CENTER", mensaje="El centro de salud no existe"))
         if key in seen:
-            issues.append(
-                ValidationIssue(
-                    fila=row_number,
-                    codigo="DUPLICATE_KEY",
-                    mensaje="La combinación medicamento-centro está duplicada",
-                )
-            )
+            issues.append(ValidationIssue(fila=row_number, codigo="DUPLICATE_KEY", mensaje="La combinación medicamento-centro está duplicada"))
         seen.add(key)
     return issues, normalized
 
 
-def filter_authorized_records(
-    records: list[dict[str, Any]], centers: set[int]
-) -> list[dict[str, Any]]:
+def filter_authorized_records(records: list[dict[str, Any]], centers: set[int]) -> list[dict[str, Any]]:
     """Project dataset content to the caller's explicit center scope."""
     return [record for record in records if record.get("centro_salud_id") in centers]
 
 
 def _authorized_records(records: list[dict[str, Any]], centers: set[int]) -> None:
     if not centers:
-        raise HTTPException(
-            status_code=403, detail="Centro fuera del ámbito autorizado"
-        )
+        raise HTTPException(status_code=403, detail="Centro fuera del ámbito autorizado")
     for record in records:
         try:
             center_id = _strict_integer(record.get("centro_salud_id"))
         except (TypeError, ValueError):
-            raise HTTPException(
-                status_code=422, detail="centro_salud_id inválido"
-            ) from None
+            raise HTTPException(status_code=422, detail="centro_salud_id inválido") from None
         if center_id not in centers:
-            raise HTTPException(
-                status_code=403, detail="Centro fuera del ámbito autorizado"
-            )
+            raise HTTPException(status_code=403, detail="Centro fuera del ámbito autorizado")
 
 
 def _apply_valid_records(
@@ -192,10 +143,7 @@ def _apply_valid_records(
         else:
             expected_version = record.get("expected_version")
             if type(expected_version) is not int or expected_version < 1:
-                raise HTTPException(
-                    status_code=422,
-                    detail="expected_version es obligatorio para actualizar inventario",
-                )
+                raise HTTPException(status_code=422, detail="expected_version es obligatorio para actualizar inventario")
             result = db.execute(
                 update(InventarioActual)
                 .where(
@@ -225,12 +173,7 @@ def _apply_valid_records(
 
 
 def _payload_fingerprint(payload: DatasetPayload) -> str:
-    canonical = json.dumps(
-        payload.model_dump(mode="json"),
-        ensure_ascii=True,
-        sort_keys=True,
-        separators=(",", ":"),
-    )
+    canonical = json.dumps(payload.model_dump(mode="json"), ensure_ascii=True, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
@@ -242,17 +185,11 @@ def _persist_dataset(
     idempotency_key: str | None = None,
     operation: str = "create",
 ) -> DatasetValidationResult:
-    scope = ",".join(
-        str(center_id) for center_id in sorted(authorized_center_ids(user))
-    )
+    scope = ",".join(str(center_id) for center_id in sorted(authorized_center_ids(user)))
     fingerprint = _payload_fingerprint(payload)
     _authorized_records(payload.registros, authorized_center_ids(user))
     if idempotency_key:
-        existing = db.scalar(
-            select(ConjuntoDatos).where(
-                ConjuntoDatos.idempotency_key == idempotency_key
-            )
-        )
+        existing = db.scalar(select(ConjuntoDatos).where(ConjuntoDatos.idempotency_key == idempotency_key))
         if existing is not None:
             same_request = (
                 existing.idempotency_fingerprint == fingerprint
@@ -261,18 +198,12 @@ def _persist_dataset(
                 and existing.idempotency_operation == operation
             )
             if not same_request:
-                raise HTTPException(
-                    status_code=409,
-                    detail="Idempotency-Key ya usado para otra carga o ámbito",
-                )
+                raise HTTPException(status_code=409, detail="Idempotency-Key ya usado para otra carga o ámbito")
             return DatasetValidationResult(
                 dataset_id=existing.id,
                 estado=existing.estado,
                 registros=existing.registros,
-                errores=[
-                    ValidationIssue.model_validate(item)
-                    for item in (existing.error_details or [])
-                ],
+                errores=[ValidationIssue.model_validate(item) for item in (existing.error_details or [])],
                 trace_id=existing.trace_id,
             )
     issues, records = validate_records(payload.registros, db)
@@ -298,27 +229,14 @@ def _persist_dataset(
         db.commit()
     except SQLAlchemyError as error:
         db.rollback()
-        detail = (
-            "Conflicto de concurrencia; reintente con la versión actual"
-            if "versión" in str(error)
-            else "No se pudo aplicar el dataset; no se realizaron cambios"
-        )
+        detail = "Conflicto de concurrencia; reintente con la versión actual" if "versión" in str(error) else "No se pudo aplicar el dataset; no se realizaron cambios"
         raise HTTPException(status_code=409, detail=detail) from error
     db.refresh(dataset)
-    return DatasetValidationResult(
-        dataset_id=dataset.id,
-        estado=dataset.estado,
-        registros=dataset.registros,
-        errores=issues,
-        trace_id=trace_id,
-    )
+    return DatasetValidationResult(dataset_id=dataset.id, estado=dataset.estado, registros=dataset.registros, errores=issues, trace_id=trace_id)
 
 
 @router.get("", response_model=list[DatasetRead])
-def list_datasets(
-    db: Session = Depends(get_db),
-    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
-) -> list[ConjuntoDatos]:
+def list_datasets(db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:read"])) -> list[ConjuntoDatos]:
     centers = authorized_center_ids(user)
     if not centers:
         return []
@@ -345,26 +263,10 @@ def list_datasets(
 
 
 @router.post("", response_model=DatasetValidationResult)
-def create_dataset(
-    payload: DatasetPayload,
-    db: Session = Depends(get_db),
-    user: Usuario = Security(get_current_user, scopes=["inventory:write"]),
-    trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
-    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
-) -> DatasetValidationResult:
-    return _persist_dataset(
-        payload, db, user, trace_id or str(uuid4()), idempotency_key, "create"
-    )
+def create_dataset(payload: DatasetPayload, db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:write"]), trace_id: str | None = Header(default=None, alias="X-Trace-Id"), idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")) -> DatasetValidationResult:
+    return _persist_dataset(payload, db, user, trace_id or str(uuid4()), idempotency_key, "create")
 
 
 @router.post("/validate", response_model=DatasetValidationResult)
-def validate_dataset(
-    payload: DatasetPayload,
-    db: Session = Depends(get_db),
-    user: Usuario = Security(get_current_user, scopes=["inventory:write"]),
-    trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
-    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
-) -> DatasetValidationResult:
-    return _persist_dataset(
-        payload, db, user, trace_id or str(uuid4()), idempotency_key, "validate"
-    )
+def validate_dataset(payload: DatasetPayload, db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:write"]), trace_id: str | None = Header(default=None, alias="X-Trace-Id"), idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")) -> DatasetValidationResult:
+    return _persist_dataset(payload, db, user, trace_id or str(uuid4()), idempotency_key, "validate")

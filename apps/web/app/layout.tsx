@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DeepPharma / Promote",
-  description: "Promoción rápida y trazable de modelos clínicos.",
+  title: "DeepPharma",
+  description: "Gestión y predicción de desabastecimiento de medicamentos.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

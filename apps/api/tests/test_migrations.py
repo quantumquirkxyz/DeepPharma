@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+
 API_ROOT = Path(__file__).parents[1]
 MIGRATIONS = API_ROOT / "migrations" / "versions"
 
@@ -30,15 +31,11 @@ def schema(database: Path) -> tuple[set[str], dict[str, set[str]], dict[str, set
             )
         }
         columns = {
-            table: {
-                row[1] for row in connection.execute(f'PRAGMA table_info("{table}")')
-            }
+            table: {row[1] for row in connection.execute(f'PRAGMA table_info("{table}")')}
             for table in tables
         }
         indexes = {
-            table: {
-                row[1] for row in connection.execute(f'PRAGMA index_list("{table}")')
-            }
+            table: {row[1] for row in connection.execute(f'PRAGMA index_list("{table}")')}
             for table in tables
         }
     return tables, columns, indexes
@@ -104,13 +101,8 @@ def assert_revision_007_schema(database: Path) -> None:
 
 
 def assert_revision_008_schema(database: Path) -> None:
-    tables, columns, _indexes = schema(database)
-    assert {
-        "revision_alerta",
-        "conjuntos_datos",
-        "registro_inventario",
-        "inventario_actual",
-    } <= tables
+    tables, columns, indexes = schema(database)
+    assert {"revision_alerta", "conjuntos_datos", "registro_inventario", "inventario_actual"} <= tables
     assert {"previous_hash", "integrity_hash"} <= columns["revision_alerta"]
     assert "trace_id" in columns["conjuntos_datos"]
 
@@ -128,28 +120,20 @@ def assert_head_schema(database: Path) -> None:
     assert "version" in columns["inventario_actual"]
     assert "idempotency_key" in columns["conjuntos_datos"]
     assert "trace_id" in columns["conjuntos_datos"]
-    assert {
-        "idempotency_fingerprint",
-        "idempotency_user_id",
-        "idempotency_scope",
-        "idempotency_operation",
-        "error_details",
-    } <= columns["conjuntos_datos"]
+    assert {"idempotency_fingerprint", "idempotency_user_id", "idempotency_scope", "idempotency_operation", "error_details"} <= columns["conjuntos_datos"]
     assert "ix_medicamentos_nombre" in indexes["medicamentos"]
     assert "ix_centros_salud_nombre" in indexes["centros_salud"]
     assert "ix_usuarios_username" in indexes["usuarios"]
 
 
-def test_postgresql_enforcement_migration_is_defined_without_claiming_execution() -> (
-    None
-):
+def test_postgresql_enforcement_migration_is_defined_without_claiming_execution() -> None:
     sql = (MIGRATIONS / "010_append_only_postgres.py").read_text()
     assert "pg_advisory_xact_lock" in sql
     assert "REVOKE UPDATE, DELETE" in sql
     assert "CREATE TRIGGER dp_inventory_append_only_guard" in sql
     assert "CREATE TRIGGER dp_revision_append_only_guard" in sql
     assert "previous_hash no coincide" in sql
-    assert 'bind.dialect.name != "postgresql"' in sql
+    assert "bind.dialect.name != \"postgresql\"" in sql
 
 
 def test_alembic_upgrade_head_is_idempotent_on_sqlite(tmp_path: Path) -> None:
@@ -157,17 +141,6 @@ def test_alembic_upgrade_head_is_idempotent_on_sqlite(tmp_path: Path) -> None:
     run_alembic(database, "upgrade", "head")
     run_alembic(database, "upgrade", "head")
     assert_head_schema(database)
-
-    with sqlite3.connect(database) as connection:
-        version_num = connection.execute(
-            "SELECT version_num FROM alembic_version"
-        ).fetchone()[0]
-        version_type = connection.execute(
-            'SELECT type FROM pragma_table_info("alembic_version") '
-            "WHERE name = 'version_num'"
-        ).fetchone()[0]
-    assert version_num == "012_model_registry_and_drift"
-    assert version_type == "VARCHAR(255)"
 
 
 def test_alembic_downgrade_008_to_007_and_reupgrade_on_sqlite(

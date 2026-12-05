@@ -29,8 +29,6 @@ def list_centros_salud(
     if not centers:
         return []
     items = db.scalars(
-        select(CentroSalud)
-        .where(CentroSalud.id.in_(centers))
-        .order_by(CentroSalud.nombre)
+        select(CentroSalud).where(CentroSalud.id.in_(centers)).order_by(CentroSalud.nombre)
     )
     return [{"id": item.id, "nombre": item.nombre} for item in items]

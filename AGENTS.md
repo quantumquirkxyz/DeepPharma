@@ -8,7 +8,7 @@ Issues and pull requests are managed in GitHub Issues using the `gh` CLI. See `d
 
 ### Triage labels
 
-Use the preserved canonical GitHub labels `bug`, `enhancement`, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/reference/agents/triage-labels.md`.
+Use the project workflow, work-type, engineering-discipline, priority, and canonical-role label taxonomy. See `docs/reference/agents/triage-labels.md`.
 
 Never finish work as one commit when there are two or more independently reviewable logical units.
  A single commit is allowed only for one inseparable unit and must record the rationale.

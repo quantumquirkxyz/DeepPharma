@@ -2,33 +2,11 @@ apps/api/.venv/
 apps/api/*.db
 apps/web/.next/
 apps/web/node_modules/
-*.tsbuildinfo
-
-# Runtime configuration and database backups
-.env
-.env.*
-!.env.example
-backups/
-
-# Tool-generated local state
-.agents/skills/platform/runs/
-.agents/skills/platform/traces/
-.skill-sandbox/
-*.tmp
-*.orig
-*.rej
-*.dump
 
 # Local and generated development state
 __pycache__/
 .pytest_cache/
-.ruff_cache/
 .coverage
-.coverage.*
-htmlcov/
-*.db-journal
-*.db-wal
-*.db-shm
 .opencode/
 .reports/review/
 

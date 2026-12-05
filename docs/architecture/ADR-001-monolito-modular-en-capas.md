@@ -2,11 +2,9 @@
 
 > The canonical version is in
 > [`../adr/ADR-001-monolito-modular-en-capas.md`](../adr/ADR-001-monolito-modular-en-capas.md).
-> `docs/adr/` is the sole authoritative location for ADRs. This compatibility
-> view is retained to preserve existing links; its historical text below is
-> non-normative and must not be edited as a second decision record.
+> This file is retained temporarily to avoid breaking existing references.
 
-**Status:** Compatibility view (non-canonical)
+**Status:** Proposal
 **Date:** 2026-11-25
 **Decision-maker:** DeepPharma team
 

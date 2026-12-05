@@ -1,25 +1,55 @@
-"""Load synthetic development data; refuses to run outside DEV_MODE."""
+"""Load synthetic development data only."""
+
+import os
+
+from pwdlib import PasswordHash
 
 from app.database import SessionLocal
-from app.demo_seed import dev_mode_enabled, seed_demo_data
+from app.models import CentroSalud, InventarioActual, Medicamento, Usuario
 
-
-def main() -> None:
-    if not dev_mode_enabled():
-        raise SystemExit(
-            "Demo seed disabled. Set DEV_MODE=true explicitly for local development."
+with SessionLocal() as db:
+    demo_user = db.query(Usuario).filter_by(username="farmaceutico.demo").one_or_none()
+    if demo_user is None:
+        password = os.getenv("DEMO_PASSWORD")
+        if not password:
+            raise RuntimeError("Set DEMO_PASSWORD before running the seed.")
+        db.add(
+            Usuario(
+                username="farmaceutico.demo",
+                hashed_password=PasswordHash.recommended().hash(password),
+                rol="farmaceutico",
+            )
         )
-    with SessionLocal() as db:
-        result = seed_demo_data(db)
-    print("Synthetic demo seed loaded.")
-    print(f"Login: {result['username']} / {result['password']}")
-    print(
-        "Fixtures: "
-        f"{result['inventory_rows']} inventory, "
-        f"{result['prediction_rows']} predictions, "
-        f"{result['alert_rows']} alerts."
+
+    medicamento = (
+        db.query(Medicamento).filter_by(nombre="Amoxicilina 500mg").one_or_none()
     )
+    if medicamento is None:
+        medicamento = Medicamento(nombre="Amoxicilina 500mg")
+        db.add(medicamento)
 
+    centro = (
+        db.query(CentroSalud)
+        .filter_by(nombre="Centro de Salud Juan Díaz")
+        .one_or_none()
+    )
+    if centro is None:
+        centro = CentroSalud(nombre="Centro de Salud Juan Díaz")
+        db.add(centro)
 
-if __name__ == "__main__":
-    main()
+    db.flush()
+    existing = (
+        db.query(InventarioActual)
+        .filter_by(medicamento_id=medicamento.id, centro_salud_id=centro.id)
+        .one_or_none()
+    )
+    if existing is None:
+        db.add(
+            InventarioActual(
+                medicamento_id=medicamento.id,
+                centro_salud_id=centro.id,
+                stock_actual=50,
+            )
+        )
+    db.commit()
+    print("Synthetic seed loaded.")

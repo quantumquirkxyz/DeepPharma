@@ -38,10 +38,6 @@
 | Public data | Data whose publication and reuse are authorized | License verification required |
 | Synthetic data | Artificially generated data for development or demonstration that does not represent identifiable real records | Conceptually confirmed |
 | Institutional data | Data provided by an institution and subject to authorization and use restrictions | Conceptually confirmed |
-| Single cutover / corte único | One coordinated contract transition in which incompatible contracts are replaced together rather than supported through a compatibility period | Accepted for reorganization; execution plan pending |
-| Technical gate | Reproducible validation with retained evidence for platform or bundle behavior | Accepted for reorganization; gate set pending |
-| Academic gate | Evidence-backed validation of approved academic requirements and design deliverables | Accepted for reorganization; rubric mapping pending |
-| Institutional production | Separately authorized and evidenced operational deployment; it is not inferred from local technical or academic validation | Accepted separation; institutional criteria pending |
 
 ## Terms that must not be conflated
 
@@ -71,5 +67,3 @@ ADR-057 accepts the base coverage formula and rolling-consumption concept. The 3
 - Confirm risk thresholds and whether they are configurable.
 - Confirm the prediction horizon and operational tolerance.
 - Identify the institutional sources that authorize medicines, centers, and replenishment times.
-- Define final platform/bundle contracts, migration-window authority, downtime,
-  rollback criteria, and institutional-production acceptance criteria.

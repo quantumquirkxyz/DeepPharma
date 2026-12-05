@@ -63,12 +63,6 @@ they must remain labelled as synthetic.
   configuration.
 - **Documentation status:** MVP requirements and architecture baseline approved
   for planning; tracker work items are published and metadata gates have passed.
-- **Reorganization decision:** DeepPharma and the Skills bundle are one combined
-  scope for the conceptual reorganization. Approved requirements and accepted
-  ADRs are the source of truth; PDFs are design evidence only. Incompatible
-  contracts use one cutover, and migration requires a controlled window,
-  verified backup, explicit downtime, and rollback by restoration. Technical and
-  academic gates require evidence; institutional production remains separate.
 
 ## Local vocabulary
 
@@ -90,11 +84,6 @@ meaning.
 ## Scope discipline
 
 Keep future work limited to the requested change. Preserve repository documentation and ADRs unless explicitly asked to change them.
-
-The reorganization closure is documented in
-[`docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md`](docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md).
-Open contract, migration, and institutional-production decisions must remain
-visible until separately approved.
 
 ## Required workflow
 

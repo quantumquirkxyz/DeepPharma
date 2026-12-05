@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Empty } from "./ui";
+import { useCallback, useEffect, useState } from "react";
 
 type InventoryItem = {
   id: number;
@@ -9,8 +8,8 @@ type InventoryItem = {
   centro_salud_id: number;
   stock_actual: number;
   actualizado_en: string;
-  version?: number;
 };
+
 type CatalogItem = { id: number; nombre: string };
 type AlertItem = {
   id: number;
@@ -18,10 +17,14 @@ type AlertItem = {
   nivel: string;
   estado: string;
 };
-type Props = { token: string };
+
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-export function InventoryPanel({ token }: Props) {
+export function InventoryPanel() {
+  const [token, setToken] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [authMessage, setAuthMessage] = useState("");
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [medicamentos, setMedicamentos] = useState<CatalogItem[]>([]);
   const [centros, setCentros] = useState<CatalogItem[]>([]);
@@ -30,63 +33,77 @@ export function InventoryPanel({ token }: Props) {
   const [medicamentoId, setMedicamentoId] = useState("");
   const [centroSaludId, setCentroSaludId] = useState("");
   const [stockActual, setStockActual] = useState("");
-  const [message, setMessage] = useState("");
-  const headers = useMemo(
-    () => ({ Authorization: `Bearer ${token}` }),
-    [token],
-  );
-  const load = useCallback(async () => {
+  const [formMessage, setFormMessage] = useState("");
+
+  const loadInventory = useCallback(() => {
     if (!token) return;
-    setState("loading");
-    try {
-      const [inventory, medicine, centers, alertData] = await Promise.all([
-        fetch(`${apiUrl}/api/v1/inventory`, { headers }),
-        fetch(`${apiUrl}/api/v1/catalog/medicamentos`, { headers }),
-        fetch(`${apiUrl}/api/v1/catalog/centros-salud`, { headers }),
-        fetch(`${apiUrl}/api/v1/alerts`, { headers }),
-      ]);
-      if (
-        ![inventory, medicine, centers, alertData].every(
-          (response) => response.ok,
-        )
-      )
-        throw new Error("No se pudo consultar inventario");
-      const [inventoryData, medicineData, centerData, alertsData] =
-        (await Promise.all([
-          inventory.json(),
-          medicine.json(),
-          centers.json(),
-          alertData.json(),
-        ])) as [InventoryItem[], CatalogItem[], CatalogItem[], AlertItem[]];
-      setItems(inventoryData);
-      setMedicamentos(medicineData);
-      setCentros(centerData);
-      setAlerts(alertsData);
-      setMedicamentoId((value) => value || String(medicineData[0]?.id ?? ""));
-      setCentroSaludId((value) => value || String(centerData[0]?.id ?? ""));
-      setState("ready");
-    } catch (error) {
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "No se pudo cargar el inventario.",
-      );
-      setState("error");
-    }
-  }, [headers, token]);
+    fetch(`${apiUrl}/api/v1/inventory`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("No se pudo consultar inventario");
+        return response.json() as Promise<InventoryItem[]>;
+      })
+      .then((data) => {
+        setItems(data);
+        setState("ready");
+      })
+      .catch(() => setState("error"));
+  }, [token]);
+
   useEffect(() => {
-    const timer = window.setTimeout(() => void load(), 0);
-    return () => window.clearTimeout(timer);
-  }, [load]);
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    loadInventory();
+    if (!token) return;
+    Promise.all([
+      fetch(`${apiUrl}/api/v1/catalog/medicamentos`).then((response) => response.json()),
+      fetch(`${apiUrl}/api/v1/catalog/centros-salud`).then((response) => response.json()),
+      fetch(`${apiUrl}/api/v1/alerts`, {
+        headers: { Authorization: `Bearer ${token}` },
+      }).then((response) => response.json()),
+    ])
+      .then(
+        ([medicineData, centerData, alertData]: [
+          CatalogItem[],
+          CatalogItem[],
+          AlertItem[],
+        ]) => {
+        setMedicamentos(medicineData);
+        setCentros(centerData);
+        setAlerts(alertData);
+        setMedicamentoId(String(medicineData[0]?.id ?? ""));
+        setCentroSaludId(String(centerData[0]?.id ?? ""));
+        },
+      )
+      .catch(() => setState("error"));
+  }, [loadInventory, token]);
+
+  async function login(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage("");
+    const body = new URLSearchParams({ username, password });
+    const response = await fetch(`${apiUrl}/token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+    });
+    if (!response.ok) {
+      setAuthMessage("Credenciales inválidas.");
+      return;
+    }
+    const data = (await response.json()) as { access_token: string };
+    setToken(data.access_token);
+    setAuthMessage("");
+    setState("loading");
+  }
+
+  async function submitUpdate(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormMessage("");
+
     const response = await fetch(`${apiUrl}/api/v1/inventory`, {
       method: "POST",
       headers: {
-        ...headers,
         "Content-Type": "application/json",
-        "X-Trace-Id": crypto.randomUUID(),
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
         medicamento_id: Number(medicamentoId),
@@ -94,181 +111,156 @@ export function InventoryPanel({ token }: Props) {
         stock_actual: Number(stockActual),
       }),
     });
+
     if (!response.ok) {
-      setMessage("No se pudo registrar la actualización.");
+      setFormMessage("No se pudo registrar la actualización.");
       return;
     }
+
     setStockActual("");
-    setMessage("Actualización registrada.");
-    await fetch(`${apiUrl}/api/v1/risk/evaluate`, { method: "POST", headers });
-    await load();
+    setFormMessage("Actualización registrada.");
+    await fetch(`${apiUrl}/api/v1/risk/evaluate`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const alertsResponse = await fetch(`${apiUrl}/api/v1/alerts`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (alertsResponse.ok) {
+      setAlerts((await alertsResponse.json()) as AlertItem[]);
+    }
+    loadInventory();
   }
-  async function acknowledge(id: number) {
-    const response = await fetch(`${apiUrl}/api/v1/alerts/${id}`, {
+
+  async function acknowledgeAlert(alertId: number) {
+    const response = await fetch(`${apiUrl}/api/v1/alerts/${alertId}`, {
       method: "PATCH",
-      headers: { ...headers, "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify({
         estado: "RECONOCIDA",
-        observacion: "Reconocida desde el dashboard",
+        comentario: "Reconocida desde el dashboard",
       }),
     });
-    if (response.ok)
+    if (response.ok) {
       setAlerts((current) =>
-        current.map((item) =>
-          item.id === id ? { ...item, estado: "RECONOCIDA" } : item,
+        current.map((alert) =>
+          alert.id === alertId ? { ...alert, estado: "RECONOCIDA" } : alert,
         ),
       );
+    }
   }
-  if (state === "loading")
+
+  if (!token) {
     return (
-      <div className="state-card">
-        <span className="placeholder-icon">◌</span>
-        <h2>Consultando inventario</h2>
-        <p>Se consultan registros, catálogos y alertas reales.</p>
-      </div>
+      <form className="login-form" onSubmit={login}>
+        <label>
+          Usuario
+          <input required value={username} onChange={(event) => setUsername(event.target.value)} />
+        </label>
+        <label>
+          Contraseña
+          <input
+            required
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+        </label>
+        <button type="submit">Iniciar sesión</button>
+        {authMessage && <p role="alert">{authMessage}</p>}
+      </form>
     );
-  if (state === "error")
-    return (
-      <div className="error-card" role="alert">
-        <strong>No se pudo cargar Inventario</strong>
-        <p>{message}</p>
-        <button className="secondary-button" onClick={() => void load()}>
-          Reintentar
-        </button>
-      </div>
-    );
+  }
+  if (state === "loading") return <p>Consultando inventario…</p>;
+  if (state === "error") return <p role="alert">No se pudo cargar el inventario.</p>;
   return (
     <>
-      <div className="toolbar">
-        <div>
-          <strong>Inventario actual</strong>
-          <p>Actualizaciones con control de alcance y trazabilidad.</p>
-        </div>
-        <button className="secondary-button" onClick={() => void load()}>
-          ↻ Actualizar
-        </button>
-      </div>
-      <section className="panel">
-        <div className="panel-heading">
-          <div>
-            <h2>Registrar actualización</h2>
-            <p>Los datos se envían al contrato de inventario.</p>
-          </div>
-        </div>
-        <form className="inventory-form form-grid" onSubmit={submit}>
-          <label>
-            Medicamento
-            <select
-              required
-              value={medicamentoId}
-              onChange={(event) => setMedicamentoId(event.target.value)}
-            >
-              {medicamentos.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.nombre}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Centro de salud
-            <select
-              required
-              value={centroSaludId}
-              onChange={(event) => setCentroSaludId(event.target.value)}
-            >
-              {centros.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.nombre}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Stock actual
-            <input
-              min="0"
-              required
-              type="number"
-              value={stockActual}
-              onChange={(event) => setStockActual(event.target.value)}
-            />
-          </label>
-          <button className="primary-button" type="submit">
-            Registrar actualización
-          </button>
-        </form>
-        {message && (
-          <p className="inline-notice" role="status">
-            {message}
-          </p>
-        )}
-      </section>
-      <div className="two-column">
-        <section className="panel">
-          <div className="panel-heading">
-            <div>
-              <h2>Existencias</h2>
-              <p>{items.length} registros devueltos por API.</p>
-            </div>
-          </div>
-          {items.length ? (
-            <div className="simple-list">
-              {items.map((item) => (
-                <div className="simple-row" key={item.id}>
-                  <div>
-                    <strong>
-                      {medicamentos.find(
-                        (entry) => entry.id === item.medicamento_id,
-                      )?.nombre ?? `Medicamento ${item.medicamento_id}`}
-                    </strong>
-                    <small>
-                      {centros.find(
-                        (entry) => entry.id === item.centro_salud_id,
-                      )?.nombre ?? `Centro ${item.centro_salud_id}`}
-                    </small>
-                  </div>
-                  <strong>{item.stock_actual} unidades</strong>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <Empty text="No hay inventario registrado." />
-          )}
-        </section>
-        <section className="panel">
-          <div className="panel-heading">
-            <div>
-              <h2>Alertas asociadas</h2>
-              <p>Acciones disponibles según estado real.</p>
-            </div>
-          </div>
-          {alerts.length ? (
-            <div className="simple-list">
-              {alerts.map((alert) => (
-                <div className="simple-row" key={alert.id}>
-                  <div>
-                    <strong>{alert.nivel}</strong>
-                    <small>
-                      Inventario {alert.inventario_id} · {alert.estado}
-                    </small>
-                  </div>
-                  {alert.estado === "NUEVA" && (
-                    <button
-                      className="small-button"
-                      onClick={() => void acknowledge(alert.id)}
-                    >
-                      Reconocer
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <Empty text="No hay alertas devueltas por API." />
-          )}
-        </section>
-      </div>
+      <form className="inventory-form" onSubmit={submitUpdate}>
+        <label>
+          Medicamento
+          <select
+            required
+            value={medicamentoId}
+            onChange={(event) => setMedicamentoId(event.target.value)}
+          >
+            <option value="">Seleccionar medicamento</option>
+            {medicamentos.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.nombre}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Centro de salud
+          <select
+            required
+            value={centroSaludId}
+            onChange={(event) => setCentroSaludId(event.target.value)}
+          >
+            <option value="">Seleccionar centro</option>
+            {centros.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.nombre}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Stock actual
+          <input
+            min="0"
+            required
+            type="number"
+            value={stockActual}
+            onChange={(event) => setStockActual(event.target.value)}
+          />
+        </label>
+        <button type="submit">Registrar actualización</button>
+      </form>
+      {formMessage && <p role="status">{formMessage}</p>}
+      {alerts.length > 0 && (
+        <aside className="alert-panel" aria-labelledby="alerts-title">
+          <h3 id="alerts-title">Alertas activas</h3>
+          <ul className="inventory-list">
+            {alerts.map((alert) => (
+              <li key={alert.id}>
+                <strong>{alert.nivel}</strong> · Inventario {alert.inventario_id} ·{" "}
+                {alert.estado}
+                {alert.estado === "NUEVA" && (
+                  <button
+                    className="alert-action"
+                    type="button"
+                    onClick={() => acknowledgeAlert(alert.id)}
+                  >
+                    Reconocer
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+      {items.length === 0 ? (
+        <p>No hay inventario registrado todavía.</p>
+      ) : (
+        <ul className="inventory-list">
+            {items.map((item) => (
+              <li key={item.id}>
+                Medicamento{" "}
+                {medicamentos.find((medicine) => medicine.id === item.medicamento_id)
+                  ?.nombre ?? item.medicamento_id}{" "}
+                · Centro{" "}
+                {centros.find((center) => center.id === item.centro_salud_id)?.nombre ??
+                  item.centro_salud_id}{" "}
+                · <strong>{item.stock_actual} unidades</strong>
+              </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }

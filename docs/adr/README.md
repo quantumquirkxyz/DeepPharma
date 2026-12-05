@@ -72,4 +72,3 @@ notes under `docs/architecture/` remain compatibility views until migrated.
 - `ADR-059-estados-minimos-de-dominio.md`
 - `ADR-060-excepcion-gobernada-refinement.md`
 - `ADR-061-project-public-visibility.md`
-- `ADR-062-reorganizacion-deep-pharma-y-bundle.md` — reorganización de plataforma y bundle con corte único y gates separados
