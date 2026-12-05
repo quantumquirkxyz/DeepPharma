@@ -166,7 +166,7 @@ test('issue report contains stable acceptance, rollback, cadence, and no-remote 
 });
 
 test('release-check blocks a dirty worktree and includes lockfile provenance', () => {
-  const marker = path.join(REPO_ROOT, `.qslp-release-check-dirty-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.tmp`);
+  const marker = path.join(REPO_ROOT, `.qslp-release-check-dirty-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.marker`);
   writeFileSync(marker, 'temporary dirty-worktree marker\n', 'utf8');
   try {
     const result = runCli(['release-check', '--json'], 1);
