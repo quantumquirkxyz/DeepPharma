@@ -11,7 +11,7 @@ scope or are referenced as pending work. Current diagrams and data contracts use
 `RevisionAlerta` only; historical naming is isolated in the [migration note](notes/alerta-revision-migracion.md).
 
 - [Architecture document](architecture-document.md)
-- [Promotion platform: LangGraph + Next.js](promotion-platform.md)
+- [Promotion platform design record](promotion-platform.md)
 - [Follow-up 3](../follow-ups/seguimiento-3-vistas-arquitectura.md)
 - [Editable views](views/)
 - [Logical data model](data-model.md)

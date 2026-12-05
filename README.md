@@ -47,8 +47,8 @@ complete-MVP assurance; local implementation evidence is listed above:
 - Health-center scope enforcement, retention, incident controls and kill switch.
 - Institutional data governance, external security assessment and full release verification against AC-01–AC-14.
 
-The promotion workflow is implemented as a local synchronous slice, not as a
-production ML platform. Its exact API contract, states, traceability, fallback,
+A promotion workflow is documented as a future design only; it is not implemented
+in this baseline slice. Its proposed API contract, states, traceability, fallback,
 rollback and known UI gap are documented in
 [`docs/architecture/promotion-platform.md`](docs/architecture/promotion-platform.md).
 

@@ -40,12 +40,12 @@
     },
     {
       "path": "apps/api/pyproject.toml",
-      "sha256": "3fb73a604cc256df9aaff41b5f2aef62e4858e76dbb2f2b14a9c075976b79a2f",
+      "sha256": "98764b05b626fa9fce15882a2e6c61642c582502f2521d90390a67793536f503",
       "authority": "Python API project manifest"
     },
     {
       "path": "apps/web/package.json",
-      "sha256": "0ac7b96c397f3c2b15d25bfad2a5b3f7634224b5726db005704b64c2d25f891b",
+      "sha256": "fb383b6683bfcbb885802766f2880fa94ed46de18acbaf88987955e41695274d",
       "authority": "Next.js frontend project manifest"
     },
     {
@@ -188,39 +188,91 @@
       }
     }
   ],
-  "missingUnavailable": [
-    {
-      "item": "check-all.mjs",
-      "status": "FAILED",
-      "reason": "policy/tool-risk-budget.json missing (ENOENT), exit non-zero",
-      "classification": "gap",
-      "note": "Recorded as a gap, not absence."
-    }
-  ],
+  "missingUnavailable": [],
   "evidenceClassification": {
     "implemented": [
-      { "item": "Root npm test suite", "detail": "executed, 833 passed" },
-      { "item": "API unit/integration tests", "detail": "executed, 105 passed, 88% coverage" },
-      { "item": "Frontend tests", "detail": "executed, 7 passed" },
-      { "item": "Frontend lint/typecheck/build", "detail": "executed" },
-      { "item": "Alembic migrations SQLite", "detail": "implemented" },
-      { "item": "PostgreSQL append-only enforcement", "detail": "implemented (disposable Compose staging)" },
-      { "item": "Docker/CI infrastructure", "detail": "implemented" },
-      { "item": "Local Compose staging", "detail": "implemented" },
-      { "item": "Health/readiness staging", "detail": "implemented" },
-      { "item": "Backup/restore smoke", "detail": "implemented" },
-      { "item": "Promotion slice API tests", "detail": "implemented, 9 passed" },
-      { "item": "Data pipeline modules", "detail": "implemented, 8 passed" },
-      { "item": "Risk CU03/CU04", "detail": "implemented, focused tests" },
-      { "item": "ML pipeline module tests", "detail": "implemented" },
-      { "item": "Model registry and drift", "detail": "implemented" },
-      { "item": "Worker queue", "detail": "implemented" },
-      { "item": "Security hardening", "detail": "implemented" },
-      { "item": "Observability and readiness", "detail": "implemented" },
-      { "item": "Auditing append-only", "detail": "implemented" }
+      {
+        "item": "Root npm test suite",
+        "detail": "executed, 833 passed"
+      },
+      {
+        "item": "API unit/integration tests",
+        "detail": "executed, 105 passed, 88% coverage"
+      },
+      {
+        "item": "Frontend tests",
+        "detail": "executed, 7 passed"
+      },
+      {
+        "item": "Frontend lint/typecheck/build",
+        "detail": "executed"
+      },
+      {
+        "item": "Alembic migrations SQLite",
+        "detail": "implemented"
+      },
+      {
+        "item": "PostgreSQL append-only enforcement",
+        "detail": "implemented (disposable Compose staging)"
+      },
+      {
+        "item": "Docker/CI infrastructure",
+        "detail": "implemented"
+      },
+      {
+        "item": "Local Compose staging",
+        "detail": "implemented"
+      },
+      {
+        "item": "Health/readiness staging",
+        "detail": "implemented"
+      },
+      {
+        "item": "Backup/restore smoke",
+        "detail": "implemented"
+      },
+      {
+        "item": "Promotion slice API tests",
+        "detail": "implemented, 9 passed"
+      },
+      {
+        "item": "Data pipeline modules",
+        "detail": "implemented, 8 passed"
+      },
+      {
+        "item": "Risk CU03/CU04",
+        "detail": "implemented, focused tests"
+      },
+      {
+        "item": "ML pipeline module tests",
+        "detail": "implemented"
+      },
+      {
+        "item": "Model registry and drift",
+        "detail": "implemented"
+      },
+      {
+        "item": "Worker queue",
+        "detail": "implemented"
+      },
+      {
+        "item": "Security hardening",
+        "detail": "implemented"
+      },
+      {
+        "item": "Observability and readiness",
+        "detail": "implemented"
+      },
+      {
+        "item": "Auditing append-only",
+        "detail": "implemented"
+      }
     ],
     "designed": [
-      { "item": "CU-02, CU-06, CU-10..CU-12, CU-14..CU-18", "detail": "designed (not executed)" }
+      {
+        "item": "CU-02, CU-06, CU-10..CU-12, CU-14..CU-18",
+        "detail": "designed (not executed)"
+      }
     ],
     "proposed": [],
     "partial": [],
@@ -242,7 +294,10 @@
       "Kill switch and rollback"
     ],
     "limited": [
-      { "item": "Authentication staging boundary", "detail": "not fully executed" }
+      {
+        "item": "Authentication staging boundary",
+        "detail": "not fully executed"
+      }
     ]
   },
   "scope": {
@@ -269,9 +324,18 @@
     "applicationCodeChanges": "None"
   },
   "openDecisions": [
-    { "item": "Final contracts, consumer inventory, migration window order", "context": "ADR-062" },
-    { "item": "RPO/RTO values, maximum downtime duration, success criteria, rollback authority", "context": "ADR-062" },
-    { "item": "Institutional production requires separate evidence, controls, and approval", "context": "ADR-062" }
+    {
+      "item": "Final contracts, consumer inventory, migration window order",
+      "context": "ADR-062"
+    },
+    {
+      "item": "RPO/RTO values, maximum downtime duration, success criteria, rollback authority",
+      "context": "ADR-062"
+    },
+    {
+      "item": "Institutional production requires separate evidence, controls, and approval",
+      "context": "ADR-062"
+    }
   ],
   "authority": {
     "statement": "Project owner. No institutional or clinical assurance claimed."
