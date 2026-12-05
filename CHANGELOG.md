@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Record the issue-8 tracker metadata and readiness implementation evidence.
 
-- Synchronize version metadata to 4.0.0
+- Keep the DeepPharma product version (`4.0.1`) separate from the Quirk Skills bundle version (`4.1.0`).
 - Align commit/push governance in `AGENTS.md` and `.agents/skills/platform/contract-base.xml`
 
 ### Fixed
@@ -23,9 +23,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Remove trailing blank line in `CATALOG.md`
 - Remove out-of-scope `ADR-054` from issue #26 checkpoint evidence
 
-### Migration notes (4.0.0)
+### Historical migration notes (4.0.0)
 
-QSLP protocol version bumps from `3.4.0` to `4.0.0`. The QSLP runner (`scripts/qslp-autopilot.mjs`) and lifecycle CLI (`scripts/skill-lifecycle.mjs`) now report `protocolVersion: "4.0.0"`. The `VERSION` file, `package.json`, `registry.yaml`, `skills.json`, README badge, and both `.claude-plugin` manifests are aligned to `4.0.0`.
+The 4.0.0 release bumped the QSLP protocol from `3.4.0` to `4.0.0`. That historical release aligned its bundle metadata at the time; it does not change the current product version (`4.0.1`) or current Quirk Skills bundle version (`4.1.0`).
 
 **Compatibility impact:** QSLP consumers that read `protocolVersion` from `scripts/qslp-autopilot.mjs` output or `scripts/skill-lifecycle.mjs` version-check must expect `4.0.0` instead of `1.0.0`/`3.4.0`. No adapter contracts change; adapter names (`http:anthropic`, `http:openai-compatible`, `agent:command`, `mcp:stdio`) are unchanged.
 
