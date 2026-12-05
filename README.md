@@ -1,15 +1,16 @@
 # DeepPharma
 
-<img alt="Version" src="https://img.shields.io/badge/version-4.0.1-facc15?style=flat-square&labelColor=0f172a" />
+<img alt="Version" src="https://img.shields.io/badge/version-4.1.0-facc15?style=flat-square&labelColor=0f172a" />
 
 Academic and experimental software for medicine inventory management and
 operational stockout-risk exploration. DeepPharma is **not** a clinical
 decision system, does not claim institutional truth, and does not provide a
 production SALMI integration.
 
-> **Current status:** the approved MVP baseline and executable tracer bullet are
-> published. Implementation can begin on the two tickets currently marked
-> `status:ready`; the complete MVP remains under construction.
+**Versioning:** Quirk Skills bundle version: `4.1.0`.
+
+> **Current status:** the latest local implementation wave is present and
+> verified. This is not a production, clinical or institutional release.
 
 ## What exists today
 
@@ -21,24 +22,35 @@ production SALMI integration.
 - Medicine and health-center catalogs.
 - Inventory read/update flow with inventory history.
 - Dataset validation with row-level errors and immutable validation records.
+- Reproducible local ML pipeline with temporal validation, digests, metrics and operational explanations.
+- Local model registry/drift services with migration `012`, lifecycle audit events and kill-switch semantics.
+- Durable local worker queue with leases, retries, idempotency and cancellation.
+- Structured redacted observability, correlation/trace IDs and `GET /ready`.
+- Reports/exports, dataset workspace and administrative users/roles panels.
 - Deterministic operational-risk baseline (`baseline-rules-1`).
 - Basic alert creation, acknowledgement and history.
-- Next.js interface for login, inventory updates and alert acknowledgement.
+- Next.js promotion dashboard with an explicit API-unavailable demo fallback.
+- Synchronous LangGraph promotion workflow with durable runs, human review,
+  explicit deterministic fallback and rollback endpoint.
 - Alembic migration chain through the current local schema.
 
 ### Explicitly not complete
 
-The following MVP capabilities are specified but still require implementation
-and executable evidence:
+The following capabilities remain pending for production, institutional or
+complete-MVP assurance; local implementation evidence is listed above:
 
 - 30-day consumption-based coverage and `INDETERMINATE` handling.
-- Versioned ML experiments, temporal validation and leakage controls.
-- Auditable fallback activation and result lineage with `traceId`.
-- Drift monitoring and operational explanations.
+- Real model serving, external registry publication and canary health evaluation.
+- Production drift alerting, collector/dashboard ownership and operational SLOs.
 - Restricted audit queries with integrity verification.
 - Simulated notifications with idempotent retry.
 - Health-center scope enforcement, retention, incident controls and kill switch.
-- Full release verification against AC-01–AC-14.
+- Institutional data governance, external security assessment and full release verification against AC-01–AC-14.
+
+The promotion workflow is implemented as a local synchronous slice, not as a
+production ML platform. Its exact API contract, states, traceability, fallback,
+rollback and known UI gap are documented in
+[`docs/architecture/promotion-platform.md`](docs/architecture/promotion-platform.md).
 
 Synthetic, public, or explicitly authorised data only. No institutional data or
 credentials belong in this repository.
@@ -153,9 +165,12 @@ The web app is available at `http://127.0.0.1:3000`.
 
 ## API surface
 
+The local API also exposes `GET /ready` for dependency readiness, reports/export routes under `/api/v1/reports`, dataset routes under `/api/v1/datasets` and admin read routes under `/api/v1/admin`. Registry/drift services and the worker queue are local service seams, not external production integrations.
+
 | Area | Endpoint | Purpose |
 |---|---|---|
 | System | `GET /health` | Service liveness |
+| System | `GET /ready` | Database-backed service readiness |
 | Auth | `POST /token` | Obtain a scoped bearer token |
 | Catalog | `GET /api/v1/catalog/medicamentos` | List medicines |
 | Catalog | `GET /api/v1/catalog/centros-salud` | List health centers |
@@ -167,6 +182,12 @@ The web app is available at `http://127.0.0.1:3000`.
 | Alerts | `GET /api/v1/alerts` | List active alerts |
 | Alerts | `PATCH /api/v1/alerts/{id}` | Manage an alert |
 | Alerts | `GET /api/v1/alerts/{id}/history` | Read alert history |
+| Promotions | `POST /api/v1/promotions/runs` | Validate and synchronously evaluate a candidate |
+| Promotions | `GET /api/v1/promotions/runs` | List durable promotion runs for the dashboard |
+| Promotions | `GET /api/v1/promotions/runs/{run_id}` | Read a durable promotion run |
+| Promotions | `POST /api/v1/promotions/runs/{run_id}/approve` | Record the scoped human decision |
+| Promotions | `POST /api/v1/promotions/runs/{run_id}/publish` | Record a local publication marker |
+| Promotions | `POST /api/v1/promotions/runs/{run_id}/rollback` | Mark an approved/promoted run as rolled back |
 
 ## Verification
 
@@ -175,21 +196,22 @@ Run the product checks from the repository root:
 ```bash
 cd apps/api
 uv run pytest --cov=app --cov-report=term-missing
+uv run pytest tests/test_promotion.py
 
 cd ../web
+bun test
 bun run lint
+bun typecheck
 bun run build
 ```
 
 Latest local evidence:
 
-- API: **12 tests passed**, 93% statement coverage over 386 statements.
-- Web: lint passed and production build passed.
-- Corrected local HTTP benchmark: passed the initial evaluation thresholds,
-  with environment limitations recorded.
-- `alembic upgrade head` passes on a fresh SQLite database; `alembic check`
-  currently reports nullability drift in six timestamp columns and is tracked
-  as migration hardening work.
+- API: **98 tests passed** in a clean isolated SQLite database with **89% total coverage**, including **9 promotion tests**; one LangGraph deprecation warning is recorded in the evidence register.
+- Web: **7 tests passed**; lint, TypeScript check and production build passed.
+- Corrected HTTP benchmark: historical partial evidence only; not rerun in this
+  validation and not a production SLO.
+- Alembic upgrade, downgrade and re-upgrade pass through migration `012_model_registry_and_drift` on clean isolated SQLite, and the PostgreSQL Compose staging run applied migrations `001`–`012`; the disposable staging run is not production or institutional evidence.
 - Skill-bundle quality gate: currently blocked by missing external fixture
   files; this is separate from the API and web product gates.
 
@@ -209,8 +231,8 @@ institutional assurance.
 - [`docs/quality/`](docs/quality/): test plan, catalog and evidence register.
 - [`docs/operations/`](docs/operations/): deployment, backup and incident
   runbooks.
-- [Project organization checkpoint](.reports/checkpoints/project-organization-20261126.json):
-  native fields, views and Status synchronization.
+- Historical project-organization checkpoint evidence is not included in this
+  checkout; no link is presented as current evidence.
 
 ## Security and data rules
 

@@ -2,23 +2,22 @@
 
 ## Layout
 
-```mermaid
-flowchart TD
-    A[Repo root] --> B[CONTEXT.md]
-    A --> C[docs/adr/]
-    C --> D[ADR files]
-    B --> E[Primary durable context]
-    D --> F[Architectural decisions]
-    E --> G[Domain vocabulary]
-    F --> G
+This repository uses a single-context layout:
+
+```text
+/
+├── CONTEXT.md
+├── docs/adr/
+│   └── *.md
+└── src/
 ```
+
+`CONTEXT.md` is the root durable context. Architectural decisions live under `docs/adr/`. There is no `CONTEXT-MAP.md` because this repository is not configured as a multi-context monorepo.
 
 ## Consumer rules
 
-- Keep `CONTEXT.md` at the repo root as the primary durable context file.
-- Keep ADRs under `docs/adr/`; a consuming repository starts from the template at `docs/reference/adr/README.md`.
-- Read durable docs before tactical ticket or implementation details when a skill depends on project vocabulary.
-
-## Notes
-
-- This repo currently uses a single repository context rather than multiple context partitions.
+- Before exploring a change, read `CONTEXT.md`.
+- Read ADRs under `docs/adr/` that touch the area being changed.
+- Use the glossary vocabulary defined by `CONTEXT.md` and its linked documents.
+- If a needed concept is absent, record it as an explicit clarification rather than silently choosing a meaning.
+- If output contradicts an ADR, surface the conflict explicitly instead of overriding it silently.

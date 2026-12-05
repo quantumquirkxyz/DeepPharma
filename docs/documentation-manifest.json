@@ -7,10 +7,10 @@
   "books_policy": "Preserve original binary books; do not convert to Markdown.",
   "implementation_boundary": "Academic documentation and code implementation remain separate.",
   "counts": {
-    "files": 304,
+    "files": 309,
     "by_format": {
-      "md": 202,
-      "pdf": 17,
+      "md": 204,
+      "pdf": 20,
       "pptx": 8,
       "docx": 2,
       "doc": 4,
@@ -26,16 +26,16 @@
       "academic_docs": 29,
       "adr": 62,
       "analysis": 8,
-      "architecture": 29,
+      "architecture": 30,
       "design": 28,
       "documentation-manifest.json": 1,
       "engineering": 9,
       "explanation": 4,
-      "follow-ups": 26,
+      "follow-ups": 29,
       "glossary.md": 1,
       "how-to": 11,
       "implementation": 2,
-      "operations": 5,
+      "operations": 6,
       "quality": 4,
       "reference": 37,
       "requirements": 34,
@@ -748,6 +748,12 @@
       "kind": "documentation"
     },
     {
+      "path": "docs/architecture/promotion-platform.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
       "path": "docs/architecture/quality-scenarios.md",
       "area": "architecture",
       "format": "md",
@@ -1126,6 +1132,24 @@
       "kind": "academic-source"
     },
     {
+      "path": "docs/follow-ups/Seguimiento-1.pdf",
+      "area": "follow-ups",
+      "format": "pdf",
+      "kind": "academic-deliverable"
+    },
+    {
+      "path": "docs/follow-ups/Seguimiento-2.pdf",
+      "area": "follow-ups",
+      "format": "pdf",
+      "kind": "academic-deliverable"
+    },
+    {
+      "path": "docs/follow-ups/Seguimiento-3.pdf",
+      "area": "follow-ups",
+      "format": "pdf",
+      "kind": "academic-deliverable"
+    },
+    {
       "path": "docs/follow-ups/feedback-follow-up-2.pdf",
       "area": "follow-ups",
       "format": "pdf",
@@ -1379,6 +1403,12 @@
     },
     {
       "path": "docs/operations/observability.md",
+      "area": "operations",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/operations/secrets-tls-rpo-rto.md",
       "area": "operations",
       "format": "md",
       "kind": "documentation"

@@ -33,14 +33,14 @@ the content of specialized documents.
 | `requirements/` | Actors, requirements, rules, cases, scenarios, and traceability | Proposed baseline | Analysis/design |
 | `analysis/` | BCE, VOPC, audits, and responsibilities | Under refinement | Design |
 | `design/` | UML diagrams and realizations | Under refinement | Architecture/implementation |
-| `architecture/` | RUP document, views, quality, and risks | Proposed | Design/implementation |
+| `architecture/` | RUP proposal, implemented local baseline, views, quality, and risks | Proposal plus local baseline; institutional/production approval pending | Design/implementation |
 | `adr/` | Architectural decisions with alternatives | Canonical | Team/agents |
 | `quality/` | Test strategy, catalog, and evidence | Proposed | QA/implementation |
 | `implementation/` | Technical contracts and boundaries | Separate from academic work | Implementation |
 | `spec/` | Constitution, specification, plan, and SDD tasks | Implementation draft | Implementation |
 | `engineering/` | Gates, consistency, and governance | Active | Agents/team |
 | `security/` | Security, privacy, and threats | Proposed | Architecture/operations |
-| `operations/` | Deployment, observability, and recovery | Proposed | Implementation/operations |
+| `operations/` | Deployment, observability, and recovery | Local baseline verified; production controls pending | Implementation/operations |
 
 ## Documentation Rules
 

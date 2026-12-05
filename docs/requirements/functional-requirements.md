@@ -4,6 +4,22 @@
 **Status:** Baseline proposal
 **Source:** use cases`CU-01`to`CU-19`,`SRC-01`,`SRC-04`,`SRC-05`
 
+## Implemented slice (2026-12-02)
+
+The following is an implementation note, not a replacement for stakeholder
+approval of the baseline requirements:
+
+| ID | Implemented behavior | Evidence/status |
+|---|---|---|
+| RF-PROM-01 | Start a synchronous promotion run, validate required columns/versions and persist its result. | Implemented in `POST /api/v1/promotions/runs`; 9 focused tests pass in isolated SQLite. |
+| RF-PROM-02 | Evaluate a supplied metric threshold or explicitly identify `FALLBACK_DETERMINISTA` when an approved fallback is enabled. | Implemented; no real model execution or registry integration. |
+| RF-PROM-03 | Require human review before approval and record actor, reason and `trace_id`. | Implemented in `POST .../{run_id}/promote`; focused tests pass. |
+| RF-PROM-04 | Permit rollback only from `APROBADO` and append a rollback event. | Implemented in `POST .../{run_id}/rollback`; rollback is a durable state marker, not deployment rollback. |
+
+The broader RF-02/RF-10/RF-11 ML lifecycle remains pending: reproducible
+experiments, temporal validation, model registry, canary health and production
+publication are not implemented by this slice.
+
 | ID | Requirement | Use case | Status |
 |---|---|---|---|
 |RF-01| The system must record historical sets of inventory with provenance, version, period, and status. |CU-01| Proposed |

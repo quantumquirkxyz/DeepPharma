@@ -1,6 +1,6 @@
 # Backup and Recovery
 
-**Status:** Accepted design; environment parameters pending.
+**Status:** Local PostgreSQL backup/restore scripts and an isolated smoke test are present. Production storage, encryption and retention remain environment-owned.
 
 ## Requirements
 
@@ -11,6 +11,14 @@
 - record of date, version, operator, and result;
 - separation between synthetic and institutional data.
 
+## Local Procedure
+
+Use `scripts/backup-postgres.sh` to create a custom-format dump and verify it
+with `pg_restore --list`. Use `CONFIRM_RESTORE=YES scripts/restore-postgres.sh`
+to restore into an isolated database, then record the checksum and output of the
+identity query. The scripts require the Compose PostgreSQL service and never print
+`POSTGRES_PASSWORD`. Run `scripts/backup-restore-smoke.sh` with validation-only Compose credentials to exercise dump, isolated restore, and a query. The smoke test never uses production credentials or data.
+
 ## Minimum Evidence
 
 1. create a backup;
@@ -19,5 +27,17 @@
 4. verify health checks and expected data;
 5. record the result and limitations.
 
-RPO/RTO values will be determined per environment and will not be assumed
-during the academic phase.
+## Staging Evidence (2026-12-03)
+
+The backup/restore path is recorded as a local Compose operation using an
+isolated database name and validation-only ephemeral credentials. The dump is
+custom format, checked with `pg_restore --list`, restored only after
+`CONFIRM_RESTORE=YES`, and verified with an identity query. Backup filenames,
+checksums, passwords and signing keys are not persisted in this document.
+
+The queue's SQLite job store is separate from the PostgreSQL backup scope; its
+local persistence, leases, retries, idempotency and cancellation are covered by
+module tests, not by a claim of production backup policy. Production recovery
+must define whether and how that store is backed up.
+
+Initial targets and the secret/TLS boundary are documented in `docs/operations/secrets-tls-rpo-rto.md`; production owners must approve any target before adoption.

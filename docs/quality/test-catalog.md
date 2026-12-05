@@ -1,7 +1,8 @@
 # Test Case Catalog
 
 **Version:** 0.1
-**Status:** Traceable index designed; execution pending
+**Status:** Traceable index and final local validation reconciled 2026-12-05; most cases remain pending
+execution.
 
 ## 1. Convention
 
@@ -43,3 +44,31 @@ Each `ESC-CUxx-nn` scenario has a primary test case `CP-CUxx-nn`.
 
 The 87 cases are `Pending`. The index does not claim that the system is
 implemented or that the tests have been executed.
+
+## 4. Executed implementation coverage
+
+The catalog remains the source for the academic cases. The following executable
+tests provide partial coverage and must not be read as execution of every
+scenario in the corresponding CU:
+
+| CU | Covered behavior | Executed evidence |
+|---|---|---|
+| Repository validation | Root test contracts and shared skills | `npm test`: 833 passed; no failed, cancelled or skipped tests |
+| CU-01, CU-07, CU-08 | JSON/CSV loading, schema checks, hashes, preprocessing and leakage rejection | `tests/test_data_pipeline_modules.py`: 8 passed |
+| CU-03 | Manual risk run and explicit `INDETERMINADO` result | `tests/test_risk_cu03_cu04.py`: focused test passed |
+| CU-04 | Critical dashboard filtering, explicit empty state and API alert transition regressions | `tests/test_risk_cu03_cu04.py` and `tests/test_health.py` |
+| CU-05, CU-13 | Inventory CRUD/history, authorization, version conflicts and idempotency | `tests/test_health.py` within the 102-test API suite; overall API coverage 88%; 2 deprecation warnings are advisory |
+| CU-09, CU-19 | Simulated adapter synchronization, failure and stale fallback | `tests/test_data_pipeline_modules.py`: 4 integration-module tests passed |
+| Promotion slice | Start/list, validation, fallback, approval, publish, rollback, scope, idempotency and audit hash chain | `tests/test_promotion.py`: 9 passed |
+
+The frontend test suite passes with 7 tests; lint, TypeScript and production build
+pass independently. Alembic upgrade, downgrade and re-upgrade pass against
+a clean isolated SQLite database, and the disposable PostgreSQL Compose staging
+run applied migrations through `012_model_registry_and_drift`. PostgreSQL
+backup/restore smoke also passed with ephemeral validation credentials; these
+runs do not establish production readiness, institutional security, load,
+retention, or recovery objectives.
+
+CU-02, CU-06, CU-10..CU-12 and CU-14..CU-18 have no complete executable
+acceptance coverage in this run. SUS, real ML evaluation, external security,
+institutional authorization and production deployment remain pending.

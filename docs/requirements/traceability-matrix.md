@@ -1,9 +1,40 @@
 # Traceability matrix
 
-**Version:** 0.3
-**Status:** Consolidated documentary traceability; architecture evidence is proposed, not execution evidence
+**Version:** 0.5
+**Status:** Final local validation reconciled 2026-12-05; latest local implementation is verified, while institutional and production controls remain pending
+
+## 0. Implemented repository slices
+
+| Contract area | Code/endpoint | CU/scenarios | Evidence and boundary |
+|---|---|---|---|
+| Dataset loading, validation and preprocessing | `apps/api/app/data_pipeline.py` | CU-01, CU-07, CU-08 | Module tests pass within the 102-test API suite; primitives only, not complete institutional ingestion |
+| Inventory and audit | `apps/api/app/inventory.py`, `apps/api/app/risk.py` | CU-05, CU-13; selected `ESC-CU04` audit paths | **102 API tests pass with 88% total coverage** in clean isolated SQLite; **2 advisory deprecation warnings**; PostgreSQL Compose staging migrations `001`–`012` and backup/restore smoke passed with ephemeral credentials, without production assurance |
+| Risk run and dashboard | `POST /api/v1/risk/runs`, `GET /api/v1/alerts/dashboard` | CU-03, CU-04; manual/indeterminate and critical/empty scenarios | 2 focused tests pass plus API regression tests; remaining academic scenarios pending |
+| External integration seam | `apps/api/app/integrations.py` | CU-09, CU-19 | 4 module tests pass with a simulated adapter; no real source contract verified |
+| Reports and exports | `apps/api/app/reports.py` | CU-17 | Endpoint code exists; no dedicated report/export acceptance test was executed |
+| Reproducible ML pipeline | `apps/api/app/ml_pipeline.py` | CU-02, CU-10, CU-11 | **Implemented and module-tested**: temporal split, seed/configuration/dataset/artifact digests, metrics, baseline and operational explanation; no institutional or clinical validity claim |
+| Model registry and drift | `apps/api/app/model_registry.py`, `apps/api/app/drift_monitoring.py`, migration `012_model_registry_and_drift` | RF-02, RF-10, RF-11, RNF-14 | **Implemented and tested locally**: lifecycle, hash-chained events, kill switch and persisted drift observations; no external registry, alerting or production monitor |
+| Worker queue | `apps/api/app/job_queue.py` | RF-02, RNF-14 | **Implemented and tested locally**: durable SQLite queue, leases, retries, idempotency and cancellation; production broker/store and worker operations pending |
+| Observability/readiness | `apps/api/app/observability.py`, `GET /ready` | RNF-10, RNF-14 | **Implemented and tested locally**: redacted structured logs, trace/correlation headers, in-process metrics and database readiness; collector, dashboards, SLOs and on-call ownership pending |
+| Reports, datasets and users frontend | `apps/web/app/WorkspacePanels.tsx`, reports/admin/dataset routes | CU-01, CU-13, CU-17, CU-18 | **Implemented and verified** with 7 frontend tests, lint, typecheck and production build; browser acceptance, institutional roles and production identity integration pending |
+
+## 0.1 Implemented promotion slice
+
+| Implemented contract | Code/endpoint | Requirement relation | Evidence |
+|---|---|---|---|
+| Validate and persist a run | `apps/api/app/promotion.py`; `POST /api/v1/promotions/runs` | RF-PROM-01 | `apps/api/tests/test_promotion.py`; 9 focused tests pass in isolated SQLite |
+| List durable promotion runs for the dashboard | `GET /api/v1/promotions/runs`; `PromotionDashboard` client transformation | RF-PROM-01, RF-11 | API route and UI request are implemented; focused API tests cover persistence, not browser execution |
+| Evaluate ML metric or approved deterministic fallback | LangGraph `evaluation` node | RF-PROM-02, RF-03, RF-12 | `test_configured_fallback_is_explicit_and_reviewable`; `test_unconfigured_fallback_blocks_without_publishing` |
+| Human review | `POST /api/v1/promotions/runs/{run_id}/approve` and compatibility route `/promote` | RF-PROM-03 | `test_approval_requires_mutation_scope_and_publish_is_separate`; actor, reason and hash-chained event are persisted |
+| Publication marker | `POST /api/v1/promotions/runs/{run_id}/publish` and `/promote` without `approved` | RF-PROM-03 | Same focused test; `PROMOVIDO` is a durable local marker, not registry publication |
+| Rollback marker | `POST /api/v1/promotions/runs/{run_id}/rollback` | RF-PROM-04, RNF-14 | `test_happy_path_requires_human_review_then_promotes_and_rolls_back`; not deployment rollback |
+
+This slice is local/synchronous and does not prove production publication,
+registry integration, canary monitoring, or institutional authorization.
 
 ## 1. Requirements traceability
+
+The final local validation is verified by the root npm suite (**833 passed**), **102 API tests** with 88% total coverage and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
 
 | Need | Feature | Requirement | Use case | Scenario | Designed test/evidence |
 |---|---|---|---|---|---|

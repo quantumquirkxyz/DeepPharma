@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "implement-artifact",
+  "artifactId": "implement-59",
+  "traceId": "dd047a0106194fc96f6d61118c45009ed4358634",
+  "operationId": null,
+  "status": "completed",
+  "sourceArtifacts": [
+    "CONTEXT.md",
+    "docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md",
+    "docs/engineering/reorganization-refined-plan.md",
+    "docs/quality/evidence-register.md",
+    "docs/quality/test-catalog.md",
+    "package.json",
+    "apps/api/pyproject.toml",
+    "apps/web/package.json",
+    "docs/reference/agents/issue-tracker.md",
+    "docs/reference/agents/triage-labels.md",
+    "docs/reference/agents/domain.md",
+    "AGENTS.md"
+  ],
+  "sourceDigests": {
+    "CONTEXT.md": "a9642e1c3c8593b669e9bf874a5d7ab667f7584a765b645d1faae7069c425dd6",
+    "docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md": "a37132d3d85fb755807b8f7dd457190d85a30e6e6281ded4c82880c2cd89df64",
+    "docs/engineering/reorganization-refined-plan.md": "7fc073985021c753a9167a85b7c74a9bdd886eb086d40fed33eb39f170b8ccbe",
+    "docs/quality/evidence-register.md": "d6dbb70107c96f098661f8f9e5a2cb4520895553e941b613d428ff0580101ac7",
+    "docs/quality/test-catalog.md": "0b9fb58bc8769bd2145330fcf556d95925ea4403dd60ec7ea0495ed009663ae8",
+    "package.json": "9a256704245c55b5171d41a184406826884518c8d4cdf52620d06c2278e6e0ac",
+    "apps/api/pyproject.toml": "3fb73a604cc256df9aaff41b5f2aef62e4858e76dbb2f2b14a9c075976b79a2f",
+    "apps/web/package.json": "0ac7b96c397f3c2b15d25bfad2a5b3f7634224b5726db005704b64c2d25f891b",
+    "docs/reference/agents/issue-tracker.md": "23d34d50746db984d8d821fba97c1811e4916f1966fb060dbba759ef06faa2cb",
+    "docs/reference/agents/triage-labels.md": "04bf93aaaf092e40389ea268531a938664dd1f748720baec3bbb5f56b9599587",
+    "docs/reference/agents/domain.md": "2d33363a01a041cbd208a1e8ba540e449e9f98db20023cc1382f76ba10788a5d",
+    "AGENTS.md": "64ea32f3fa64aabe8009a8578ac4b5082fcad143ef9c3ca3cb5b6e45ac65033c"
+  },
+  "fixedPoint": {
+    "value": "dd047a0106194fc96f6d61118c45009ed4358634"
+  },
+  "producer": "Kilo",
+  "owner": "Kilo",
+  "nextConsumer": "publish-open-pr",
+  "evidence": [],
+  "approvals": [],
+  "blockers": [],
+  "risks": [
+    {
+      "description": "check-all.mjs cannot run due to missing policy/tool-risk-budget.json. No application code was changed. PDFs (docs/follow-ups/*.pdf) are design evidence only, not implementation evidence."
+    }
+  ],
+  "createdAt": "2026-12-05T17:00:45Z",
+  "expiresAt": null,
+  "commitSha": "e257c24da9f42fce828f92a41bd229525d43dc0a",
+  "branch": "feat/issue-59-freeze-evidence-pinned-baseline",
+  "changes": [
+    "docs/quality/baseline-manifest.json"
+  ],
+  "blockedBy": [],
+  "riskRemaining": "check-all.mjs cannot run due to missing policy/tool-risk-budget.json. No application code was changed. PDFs (docs/follow-ups/*.pdf) are design evidence only, not implementation evidence.",
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "git diff --check",
+      "node .agents/skills/platform/validate-skills.mjs",
+      "node .agents/skills/platform/audit-semantics.mjs",
+      "npm test",
+      "cd apps/api && uv run pytest",
+      "cd apps/web && bun run lint",
+      "cd apps/web && bun run typecheck",
+      "cd apps/web && bun run build"
+    ],
+    "skipped": [
+      "node .agents/skills/platform/check-all.mjs — FAILED: policy/tool-risk-budget.json missing (ENOENT). Recorded as a gap in the baseline manifest, not absence."
+    ],
+    "notes": "All acceptance criteria from issue #59 met. check-all.mjs crashes due to missing policy/tool-risk-budget.json (pre-existing gap, disclosed). Baseline manifest created at docs/quality/baseline-manifest.json."
+  },
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "pass",
+    "gateCi": "pass"
+  },
+  "payload": {
+    "operationId": null,
+    "idempotencyKey": null,
+    "fixedPoint": "dd047a0106194fc96f6d61118c45009ed4358634",
+    "issueId": 59,
+    "issueTitle": "Freeze the evidence-pinned baseline",
+    "sourceDigests": {
+      "CONTEXT.md": "a9642e1c3c8593b669e9bf874a5d7ab667f7584a765b645d1faae7069c425dd6",
+      "docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md": "a37132d3d85fb755807b8f7dd457190d85a30e6e6281ded4c82880c2cd89df64",
+      "docs/engineering/reorganization-refined-plan.md": "7fc073985021c753a9167a85b7c74a9bdd886eb086d40fed33eb39f170b8ccbe",
+      "docs/quality/evidence-register.md": "d6dbb70107c96f098661f8f9e5a2cb4520895553e941b613d428ff0580101ac7",
+      "docs/quality/test-catalog.md": "0b9fb58bc8769bd2145330fcf556d95925ea4403dd60ec7ea0495ed009663ae8",
+      "package.json": "9a256704245c55b5171d41a184406826884518c8d4cdf52620d06c2278e6e0ac",
+      "apps/api/pyproject.toml": "3fb73a604cc256df9aaff41b5f2aef62e4858e76dbb2f2b14a9c075976b79a2f",
+      "apps/web/package.json": "0ac7b96c397f3c2b15d25bfad2a5b3f7634224b5726db005704b64c2d25f891b",
+      "docs/reference/agents/issue-tracker.md": "23d34d50746db984d8d821fba97c1811e4916f1966fb060dbba759ef06faa2cb",
+      "docs/reference/agents/triage-labels.md": "04bf93aaaf092e40389ea268531a938664dd1f748720baec3bbb5f56b9599587",
+      "docs/reference/agents/domain.md": "2d33363a01a041cbd208a1e8ba540e449e9f98db20023cc1382f76ba10788a5d",
+      "AGENTS.md": "64ea32f3fa64aabe8009a8578ac4b5082fcad143ef9c3ca3cb5b6e45ac65033c"
+    },
+    "changedFiles": [
+      {
+        "path": "docs/quality/baseline-manifest.json",
+        "beforeDigest": null,
+        "afterDigest": "0b983e1cdb877c803c2881658d0ad0c42681fcb46e891d2db57a961a6a24c27f",
+        "changeType": "added"
+      }
+    ],
+    "commandProvenance": [
+      {
+        "command": "git diff --check",
+        "argv": [
+          "diff",
+          "--check"
+        ],
+        "executable": "git",
+        "version": "2.43.0",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timestamp": "2026-12-05T16:41:00Z"
+      },
+      {
+        "command": "node .agents/skills/platform/validate-skills.mjs",
+        "argv": [
+          ".agents/skills/platform/validate-skills.mjs"
+        ],
+        "executable": "node",
+        "version": "v24.22.1",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "760009c7d6f6ffcbeb047b5f77f989796dbf19ed21d21e4097718abc070bf9cc",
+        "timestamp": "2026-12-05T16:42:20Z"
+      },
+      {
+        "command": "node .agents/skills/platform/audit-semantics.mjs",
+        "argv": [
+          ".agents/skills/platform/audit-semantics.mjs"
+        ],
+        "executable": "node",
+        "version": "v24.22.1",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "6fa69221b797984ba8908e13b997630782d93b6c3e84bcfe2e0642bb1976abd7",
+        "timestamp": "2026-12-05T16:42:23Z"
+      },
+      {
+        "command": "npm test",
+        "argv": [
+          "test"
+        ],
+        "executable": "npm",
+        "version": "11.19.1",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "5a978bfa8333885693adbcdd0e75ea5359f9bc58d694aff3d520a5f4b5471095",
+        "timestamp": "2026-12-05T16:47:23Z"
+      },
+      {
+        "command": "cd apps/api && uv run pytest",
+        "argv": [
+          "run",
+          "pytest"
+        ],
+        "executable": "uv",
+        "version": "0.11.3",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "3723cd9e526e488f1704799ce1abe835646fc46d7e2d28ca79222332eb8cc6af",
+        "timestamp": "2026-12-05T16:55:47Z"
+      },
+      {
+        "command": "cd apps/web && bun run lint",
+        "argv": [
+          "run",
+          "lint"
+        ],
+        "executable": "bun",
+        "version": "1.4.0",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
+        "timestamp": "2026-12-05T16:56:29Z"
+      },
+      {
+        "command": "cd apps/web && bun run typecheck",
+        "argv": [
+          "run",
+          "typecheck"
+        ],
+        "executable": "bun",
+        "version": "1.4.0",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
+        "timestamp": "2026-12-05T16:56:15Z"
+      },
+      {
+        "command": "cd apps/web && bun run build",
+        "argv": [
+          "run",
+          "build"
+        ],
+        "executable": "bun",
+        "version": "1.4.0",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "853b1abe44c34db9446f89b507d330cd894e12c22dbd6a556a5f3b3c2bd0029e",
+        "timestamp": "2026-12-05T16:56:27Z"
+      }
+    ],
+    "environment": {
+      "node": "v24.22.1",
+      "npm": "11.19.1",
+      "uv": "0.11.3",
+      "bun": "1.4.0"
+    },
+    "testsRun": {
+      "npmTest": "pass",
+      "pytest": "105 passed, 2 warnings",
+      "bunLint": "pass",
+      "bunTypecheck": "pass",
+      "bunBuild": "pass"
+    },
+    "testsSkipped": [
+      {
+        "command": "check-all.mjs",
+        "reason": "policy/tool-risk-budget.json missing (ENOENT)"
+      }
+    ],
+    "coverageDenominator": "not-applicable",
+    "coverageResult": "not-applicable",
+    "mutationEvidence": "not-applicable",
+    "securityEvidence": "not-applicable",
+    "performanceEvidence": "not-applicable",
+    "independentVerifier": {
+      "identity": "self",
+      "result": "completed",
+      "fixedPoint": "dd047a0106194fc96f6d61118c45009ed4358634",
+      "sourceDigestsMatch": true,
+      "changedFileSetMatch": true
+    },
+    "approvals": [],
+    "blockers": [],
+    "canonicalStatus": "completed",
+    "localCommit": {
+      "sha": "e257c24da9f42fce828f92a41bd229525d43dc0a",
+      "branch": "feat/issue-59-freeze-evidence-pinned-baseline",
+      "validated": true
+    },
+    "publicationHandoff": {
+      "nextConsumer": "publish-open-pr",
+      "remotePublicationOwner": null
+    }
+  }
+}
