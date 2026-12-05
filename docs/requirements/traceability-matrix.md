@@ -7,7 +7,7 @@
 
 | Contract area | Code/endpoint | CU/scenarios | Evidence and boundary |
 |---|---|---|---|
-| Dataset loading, validation and preprocessing | `apps/api/app/data_pipeline.py` | CU-01, CU-07, CU-08 | Module tests pass within the 102-test API suite; primitives only, not complete institutional ingestion |
+| Dataset loading, validation and preprocessing | `apps/api/app/data_pipeline.py` | CU-01, CU-07, CU-08 | Module tests pass within the 105-test API suite; primitives only, not complete institutional ingestion |
 | Inventory and audit | `apps/api/app/inventory.py`, `apps/api/app/risk.py` | CU-05, CU-13; selected `ESC-CU04` audit paths | **105 API tests pass** in clean isolated SQLite; coverage was not recorded in this baseline; **2 advisory deprecation warnings**; local validation evidence is recorded without production assurance |
 | Risk run and dashboard | `POST /api/v1/risk/runs`, `GET /api/v1/alerts/dashboard` | CU-03, CU-04; manual/indeterminate and critical/empty scenarios | 2 focused tests pass plus API regression tests; remaining academic scenarios pending |
 | External integration seam | `apps/api/app/integrations.py` | CU-09, CU-19 | 4 module tests pass with a simulated adapter; no real source contract verified |
