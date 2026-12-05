@@ -18,19 +18,11 @@
 | Observability/readiness | `apps/api/app/observability.py`, `GET /ready` | RNF-10, RNF-14 | **Implemented and tested locally**: redacted structured logs, trace/correlation headers, in-process metrics and database readiness; collector, dashboards, SLOs and on-call ownership pending |
 | Reports, datasets and users frontend | `apps/web/app/WorkspacePanels.tsx`, reports/admin/dataset routes | CU-01, CU-13, CU-17, CU-18 | **Implemented and verified** with 7 frontend tests, lint, typecheck and production build; browser acceptance, institutional roles and production identity integration pending |
 
-## 0.1 Implemented promotion slice
+## 0.1 Proposed promotion design
 
-| Implemented contract | Code/endpoint | Requirement relation | Evidence |
-|---|---|---|---|
-| Validate and persist a run | `apps/api/app/promotion.py`; `POST /api/v1/promotions/runs` | RF-PROM-01 | `apps/api/tests/test_promotion.py`; 9 focused tests pass in isolated SQLite |
-| List durable promotion runs for the dashboard | `GET /api/v1/promotions/runs`; `PromotionDashboard` client transformation | RF-PROM-01, RF-11 | API route and UI request are implemented; focused API tests cover persistence, not browser execution |
-| Evaluate ML metric or approved deterministic fallback | LangGraph `evaluation` node | RF-PROM-02, RF-03, RF-12 | `test_configured_fallback_is_explicit_and_reviewable`; `test_unconfigured_fallback_blocks_without_publishing` |
-| Human review | `POST /api/v1/promotions/runs/{run_id}/approve` and compatibility route `/promote` | RF-PROM-03 | `test_approval_requires_mutation_scope_and_publish_is_separate`; actor, reason and hash-chained event are persisted |
-| Publication marker | `POST /api/v1/promotions/runs/{run_id}/publish` and `/promote` without `approved` | RF-PROM-03 | Same focused test; `PROMOVIDO` is a durable local marker, not registry publication |
-| Rollback marker | `POST /api/v1/promotions/runs/{run_id}/rollback` | RF-PROM-04, RNF-14 | `test_happy_path_requires_human_review_then_promotes_and_rolls_back`; not deployment rollback |
-
-This slice is local/synchronous and does not prove production publication,
-registry integration, canary monitoring, or institutional authorization.
+Promotion requirements remain designed and unexecuted in issue #59. The baseline
+records them as future scope; no API, UI, migration, or test implementation is
+claimed by this slice.
 
 ## 1. Requirements traceability
 

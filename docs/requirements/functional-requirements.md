@@ -11,7 +11,7 @@ approval of the baseline requirements:
 
 | ID | Implemented behavior | Evidence/status |
 |---|---|---|
-| RF-PROM-01 | Start a synchronous promotion run, validate required columns/versions and persist its result. | Implemented in `POST /api/v1/promotions/runs`; 9 focused tests pass in isolated SQLite. |
+| RF-PROM-01 | Start a synchronous promotion run, validate required columns/versions and persist its result. | Designed only; implementation is out of scope for issue #59. |
 | RF-PROM-02 | Evaluate a supplied metric threshold or explicitly identify `FALLBACK_DETERMINISTA` when an approved fallback is enabled. | Implemented; no real model execution or registry integration. |
 | RF-PROM-03 | Require human review before approval and record actor, reason and `trace_id`. | Implemented in `POST .../{run_id}/promote`; focused tests pass. |
 | RF-PROM-04 | Permit rollback only from `APROBADO` and append a rollback event. | Implemented in `POST .../{run_id}/rollback`; rollback is a durable state marker, not deployment rollback. |

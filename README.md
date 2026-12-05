@@ -29,9 +29,6 @@ production SALMI integration.
 - Reports/exports, dataset workspace and administrative users/roles panels.
 - Deterministic operational-risk baseline (`baseline-rules-1`).
 - Basic alert creation, acknowledgement and history.
-- Next.js promotion dashboard with an explicit API-unavailable demo fallback.
-- Synchronous LangGraph promotion workflow with durable runs, human review,
-  explicit deterministic fallback and rollback endpoint.
 - Alembic migration chain through the current local schema.
 
 ### Explicitly not complete
@@ -182,12 +179,6 @@ The local API also exposes `GET /ready` for dependency readiness, reports/export
 | Alerts | `GET /api/v1/alerts` | List active alerts |
 | Alerts | `PATCH /api/v1/alerts/{id}` | Manage an alert |
 | Alerts | `GET /api/v1/alerts/{id}/history` | Read alert history |
-| Promotions | `POST /api/v1/promotions/runs` | Validate and synchronously evaluate a candidate |
-| Promotions | `GET /api/v1/promotions/runs` | List durable promotion runs for the dashboard |
-| Promotions | `GET /api/v1/promotions/runs/{run_id}` | Read a durable promotion run |
-| Promotions | `POST /api/v1/promotions/runs/{run_id}/approve` | Record the scoped human decision |
-| Promotions | `POST /api/v1/promotions/runs/{run_id}/publish` | Record a local publication marker |
-| Promotions | `POST /api/v1/promotions/runs/{run_id}/rollback` | Mark an approved/promoted run as rolled back |
 
 ## Verification
 
@@ -196,7 +187,6 @@ Run the product checks from the repository root:
 ```bash
 cd apps/api
 uv run pytest --cov=app --cov-report=term-missing
-uv run pytest tests/test_promotion.py
 
 cd ../web
 bun test
@@ -207,7 +197,7 @@ bun run build
 
 Latest local evidence:
 
-- API: **98 tests passed** in a clean isolated SQLite database with **89% total coverage**, including **9 promotion tests**; one LangGraph deprecation warning is recorded in the evidence register.
+- API: **98 tests passed** in a clean isolated SQLite database with **89% total coverage**,; one LangGraph deprecation warning is recorded in the evidence register.
 - Web: **7 tests passed**; lint, TypeScript check and production build passed.
 - Corrected HTTP benchmark: historical partial evidence only; not rerun in this
   validation and not a production SLO.
