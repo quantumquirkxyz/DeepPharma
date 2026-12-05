@@ -197,7 +197,7 @@
       },
       {
         "item": "API unit/integration tests",
-        "detail": "executed, 105 passed, 88% coverage"
+        "detail": "executed, 105 passed; coverage not recorded by this manifest"
       },
       {
         "item": "Frontend tests",
