@@ -29,6 +29,11 @@ oauth2_scheme = OAuth2PasswordBearer(
         "inventory:read": "Consultar inventario",
         "inventory:write": "Actualizar inventario",
         "alerts:manage": "Gestionar alertas",
+        "models:promote": "Promover y revertir modelos",
+        "admin:read": "Consultar usuarios y roles administrativos",
+        "jobs:read": "Consultar jobs propios",
+        "jobs:write": "Crear jobs",
+        "jobs:cancel": "Cancelar jobs propios",
     },
 )
 
@@ -99,10 +104,36 @@ def _token_response(user: Usuario) -> dict[str, str]:
             "inventory:read",
             "inventory:write",
             "alerts:manage",
+            "models:promote",
+            "admin:read",
+            "jobs:read",
+            "jobs:write",
+            "jobs:cancel",
         ],
-        "farmaceutico": ["inventory:read", "inventory:write", "alerts:manage"],
-        "administrador_farmacia": ["inventory:read", "inventory:write"],
-        "ingeniero_ml": ["inventory:read"],
+        "farmaceutico": [
+            "inventory:read",
+            "inventory:write",
+            "alerts:manage",
+            "models:promote",
+            "jobs:read",
+            "jobs:write",
+            "jobs:cancel",
+        ],
+        "administrador_farmacia": [
+            "inventory:read",
+            "inventory:write",
+            "models:promote",
+            "jobs:read",
+            "jobs:write",
+            "jobs:cancel",
+        ],
+        "ingeniero_ml": [
+            "inventory:read",
+            "models:promote",
+            "jobs:read",
+            "jobs:write",
+            "jobs:cancel",
+        ],
     }
     scopes = role_scopes.get(user.rol, [])
     return {

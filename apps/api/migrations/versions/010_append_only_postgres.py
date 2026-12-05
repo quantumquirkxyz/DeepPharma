@@ -8,16 +8,17 @@ with a transaction advisory lock before selecting the predecessor.
 Revision ID: 010_append_only_postgres
 Revises: 009_inventory_immutability_concurrency
 """
-import hashlib
-from typing import Sequence, Union
 
-from alembic import op
+import hashlib
+from collections.abc import Sequence
+
 import sqlalchemy as sa
+from alembic import op
 
 revision: str = "010_append_only_postgres"
-down_revision: Union[str, None] = "009_inventory_immutability_concurrency"
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = "009_inventory_immutability_concurrency"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def _digest(values: tuple[object, ...]) -> str:
@@ -43,47 +44,71 @@ def _add_columns(bind) -> None:
 
 
 def _backfill_inventory(bind) -> None:
-    rows = list(bind.execute(sa.text(
-        "SELECT id, registrado_en, inventario_id, stock_anterior, stock_nuevo, fuente, actor, trace_id, "
-        "previous_hash FROM registro_inventario ORDER BY id"
-    )))
+    rows = list(
+        bind.execute(
+            sa.text(
+                "SELECT id, registrado_en, inventario_id, stock_anterior, stock_nuevo, fuente, actor, trace_id, "
+                "previous_hash FROM registro_inventario ORDER BY id"
+            )
+        )
+    )
     previous = None
     for row in rows:
-        digest = _digest((
-            row.id,
-            row.registrado_en.isoformat() if row.registrado_en is not None else None,
-            row.inventario_id,
-            row.stock_anterior,
-            row.stock_nuevo,
-            row.fuente,
-            row.actor,
-            row.trace_id,
-            previous,
-        ))
-        bind.execute(sa.text("UPDATE registro_inventario SET previous_hash=:previous_hash, integrity_hash=:integrity_hash WHERE id=:id"), {"id": row.id, "previous_hash": previous, "integrity_hash": digest})
+        digest = _digest(
+            (
+                row.id,
+                row.registrado_en.isoformat()
+                if row.registrado_en is not None
+                else None,
+                row.inventario_id,
+                row.stock_anterior,
+                row.stock_nuevo,
+                row.fuente,
+                row.actor,
+                row.trace_id,
+                previous,
+            )
+        )
+        bind.execute(
+            sa.text(
+                "UPDATE registro_inventario SET previous_hash=:previous_hash, integrity_hash=:integrity_hash WHERE id=:id"
+            ),
+            {"id": row.id, "previous_hash": previous, "integrity_hash": digest},
+        )
         previous = digest
 
 
 def _backfill_revisions(bind) -> None:
-    rows = list(bind.execute(sa.text(
-        "SELECT id, fecha, alerta_id, estado_anterior, estado_nuevo, actor, observacion, trace_id, "
-        "correlation_id FROM revision_alerta ORDER BY id"
-    )))
+    rows = list(
+        bind.execute(
+            sa.text(
+                "SELECT id, fecha, alerta_id, estado_anterior, estado_nuevo, actor, observacion, trace_id, "
+                "correlation_id FROM revision_alerta ORDER BY id"
+            )
+        )
+    )
     previous = None
     for row in rows:
-        digest = _digest((
-            row.id,
-            row.fecha.isoformat() if row.fecha is not None else None,
-            row.alerta_id,
-            row.estado_anterior,
-            row.estado_nuevo,
-            row.actor,
-            row.observacion,
-            row.trace_id,
-            row.correlation_id,
-            previous,
-        ))
-        bind.execute(sa.text("UPDATE revision_alerta SET previous_hash=:previous_hash, integrity_hash=:integrity_hash WHERE id=:id"), {"id": row.id, "previous_hash": previous, "integrity_hash": digest})
+        digest = _digest(
+            (
+                row.id,
+                row.fecha.isoformat() if row.fecha is not None else None,
+                row.alerta_id,
+                row.estado_anterior,
+                row.estado_nuevo,
+                row.actor,
+                row.observacion,
+                row.trace_id,
+                row.correlation_id,
+                previous,
+            )
+        )
+        bind.execute(
+            sa.text(
+                "UPDATE revision_alerta SET previous_hash=:previous_hash, integrity_hash=:integrity_hash WHERE id=:id"
+            ),
+            {"id": row.id, "previous_hash": previous, "integrity_hash": digest},
+        )
         previous = digest
 
 
@@ -91,7 +116,9 @@ def _postgresql_triggers(bind) -> None:
     if bind.dialect.name != "postgresql":
         return
     op.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto")
-    op.execute("REVOKE UPDATE, DELETE ON registro_inventario, revision_alerta FROM PUBLIC")
+    op.execute(
+        "REVOKE UPDATE, DELETE ON registro_inventario, revision_alerta FROM PUBLIC"
+    )
     op.execute("""
 CREATE OR REPLACE FUNCTION dp_inventory_append_only() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -132,14 +159,28 @@ BEGIN
   RETURN NEW;
 END $$;
 """)
-    op.execute("DROP TRIGGER IF EXISTS dp_inventory_append_only_guard ON registro_inventario")
-    op.execute("DROP TRIGGER IF EXISTS dp_revision_append_only_guard ON revision_alerta")
-    op.execute("DROP TRIGGER IF EXISTS dp_inventory_chain_insert ON registro_inventario")
+    op.execute(
+        "DROP TRIGGER IF EXISTS dp_inventory_append_only_guard ON registro_inventario"
+    )
+    op.execute(
+        "DROP TRIGGER IF EXISTS dp_revision_append_only_guard ON revision_alerta"
+    )
+    op.execute(
+        "DROP TRIGGER IF EXISTS dp_inventory_chain_insert ON registro_inventario"
+    )
     op.execute("DROP TRIGGER IF EXISTS dp_revision_chain_insert ON revision_alerta")
-    op.execute("CREATE TRIGGER dp_inventory_append_only_guard BEFORE UPDATE OR DELETE ON registro_inventario FOR EACH ROW EXECUTE FUNCTION dp_inventory_append_only()")
-    op.execute("CREATE TRIGGER dp_revision_append_only_guard BEFORE UPDATE OR DELETE ON revision_alerta FOR EACH ROW EXECUTE FUNCTION dp_revision_append_only()")
-    op.execute("CREATE TRIGGER dp_inventory_chain_insert BEFORE INSERT ON registro_inventario FOR EACH ROW EXECUTE FUNCTION dp_inventory_chain_insert()")
-    op.execute("CREATE TRIGGER dp_revision_chain_insert BEFORE INSERT ON revision_alerta FOR EACH ROW EXECUTE FUNCTION dp_revision_chain_insert()")
+    op.execute(
+        "CREATE TRIGGER dp_inventory_append_only_guard BEFORE UPDATE OR DELETE ON registro_inventario FOR EACH ROW EXECUTE FUNCTION dp_inventory_append_only()"
+    )
+    op.execute(
+        "CREATE TRIGGER dp_revision_append_only_guard BEFORE UPDATE OR DELETE ON revision_alerta FOR EACH ROW EXECUTE FUNCTION dp_revision_append_only()"
+    )
+    op.execute(
+        "CREATE TRIGGER dp_inventory_chain_insert BEFORE INSERT ON registro_inventario FOR EACH ROW EXECUTE FUNCTION dp_inventory_chain_insert()"
+    )
+    op.execute(
+        "CREATE TRIGGER dp_revision_chain_insert BEFORE INSERT ON revision_alerta FOR EACH ROW EXECUTE FUNCTION dp_revision_chain_insert()"
+    )
 
 
 def upgrade() -> None:
@@ -153,16 +194,30 @@ def upgrade() -> None:
 def downgrade() -> None:
     bind = op.get_bind()
     if bind.dialect.name == "postgresql":
-        op.execute("DROP TRIGGER IF EXISTS dp_inventory_append_only_guard ON registro_inventario")
-        op.execute("DROP TRIGGER IF EXISTS dp_revision_append_only_guard ON revision_alerta")
-        op.execute("DROP TRIGGER IF EXISTS dp_inventory_chain_insert ON registro_inventario")
+        op.execute(
+            "DROP TRIGGER IF EXISTS dp_inventory_append_only_guard ON registro_inventario"
+        )
+        op.execute(
+            "DROP TRIGGER IF EXISTS dp_revision_append_only_guard ON revision_alerta"
+        )
+        op.execute(
+            "DROP TRIGGER IF EXISTS dp_inventory_chain_insert ON registro_inventario"
+        )
         op.execute("DROP TRIGGER IF EXISTS dp_revision_chain_insert ON revision_alerta")
         op.execute("DROP FUNCTION IF EXISTS dp_inventory_append_only()")
         op.execute("DROP FUNCTION IF EXISTS dp_revision_append_only()")
         op.execute("DROP FUNCTION IF EXISTS dp_inventory_chain_insert()")
         op.execute("DROP FUNCTION IF EXISTS dp_revision_chain_insert()")
-    columns = {column["name"] for column in sa.inspect(bind).get_columns("conjuntos_datos")}
+    columns = {
+        column["name"] for column in sa.inspect(bind).get_columns("conjuntos_datos")
+    }
     with op.batch_alter_table("conjuntos_datos") as batch:
-        for name in ("error_details", "idempotency_operation", "idempotency_scope", "idempotency_user_id", "idempotency_fingerprint"):
+        for name in (
+            "error_details",
+            "idempotency_operation",
+            "idempotency_scope",
+            "idempotency_user_id",
+            "idempotency_fingerprint",
+        ):
             if name in columns:
                 batch.drop_column(name)

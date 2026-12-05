@@ -3,15 +3,16 @@
 Revision ID: 007_runtime_pending
 Revises: 006_datasets
 """
-from typing import Sequence, Union
 
-from alembic import op
+from collections.abc import Sequence
+
 import sqlalchemy as sa
+from alembic import op
 
 revision: str = "007_runtime_pending"
-down_revision: Union[str, None] = "006_datasets"
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = "006_datasets"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
@@ -32,10 +33,14 @@ def upgrade() -> None:
             sa.Column("estado_nuevo", sa.String(30), nullable=False),
             sa.Column("actor", sa.String(120), nullable=False),
             sa.Column("observacion", sa.String(500), nullable=True),
-            sa.Column("fecha", sa.DateTime(timezone=True), server_default=sa.func.now()),
+            sa.Column(
+                "fecha", sa.DateTime(timezone=True), server_default=sa.func.now()
+            ),
             sa.ForeignKeyConstraint(["alerta_id"], ["alertas_desabastecimiento.id"]),
         )
-    revision_columns = {c["name"] for c in sa.inspect(bind).get_columns("revision_alerta")}
+    revision_columns = {
+        c["name"] for c in sa.inspect(bind).get_columns("revision_alerta")
+    }
     with op.batch_alter_table("revision_alerta") as batch:
         if "trace_id" not in revision_columns:
             batch.add_column(sa.Column("trace_id", sa.String(100), nullable=True))
@@ -65,7 +70,12 @@ def upgrade() -> None:
                 name, column_type, *default = item
                 if name not in existing:
                     batch.add_column(
-                        sa.Column(name, column_type, nullable=True, server_default=default[0] if default else None)
+                        sa.Column(
+                            name,
+                            column_type,
+                            nullable=True,
+                            server_default=default[0] if default else None,
+                        )
                     )
     if "notificaciones_simuladas" not in tables:
         op.create_table(
@@ -80,7 +90,9 @@ def upgrade() -> None:
             sa.Column("idempotency_key", sa.String(160), nullable=False, unique=True),
             sa.Column("trace_id", sa.String(100), nullable=False),
             sa.Column("correlation_id", sa.String(100), nullable=True),
-            sa.Column("creado_en", sa.DateTime(timezone=True), server_default=sa.func.now()),
+            sa.Column(
+                "creado_en", sa.DateTime(timezone=True), server_default=sa.func.now()
+            ),
             sa.ForeignKeyConstraint(["alerta_id"], ["alertas_desabastecimiento.id"]),
         )
 
@@ -106,7 +118,9 @@ def downgrade() -> None:
                 op.drop_column(table, name)
                 columns.remove(name)
     if "revision_alerta" in tables and "gestion_alerta" not in tables:
-        columns = {column["name"] for column in sa.inspect(bind).get_columns("revision_alerta")}
+        columns = {
+            column["name"] for column in sa.inspect(bind).get_columns("revision_alerta")
+        }
         if {"observacion", "fecha"}.issubset(columns):
             with op.batch_alter_table("revision_alerta") as batch:
                 batch.alter_column("observacion", new_column_name="comentario")

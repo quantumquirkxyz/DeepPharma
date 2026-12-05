@@ -27,7 +27,13 @@ def list_inventory(
     centers = authorized_center_ids(user)
     if not centers:
         return []
-    return list(db.scalars(select(InventarioActual).where(InventarioActual.centro_salud_id.in_(centers)).order_by(InventarioActual.id)))
+    return list(
+        db.scalars(
+            select(InventarioActual)
+            .where(InventarioActual.centro_salud_id.in_(centers))
+            .order_by(InventarioActual.id)
+        )
+    )
 
 
 @router.post("", response_model=InventoryRead, status_code=status.HTTP_201_CREATED)
@@ -43,7 +49,9 @@ def create_inventory(
     if db.get(CentroSalud, payload.centro_salud_id) is None:
         raise HTTPException(status_code=404, detail="Centro de salud no encontrado")
     if payload.centro_salud_id not in authorized_center_ids(user):
-        raise HTTPException(status_code=403, detail="Centro fuera del ámbito autorizado")
+        raise HTTPException(
+            status_code=403, detail="Centro fuera del ámbito autorizado"
+        )
 
     inventory = (
         db.query(InventarioActual)
@@ -66,7 +74,10 @@ def create_inventory(
         else:
             if payload.expected_version is None:
                 db.rollback()
-                raise HTTPException(status_code=422, detail="expected_version es obligatorio para actualizar inventario")
+                raise HTTPException(
+                    status_code=422,
+                    detail="expected_version es obligatorio para actualizar inventario",
+                )
             expected_version = payload.expected_version
             result = db.execute(
                 update(InventarioActual)
@@ -82,7 +93,9 @@ def create_inventory(
             )
             if result.rowcount != 1:
                 db.rollback()
-                raise HTTPException(status_code=409, detail="Conflicto de versión de inventario")
+                raise HTTPException(
+                    status_code=409, detail="Conflicto de versión de inventario"
+                )
             db.refresh(inventory)
 
         db.add(
@@ -98,7 +111,10 @@ def create_inventory(
         db.commit()
     except IntegrityError as error:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Conflicto de inventario; reintente con la versión actual") from error
+        raise HTTPException(
+            status_code=409,
+            detail="Conflicto de inventario; reintente con la versión actual",
+        ) from error
     db.refresh(inventory)
     return inventory
 
@@ -114,7 +130,9 @@ def inventory_history(
     if inventory is None:
         raise HTTPException(status_code=404, detail="Inventario no encontrado")
     if inventory.centro_salud_id not in authorized_center_ids(user):
-        raise HTTPException(status_code=403, detail="Centro fuera del ámbito autorizado")
+        raise HTTPException(
+            status_code=403, detail="Centro fuera del ámbito autorizado"
+        )
     return list(
         db.scalars(
             select(RegistroInventario)

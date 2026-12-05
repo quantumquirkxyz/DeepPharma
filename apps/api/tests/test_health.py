@@ -111,7 +111,12 @@ def test_inventory_creates_valid_update() -> None:
 
     update = client.post(
         "/api/v1/inventory",
-        json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 40, "expected_version": 1},
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 40,
+            "expected_version": 1,
+        },
         headers=auth_headers(),
     )
     assert update.status_code == 201
@@ -294,7 +299,13 @@ def test_dataset_rejects_json_types_before_scope_check() -> None:
     for value in (True, 1.5, "not-an-id"):
         response = client.post(
             "/api/v1/datasets",
-            json={"version": "bad", "fuente": "test", "registros": [{"medicamento_id": 1, "centro_salud_id": value, "stock_actual": 1}]},
+            json={
+                "version": "bad",
+                "fuente": "test",
+                "registros": [
+                    {"medicamento_id": 1, "centro_salud_id": value, "stock_actual": 1}
+                ],
+            },
             headers=auth_headers(),
         )
         assert response.status_code == 422
@@ -306,7 +317,13 @@ def test_dataset_canonical_endpoints_and_trace_id() -> None:
     trace_id = "dataset-trace-1"
     created = client.post(
         "/api/v1/datasets",
-        json={"version": "canonical", "fuente": "test", "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}]},
+        json={
+            "version": "canonical",
+            "fuente": "test",
+            "registros": [
+                {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}
+            ],
+        },
         headers={**auth_headers(), "X-Trace-Id": trace_id},
     )
     assert created.status_code == 200
@@ -315,22 +332,39 @@ def test_dataset_canonical_endpoints_and_trace_id() -> None:
     listed = client.get("/api/v1/datasets", headers=auth_headers())
     assert listed.status_code == 200
     assert listed.json()[-1]["datasetId"] == created.json()["dataset_id"]
-    assert listed.json()[-1]["datos"] == [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}]
+    assert listed.json()[-1]["datos"] == [
+        {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}
+    ]
 
 
 def test_revision_alerta_is_append_only() -> None:
     seed_reference_data()
-    client.post("/api/v1/inventory", json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1}, headers=auth_headers())
-    client.post("/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10", headers=auth_headers())
+    client.post(
+        "/api/v1/inventory",
+        json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1},
+        headers=auth_headers(),
+    )
+    client.post(
+        "/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10",
+        headers=auth_headers(),
+    )
     alerts = client.get("/api/v1/alerts", headers=auth_headers()).json()
     alert_id = next((item["id"] for item in alerts if item["estado"] == "NUEVA"), None)
     if alert_id is not None:
-        assert client.patch(f"/api/v1/alerts/{alert_id}", json={"estado": "RECONOCIDA", "observacion": "ok"}, headers=auth_headers()).status_code == 200
+        assert (
+            client.patch(
+                f"/api/v1/alerts/{alert_id}",
+                json={"estado": "RECONOCIDA", "observacion": "ok"},
+                headers=auth_headers(),
+            ).status_code
+            == 200
+        )
     else:
         alert_id = alerts[0]["id"]
     from sqlalchemy.exc import StatementError
 
     from app.models import RevisionAlerta
+
     db = TestingSession()
     revision = db.query(RevisionAlerta).filter_by(alerta_id=alert_id).one()
     revision.observacion = "tampered"
@@ -346,7 +380,9 @@ def test_revision_alerta_is_append_only() -> None:
     except (ValueError, StatementError):
         db.rollback()
     try:
-        db.query(RevisionAlerta).filter_by(id=revision.id).update({"observacion": "bulk-tampered"})
+        db.query(RevisionAlerta).filter_by(id=revision.id).update(
+            {"observacion": "bulk-tampered"}
+        )
         assert False, "append-only revision bulk-updated"
     except ValueError:
         db.rollback()
@@ -356,18 +392,35 @@ def test_revision_alerta_is_append_only() -> None:
 def test_notification_duplicate_is_idempotent() -> None:
     from app.models import AlertaDesabastecimiento, NotificacionSimulada
     from app.notifications import SimulatedNotificationAdapter
+
     db = TestingSession()
     alert = db.query(AlertaDesabastecimiento).first()
     if alert is None:
         seed_reference_data()
-        client.post("/api/v1/inventory", json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1}, headers=auth_headers())
-        client.post("/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10", headers=auth_headers())
+        client.post(
+            "/api/v1/inventory",
+            json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1},
+            headers=auth_headers(),
+        )
+        client.post(
+            "/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10",
+            headers=auth_headers(),
+        )
         db.refresh(alert) if alert is not None else None
         alert = db.query(AlertaDesabastecimiento).first()
-    first = SimulatedNotificationAdapter(db).publish_critical(alert_id=alert.id, trace_id="t1")
-    second = SimulatedNotificationAdapter(db).publish_critical(alert_id=alert.id, trace_id="t1")
+    first = SimulatedNotificationAdapter(db).publish_critical(
+        alert_id=alert.id, trace_id="t1"
+    )
+    second = SimulatedNotificationAdapter(db).publish_critical(
+        alert_id=alert.id, trace_id="t1"
+    )
     assert first.id == second.id
-    assert db.query(NotificacionSimulada).filter_by(idempotency_key=first.idempotency_key).count() == 1
+    assert (
+        db.query(NotificacionSimulada)
+        .filter_by(idempotency_key=first.idempotency_key)
+        .count()
+        == 1
+    )
     db.close()
 
 
@@ -378,6 +431,7 @@ def test_dataset_projection_never_leaks_another_center() -> None:
     db.add(other_center)
     db.flush()
     from app.models import ConjuntoDatos
+
     db.add(
         ConjuntoDatos(
             version="multi-center",
@@ -423,11 +477,22 @@ def test_notification_retry_with_new_trace_id_is_idempotent() -> None:
     alert = db.query(AlertaDesabastecimiento).first()
     if alert is None:
         seed_reference_data()
-        client.post("/api/v1/inventory", json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1}, headers=auth_headers())
-        client.post("/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10", headers=auth_headers())
+        client.post(
+            "/api/v1/inventory",
+            json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1},
+            headers=auth_headers(),
+        )
+        client.post(
+            "/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10",
+            headers=auth_headers(),
+        )
         alert = db.query(AlertaDesabastecimiento).first()
-    first = SimulatedNotificationAdapter(db).publish_critical(alert_id=alert.id, trace_id="retry-1")
-    second = SimulatedNotificationAdapter(db).publish_critical(alert_id=alert.id, trace_id="retry-2")
+    first = SimulatedNotificationAdapter(db).publish_critical(
+        alert_id=alert.id, trace_id="retry-1"
+    )
+    second = SimulatedNotificationAdapter(db).publish_critical(
+        alert_id=alert.id, trace_id="retry-2"
+    )
     assert first.id == second.id
     assert db.query(NotificacionSimulada).filter_by(alerta_id=alert.id).count() == 1
     db.close()
@@ -470,8 +535,15 @@ def test_invalid_alert_transition_does_not_mutate() -> None:
         headers=auth_headers(),
     )
     db = TestingSession()
-    alert = db.query(AlertaDesabastecimiento).order_by(AlertaDesabastecimiento.id.desc()).first()
-    before = (alert.estado, db.query(RevisionAlerta).filter_by(alerta_id=alert.id).count())
+    alert = (
+        db.query(AlertaDesabastecimiento)
+        .order_by(AlertaDesabastecimiento.id.desc())
+        .first()
+    )
+    before = (
+        alert.estado,
+        db.query(RevisionAlerta).filter_by(alerta_id=alert.id).count(),
+    )
     db.close()
 
     response = client.patch(
@@ -482,7 +554,10 @@ def test_invalid_alert_transition_does_not_mutate() -> None:
     assert response.status_code == 409
     db = TestingSession()
     current = db.get(AlertaDesabastecimiento, alert.id)
-    after = (current.estado, db.query(RevisionAlerta).filter_by(alerta_id=alert.id).count())
+    after = (
+        current.estado,
+        db.query(RevisionAlerta).filter_by(alerta_id=alert.id).count(),
+    )
     db.close()
     assert after == before
 
@@ -497,7 +572,9 @@ def test_valid_dataset_applies_inventory_and_audit_atomically() -> None:
         json={
             "version": "apply-2026-12",
             "fuente": "fixture-sintetico",
-            "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 73}],
+            "registros": [
+                {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 73}
+            ],
         },
         headers={**auth_headers(), "X-Trace-Id": trace_id},
     )
@@ -507,7 +584,9 @@ def test_valid_dataset_applies_inventory_and_audit_atomically() -> None:
     inventory = client.get("/api/v1/inventory", headers=auth_headers()).json()
     assert inventory[-1]["stock_actual"] == 73
     db = TestingSession()
-    history = db.query(RegistroInventario).order_by(RegistroInventario.id.desc()).first()
+    history = (
+        db.query(RegistroInventario).order_by(RegistroInventario.id.desc()).first()
+    )
     assert history is not None
     assert (history.fuente, history.stock_nuevo, history.trace_id) == (
         "DATASET",
@@ -525,7 +604,11 @@ def test_dataset_scope_rejects_mixed_centers_before_any_inventory_write() -> Non
     if db.get(CentroSalud, 2) is None:
         db.add(CentroSalud(id=2, nombre="Centro restringido para dataset"))
         db.commit()
-    before = db.query(InventarioActual).filter_by(medicamento_id=1, centro_salud_id=1).one_or_none()
+    before = (
+        db.query(InventarioActual)
+        .filter_by(medicamento_id=1, centro_salud_id=1)
+        .one_or_none()
+    )
     before_stock = before.stock_actual if before else None
     db.close()
 
@@ -544,13 +627,24 @@ def test_dataset_scope_rejects_mixed_centers_before_any_inventory_write() -> Non
 
     assert response.status_code == 403
     db = TestingSession()
-    after = db.query(InventarioActual).filter_by(medicamento_id=1, centro_salud_id=1).one_or_none()
+    after = (
+        db.query(InventarioActual)
+        .filter_by(medicamento_id=1, centro_salud_id=1)
+        .one_or_none()
+    )
     assert (after.stock_actual if after else None) == before_stock
-    assert db.query(InventarioActual).filter_by(medicamento_id=1, centro_salud_id=2).one_or_none() is None
+    assert (
+        db.query(InventarioActual)
+        .filter_by(medicamento_id=1, centro_salud_id=2)
+        .one_or_none()
+        is None
+    )
     db.close()
 
 
-def test_dataset_apply_database_error_rolls_back_dataset_and_inventory(monkeypatch) -> None:
+def test_dataset_apply_database_error_rolls_back_dataset_and_inventory(
+    monkeypatch,
+) -> None:
     from sqlalchemy.exc import SQLAlchemyError
 
     from app import datasets as datasets_module
@@ -558,7 +652,11 @@ def test_dataset_apply_database_error_rolls_back_dataset_and_inventory(monkeypat
 
     seed_reference_data()
     db = TestingSession()
-    before_stock = db.query(InventarioActual).filter_by(medicamento_id=1, centro_salud_id=1).one_or_none()
+    before_stock = (
+        db.query(InventarioActual)
+        .filter_by(medicamento_id=1, centro_salud_id=1)
+        .one_or_none()
+    )
     before_stock_value = before_stock.stock_actual if before_stock else None
     before_datasets = db.query(ConjuntoDatos).count()
     db.close()
@@ -574,7 +672,9 @@ def test_dataset_apply_database_error_rolls_back_dataset_and_inventory(monkeypat
         json={
             "version": "rollback-fixture",
             "fuente": "fixture-sintetico",
-            "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 91}],
+            "registros": [
+                {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 91}
+            ],
         },
         headers=auth_headers(),
     )
@@ -582,7 +682,11 @@ def test_dataset_apply_database_error_rolls_back_dataset_and_inventory(monkeypat
     assert response.status_code == 409
     assert response.json()["traceId"]
     db = TestingSession()
-    after = db.query(InventarioActual).filter_by(medicamento_id=1, centro_salud_id=1).one_or_none()
+    after = (
+        db.query(InventarioActual)
+        .filter_by(medicamento_id=1, centro_salud_id=1)
+        .one_or_none()
+    )
     assert (after.stock_actual if after else None) == before_stock_value
     assert db.query(ConjuntoDatos).count() == before_datasets
     db.close()
@@ -590,7 +694,12 @@ def test_dataset_apply_database_error_rolls_back_dataset_and_inventory(monkeypat
 
 def test_inventory_history_is_immutable_and_chain_verifies() -> None:
     from sqlalchemy.exc import StatementError
-    from app.models import RegistroInventario, calculate_inventory_integrity_hash, verify_inventory_chain
+
+    from app.models import (
+        RegistroInventario,
+        calculate_inventory_integrity_hash,
+        verify_inventory_chain,
+    )
 
     seed_reference_data()
     response = client.post(
@@ -601,7 +710,10 @@ def test_inventory_history_is_immutable_and_chain_verifies() -> None:
     assert response.status_code == 201
     db = TestingSession()
     record = db.query(RegistroInventario).order_by(RegistroInventario.id.desc()).first()
-    assert record is not None and record.integrity_hash == calculate_inventory_integrity_hash(record)
+    assert (
+        record is not None
+        and record.integrity_hash == calculate_inventory_integrity_hash(record)
+    )
     assert verify_inventory_chain(db)
     record.stock_nuevo = 99
     try:
@@ -620,10 +732,18 @@ def test_inventory_history_is_immutable_and_chain_verifies() -> None:
         assert False, "inventory history bulk-updated"
     except ValueError:
         db.rollback()
-    db.execute(text("UPDATE registro_inventario SET integrity_hash = 'tampered' WHERE id = :id"), {"id": record.id})
+    db.execute(
+        text(
+            "UPDATE registro_inventario SET integrity_hash = 'tampered' WHERE id = :id"
+        ),
+        {"id": record.id},
+    )
     db.commit()
     assert not verify_inventory_chain(db)
-    db.execute(text("UPDATE registro_inventario SET integrity_hash = :hash WHERE id = :id"), {"hash": calculate_inventory_integrity_hash(record), "id": record.id})
+    db.execute(
+        text("UPDATE registro_inventario SET integrity_hash = :hash WHERE id = :id"),
+        {"hash": calculate_inventory_integrity_hash(record), "id": record.id},
+    )
     db.commit()
     assert verify_inventory_chain(db)
     db.close()
@@ -643,7 +763,12 @@ def test_inventory_update_requires_expected_version() -> None:
         headers=auth_headers(),
     )
     assert missing.status_code == 422
-    assert client.get("/api/v1/inventory", headers=auth_headers()).json()[0]["stock_actual"] == 20
+    assert (
+        client.get("/api/v1/inventory", headers=auth_headers()).json()[0][
+            "stock_actual"
+        ]
+        == 20
+    )
 
 
 def test_inventory_update_rejects_stale_version() -> None:
@@ -657,12 +782,22 @@ def test_inventory_update_rejects_stale_version() -> None:
     version = created.json()["version"]
     first = client.post(
         "/api/v1/inventory",
-        json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 21, "expected_version": version},
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 21,
+            "expected_version": version,
+        },
         headers=auth_headers(),
     )
     stale = client.post(
         "/api/v1/inventory",
-        json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 22, "expected_version": version},
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 22,
+            "expected_version": version,
+        },
         headers=auth_headers(),
     )
     assert first.status_code == 201
@@ -674,14 +809,24 @@ def test_dataset_idempotency_key_replays_without_second_application() -> None:
 
     seed_reference_data()
     headers = {**auth_headers(), "Idempotency-Key": "dataset-replay-1"}
-    payload = {"version": "idempotent", "fuente": "fixture", "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 33}]}
+    payload = {
+        "version": "idempotent",
+        "fuente": "fixture",
+        "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 33}],
+    }
     first = client.post("/api/v1/datasets", json=payload, headers=headers)
     second = client.post("/api/v1/datasets", json=payload, headers=headers)
     assert first.status_code == second.status_code == 200
     assert first.json()["dataset_id"] == second.json()["dataset_id"]
     db = TestingSession()
-    assert db.query(ConjuntoDatos).filter_by(idempotency_key="dataset-replay-1").count() == 1
-    assert db.query(RegistroInventario).filter_by(trace_id=first.json()["traceId"]).count() == 1
+    assert (
+        db.query(ConjuntoDatos).filter_by(idempotency_key="dataset-replay-1").count()
+        == 1
+    )
+    assert (
+        db.query(RegistroInventario).filter_by(trace_id=first.json()["traceId"]).count()
+        == 1
+    )
     db.close()
 
 
@@ -690,12 +835,24 @@ def test_dataset_idempotency_key_rejects_changed_payload() -> None:
     headers = {**auth_headers(), "Idempotency-Key": "dataset-conflict-1"}
     first = client.post(
         "/api/v1/datasets",
-        json={"version": "same-key", "fuente": "fixture", "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}]},
+        json={
+            "version": "same-key",
+            "fuente": "fixture",
+            "registros": [
+                {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}
+            ],
+        },
         headers=headers,
     )
     second = client.post(
         "/api/v1/datasets",
-        json={"version": "different-payload", "fuente": "fixture", "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 3}]},
+        json={
+            "version": "different-payload",
+            "fuente": "fixture",
+            "registros": [
+                {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 3}
+            ],
+        },
         headers=headers,
     )
     assert first.status_code == 200
@@ -705,7 +862,11 @@ def test_dataset_idempotency_key_rejects_changed_payload() -> None:
 def test_dataset_idempotency_replays_original_validation_errors() -> None:
     seed_reference_data()
     headers = {**auth_headers(), "Idempotency-Key": "dataset-errors-1"}
-    payload = {"version": "invalid-replay", "fuente": "fixture", "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": -1}]}
+    payload = {
+        "version": "invalid-replay",
+        "fuente": "fixture",
+        "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": -1}],
+    }
     first = client.post("/api/v1/datasets", json=payload, headers=headers)
     second = client.post("/api/v1/datasets", json=payload, headers=headers)
     assert first.status_code == second.status_code == 200
@@ -721,9 +882,15 @@ def test_inventory_history_denies_other_center() -> None:
         db.add(center)
         db.commit()
     from app.models import InventarioActual
+
     inventory = InventarioActual(medicamento_id=1, centro_salud_id=2, stock_actual=4)
     db.add(inventory)
     db.commit()
     inventory_id = inventory.id
     db.close()
-    assert client.get(f"/api/v1/inventory/{inventory_id}/history", headers=auth_headers()).status_code == 403
+    assert (
+        client.get(
+            f"/api/v1/inventory/{inventory_id}/history", headers=auth_headers()
+        ).status_code
+        == 403
+    )
