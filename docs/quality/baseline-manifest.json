@@ -4,7 +4,7 @@
     "title": "Freeze the evidence-pinned baseline",
     "issue": "59",
     "branch": "feat/issue-59-freeze-evidence-pinned-baseline",
-    "fixedRevision": "dd047a0106194fc96f6d61118c45009ed4358634",
+    "fixedRevision": "5f204efd56a50e023ff330a758eb3f1257078edf",
     "timestamp": "2026-12-05T16:57:46Z"
   },
   "declaredSources": [
@@ -298,7 +298,8 @@
         "item": "Authentication staging boundary",
         "detail": "not fully executed"
       }
-    ]
+    ],
+    "classificationNote": "Implemented entries describe pre-existing repository evidence and are not functionality delivered by issue #59; this slice adds the baseline record only."
   },
   "scope": {
     "in": [
@@ -308,7 +309,8 @@
       "validation results",
       "combined platform/Skills boundary",
       "rollback boundary",
-      "unresolved institutional decisions"
+      "unresolved institutional decisions",
+      "validation-boundary policy artifacts required by mandatory repository gates; no product runtime implementation"
     ],
     "out": [
       "feature implementation",
@@ -316,7 +318,8 @@
       "ticket decomposition",
       "branch/PR/release",
       "treating PDFs as implementation evidence",
-      "clinical/institutional-production/SALMI claims"
+      "clinical/institutional-production/SALMI claims",
+      "product/platform feature implementation"
     ]
   },
   "rollbackBoundary": {
