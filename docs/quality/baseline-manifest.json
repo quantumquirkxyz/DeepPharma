@@ -4,7 +4,7 @@
     "title": "Freeze the evidence-pinned baseline",
     "issue": "59",
     "branch": "feat/issue-59-freeze-evidence-pinned-baseline",
-    "fixedRevision": "7e97345faa0ac7f76b018443a173badfd0da2f0e",
+    "fixedRevision": "c5bacb27d8504a38a6300231ac3e37f620f3bf42",
     "timestamp": "2026-12-05T16:57:46Z"
   },
   "declaredSources": [
