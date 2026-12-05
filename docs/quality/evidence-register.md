@@ -56,7 +56,7 @@
 
 ## Promotion-slice boundary
 
-The focused tests prove the local API state transitions and persistence only.
+The promotion contract is design-only in this baseline; no focused runtime tests were executed here.
 They do not establish real model inference, registry publication, canary health,
 deployment rollback, production PostgreSQL operations, external security assurance or
 institutional/clinical suitability. See

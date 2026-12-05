@@ -232,10 +232,6 @@
         "detail": "implemented"
       },
       {
-        "item": "Promotion slice API tests",
-        "detail": "designed, not executed"
-      },
-      {
         "item": "Data pipeline modules",
         "detail": "implemented, 8 passed"
       },
@@ -272,6 +268,10 @@
       {
         "item": "CU-02, CU-06, CU-10..CU-12, CU-14..CU-18",
         "detail": "designed (not executed)"
+      },
+      {
+        "item": "Promotion slice API tests",
+        "detail": "designed, not executed"
       }
     ],
     "proposed": [],
