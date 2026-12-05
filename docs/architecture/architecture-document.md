@@ -1,15 +1,15 @@
 # Software Architecture Document
 
-**Version:** 0.2
-**Status:** Propuesta conceptual para planificación; no baseline aprobada ni producción
+**Version:** 0.3
+**Status:** Baseline local implementada y verificada; no baseline institucional ni producción
 **Methodology:** RUP / UML 2.5.1 / 4+1 parcial
 **Primary ADR:** `ADR-001-monolito-modular-en-capas.md`
 
 ## 1. Purpose
 
-Describe the candidate DeepPharma architecture and its relationships to
-requirements, use cases, quality, data and deployment. This is an academic
-architecture projection, not evidence of implementation.
+Describe the implemented local architecture and its relationships to
+requirements, use cases, quality, data and deployment. Local implementation
+evidence is distinct from institutional approval and production readiness.
 
 ## 2. Architectural goals
 
@@ -24,24 +24,37 @@ architecture projection, not evidence of implementation.
 
 DeepPharma remains a layered modular monolith. The MVP synchronous contract uses
 `PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, and `FALLIDO` when applicable (ADR-005).
-`COMPLETADA_CON_LIMITACIONES`, `BLOQUEADO`, scheduler, queue and worker are a
-`<<propuesto>>`/`<<diferido>>` conceptual extension, not an implementation claim;
-the current MVP is synchronous and uses only the four states above. Run state is kept
-separate from risk level/origin/result, alert state, inventory state and
-publication/vigencia.
+`COMPLETADA_CON_LIMITACIONES` and `BLOQUEADO` remain domain states where
+applicable. The local implementation now includes a durable SQLite worker queue,
+lease/retry/cancellation semantics and a synchronous promotion path; a shared
+production broker/worker deployment is still pending. Run state remains separate
+from risk level/origin/result, alert state, inventory state and publication/vigencia.
 
 ## 4. RUP / 4+1 views
 
 - **Use cases:** `ESC-CU03-01`, `ESC-CU04-01`, `ESC-CU04-02`; F2 `ESC-CU04-03/04` remain subflows.
 - **Logic:** domain entities, application responsibilities, input/output ports and adapters.
 - **Processes:** general event relationship plus three detailed diagrams.
-- **Implementation:** modular monolith and API contracts; implementation remains out of scope.
-- **Deployment:** current/proposed Browser, Frontend/API and PostgreSQL; deferred scheduler/queue/worker/runtime.
+- **Implementation:** modular monolith with dataset pipeline, reproducible local ML, model registry/drift services, reports/admin routes, opt-in security hardening and observability.
+- **Deployment:** local Docker Compose with browser, frontend/API, PostgreSQL and worker; production scheduler/broker, secret store, TLS and capacity controls remain pending.
 - **Data:** inventory, predictions, alerts, users, experiments and models.
 
-This is a partial 4+1 delivery: logic, processes, deployment and scenarios are
-provided; implementation/development/data physicalization are pending or merely
-referenced.
+This remains a partial 4+1 delivery: local logic, processes, deployment and
+scenarios are evidenced; institutional data physicalization, external service
+integration and production operations are pending.
+
+## 5.1 Implemented local seams
+
+- Reproducible ML experiments use canonical inputs, temporal partitioning,
+  configuration/dataset/artifact digests, metrics and operational explanations.
+- Migration `012_model_registry_and_drift` persists model metadata, lifecycle
+  events and drift observations with a local hash-chain audit trail.
+- `GET /ready` evaluates the database dependency and returns `503` when not ready;
+  `GET /health` remains a liveness check.
+- Reports, dataset validation and administrative users/roles are exposed through
+  API routes and rendered by the frontend workspace panels.
+- Dockerfiles, Compose health checks, a worker service and CI validation are
+  repository artifacts; their production operation is not asserted.
 
 ## 5. Canonical naming
 
@@ -51,6 +64,8 @@ and does not define current API, diagrams or models.
 
 ## 6. Status
 
-Follow-up 3 and its SVG views are proposals for planning. Approval, production
-availability, measured quality and real broker/worker/SALMI integration remain
-unclaimed.
+The 105 API tests and 7 frontend tests, with frontend checks and documented local validation evidence
+validation support the implemented-local status. Approval, production
+availability, measured operational SLOs, shared queue/registry infrastructure,
+institutional authorization, clinical validation and real SALMI integration
+remain unclaimed.

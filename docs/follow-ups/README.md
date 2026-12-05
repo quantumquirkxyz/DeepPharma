@@ -40,7 +40,7 @@ They do not represent implemented screens or real institutional data. Each links
 ## Academic Sources
 
 The instructional source available in the repository is
-[`docs/academic/`](../academic/). The original binary sources are
-organized in [`docs/academic_docs/`](../academic_docs/); the source register,
+[`docs/academic/`](../academic/). Original binary sources referenced by the
+source register are unavailable in this checkout; the source register,
 consolidated requirements, use cases, traceability matrix, and feedback embedded
 in the original PDFs were also used.

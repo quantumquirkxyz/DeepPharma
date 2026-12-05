@@ -83,8 +83,8 @@ tickets implementable without assumptions.
 - [x] Define the integration, contract, and deployment strategy.
 - [x] Define the evidence required for each requirement.
 - [x] Meet the initial benchmark thresholds in the corrected HTTP evaluation
-  environment (`.reports/execution/20261126/benchmark-approved-http-final.txt`);
-  the previous measurement was superseded by an invalid harness.
+  harness; historical artifact is not present in this checkout and the result is
+  not an approved environment or production SLO.
 
 ### R-06 SDD and tracker
 

@@ -1,0 +1,185 @@
+# Tool risk policy for quirk Skills. Unknown tools are denied by default.
+version: 1
+generatedFor: skills-quirk
+defaultTier: deny
+tiers:
+  read-only:
+    description: Observe state without changing it.
+  local-mutating:
+    description: Change local files, processes, or containers.
+  network:
+    description: Reach a remote endpoint or import remote content.
+  orchestration:
+    description: Coordinate agents, worktrees, messages, or skills.
+tools:
+  - name: Read
+    tier: read-only
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: Grep
+    tier: read-only
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: Glob
+    tier: read-only
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: LSP
+    tier: read-only
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: Bash
+    tier: local-mutating
+    risk: high
+    reversible: false
+    requiresApproval: true
+  - name: PowerShell
+    tier: local-mutating
+    risk: high
+    reversible: false
+    requiresApproval: true
+  - name: Edit
+    tier: local-mutating
+    risk: medium
+    reversible: true
+    requiresApproval: false
+  - name: Write
+    tier: local-mutating
+    risk: medium
+    reversible: true
+    requiresApproval: false
+  - name: NotebookEdit
+    tier: local-mutating
+    risk: medium
+    reversible: true
+    requiresApproval: false
+  - name: WebFetch
+    tier: network
+    risk: medium
+    reversible: false
+    requiresApproval: false
+    untrustedInput: true
+  - name: WebSearch
+    tier: network
+    risk: medium
+    reversible: false
+    requiresApproval: false
+    untrustedInput: true
+  - name: TodoWrite
+    tier: local-mutating
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: Skill
+    tier: orchestration
+    risk: medium
+    reversible: false
+    requiresApproval: false
+  - name: ToolSearch
+    tier: orchestration
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: Task
+    tier: orchestration
+    risk: medium
+    reversible: false
+    requiresApproval: false
+  - name: Agent
+    tier: orchestration
+    risk: medium
+    reversible: false
+    requiresApproval: false
+  - name: EnterWorktree
+    tier: local-mutating
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: ExitWorktree
+    tier: local-mutating
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: Monitor
+    tier: orchestration
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: TaskStop
+    tier: orchestration
+    risk: medium
+    reversible: false
+    requiresApproval: false
+  - name: SendMessage
+    tier: orchestration
+    risk: medium
+    reversible: false
+    requiresApproval: false
+  - name: Artifact
+    tier: orchestration
+    risk: low
+    reversible: true
+    requiresApproval: false
+  - name: "mcp__*"
+    isPattern: true
+    tier: network
+    risk: high
+    reversible: false
+    requiresApproval: true
+    untrustedInput: true
+  - name: github
+    tier: network
+    risk: high
+    reversible: false
+    requiresApproval: true
+    untrustedInput: true
+    credentials: true
+  - name: docker
+    tier: local-mutating
+    risk: high
+    reversible: false
+    requiresApproval: true
+mcpExposure:
+  allowedRiskClassesByTrustTier:
+    1: [read-only]
+    2: [read-only]
+    3: [read-only, local-mutating]
+    4: []
+  requireExplicitAllowListFromTrustTier: 4
+rules:
+  - id: canonical-skills-disallow-dynamic-context-and-hooks
+    statement: Canonical skills may not use pre-model execution hooks.
+    check: skill-body
+    severity: error
+  - id: mutating-skill-must-declare-side-effects
+    statement: Mutating skills must declare an approval gate or justification.
+    check: frontmatter
+    severity: error
+  - id: high-risk-skill-needs-approval-for-irreversible-tools
+    statement: High-risk skills need approval for irreversible tools.
+    check: manifest-tools
+    severity: error
+  - id: untrusted-input-needs-documented-handling
+    statement: Untrusted input handling must be documented.
+    check: skill-body
+    severity: error
+  - id: mcp-tools-follow-trust-tier-allow-list
+    statement: MCP tools follow the trust-tier allow-list.
+    check: manifest-tools
+    severity: error
+  - id: tier4-not-exposed-over-mcp-without-allow-list
+    statement: Tier 4 skills are not exposed over MCP without an allow-list.
+    check: mcp-server
+    severity: error
+  - id: unknown-tools-are-denied
+    statement: Undeclared tools are denied.
+    check: manifest-tools
+    severity: error
+  - id: allow-and-deny-lists-stay-disjoint
+    statement: Allow and deny lists must remain disjoint.
+    check: manifest-tools
+    severity: error
