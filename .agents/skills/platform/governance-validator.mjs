@@ -7,11 +7,12 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = process.cwd();
 const expectedTenant = 'quantumquirkxyz/DeepPharma';
 const projectMappingSnapshotPath = path.join(repoRoot, 'docs', 'quality', 'project-32-mapping.json');
+const expectedProjectMappingSnapshotDigest = '1df3fdb0e255defd7c8f590b9d5a03b5d34acc7b6a5a0110deacb0080badf766';
 const requiredFields = [
   'id', 'title', 'type', 'initiative', 'milestone', 'area', 'owner',
   'priority', 'risk', 'effort', 'status', 'source', 'acceptanceCriteria',
-  'dependencies', 'evidenceStatus', 'evidence', 'reviewers', 'createdAt',
-  'updatedAt', 'releaseTarget',
+  'dependencies', 'evidenceStatus', 'evidence', 'reviewers', 'labels', 'phase',
+  'createdAt', 'updatedAt', 'releaseTarget',
 ];
 
 function parseArgs(argv) {
@@ -30,7 +31,7 @@ function nonEmpty(value) {
 
 function validateItem(item, expectedTenant) {
   const errors = [];
-  const collectionFields = new Set(['acceptanceCriteria', 'dependencies', 'evidence', 'reviewers']);
+  const collectionFields = new Set(['acceptanceCriteria', 'dependencies', 'evidence', 'reviewers', 'labels']);
   for (const field of requiredFields) {
     const missing = collectionFields.has(field)
       ? item[field] === undefined || item[field] === null || item[field] === ''
@@ -124,6 +125,9 @@ function readProjectMappingEvidence() {
   const snapshot = JSON.parse(raw);
   const snapshotDigest = crypto.createHash('sha256').update(raw).digest('hex');
   const errors = [];
+  if (snapshotDigest !== expectedProjectMappingSnapshotDigest) {
+    errors.push('project evidence: snapshot digest mismatch');
+  }
   if (snapshot.projectNumber !== 32) errors.push('project evidence: expected Project #32 snapshot');
   if (snapshot.repository !== expectedTenant) errors.push(`project evidence: wrong tenant (${snapshot.repository})`);
   if (!nonEmpty(snapshot.mappingDigest)) errors.push('project evidence: missing mappingDigest');

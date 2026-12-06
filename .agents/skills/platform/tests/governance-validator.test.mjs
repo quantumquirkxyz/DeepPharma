@@ -34,6 +34,12 @@ test('canonical Skills, compatibility links and lockfile are aligned', () => {
   assert.equal(report.canonicalSkills, report.lockEntries);
 });
 
+test('Project #32 evidence is pinned to the canonical snapshot digest', () => {
+  const evidence = readProjectMappingEvidence();
+  assert.equal(evidence.errors.length, 0);
+  assert.match(evidence.snapshotDigest, /^[a-f0-9]{64}$/);
+});
+
 test('parity mismatch is rejected without repairing the compatibility view', () => {
   const root = fs.mkdtempSync(`${os.tmpdir()}/governance-parity-`);
   const canonicalRoot = `${root}/canonical`;
