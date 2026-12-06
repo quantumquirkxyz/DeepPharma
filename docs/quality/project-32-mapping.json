@@ -1,16 +1,459 @@
 {
   "projectNumber": 32,
   "repository": "quantumquirkxyz/DeepPharma",
-  "issue": 60,
-  "mappingDigest": "project-32-v1",
-  "fields": [
-    "work_type",
-    "repo_scope",
-    "phase",
-    "priority",
-    "risk",
-    "sprint",
-    "release_train"
+  "issue": 50,
+  "mappingDigest": "project-32-v2",
+  "mode": "evidence-only",
+  "capturedAt": "2026-12-06T02:25:44Z",
+  "owner": "quantumquirkxyz",
+  "membershipScope": "Point-in-time capture of Project #32 items at capturedAt. Project automation may add items later (this PR, for example, was added after the capture) and issue item statuses may move independently, so membership records the capture, not live completeness. Refresh the capture and its pinned digest at merge time.",
+  "planningFields": {
+    "title": "Title",
+    "status": "Status",
+    "area": "Area",
+    "initiative": "Initiative",
+    "priority": "Priority",
+    "risk": "Risk",
+    "effort": "Effort",
+    "release": "Release",
+    "evidenceStatus": "Evidence status",
+    "validationGate": "Validation Gate",
+    "workflowState": "Workflow State",
+    "milestone": "Milestone",
+    "owner": "Owner",
+    "reviewers": "Reviewers",
+    "requirementId": "Requirement ID",
+    "useCase": "Use Case",
+    "adr": "ADR",
+    "dependencies": "Dependencies",
+    "epic": "Epic",
+    "parent": "Parent",
+    "targetDate": "Target date"
+  },
+  "milestoneOptions": [
+    "M0 Baseline",
+    "M1 Setup/Gobernanza",
+    "M2 Requisitos/Grill",
+    "M3 Spec/Arquitectura",
+    "M4 Contratos",
+    "M5 Backend modular",
+    "M6 Frontend",
+    "M7 Datos/ML/Jobs",
+    "M8 Seguridad/Operación",
+    "M9 Validación/Release"
   ],
-  "mode": "evidence-only"
+  "membership": [
+    {
+      "number": 49,
+      "type": "Issue",
+      "status": "Done",
+      "milestone": "M0 Baseline",
+      "release": "M0 Baseline",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 50,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M1 Setup y gobernanza",
+      "release": "M1 Setup/Gobernanza",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 51,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M2 Requisitos y grill",
+      "release": "M2 Requisitos/Grill",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 52,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M3 Spec y arquitectura",
+      "release": "M3 Spec/Arquitectura",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 53,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M4 Contratos",
+      "release": "M4 Contratos",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 54,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M5 Backend modular",
+      "release": "M5 Backend modular",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 55,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M6 Frontend",
+      "release": "M6 Frontend",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 56,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M7 Datos ML y Jobs",
+      "release": "M7 Datos/ML/Jobs",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 57,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M8 Seguridad y operación",
+      "release": "M8 Seguridad/Operación",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 58,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M9 Validación y release",
+      "release": "M9 Validación/Release",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 59,
+      "type": "Issue",
+      "status": "Done",
+      "milestone": "M0 Baseline",
+      "release": "M0 Baseline",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 60,
+      "type": "Issue",
+      "status": "Done",
+      "milestone": "M1 Setup y gobernanza",
+      "release": "M1 Setup/Gobernanza",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 61,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M2 Requisitos y grill",
+      "release": "M2 Requisitos/Grill",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 62,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M3 Spec y arquitectura",
+      "release": "M3 Spec/Arquitectura",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 63,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M4 Contratos",
+      "release": "M4 Contratos",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 64,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M5 Backend modular",
+      "release": "M5 Backend modular",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 65,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M7 Datos ML y Jobs",
+      "release": "M7 Datos/ML/Jobs",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 66,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M5 Backend modular",
+      "release": "M5 Backend modular",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 67,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M7 Datos ML y Jobs",
+      "release": "M7 Datos/ML/Jobs",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 68,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M6 Frontend",
+      "release": "M6 Frontend",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 69,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M8 Seguridad y operación",
+      "release": "M8 Seguridad/Operación",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 70,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M8 Seguridad y operación",
+      "release": "M8 Seguridad/Operación",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 71,
+      "type": "Issue",
+      "status": "Todo",
+      "milestone": "M9 Validación y release",
+      "release": "M9 Validación/Release",
+      "owner": "quantumquirkxyz"
+    },
+    {
+      "number": 72,
+      "type": "PullRequest",
+      "status": "Done",
+      "milestone": "M0 Baseline",
+      "release": null,
+      "owner": null
+    },
+    {
+      "number": 73,
+      "type": "PullRequest",
+      "status": "Done",
+      "milestone": "M1 Setup y gobernanza",
+      "release": null,
+      "owner": null
+    }
+  ],
+  "fields": [
+    {
+      "name": "Title",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Assignees",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Status",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "Todo",
+        "In Progress",
+        "Done"
+      ]
+    },
+    {
+      "name": "Labels",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Linked pull requests",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Milestone",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Repository",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Reviewers",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Parent issue",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Sub-issues progress",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Created",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Updated",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Closed",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Area",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "Product",
+        "Requirements",
+        "Domain",
+        "API",
+        "Backend",
+        "Frontend",
+        "UX",
+        "Data",
+        "ML",
+        "Security",
+        "Infrastructure",
+        "DevOps",
+        "QA",
+        "Accessibility",
+        "Documentation",
+        "Academic",
+        "Skills",
+        "Release"
+      ]
+    },
+    {
+      "name": "Initiative",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "Gobernanza",
+        "Producto",
+        "Datos/ML",
+        "Experiencia",
+        "Plataforma",
+        "Calidad"
+      ]
+    },
+    {
+      "name": "Priority",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "P0 Critical",
+        "P1 High",
+        "P2 Medium",
+        "P3 Low"
+      ]
+    },
+    {
+      "name": "Risk",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "R0 Blocker",
+        "R1 High",
+        "R2 Medium",
+        "R3 Low",
+        "R4 Accepted"
+      ]
+    },
+    {
+      "name": "Effort",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "name": "Release",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "M0 Baseline",
+        "M1 Setup/Gobernanza",
+        "M2 Requisitos/Grill",
+        "M3 Spec/Arquitectura",
+        "M4 Contratos",
+        "M5 Backend modular",
+        "M6 Frontend",
+        "M7 Datos/ML/Jobs",
+        "M8 Seguridad/Operación",
+        "M9 Validación/Release"
+      ]
+    },
+    {
+      "name": "Evidence status",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "Not started",
+        "Draft",
+        "Partial",
+        "Verified",
+        "Accepted",
+        "Superseded"
+      ]
+    },
+    {
+      "name": "Validation Gate",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "NOT RUN"
+      ]
+    },
+    {
+      "name": "Workflow State",
+      "type": "ProjectV2SingleSelectField",
+      "options": [
+        "Draft",
+        "Ready",
+        "In progress",
+        "Blocked",
+        "In review",
+        "Validating",
+        "Done",
+        "Cancelled",
+        "Deferred"
+      ]
+    },
+    {
+      "name": "Epic",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Parent",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Dependencies",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Owner",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Target date",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Requirement ID",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "Use Case",
+      "type": "ProjectV2Field"
+    },
+    {
+      "name": "ADR",
+      "type": "ProjectV2Field"
+    }
+  ]
 }

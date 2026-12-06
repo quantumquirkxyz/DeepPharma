@@ -7,13 +7,22 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = process.cwd();
 const expectedTenant = 'quantumquirkxyz/DeepPharma';
 const projectMappingSnapshotPath = path.join(repoRoot, 'docs', 'quality', 'project-32-mapping.json');
-const expectedProjectMappingSnapshotDigest = '1df3fdb0e255defd7c8f590b9d5a03b5d34acc7b6a5a0110deacb0080badf766';
+const expectedProjectMappingSnapshotDigest = 'c343e0e9e3e4fbc26a76e79d33d74c58f8e2347d0f1af61a35fcdae91171d42c';
 const requiredFields = [
   'id', 'title', 'type', 'initiative', 'milestone', 'area', 'owner',
   'priority', 'risk', 'effort', 'status', 'source', 'acceptanceCriteria',
   'dependencies', 'evidenceStatus', 'evidence', 'reviewers', 'labels', 'phase',
   'createdAt', 'updatedAt', 'releaseTarget',
 ];
+// The planning fields Project #32 must expose before a work item can mirror its
+// contract. Each key is a work-item field; each value is the Project field name.
+const requiredPlanningFieldKeys = [
+  'title', 'status', 'area', 'initiative', 'priority', 'risk', 'effort',
+  'release', 'evidenceStatus', 'validationGate', 'workflowState', 'milestone',
+  'owner', 'reviewers', 'requirementId', 'useCase', 'adr', 'dependencies',
+  'epic', 'parent', 'targetDate',
+];
+const requiredMilestonePrefixes = ['M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9'];
 
 function parseArgs(argv) {
   const args = { input: path.join(repoRoot, 'docs', 'quality', 'governance-fixtures.json') };
@@ -120,21 +129,86 @@ function validateSkillsParity({
   return { canonicalSkills: skills.size, compatibilityEntries: compatibilityNames.size, lockEntries: lockNames.size, errors };
 }
 
+function isPlainObject(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function validateProjectMappingSnapshot(snapshot, tenant = expectedTenant) {
+  const errors = [];
+  if (snapshot.projectNumber !== 32) errors.push('project evidence: expected Project #32 snapshot');
+  if (snapshot.repository !== tenant) errors.push(`project evidence: wrong tenant (${snapshot.repository})`);
+  if (Array.isArray(snapshot.owner) || !nonEmpty(snapshot.owner)) {
+    errors.push('project evidence: owner must identify exactly one owner');
+  }
+  if (!nonEmpty(snapshot.mappingDigest)) errors.push('project evidence: missing mappingDigest');
+
+  const fields = Array.isArray(snapshot.fields) ? snapshot.fields : [];
+  const fieldNames = new Set(fields.map((field) => field?.name).filter(nonEmpty));
+  if (fieldNames.size === 0) errors.push('project evidence: missing field inventory');
+
+  if (!nonEmpty(snapshot.membershipScope)) {
+    errors.push('project evidence: missing membershipScope capture boundary');
+  }
+
+  const planningFields = snapshot.planningFields;
+  let resolvedPlanningFields = 0;
+  if (!isPlainObject(planningFields)) {
+    errors.push('project evidence: missing planning field mappings');
+  } else {
+    for (const key of requiredPlanningFieldKeys) {
+      if (!nonEmpty(planningFields[key])) {
+        errors.push(`project evidence: missing planning field mapping ${key}`);
+        continue;
+      }
+      if (!fieldNames.has(planningFields[key])) {
+        errors.push(`project evidence: planning field ${key} maps to unknown field ${planningFields[key]}`);
+        continue;
+      }
+      resolvedPlanningFields += 1;
+    }
+  }
+
+  const milestoneOptions = Array.isArray(snapshot.milestoneOptions) ? snapshot.milestoneOptions : [];
+  if (milestoneOptions.length === 0) errors.push('project evidence: missing milestone options');
+  for (const prefix of requiredMilestonePrefixes) {
+    if (!milestoneOptions.some((option) => nonEmpty(option) && option.startsWith(`${prefix} `))) {
+      errors.push(`project evidence: missing milestone option ${prefix}`);
+    }
+  }
+
+  const membership = Array.isArray(snapshot.membership) ? snapshot.membership : [];
+  if (membership.length === 0) errors.push('project evidence: missing Project membership');
+  for (const entry of membership) {
+    const label = entry?.number ?? '<unknown>';
+    if (!Number.isInteger(entry?.number)) errors.push(`project evidence: membership ${label} has no issue number`);
+    if (!nonEmpty(entry?.type)) errors.push(`project evidence: membership ${label} has no type`);
+    if (!nonEmpty(entry?.milestone)) errors.push(`project evidence: membership ${label} has no milestone`);
+  }
+
+  return {
+    errors,
+    owner: snapshot.owner,
+    membershipCount: membership.length,
+    planningFieldCount: resolvedPlanningFields,
+    milestoneOptionsCount: milestoneOptions.length,
+  };
+}
+
 function readProjectMappingEvidence() {
   const raw = fs.readFileSync(projectMappingSnapshotPath, 'utf8');
   const snapshot = JSON.parse(raw);
   const snapshotDigest = crypto.createHash('sha256').update(raw).digest('hex');
-  const errors = [];
+  const report = validateProjectMappingSnapshot(snapshot);
+  const errors = [...report.errors];
   if (snapshotDigest !== expectedProjectMappingSnapshotDigest) {
-    errors.push('project evidence: snapshot digest mismatch');
+    errors.unshift('project evidence: snapshot digest mismatch');
   }
-  if (snapshot.projectNumber !== 32) errors.push('project evidence: expected Project #32 snapshot');
-  if (snapshot.repository !== expectedTenant) errors.push(`project evidence: wrong tenant (${snapshot.repository})`);
-  if (!nonEmpty(snapshot.mappingDigest)) errors.push('project evidence: missing mappingDigest');
   return {
     snapshotPath: path.relative(repoRoot, projectMappingSnapshotPath),
     snapshotDigest,
     mappingDigest: snapshot.mappingDigest,
+    owner: report.owner,
+    membershipCount: report.membershipCount,
     errors,
   };
 }
@@ -194,4 +268,4 @@ if (invokedDirectly) {
   }
 }
 
-export { validateItem, validateSkillsParity, evaluateFixture, readProjectMappingEvidence };
+export { validateItem, validateSkillsParity, evaluateFixture, readProjectMappingEvidence, validateProjectMappingSnapshot };

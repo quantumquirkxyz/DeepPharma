@@ -80,6 +80,6 @@ node scripts/check-release-metadata.mjs
 node --test tests/version-consistency.test.mjs tests/release-metadata-update.test.mjs
 ```
 
-Do not edit generated projections directly. After canonical metadata is complete, run `node scripts/sync-registry.mjs --write`, review its output, and run the generated drift checks. A generated-only regeneration may use `RELEASE_METADATA_EXEMPTION=generated-only`; a non-shipping emergency maintenance change requires `RELEASE_METADATA_EXEMPTION=emergency-maintenance` and `RELEASE_METADATA_EXEMPTION_REASON`. These are the only exemptions.
+Do not edit generated projections directly. After canonical metadata is complete, run `node scripts/sync-registry.mjs --write`, review its output, and run the generated drift checks. A generated-only regeneration may use `RELEASE_METADATA_EXEMPTION=generated-only`; tracking review/verification/maintenance evidence under `.agents/skills/platform/artifacts/` (JSON, JSONL or Markdown) may use `RELEASE_METADATA_EXEMPTION=evidence-only`; a non-shipping emergency maintenance change requires `RELEASE_METADATA_EXEMPTION=emergency-maintenance` and `RELEASE_METADATA_EXEMPTION_REASON`. These are the only exemptions, and each fails closed on any path outside its declared scope.
 
 For a release, finalize the Unreleased notes, run `node .agents/skills/platform/check-all.mjs`, commit the scoped canonical and regenerated files, create tag `v<version>`, and push the branch and tag. Contributors must not commit or push as part of validation-only work.

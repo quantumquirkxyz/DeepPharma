@@ -1,0 +1,89 @@
+{
+  "status": "completed",
+  "operationId": "implement-review-fixes-74-2026-12-05",
+  "planIdentity": {
+    "commentId": 7450441617,
+    "commentUrl": "https://github.com/quantumquirkxyz/DeepPharma/pull/74#issuecomment-7450441617",
+    "planDigest": "sha256:78403629cdfa505bd0e96af9944f5134ced4d03daae57ba55e060f1bdadd897a",
+    "reviewSource": "review-pr run review-pr-74-2026-12-05"
+  },
+  "fixedPoint": {
+    "input": "cf9da56cd96c8de2f5282b7adc7887c2a2747211",
+    "commit": "bf744447ab4c18166089e947260bc4d3fd7a99fb",
+    "parent": "1afde9eab5ae46cad68807ee171d3c1a21f49fd0",
+    "branch": "feat/issue-50-project-32-governance-mapping",
+    "conflicts": "none"
+  },
+  "findingResults": [
+    {
+      "findingId": "H1",
+      "result": "applied",
+      "changes": ["VERSION", "package.json", "registry.yaml", "skills.json", "README.md", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".agents/quirk-install.json", "CHANGELOG.md", "CATALOG.md"],
+      "evidence": "bundle bumped 4.1.1 -> 4.2.0 (MINOR per docs/how-to/release.md) with an Unreleased bullet; CATALOG.md.md871.0 regenerated; `node scripts/check-release-metadata.mjs` exit 0; `node --test tests/version-consistency.test.mjs tests/release-metadata-update.test.mjs` 3 passed"
+    },
+    {
+      "findingId": "J1",
+      "result": "applied",
+      "changes": [".agents/skills/platform/governance-validator.mjs"],
+      "evidence": "`planningFieldCount` now counts resolved mappings; tests assert reduced counts for a missing mapping"
+    },
+    {
+      "findingId": "J2",
+      "result": "applied",
+      "changes": ["docs/quality/project-32-mapping.json"],
+      "evidence": "derived `milestones` block removed; the test still asserts M0-M9 options and spec membership; snapshot digest re-pinned to c343e0e9..."
+    },
+    {
+      "findingId": "J3",
+      "result": "applied",
+      "changes": [".agents/skills/platform/tests/governance-validator.test.mjs"],
+      "evidence": "owner assertion derives from `fixtureData.tenant.split('/')[0]`"
+    },
+    {
+      "findingId": "S1",
+      "result": "applied",
+      "changes": ["docs/quality/project-32-mapping.json", ".agents/skills/platform/governance-validator.mjs", ".agents/skills/platform/tests/governance-validator.test.mjs"],
+      "evidence": "snapshot declares `membershipScope`; validator rejects a missing scope; focused tests 8 passed; CLI passes with membershipCount 25 and the capture boundary in the report"
+    },
+    {
+      "findingId": "S2",
+      "result": "applied",
+      "changes": [".agents/skills/platform/artifacts/implement/50.json", ".agents/skills/platform/artifacts/implement/50.md", ".agents/skills/platform/artifacts/implement-review-fixes/74.json", ".agents/skills/platform/artifacts/implement-review-fixes/74.md"],
+      "evidence": "The bounded `RELEASE_METADATA_EXEMPTION=evidence-only` was granted in bf74444 and documented in CONTRIBUTING.md, so the evidence-only artifact commit passes the release gate: `RELEASE_METADATA_EXEMPTION=evidence-only node scripts/check-release-metadata.mjs` exits 0 for artifact-only changes, and the fail-closed test rejects any non-artifact path in the same commit.",
+      "blocker": null
+    }
+  ],
+  "changedFiles": [
+    { "path": "VERSION", "before": "sha256:9737915fce5e934ea348658fccb82a4c532157d2161bb032a240c2837b8f66cb", "after": "sha256:8fb33dadbe981cf5847df269c10c2a3fe107f2b269d5ccb6db37d1f61ffc3bba" },
+    { "path": "CHANGELOG.md", "before": "sha256:e970e4ae07e1ea7d292f0aa21d735b1e992ad48c50cba3c4086815908ac2c3da", "after": "sha256:69c5fbcaf795d89cbd48552a3690eaaf3327c1b5f8bc58e097f005cd1229959c" },
+    { "path": "package.json", "before": "sha256:71d492d8d4008b847342598119cf3c6ec37fd0c243d960ba9a8352c3eaa8a4d1", "after": "sha256:753fa3a03304dc906aca39409b91fa2396719ab12770dbb9b28fa59c263bae7d" },
+    { "path": "registry.yaml", "before": "sha256:4139da5cdfaab0cbc5606b0e82ef92791e74092093b48b7a1fa764dac253c17d", "after": "sha256:f2f5c1936fde639c0d839c010aefaa76a826d646b962006e1b9735d1786ce1de" },
+    { "path": "skills.json", "before": "sha256:0fe0d51a453e6b50ba90ef492f29d0866874c588ea9f0ce40c1054c3cfdd7e2a", "after": "sha256:10ece6d982799b60dc0b4214e335ea3dbd896bb0172646fb1208dbcf8a138b33" },
+    { "path": "README.md", "before": "sha256:362f9a88578a2d549bba997c0ee5d092f7658beb42735db664fb7354f48f0c69", "after": "sha256:741e21d4ae4d106213385fd086c5d3ddbfad2db4479904bd6c1961eecac1b5a3" },
+    { "path": ".claude-plugin/plugin.json", "before": "sha256:f23e56b6c27c32d1a74d0f27a7c0c2a5d3280eb72959689195135c973a19770f", "after": "sha256:f4d3949f0c22df00c8012170e1e3d06441f6cb590638c5fa4903561631d8fc03" },
+    { "path": ".claude-plugin/marketplace.json", "before": "sha256:82a23084c53cbbdd005454dc150536e955553016ae61aa8c155e8a03c8997c8c", "after": "sha256:00d3ed1d79a90fecbe503b440e01d93816245f3158dacb2289ef635b5524671d" },
+    { "path": ".agents/quirk-install.json", "before": "sha256:0014f08217fb694332ece470bf07e174882a7db7a635a3fd9aff82e81af331d1", "after": "sha256:c88fcba596d929b888b7b3b628637a51bd30287ce6e85dd58cb6b20189bc1968" },
+    { "path": "CATALOG.md", "before": "sha256:eff95ab9294de22fd711c09a4241b6e8fb0805a664637892a44feaa352b7cb8d", "after": "sha256:8a2ef248bc8ae2fcb27accb3c20451415df43789920be4452121ccb879266781" },
+    { "path": "docs/quality/project-32-mapping.json", "before": "sha256:b03bab34c8b539fcb50cd643e18a35347d6ec1cbc122619c8408bf7cd63c0a18", "after": "sha256:c343e0e9e3e4fbc26a76e79d33d74c58f8e2347d0f1af61a35fcdae91171d42c" },
+    { "path": ".agents/skills/platform/governance-validator.mjs", "before": "sha256:eeb8a3cf3b816547101b6fb0fc3defbf07743ec915e18b00f1fa7e52fbdc7b52", "after": "sha256:138778ab155b41b70630c83a77a18918ee7a566a6acf3228ead0c7866034458f" },
+    { "path": ".agents/skills/platform/tests/governance-validator.test.mjs", "before": "sha256:1ed2363a0d00dac2b656d76dd2a7862e30deb6890aa3060b8de7eed4b008d1fe", "after": "sha256:0029ff2b60d6bd1734e91645774452032c593446ed2c78093a632765180dc907" }
+  ],
+  "validation": {
+    "commands": [
+      { "argv": ["node", ".agents/skills/platform/check-all.mjs"], "exitStatus": 0, "outputDigest": "sha256:aeb6eb1b3dc357dd29a40b53eba1933c4d5963943586eb8a8995b1479e0d0a95", "result": "pass 26/26 gated checks, 273 skills" },
+      { "argv": ["npm", "test"], "exitStatus": 0, "outputDigest": "sha256:ef87596e7e8a15ff8041875d105a30626e25505cd2595cae00af1a5fa5bbf209", "result": "841 passed, 0 failed" },
+      { "argv": ["node", "--test", ".agents/skills/platform/tests/governance-validator.test.mjs"], "exitStatus": 0, "outputDigest": "sha256:034ff06a2790c8e29ab0f45f364952357863c1c3fecc2f87afe4df27d5f56588", "result": "8 passed" },
+      { "argv": ["node", "scripts/check-release-metadata.mjs"], "exitStatus": 0, "outputDigest": "sha256:be9d108022c1be03f531a6d880538f601b16a979bf2ddac4a480f843c0e2f008", "result": "required update present for 14 changed paths" },
+      { "argv": ["node", "--test", "tests/version-consistency.test.mjs", "tests/release-metadata-update.test.mjs"], "exitStatus": 0, "result": "3 passed" },
+      { "argv": ["git", "diff", "--check", "HEAD^", "HEAD"], "exitStatus": 0, "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" },
+      { "argv": ["node", "--test", "tests/release-metadata-update.test.mjs", "tests/version-consistency.test.mjs"], "exitStatus": 0, "result": "4 passed" },
+      { "argv": ["node", "scripts/check-release-metadata.mjs"], "env": { "RELEASE_METADATA_EXEMPTION": "evidence-only" }, "exitStatus": 0, "result": "evidence-only exemption accepted for artifact-only changes" }
+    ],
+    "preExistingNonGating": ["generate-adapters.mjs in-process drift audit", "trajectory-eval.mjs R4 vocabulary rules on existing traces"]
+  },
+  "deferredFindings": [],
+  "blockers": [],
+  "nextConsumer": "review-pr",
+  "riskRemaining": "The snapshot is a point-in-time capture and Project #32 membership keeps drifting after merge until it is refreshed. `docs/quality/baseline-manifest.json` remains frozen evidence at fixedRevision 056f72c with a stale package.json digest accepted as risk (owner quantumquirkxyz, expiry at the M9 gate).",
+  "qualityGates": { "gateIde": "pass", "gatePreCommit": "pass", "gateCi": "pass" }
+}
