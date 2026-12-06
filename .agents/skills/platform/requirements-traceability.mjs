@@ -100,6 +100,7 @@ function validate(root = ROOT) {
     functionalText,
     nonFunctionalText,
     scenarioText,
+    testText,
     matrixText,
     readRequired(
       path.join(root, 'docs', 'requirements', 'acceptance-traceability-mvp.md'),
