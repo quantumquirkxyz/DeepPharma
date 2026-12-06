@@ -25,10 +25,12 @@ evidence is distinct from institutional approval and production readiness.
 DeepPharma remains a layered modular monolith. The MVP synchronous contract uses
 `PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, and `FALLIDO` when applicable (ADR-005).
 `COMPLETADA_CON_LIMITACIONES` and `BLOQUEADO` remain domain states where
-applicable. The local implementation now includes a durable SQLite worker queue,
-lease/retry/cancellation semantics and a synchronous promotion path; a shared
-production broker/worker deployment is still pending. Run state remains separate
-from risk level/origin/result, alert state, inventory state and publication/vigencia.
+applicable. The execution-plane contract is documented separately in
+[`layered-execution-plane.md`](layered-execution-plane.md), but the current
+checkout does not contain a durable SQLite worker queue, job API, worker, lease,
+retry, or cancellation runtime. A shared production broker/worker deployment is
+also deferred. Run state remains separate from risk level/origin/result, alert
+state, inventory state and publication/vigencia.
 
 ## 4. RUP / 4+1 views
 
@@ -36,7 +38,7 @@ from risk level/origin/result, alert state, inventory state and publication/vige
 - **Logic:** domain entities, application responsibilities, input/output ports and adapters.
 - **Processes:** general event relationship plus three detailed diagrams.
 - **Implementation:** modular monolith with dataset pipeline, reproducible local ML, model registry/drift services, reports/admin routes, opt-in security hardening and observability.
-- **Deployment:** local Docker Compose with browser, frontend/API, PostgreSQL and worker; production scheduler/broker, secret store, TLS and capacity controls remain pending.
+- **Deployment:** local Docker Compose with browser, frontend/API and PostgreSQL; scheduler, worker, broker, secret store, TLS and capacity controls remain pending.
 - **Data:** inventory, predictions, alerts, users, experiments and models.
 
 This remains a partial 4+1 delivery: local logic, processes, deployment and
@@ -53,8 +55,8 @@ integration and production operations are pending.
   `GET /health` remains a liveness check.
 - Reports, dataset validation and administrative users/roles are exposed through
   API routes and rendered by the frontend workspace panels.
-- Dockerfiles, Compose health checks, a worker service and CI validation are
-  repository artifacts; their production operation is not asserted.
+- Dockerfiles, Compose health checks and CI validation are repository artifacts;
+  execution-plane runtime support and production operation are not asserted.
 
 ## 5. Canonical naming
 

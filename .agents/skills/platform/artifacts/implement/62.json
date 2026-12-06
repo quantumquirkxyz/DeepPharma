@@ -1,0 +1,89 @@
+{
+  "status": "partial",
+  "issue": 62,
+  "operationId": "implement-issue-62-2026-12-06",
+  "source": {
+    "reference": "https://github.com/quantumquirkxyz/DeepPharma/issues/62",
+    "digest": "sha256:3c1d7b36c118a91b1a7bfabbdadb6996d367c3306578c63d82ba797a5087e284"
+  },
+  "fixedPoint": {
+    "ref": "feat/issue-62-layered-execution-plane",
+    "commit": "5c87e64668e7e9b5f4e98cb304a83d456bfc1006",
+    "sourceDigest": "sha256:3c1d7b36c118a91b1a7bfabbdadb6996d367c3306578c63d82ba797a5087e284"
+  },
+  "changes": [
+    "docs/architecture/architecture-document.md",
+    "docs/architecture/layered-execution-plane.md",
+    "docs/architecture/fixtures/layered-execution-plane.json",
+    "scripts/validate-layered-execution-plane.mjs",
+    "tests/layered-execution-plane.test.mjs"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "node --test tests/layered-execution-plane.test.mjs",
+      "node scripts/validate-layered-execution-plane.mjs",
+      "uv run pytest",
+      "npm --prefix apps/web run lint",
+      "npm test",
+      "git diff --check HEAD^ HEAD"
+    ],
+    "skipped": [
+      "uv run pytest tests/test_job_queue.py tests/test_jobs_api.py: referenced files do not exist at the fixed point; the architecture artifact records this runtime gap",
+      "uv run ruff check app tests: pre-existing baseline errors in unchanged FastAPI dependency declarations and test imports; no API files changed"
+    ],
+    "notes": "The architecture slice, static dependency contract, negative fixture, all available API tests, frontend lint, root suite, and revision diff passed. Status is partial because two issue-plan checks were unavailable or pre-existing failures."
+  },
+  "payload": {
+    "seam": "documentation and dependency-governance contract for the layered execution plane",
+    "changedFiles": [
+      {
+        "path": "docs/architecture/architecture-document.md",
+        "before": "sha256:1448cc10c385e319c62624938079143b75016a500fc20d54b008e4560a075dde",
+        "after": "sha256:a2eaaabb469c9da838dec1a91267e4fce075ff0cb8e9254b9e9bf270d9e1aa00"
+      },
+      {
+        "path": "docs/architecture/layered-execution-plane.md",
+        "before": null,
+        "after": "sha256:466c3f6097015f173433288751d140d2be89f9eebbac7f5ab395bc3b0688a776"
+      },
+      {
+        "path": "docs/architecture/fixtures/layered-execution-plane.json",
+        "before": null,
+        "after": "sha256:d1076f854fcf3eb6042e51cf3b00d3883d103ea0579ae0f0f796d17b4e4435de"
+      },
+      {
+        "path": "scripts/validate-layered-execution-plane.mjs",
+        "before": null,
+        "after": "sha256:3af0cc27797e3827a378ea7d0b1b842772e7a66815566b958d90a82b2b4b041d"
+      },
+      {
+        "path": "tests/layered-execution-plane.test.mjs",
+        "before": null,
+        "after": "sha256:4ee53dffed16634cf18843691d99f43ba4714a531075aadcc640e5dd4e2c87ca"
+      }
+    ],
+    "commandEvidence": [
+      {"argv": ["node", "--test", "tests/layered-execution-plane.test.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:4785d70fc3c259a0dc2db3eb702406724641271f5025f3619ed7a6fec8668373", "timestamp": "2026-12-06T18:50:47Z"},
+      {"argv": ["node", "scripts/validate-layered-execution-plane.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:c06ee591d2a64947d2b61c1dc49e5ef1609c0d85b2ff779f85cf294414b7e627", "timestamp": "2026-12-06T18:50:47Z"},
+      {"argv": ["uv", "run", "pytest"], "executable": "uv", "version": "0.8.22", "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api", "exitStatus": 0, "outputDigest": "sha256:133a252ec61a8908722aa0e580da88b1a3f331000131e994a88b1c8bc51f400d", "timestamp": "2026-12-06T18:50:47Z"},
+      {"argv": ["npm", "--prefix", "apps/web", "run", "lint"], "executable": "npm", "version": "11.19.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:fc29980701db67a70d879f983e1b6ba685f74027502f7ae0e8717522d692be8c", "timestamp": "2026-12-06T18:50:47Z"},
+      {"argv": ["npm", "test"], "executable": "npm", "version": "11.19.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:2476a2a2ed9fb0012c55c16f82bbf16a46e47df88dad50139d957e913a60ce8f", "timestamp": "2026-12-06T18:50:47Z"},
+      {"argv": ["git", "diff", "--check", "HEAD^", "HEAD"], "executable": "git", "version": "2.43.0", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timestamp": "2026-12-06T18:50:47Z"}
+    ],
+    "testsRun": ["focused architecture tests: 2 passed", "API tests: 40 passed", "root tests: 861 passed"],
+    "testsSkipped": [{"name": "issue-referenced job tests", "reason": "modules and test files are absent at the fixed point"}],
+    "coverage": {"denominator": "6 layer-direction cases plus 2 executable assertions", "result": "all focused cases passed; no line coverage collector configured"},
+    "mutationEvidence": "No mutation testing configured; negative dependency cases prove forbidden directions are rejected.",
+    "securityEvidence": "No runtime or authentication behavior changed; root suite and static negative fixture passed.",
+    "performanceEvidence": "No product runtime path changed; validator is a bounded local JSON scan.",
+    "independentVerifier": {"identity": "post-commit repository command gates", "result": "all applicable gates matched fixed point 5c87e64668e7e9b5f4e98cb304a83d456bfc1006"},
+    "approvals": [{"type": "bounded-documentation-preflight-exception", "approver": "user", "scope": "issue #62", "constraints": ["no runtime queue implementation", "no unrelated cleanup", "no issue closure"]}],
+    "blockers": [],
+    "riskRemaining": "The execution-plane runtime, job API, worker, lease, retry, cancellation, and production broker remain deferred and require a separate implementation ticket."
+  },
+  "branch": "feat/issue-62-layered-execution-plane",
+  "commitSha": "5c87e64668e7e9b5f4e98cb304a83d456bfc1006",
+  "nextConsumer": "publish-open-pr",
+  "qualityGateResults": {"gateIde": "pass", "gatePreCommit": "pass", "gateCi": "pass"}
+}
