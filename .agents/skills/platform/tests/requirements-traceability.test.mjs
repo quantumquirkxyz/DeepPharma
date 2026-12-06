@@ -131,6 +131,30 @@ test('requirements traceability rejects duplicate catalog pairs', () => {
   assert.ok(result.errors.some((error) => error.includes('duplicate catalog scenario: ESC-CU03-01')));
 });
 
+test('requirements traceability rejects conflated ERROR and VACIO states', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const testCatalogPath = path.join(fixture, 'docs', 'quality', 'test-catalog.md');
+  const testCatalog = fs.readFileSync(testCatalogPath, 'utf8')
+    .replace('`ERROR` | `ESC-CU04-03`, `ESC-CU04-06`', '`ERROR` | `ESC-CU04-02`, `ESC-CU04-03`, `ESC-CU04-06`');
+  fs.writeFileSync(testCatalogPath, testCatalog);
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('conflated between ERROR and VACIO')));
+});
+
+test('requirements traceability rejects duplicate ledger scenario and test IDs', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  ledger.requirements[0].scenarios.push(ledger.requirements[0].scenarios[0]);
+  ledger.requirements[0].tests.push(ledger.requirements[0].tests[0]);
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('duplicate ledger scenario')));
+  assert.ok(result.errors.some((error) => error.includes('duplicate ledger test')));
+});
+
 test('requirements traceability reports a missing ledger without throwing', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });

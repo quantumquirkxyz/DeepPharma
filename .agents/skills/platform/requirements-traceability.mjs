@@ -57,6 +57,35 @@ function validate(root = ROOT) {
   const scenarioTests = new Map(scenarioPairs);
   const testIds = new Set([...testText.matchAll(/\bCP-CU\d{2}-\d{2}\b/g)].map((match) => match[0]));
   const scenarios = new Set(scenarioPairs.map(([scenario]) => scenario));
+  const continuityStateCases = {
+    INDETERMINADO: ['ESC-CU03-03', 'ESC-CU04-01'],
+    DESACTUALIZADO: ['ESC-CU03-05', 'ESC-CU04-05'],
+    FALLBACK_DETERMINISTA: ['ESC-CU03-04'],
+    ERROR: ['ESC-CU04-03', 'ESC-CU04-06'],
+    VACIO: ['ESC-CU04-02'],
+  };
+  const continuityRows = new Map(
+    [...testText.matchAll(/^\|\s+`(INDETERMINADO|DESACTUALIZADO|FALLBACK_DETERMINISTA|ERROR|VACIO)`\s+\|\s+([^|]+)\|/gm)]
+      .map((match) => [match[1], new Set(match[2].match(/\bESC-CU\d{2}-\d{2}\b/g) ?? [])]),
+  );
+  for (const [state, expectedCases] of Object.entries(continuityStateCases)) {
+    const cases = continuityRows.get(state);
+    if (!cases) {
+      errors.push(`missing continuity state row: ${state}`);
+      continue;
+    }
+    for (const scenario of expectedCases) {
+      if (!cases.has(scenario)) errors.push(`${state} continuity state missing ${scenario}`);
+    }
+  }
+  for (const [state, cases] of continuityRows) {
+    for (const [otherState, otherCases] of continuityRows) {
+      if (state >= otherState) continue;
+      for (const scenario of cases) {
+        if (otherCases.has(scenario)) errors.push(`continuity state ${scenario} conflated between ${state} and ${otherState}`);
+      }
+    }
+  }
   const ledgerScenarios = new Set();
   const ledgerTests = new Set();
   const useCaseDir = path.join(root, 'docs', 'requirements', 'use-cases');
@@ -86,7 +115,6 @@ function validate(root = ROOT) {
     catalogScenarios.add(scenario);
     catalogTests.add(test);
   }
-
   for (const id of requirementIds) {
     const row = rows.find((candidate) => candidate?.id === id);
     if (!row) errors.push(`missing requirement row: ${id}`);
@@ -98,6 +126,8 @@ function validate(root = ROOT) {
     }
     if (seen.has(row.id)) errors.push(`duplicate requirement row: ${row.id}`);
     seen.add(row.id);
+    const rowScenarios = new Set();
+    const rowTests = new Set();
     for (const field of REQUIRED_FIELDS) {
       const value = row[field];
       if (value === undefined || value === null || value === '' || (Array.isArray(value) && value.length === 0)) {
@@ -122,10 +152,14 @@ function validate(root = ROOT) {
       }
     }
     for (const scenario of row.scenarios ?? []) {
+      if (rowScenarios.has(scenario)) errors.push(`${row.id}: duplicate ledger scenario ${scenario}`);
+      rowScenarios.add(scenario);
       ledgerScenarios.add(scenario);
       if (!scenarios.has(scenario)) errors.push(`${row.id}: orphan scenario ${scenario}`);
     }
     for (const test of row.tests ?? []) {
+      if (rowTests.has(test)) errors.push(`${row.id}: duplicate ledger test ${test}`);
+      rowTests.add(test);
       ledgerTests.add(test);
       if (!testIds.has(test)) errors.push(`${row.id}: orphan test ${test}`);
     }
