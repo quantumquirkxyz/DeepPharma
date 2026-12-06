@@ -53,7 +53,7 @@ scenario in the corresponding CU:
 
 | CU | Covered behavior | Executed evidence |
 |---|---|---|
-| Repository validation | Root test contracts and shared skills | `npm test`: 833 passed; no failed, cancelled or skipped tests |
+| Repository validation | Root test contracts and shared skills | `npm test`: 849 passed; no failed, cancelled or skipped tests |
 | CU-01, CU-07, CU-08 | JSON/CSV loading, schema checks, hashes, preprocessing and leakage rejection | `tests/test_data_pipeline_modules.py`: 8 passed |
 | CU-03 | Manual risk run and explicit `INDETERMINADO` result | `tests/test_risk_cu03_cu04.py`: focused test passed |
 | CU-04 | Critical dashboard filtering, explicit empty state and API alert transition regressions | `tests/test_risk_cu03_cu04.py` and `tests/test_health.py` |

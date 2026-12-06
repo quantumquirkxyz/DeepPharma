@@ -20,11 +20,23 @@ const REQUIRED_FIELDS = [
 ];
 
 function fileExistsWithPrefix(directory, prefix) {
-  return fs.readdirSync(directory).some((name) => name.startsWith(prefix) && name.endsWith('.md'));
+  try {
+    return fs.readdirSync(directory).some((name) => name.startsWith(prefix) && name.endsWith('.md'));
+  } catch {
+    return false;
+  }
 }
 
 function validate(root = ROOT) {
   const errors = [];
+  const readRequired = (file, label) => {
+    try {
+      return fs.readFileSync(file, 'utf8');
+    } catch {
+      errors.push(`missing required source file ${label}`);
+      return '';
+    }
+  };
   const ledgerPath = path.join(root, 'docs', 'requirements', 'requirements-traceability.json');
   const functionalPath = path.join(root, 'docs', 'requirements', 'functional-requirements.md');
   const nonFunctionalPath = path.join(root, 'docs', 'requirements', 'non-functional-requirements.md');
@@ -32,20 +44,37 @@ function validate(root = ROOT) {
   const testPath = path.join(root, 'docs', 'quality', 'test-catalog.md');
   const matrixPath = path.join(root, 'docs', 'requirements', 'traceability-matrix.md');
   const adrDir = path.join(root, 'docs', 'adr');
+  const functionalText = readRequired(functionalPath, 'functional-requirements.md');
+  const nonFunctionalText = readRequired(nonFunctionalPath, 'non-functional-requirements.md');
+  const scenarioText = readRequired(scenarioPath, 'scenario-catalog.md');
+  const testText = readRequired(testPath, 'test-catalog.md');
+  const matrixText = readRequired(matrixPath, 'traceability-matrix.md');
   const requirementIds = new Set(
-    [functionalPath, nonFunctionalPath]
-      .flatMap((file) => [...fs.readFileSync(file, 'utf8').matchAll(/\b(?:RF|RNF)-\d{2}\b/g)].map((match) => match[0])),
+    [functionalText, nonFunctionalText]
+      .flatMap((text) => [...text.matchAll(/\b(?:RF|RNF)-\d{2}\b/g)].map((match) => match[0])),
   );
-  const scenarioText = fs.readFileSync(scenarioPath, 'utf8');
-  const testText = fs.readFileSync(testPath, 'utf8');
-  const matrixText = fs.readFileSync(matrixPath, 'utf8');
   const scenarioPairs = [...scenarioText.matchAll(/\b(ESC-CU\d{2}-\d{2})\b[^\n]*?\b(CP-CU\d{2}-\d{2})\b/g)].map((match) => [match[1], match[2]]);
+  const scenarioTests = new Map(scenarioPairs);
   const testIds = new Set([...testText.matchAll(/\bCP-CU\d{2}-\d{2}\b/g)].map((match) => match[0]));
   const scenarios = new Set(scenarioPairs.map(([scenario]) => scenario));
   const ledgerScenarios = new Set();
   const ledgerTests = new Set();
-  const matrixAdrs = new Set([...matrixText.matchAll(/\bADR-\d{3}\b/g)].map((match) => match[0]));
-  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  const useCaseDir = path.join(root, 'docs', 'requirements', 'use-cases');
+  const useCaseTexts = fileExistsWithPrefix(useCaseDir, 'CU-')
+    ? fs.readdirSync(useCaseDir)
+      .filter((name) => name.endsWith('.md'))
+      .map((name) => readRequired(path.join(useCaseDir, name), `use-cases/${name}`))
+    : [];
+  const traceabilitySourceTexts = [scenarioText, matrixText, ...useCaseTexts];
+  const sourceAdrs = new Set(
+    traceabilitySourceTexts.flatMap((text) => [...text.matchAll(/\bADR-\d{3}\b/g)].map((match) => match[0])),
+  );
+  let ledger = {};
+  try {
+    ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  } catch {
+    errors.push('missing or invalid requirements-traceability.json');
+  }
   const rows = Array.isArray(ledger.requirements) ? ledger.requirements : [];
   const seen = new Set();
 
@@ -91,6 +120,12 @@ function validate(root = ROOT) {
       ledgerTests.add(test);
       if (!testIds.has(test)) errors.push(`${row.id}: orphan test ${test}`);
     }
+    for (const scenario of row.scenarios ?? []) {
+      const expectedTest = scenarioTests.get(scenario);
+      if (expectedTest && !(row.tests ?? []).includes(expectedTest)) {
+        errors.push(`${row.id}: scenario ${scenario} must link to ${expectedTest}`);
+      }
+    }
     for (const adr of row.adrs ?? []) {
       if (!fileExistsWithPrefix(adrDir, `${adr}-`)) errors.push(`${row.id}: orphan ADR ${adr}`);
     }
@@ -114,7 +149,7 @@ function validate(root = ROOT) {
     if (!ledgerTests.has(test)) errors.push(`test missing from ledger: ${test}`);
   }
   const ledgerAdrs = new Set(rows.flatMap((row) => row.adrs ?? []));
-  for (const adr of matrixAdrs) {
+  for (const adr of sourceAdrs) {
     if (!ledgerAdrs.has(adr)) errors.push(`ADR missing from ledger: ${adr}`);
   }
 

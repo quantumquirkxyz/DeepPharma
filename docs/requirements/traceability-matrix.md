@@ -32,7 +32,7 @@ claimed by this slice.
 
 ## 1. Requirements traceability
 
-The final local validation is verified by the root npm suite (**833 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
+The final local validation is verified by the root npm suite (**849 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
 
 | Need | Feature | Requirement | Use case | Scenario | Designed test/evidence |
 |---|---|---|---|---|---|
@@ -67,7 +67,7 @@ coverage only; it is not an execution claim.
 | `INDETERMINADO` | Missing denominator or insufficient data; never converted to `OK`, and displayed separately from `OK`. | Designed; focused implementation test exists, full academic case pending |
 | `DESACTUALIZADO` | Retain the prior result with date, origin and limitation; do not present it as current. | Designed/documentary; execution of `CP-CU03-05` and `CP-CU04-05` pending |
 | `FALLBACK_DETERMINISTA` | Explicit, auditable route only when authorised; never represented as `MODELO_ML`. | Designed/documentary; `CP-CU03-04` pending |
-| `ERROR` | Query or processing failure; do not reinterpret as empty or publish partial data as current. | Designed; `CP-CU04-02` and failure paths pending |
+| `ERROR` | Query or processing failure; do not reinterpret as empty or publish partial data as current. | Designed; `CP-CU04-03` and `CP-CU04-06` failure paths pending |
 | `VACIO` | No permitted matches; retain editable filters and distinguish from query error. | Designed; focused empty-state test exists, academic case pending |
 | Audit | Preserve actor, date, previous/new state, origin, version, data/cut and limitation fields. | Documentary; broader audit acceptance pending |
 

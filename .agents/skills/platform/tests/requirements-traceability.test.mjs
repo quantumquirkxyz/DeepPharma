@@ -67,6 +67,16 @@ test('requirements traceability reports a missing source without throwing', () =
   assert.ok(result.errors.some((error) => error.includes('missing source file')));
 });
 
+test('requirements traceability reports missing required catalogs without throwing', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  fs.rmSync(path.join(fixture, 'docs', 'requirements', 'scenario-catalog.md'));
+  assert.doesNotThrow(() => validate(fixture));
+  const result = validate(fixture);
+  assert.equal(result.status, 'fail');
+  assert.ok(result.errors.some((error) => error.includes('missing required source file scenario-catalog.md')));
+});
+
 test('requirements traceability rejects scenario and test coverage removed from the ledger', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
@@ -80,6 +90,20 @@ test('requirements traceability rejects scenario and test coverage removed from 
   const result = validate(fixture);
   assert.ok(result.errors.some((error) => error.includes('scenario missing from ledger: ESC-CU01-01')));
   assert.ok(result.errors.some((error) => error.includes('test missing from ledger: CP-CU01-01')));
+});
+
+test('requirements traceability rejects scenario and test pairs swapped between rows', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  const first = ledger.requirements.find((row) => row.useCases.includes('CU-01'));
+  const second = ledger.requirements.find((row) => row.useCases.includes('CU-02'));
+  [first.tests, second.tests] = [second.tests, first.tests];
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  const result = validate(fixture);
+  assert.equal(result.status, 'fail');
+  assert.ok(result.errors.some((error) => error.includes('scenario ESC-CU01-01 must link to CP-CU01-01')));
 });
 
 test('requirements traceability rejects ADR coverage removed from the ledger', () => {
