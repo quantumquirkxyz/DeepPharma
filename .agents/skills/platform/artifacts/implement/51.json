@@ -9,7 +9,7 @@
   "fixedPoint": {
     "ref": "origin/main",
     "commit": "332f84e97765e20ddbcd512a4495544b31e2f106",
-    "reviewedCommit": "c1ac2d8d8c4c8518945728d6e683846d4a67ef3d"
+    "reviewedCommit": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
   },
   "changes": [
     ".agents/skills/platform/artifacts/implement/51.json",
@@ -38,7 +38,7 @@
     "fixedPoint": {
       "ref": "origin/main",
       "commit": "332f84e97765e20ddbcd512a4495544b31e2f106",
-      "reviewedCommit": "c1ac2d8d8c4c8518945728d6e683846d4a67ef3d"
+      "reviewedCommit": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
     },
     "sourceDigests": {
       ".agents/skills/platform/artifacts/to-spec/2026-12-05/m2-requirements-artifact.json": "sha256:3e244507865af0d794f03ceb8a7600db3ae106a87ca915f969769d74f136086c",
@@ -54,17 +54,17 @@
       {
         "path": ".agents/skills/platform/artifacts/implement/51.json",
         "beforeDigest": null,
-        "afterDigest": "sha256:95adb28f314f648a618223e54770b8542270d831eff575d35cf8d9deb3aec859"
+        "afterDigest": "sha256:04da6c079859d74c7044b49e047593e397fc3a26fd992f6c9e554996127320c5"
       },
       {
         "path": ".agents/skills/platform/artifacts/implement/51.md",
         "beforeDigest": null,
-        "afterDigest": "sha256:3b6bff4078b19bda4f50c7525b72899e3b1ae05f3b67d88225ad16583df025b3"
+        "afterDigest": "sha256:4093f1230d8648ed01747d597161e3d2b599e1068d3fd5ae8c8b6584c78a5b9a"
       },
       {
         "path": ".agents/skills/platform/artifacts/verification/51.json",
         "beforeDigest": null,
-        "afterDigest": "sha256:d0c8c96eed947b9c30434d50128f43f6f11a08de7e1c828efd840d67f8300b76"
+        "afterDigest": "sha256:8513364faa646348d7e3abf1a202ad98686aeb27c28a6bdf528524c979b4f235"
       }
     ],
     "acceptanceEvidence": [
@@ -90,7 +90,8 @@
         "cwd": "/home/quantumquirkxyz/DeepPharma",
         "exitStatus": 0,
         "outputDigest": "sha256:a631fcd488426234db0791cc0f75b577a6511660f70768896fa0b644969947a2",
-        "timestamp": "2026-12-06T17:58:18Z"
+        "timestamp": "2026-12-06T17:58:18Z",
+        "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
       },
       {
         "argv": [
@@ -102,7 +103,8 @@
         "cwd": "/home/quantumquirkxyz/DeepPharma",
         "exitStatus": 0,
         "outputDigest": "sha256:7119ba365036a93d7c42a2ae947cc66946dc95eeb19004939d00975940ea4895",
-        "timestamp": "2026-12-06T17:58:18Z"
+        "timestamp": "2026-12-06T17:58:18Z",
+        "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
       },
       {
         "argv": [
@@ -113,7 +115,8 @@
         "cwd": "/home/quantumquirkxyz/DeepPharma",
         "exitStatus": 0,
         "outputDigest": "sha256:d4c07b98eec0237f130f529bcd2abbae6450d145572d3f9b5db51cae735ecc58",
-        "timestamp": "2026-12-06T17:58:18Z"
+        "timestamp": "2026-12-06T17:58:18Z",
+        "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
       },
       {
         "argv": [
@@ -125,7 +128,8 @@
         "cwd": "/home/quantumquirkxyz/DeepPharma",
         "exitStatus": 0,
         "outputDigest": "sha256:50874551826f3c690fc550b31eb766dd1b231873b328fca20a9cd05d5fc1f90f",
-        "timestamp": "2026-12-06T17:58:18Z"
+        "timestamp": "2026-12-06T17:58:18Z",
+        "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
       },
       {
         "argv": [
@@ -138,7 +142,8 @@
         "cwd": "/home/quantumquirkxyz/DeepPharma",
         "exitStatus": 0,
         "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "timestamp": "2026-12-06T17:58:18Z"
+        "timestamp": "2026-12-06T17:58:18Z",
+        "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
       }
     ],
     "testsRun": [
@@ -173,7 +178,8 @@
             "traceability:requirements"
           ],
           "exitStatus": 0,
-          "outputDigest": "sha256:a631fcd488426234db0791cc0f75b577a6511660f70768896fa0b644969947a2"
+          "outputDigest": "sha256:a631fcd488426234db0791cc0f75b577a6511660f70768896fa0b644969947a2",
+          "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
         },
         {
           "argv": [
@@ -181,14 +187,16 @@
             ".agents/skills/delivery/implement/scripts/validate-implementation.mjs"
           ],
           "exitStatus": 0,
-          "outputDigest": "sha256:7119ba365036a93d7c42a2ae947cc66946dc95eeb19004939d00975940ea4895"
+          "outputDigest": "sha256:7119ba365036a93d7c42a2ae947cc66946dc95eeb19004939d00975940ea4895",
+          "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
         },
         {
           "argv": [
             "verification-artifact-schema-validation"
           ],
           "exitStatus": 0,
-          "outputDigest": "sha256:d4c07b98eec0237f130f529bcd2abbae6450d145572d3f9b5db51cae735ecc58"
+          "outputDigest": "sha256:d4c07b98eec0237f130f529bcd2abbae6450d145572d3f9b5db51cae735ecc58",
+          "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
         },
         {
           "argv": [
@@ -196,7 +204,8 @@
             "test"
           ],
           "exitStatus": 0,
-          "outputDigest": "sha256:50874551826f3c690fc550b31eb766dd1b231873b328fca20a9cd05d5fc1f90f"
+          "outputDigest": "sha256:50874551826f3c690fc550b31eb766dd1b231873b328fca20a9cd05d5fc1f90f",
+          "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
         },
         {
           "argv": [
@@ -205,7 +214,8 @@
             "--check"
           ],
           "exitStatus": 0,
-          "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
         }
       ],
       "testsRun": [
@@ -213,7 +223,13 @@
         "full npm test: 859 passed, 0 failed, 0 skipped"
       ],
       "testsSkipped": [],
-      "independentVerifier": "repair validation commands at current working revision"
+      "independentVerifier": "repair validation commands at current working revision",
+      "validatedCommit": "f379ee39e2223d757c8c368cb13491eb3c1c778d"
+    },
+    "validatedCommit": "f379ee39e2223d757c8c368cb13491eb3c1c778d",
+    "revisionFence": {
+      "validatedCommit": "f379ee39e2223d757c8c368cb13491eb3c1c778d",
+      "purpose": "last validated tree before publication-only provenance update"
     }
   },
   "approvals": [
@@ -231,7 +247,7 @@
   ],
   "blockers": [],
   "branch": "feat/issue-51-m2-requirements-and-grill",
-  "commitSha": "c1ac2d8d8c4c8518945728d6e683846d4a67ef3d",
+  "commitSha": "f379ee39e2223d757c8c368cb13491eb3c1c778d",
   "nextConsumer": "to-tickets",
   "riskRemaining": "Institutional clarifications and academic scenario execution remain open as explicitly documented; this artifact does not claim institutional production, clinical, SALMI, or release evidence.",
   "qualityGateResults": {
