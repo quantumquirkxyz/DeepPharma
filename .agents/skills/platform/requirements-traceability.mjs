@@ -94,7 +94,13 @@ function validate(root = ROOT) {
       .filter((name) => name.endsWith('.md'))
       .map((name) => readRequired(path.join(useCaseDir, name), `use-cases/${name}`))
     : [];
-  const traceabilitySourceTexts = [scenarioText, matrixText, ...useCaseTexts];
+  const traceabilitySourceTexts = [
+    functionalText,
+    nonFunctionalText,
+    scenarioText,
+    matrixText,
+    ...useCaseTexts,
+  ];
   const sourceAdrs = new Set(
     traceabilitySourceTexts.flatMap((text) => [...text.matchAll(/\bADR-\d{3}\b/g)].map((match) => match[0])),
   );
