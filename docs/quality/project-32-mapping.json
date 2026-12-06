@@ -6,6 +6,7 @@
   "mode": "evidence-only",
   "capturedAt": "2026-12-06T02:25:44Z",
   "owner": "quantumquirkxyz",
+  "membershipScope": "Point-in-time capture of Project #32 items at capturedAt. Project automation may add items later (this PR, for example, was added after the capture) and issue item statuses may move independently, so membership records the capture, not live completeness. Refresh the capture and its pinned digest at merge time.",
   "planningFields": {
     "title": "Title",
     "status": "Status",
@@ -40,48 +41,6 @@
     "M7 Datos/ML/Jobs",
     "M8 Seguridad/Operación",
     "M9 Validación/Release"
-  ],
-  "milestones": [
-    {
-      "spec": 49,
-      "milestone": "M0 Baseline"
-    },
-    {
-      "spec": 50,
-      "milestone": "M1 Setup y gobernanza"
-    },
-    {
-      "spec": 51,
-      "milestone": "M2 Requisitos y grill"
-    },
-    {
-      "spec": 52,
-      "milestone": "M3 Spec y arquitectura"
-    },
-    {
-      "spec": 53,
-      "milestone": "M4 Contratos"
-    },
-    {
-      "spec": 54,
-      "milestone": "M5 Backend modular"
-    },
-    {
-      "spec": 55,
-      "milestone": "M6 Frontend"
-    },
-    {
-      "spec": 56,
-      "milestone": "M7 Datos ML y Jobs"
-    },
-    {
-      "spec": 57,
-      "milestone": "M8 Seguridad y operación"
-    },
-    {
-      "spec": 58,
-      "milestone": "M9 Validación y release"
-    }
   ],
   "membership": [
     {

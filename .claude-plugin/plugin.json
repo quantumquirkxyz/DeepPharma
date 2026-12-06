@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "A portable, validated skills bundle for standard project development with fixtures, quality gates, and multi-agent support.",
-    "version": "4.1.1",
+    "version": "4.2.0",
     "license": "MIT",
     "repository": "https://github.com/quantumquirkxyz/skills-quirk"
   },

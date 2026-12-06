@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = process.cwd();
 const expectedTenant = 'quantumquirkxyz/DeepPharma';
 const projectMappingSnapshotPath = path.join(repoRoot, 'docs', 'quality', 'project-32-mapping.json');
-const expectedProjectMappingSnapshotDigest = 'b03bab34c8b539fcb50cd643e18a35347d6ec1cbc122619c8408bf7cd63c0a18';
+const expectedProjectMappingSnapshotDigest = 'c343e0e9e3e4fbc26a76e79d33d74c58f8e2347d0f1af61a35fcdae91171d42c';
 const requiredFields = [
   'id', 'title', 'type', 'initiative', 'milestone', 'area', 'owner',
   'priority', 'risk', 'effort', 'status', 'source', 'acceptanceCriteria',
@@ -146,7 +146,12 @@ function validateProjectMappingSnapshot(snapshot, tenant = expectedTenant) {
   const fieldNames = new Set(fields.map((field) => field?.name).filter(nonEmpty));
   if (fieldNames.size === 0) errors.push('project evidence: missing field inventory');
 
+  if (!nonEmpty(snapshot.membershipScope)) {
+    errors.push('project evidence: missing membershipScope capture boundary');
+  }
+
   const planningFields = snapshot.planningFields;
+  let resolvedPlanningFields = 0;
   if (!isPlainObject(planningFields)) {
     errors.push('project evidence: missing planning field mappings');
   } else {
@@ -157,7 +162,9 @@ function validateProjectMappingSnapshot(snapshot, tenant = expectedTenant) {
       }
       if (!fieldNames.has(planningFields[key])) {
         errors.push(`project evidence: planning field ${key} maps to unknown field ${planningFields[key]}`);
+        continue;
       }
+      resolvedPlanningFields += 1;
     }
   }
 
@@ -182,7 +189,7 @@ function validateProjectMappingSnapshot(snapshot, tenant = expectedTenant) {
     errors,
     owner: snapshot.owner,
     membershipCount: membership.length,
-    planningFieldCount: requiredPlanningFieldKeys.length,
+    planningFieldCount: resolvedPlanningFields,
     milestoneOptionsCount: milestoneOptions.length,
   };
 }

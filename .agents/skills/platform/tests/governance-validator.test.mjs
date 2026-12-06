@@ -48,7 +48,8 @@ test('Project #32 snapshot records one owner, complete membership and resolvable
   const snapshot = readSnapshot();
   const report = validateProjectMappingSnapshot(snapshot, fixtureData.tenant);
   assert.deepEqual(report.errors, []);
-  assert.equal(report.owner, 'quantumquirkxyz');
+  assert.equal(report.owner, fixtureData.tenant.split('/')[0]);
+  assert.equal(report.planningFieldCount, Object.keys(snapshot.planningFields).length);
   assert.ok(report.membershipCount >= 23);
   for (const issue of [49, 50, 51, 52, 53, 54, 55, 56, 57, 58]) {
     assert.ok(
@@ -79,6 +80,7 @@ test('Project #32 snapshot fails closed for missing owner, membership, planning 
     fixtureData.tenant,
   );
   assert.ok(withoutPlanningField.errors.some((error) => error.includes('priority')));
+  assert.equal(withoutPlanningField.planningFieldCount, Object.keys(planningWithoutPriority).length);
 
   const unresolvedField = validateProjectMappingSnapshot(
     { ...snapshot, planningFields: { ...snapshot.planningFields, status: 'Missing field' } },
@@ -91,6 +93,12 @@ test('Project #32 snapshot fails closed for missing owner, membership, planning 
     fixtureData.tenant,
   );
   assert.ok(withoutMilestoneOptions.errors.some((error) => error.includes('milestone')));
+
+  const withoutMembershipScope = validateProjectMappingSnapshot(
+    { ...snapshot, membershipScope: '' },
+    fixtureData.tenant,
+  );
+  assert.ok(withoutMembershipScope.errors.some((error) => error.includes('membershipScope')));
 
   const wrongTenant = validateProjectMappingSnapshot(snapshot, 'other/repository');
   assert.ok(wrongTenant.errors.some((error) => error.includes('wrong tenant')));
