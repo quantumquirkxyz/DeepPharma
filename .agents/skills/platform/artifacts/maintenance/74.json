@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "maintenance-artifact",
+  "artifactId": "maintenance-review-findings-74-2026-12-05",
+  "operationId": "review-fix-loop-pr-74-2026-12-05",
+  "status": "blocked",
+  "sourceArtifacts": [
+    "https://github.com/quantumquirkxyz/DeepPharma/pull/74",
+    "https://github.com/quantumquirkxyz/DeepPharma/issues/50"
+  ],
+  "sourceDigests": {
+    "issue50": "sha256:a2734fa3ba2805a7c21a6d778373382c29e0ca019de2de420d5459991e0ff31d",
+    "baselineManifest": "sha256:bc6cd882632fb2e10a044dd006724e382fd3a8fa091e9c647d55c559c03cff3b",
+    "pass2Plan": "sha256:afe0222d2bbe9f8b7c5d8ae5c4b95acf94bd3c760e5c9516a1ac5c62970d7241"
+  },
+  "fixedPoint": {
+    "base": "main",
+    "baseCommit": "7ace3252f3aecfd55a2d7043c14b9572f8f0e8a8",
+    "revisionFence": "1afde9eab5ae46cad68807ee171d3c1a21f49fd0"
+  },
+  "producer": "review-fix-loop",
+  "owner": "quantumquirkxyz",
+  "items": [
+    {
+      "findingId": "S2",
+      "kind": "deferred-corrective-action",
+      "impact": "The governance evidence artifact for issue #50 exists only as an untracked file, so the merged repository cannot reproduce the acceptance record for criterion 3.",
+      "mitigation": "None applied; tracking the artifact requires a release-metadata exemption or explicit acceptance of untracked artifacts.",
+      "rollback": "Not needed; no effect was applied.",
+      "verification": "git status shows .agents/skills/platform/artifacts/implement-review-fixes/74.json untracked; check-release-metadata.mjs rejects a metadata-only artifact commit.",
+      "closureState": "blocked",
+      "blocker": "Maintainer decision required: add an evidence-artifact release-metadata exemption, or accept untracked evidence artifacts.",
+      "nextCorrectiveConsumer": "repository policy / maintainer, then implement-review-fixes"
+    },
+    {
+      "findingId": "P2-S2",
+      "kind": "evidence-doc-drift",
+      "impact": "docs/quality/baseline-manifest.json:38 declares the pre-bump package.json digest (9a256704… e0ac), so any re-verification of the issue #59 declared sources reports a false integrity failure.",
+      "mitigation": "Accepted risk: the manifest is frozen evidence at fixedRevision 056f72c with timestamp 2026-12-05T16:57:46Z, no tooling verifies its digests, and the #60 release commit also left it untouched.",
+      "rollback": "Not needed; no effect was applied.",
+      "verification": "Computed package.json digest 753fa3a0… e7d differs from the pinned value; no repository check consumes the manifest.",
+      "closureState": "accepted-risk-with-owner-and-expiry",
+      "owner": "quantumquirkxyz",
+      "expiry": "M9 release-candidate gate",
+      "nextCorrectiveConsumer": "release-management at the M9 gate"
+    }
+  ],
+  "documentationRefresh": "CHANGELOG.md Unreleased records the validator capability; no docs claim live Project synchronization.",
+  "reconciliationEvidence": [
+    { "query": "gh pr view 74 --json headRefOid", "result": "1afde9e; matches revisionFence" },
+    { "query": "git status --short (tracked)", "result": "no source change in pass 2; only pre-existing benchmark-history.jsonl" }
+  ],
+  "approvals": [
+    { "type": "user", "scope": "review-fix-loop invocation authorizes recording these maintenance items" }
+  ],
+  "nextConsumer": "maintainer S2 decision, then ship-subissue once clean"
+}

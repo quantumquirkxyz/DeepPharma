@@ -1,0 +1,115 @@
+{
+  "status": "completed",
+  "issue": 50,
+  "operationId": "implement-issue-50-2026-12-05",
+  "source": {
+    "reference": "https://github.com/quantumquirkxyz/DeepPharma/issues/50",
+    "digest": "sha256:a2734fa3ba2805a7c21a6d778373382c29e0ca019de2de420d5459991e0ff31d"
+  },
+  "fixedPoint": {
+    "ref": "feat/issue-50-project-32-governance-mapping",
+    "commit": "bf744447ab4c18166089e947260bc4d3fd7a99fb",
+    "parent": "cf9da56cd96c8de2f5282b7adc7887c2a2747211",
+    "commitChain": [
+      "cf9da56cd96c8de2f5282b7adc7887c2a2747211",
+      "1afde9eab5ae46cad68807ee171d3c1a21f49fd0",
+      "bf744447ab4c18166089e947260bc4d3fd7a99fb"
+    ],
+    "sourceDigest": "sha256:a2734fa3ba2805a7c21a6d778373382c29e0ca019de2de420d5459991e0ff31d"
+  },
+  "changes": [
+    "docs/quality/project-32-mapping.json",
+    ".agents/skills/platform/governance-validator.mjs",
+    ".agents/skills/platform/tests/governance-validator.test.mjs",
+    "docs/quality/governance-fixtures.json",
+    "VERSION",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "package.json",
+    "registry.yaml",
+    "skills.json",
+    "README.md",
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    ".agents/quirk-install.json",
+    "CATALOG.md",
+    "scripts/check-release-metadata.mjs",
+    "tests/release-metadata-update.test.mjs"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "node --test .agents/skills/platform/tests/governance-validator.test.mjs",
+      "node .agents/skills/platform/governance-validator.mjs --json",
+      "node .agents/skills/platform/check-all.mjs",
+      "npm test",
+      "node scripts/check-release-metadata.mjs",
+      "node --test tests/version-consistency.test.mjs tests/release-metadata-update.test.mjs",
+      "git diff --check"
+    ],
+    "skipped": ["API/web suites: no application code changed"],
+    "notes": "Acceptance criteria 1, 2, 4 and 5 are verified against live GitHub state and the local Skills tree; criterion 3 is recorded in the snapshot's owner, planing-field mappings, milestone options, membership and membershipScope, with a bounded evidence-only release-metadata exemption covering the tracked acceptance record."
+  },
+  "payload": {
+    "seam": "read-only governance evidence pinned by digest: docs/quality/project-32-mapping.json consumed by .agents/skills/platform/governance-validator.mjs",
+    "changedFiles": [
+      { "path": "docs/quality/project-32-mapping.json", "before": "sha256:1df3fdb0e255defd7c8f590b9d5a03b5d34acc7b6a5a0110deacb0080badf766", "after": "sha256:c343e0e9e3e4fbc26a76e79d33d74c58f8e2347d0f1af61a35fcdae91171d42c" },
+      { "path": ".agents/skills/platform/governance-validator.mjs", "before": "sha256:5f4abf319a1f3e9c0ad21b32305512d8b3c7be68dfabdcb346829f262980c1f2", "after": "sha256:138778ab155b41b70630c83a77a18918ee7a566a6acf3228ead0c7866034458f" },
+      { "path": ".agents/skills/platform/tests/governance-validator.test.mjs", "before": "sha256:95746f0eaaf53394ebfc85328840b7ad464d6f7f0733b07f71a54b81e32860ac", "after": "sha256:0029ff2b60d6bd1734e91645774452032c593446ed2c78093a632765180dc907" },
+      { "path": "docs/quality/governance-fixtures.json", "before": "sha256:30ea2019547772007af94795b915785fa462e89b9d1ad32a00d530ba2524db33", "after": "sha256:6f76b3035a9da4b8fe7ae22a1a9a79f12c68565f5a63fc40ed6190b25edf267c" },
+      { "path": "VERSION", "before": "sha256:9737915fce5e934ea348658fccb82a4c532157d2161bb032a240c2837b8f66cb", "after": "sha256:1e5302003691b6fdc7bddc0736eef7ce3adc870e97afdfcfb497dde2a78ed545" },
+      { "path": "CHANGELOG.md", "before": "sha256:e970e4ae07e1ea7d292f0aa21d735b1e992ad48c50cba3c4086815908ac2c3da", "after": "sha256:0b888425e46a7d2c96a6cc8adb0016caf61bb443d6e6b2bb7d1f6d4742a162df" },
+      { "path": "CONTRIBUTING.md", "before": "sha256:cb723a2b34a0d87e1ebf37753177f78befa966a2f429dc7262bbda00f85f472f", "after": "sha256:ade4eec62b94717b48c6de824596f11a1371173a6354480222e0081fa19a7ea4" },
+      { "path": "package.json", "before": "sha256:71d492d8d4008b847342598119cf3c6ec37fd0c243d960ba9a8352c3eaa8a4d1", "after": "sha256:d167afd6124372b28fc8a79ce9da2e1100b69ab9aa97e937ae76644f641580f8" },
+      { "path": "registry.yaml", "before": "sha256:4139da5cdfaab0cbc5606b0e82ef92791e74092093b48b7a1fa764dac253c17d", "after": "sha256:d2710bc7548a82907afc4c2aacc5e5b9dbfa3512014d2ee652d840186cf01b9b" },
+      { "path": "skills.json", "before": "sha256:0fe0d51a453e6b50ba90ef492f29d0866874c588ea9f0ce40c1054c3cfdd7e2a", "after": "sha256:eb392ecd8d5ce7b59bbd81f16539241ed9599fde968315a26760b8070565a65e" },
+      { "path": "README.md", "before": "sha256:362f9a88578a2d549bba997c0ee5d092f7658beb42735db664fb7354f48f0c69", "after": "sha256:39d5e2281e5732c32c2d3de1ec753b14e8d497d62f29da0261481d1e2ed35b1f" },
+      { "path": ".claude-plugin/plugin.json", "before": "sha256:f23e56b6c27c32d1a74d0f27a7c0c2a5d3280eb72959689195135c973a19770f", "after": "sha256:f4179d244b89a50c5cb0df758d1d66a43cefe8d7e1eacd923ba574c8c3cefca1" },
+      { "path": ".claude-plugin/marketplace.json", "before": "sha256:82a23084c53cbbdd005454dc150536e955553016ae61aa8c155e8a03c8997c8c", "after": "sha256:574cf024623d7614f3610a207d8e24a86f3f3aa7c73cb3e3bd8092144f5fc505" },
+      { "path": ".agents/quirk-install.json", "before": "sha256:0014f08217fb694332ece470bf07e174882a7db7a635a3fd9aff82e81af331d1", "after": "sha256:fde40d6eb8bce238118415889f6f436136a87046fc936cb6f09345596a6a2e47" },
+      { "path": "CATALOG.md", "before": "sha256:eff95ab9294de22fd711c09a4241b6e8fb0805a664637892a44feaa352b7cb8d", "after": "sha256:71fb45a0f7cabd3c182a0c584989e99e0626495e1d422e2594e5df8f007ac192" },
+      { "path": "scripts/check-release-metadata.mjs", "before": "sha256:993061e5523dd5aef76f6a1e57a7b6d7138f01ac245cd40d205e3a0d9ab72f97", "after": "sha256:005c506fd5e0eaae57aefc6dac73563eda9e6faa76d0e90b7f71ba65d37d5688" },
+      { "path": "tests/release-metadata-update.test.mjs", "before": "sha256:1786d1c03fbb892a5583bc9b802cff78773204ba7c446ce5cb0d754229e8e4cd", "after": "sha256:2d981bbac623d48beda7caecb83052b7398929d0372ad147339c4a5fe5af3dba" }
+    ],
+    "commandEvidence": [
+      { "argv": ["node", "--test", ".agents/skills/platform/tests/governance-validator.test.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:034ff06a2790c8e29ab0f45f364952357863c1c3fecc2f87afe4df27d5f56588", "timestamp": "2026-12-05T23:47:00Z" },
+      { "argv": ["node", ".agents/skills/platform/governance-validator.mjs", "--json"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:d1b24376c68742e2fcfea6aa8e43d53e7c7f466d6e949384f15de62f7ac15b23", "timestamp": "2026-12-05T23:47:01Z" },
+      { "argv": ["node", ".agents/skills/platform/check-all.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:6969c18126a36b6ea55bcec9433a0252a44bc2a332c1ed405d2337574529e28f", "timestamp": "2026-12-05T23:47:02Z" },
+      { "argv": ["npm", "test"], "executable": "npm", "version": "11.19.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:92bf04ff0d1a8d0b1a45fd5c87e6b1237adb3aca4e5a82c2fa7f52231c88d790", "timestamp": "2026-12-05T23:47:03Z" },
+      { "argv": ["node", "scripts/check-release-metadata.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:be9d108022c1be03f531a6d880538f601b16a979bf2ddac4a480f843c0e2f008", "timestamp": "2026-12-05T23:47:04Z" },
+      { "argv": ["node", "--test", "tests/release-metadata-update.test.mjs", "tests/version-consistency.test.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "result": "4 passed", "timestamp": "2026-12-05T23:47:05Z" },
+      { "argv": ["git", "diff", "--check"], "executable": "git", "version": "2.43.0", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timestamp": "2026-12-05T23:47:06Z" }
+    ],
+    "testsRun": ["focused governance tests: 8 passed", "release/version tests: 4 passed", "npm test: 842 passed"],
+    "testsSkipped": [{ "name": "API/web suites", "reason": "No application code changed" }],
+    "coverage": { "denominator": "8 governance tests and 3 release-gate tests", "result": "all passed; no line-coverage collector configured" },
+    "liveEvidence": {
+      "capturedAt": "2026-12-05",
+      "projectNumber": 32,
+      "projectFieldCount": 31,
+      "milestoneOptions": ["M0 Baseline", "M1 Setup/Gobernanza", "M2 Requisitos/Grill", "M3 Spec/Arquitectura", "M4 Contratos", "M5 Backend modular", "M6 Frontend", "M7 Datos/ML/Jobs", "M8 Seguridad/Operación", "M9 Validación/Release"],
+      "projectItemCount": 25,
+      "specIssues": [49, 50, 51, 52, 53, 54, 55, 56, 57, 58],
+      "membershipScope": "Declared point-in-time capture; Project automation may add items and move statuses after capturedAt.",
+      "ownership": "quantumquirkxyz"
+    },
+    "mutationEvidence": "Fail-closed fixture cases prove missing owner, membership, planning-field mapping, unknown field target, missing milestone options and missing membershipScope are rejected without repairing state.",
+    "securityEvidence": "check-all includes security-scan-skills --strict and passed; the validator is local read-only and never mutates GitHub.",
+    "performanceEvidence": "No runtime product path changed; validation is a bounded local scan over one pinned snapshot and the Skills tree.",
+    "independentVerifier": {
+      "identity": "post-commit read-only validation commands",
+      "result": "fixed point bf74444, matching changed-file set, all commands exit 0"
+    },
+    "approvals": [
+      { "type": "user", "scope": "decision to grant the bounded evidence-only release-metadata exemption" }
+    ],
+    "blockers": [],
+    "projectEvidence": { "projectNumber": 32, "mode": "read-only live inspection plus evidence-only snapshot", "mutationPerformed": false },
+    "featureFlags": "None; no runtime feature surface changed."
+  },
+  "branch": "feat/issue-50-project-32-governance-mapping",
+  "commitSha": "bf744447ab4c18166089e947260bc4d3fd7a99fb",
+  "nextConsumer": "review-pr",
+  "riskRemaining": "The snapshot is a point-in-time capture; later Project field or membership changes require refreshing it and its pinned digest. The baseline manifest remains frozen evidence at fixedRevision 056f72c. No push or remote Project mutation was performed by this implementation.",
+  "qualityGateResults": { "gateIde": "pass", "gatePreCommit": "pass", "gateCi": "pass" }
+}
