@@ -38,7 +38,7 @@ state, inventory state and publication/vigencia.
 - **Logic:** domain entities, application responsibilities, input/output ports and adapters.
 - **Processes:** general event relationship plus three detailed diagrams.
 - **Implementation:** modular monolith with dataset pipeline, reproducible local ML, model registry/drift services, reports/admin routes, opt-in security hardening and observability.
-- **Deployment:** local Docker Compose with browser, frontend/API, PostgreSQL and worker; production scheduler/broker, secret store, TLS and capacity controls remain pending.
+- **Deployment:** local Docker Compose with browser, frontend/API and PostgreSQL; scheduler, worker, broker, secret store, TLS and capacity controls remain pending.
 - **Data:** inventory, predictions, alerts, users, experiments and models.
 
 This remains a partial 4+1 delivery: local logic, processes, deployment and
