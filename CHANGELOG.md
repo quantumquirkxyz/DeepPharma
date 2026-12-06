@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Enforce governance metadata, Project #32 evidence provenance, and canonical Skills parity validation.
 - Remove trailing whitespace in `docs/reference/agents/qslp-autopilot-protocol.md` and `tooling/case-studies/0001-internal-skills-hardening.md`
 - Remove trailing blank line in `CATALOG.md`
 - Remove out-of-scope `ADR-054` from issue #26 checkpoint evidence
