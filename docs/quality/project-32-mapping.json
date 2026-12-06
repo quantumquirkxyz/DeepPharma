@@ -1,0 +1,16 @@
+{
+  "projectNumber": 32,
+  "repository": "quantumquirkxyz/DeepPharma",
+  "issue": 60,
+  "mappingDigest": "project-32-v1",
+  "fields": [
+    "work_type",
+    "repo_scope",
+    "phase",
+    "priority",
+    "risk",
+    "sprint",
+    "release_train"
+  ],
+  "mode": "evidence-only"
+}

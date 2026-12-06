@@ -41,6 +41,10 @@ test('fix-compatibility-view retargets file links, prunes domain aliases, and cr
     assert.equal(dry.status, 0);
     assert.equal(dry.report.status, 'drift');
     assert.equal(dry.report.pending, 4);
+    const explicitDry = run(root, ['--dry-run', '--json']);
+    assert.equal(explicitDry.status, 0);
+    assert.equal(explicitDry.report.status, 'drift');
+    assert.equal(explicitDry.report.pending, 4);
     assert.deepEqual(
       dry.report.actions.map((action) => [action.name, action.action]),
       [
