@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
-import { evaluateFixture, validateItem, validateSkillsParity } from '../governance-validator.mjs';
+import { evaluateFixture, readProjectMappingEvidence, validateItem, validateSkillsParity } from '../governance-validator.mjs';
 import fixtureData from '../../../../docs/quality/governance-fixtures.json' with { type: 'json' };
 
 test('governance fixtures fail closed for missing metadata and wrong tenant', () => {
@@ -15,14 +15,14 @@ test('governance fixtures fail closed for missing metadata and wrong tenant', ()
 
 test('governance fixtures detect stale Project mapping without mutation', () => {
   const fixture = fixtureData.fixtures.find((entry) => entry.id === 'stale-project-mapping');
-  const result = evaluateFixture(fixture, fixtureData.tenant);
+  const result = evaluateFixture(fixture, fixtureData.tenant, readProjectMappingEvidence());
   assert.equal(result.passed, true);
   assert.ok(result.errors.some((error) => error.includes('stale project mapping')));
 });
 
 test('governance fixtures reject missing Project mapping evidence', () => {
   const fixture = fixtureData.fixtures.find((entry) => entry.id === 'missing-project-mapping');
-  const result = evaluateFixture(fixture, fixtureData.tenant);
+  const result = evaluateFixture(fixture, fixtureData.tenant, readProjectMappingEvidence());
   assert.equal(result.passed, true);
   assert.ok(result.errors.some((error) => error.includes('missing Project #32 mapping evidence')));
 });
@@ -39,9 +39,12 @@ test('parity mismatch is rejected without repairing the compatibility view', () 
   const canonicalRoot = `${root}/canonical`;
   const compatibilityRoot = `${root}/compatibility`;
   fs.mkdirSync(`${canonicalRoot}/demo`, { recursive: true });
+  fs.mkdirSync(`${canonicalRoot}/absolute-demo`, { recursive: true });
   fs.mkdirSync(compatibilityRoot, { recursive: true });
   fs.writeFileSync(`${canonicalRoot}/demo/SKILL.md`, '# demo\n');
+  fs.writeFileSync(`${canonicalRoot}/absolute-demo/SKILL.md`, '# absolute demo\n');
   fs.symlinkSync('../not-demo', `${compatibilityRoot}/demo`);
+  fs.symlinkSync(`${canonicalRoot}/absolute-demo`, `${compatibilityRoot}/absolute-demo`);
   fs.writeFileSync(`${root}/skills-lock.json`, JSON.stringify({ skills: {} }));
   try {
     const report = validateSkillsParity({
@@ -50,6 +53,7 @@ test('parity mismatch is rejected without repairing the compatibility view', () 
       lockPath: `${root}/skills-lock.json`,
     });
     assert.ok(report.errors.some((error) => error.includes('target missing')));
+    assert.ok(report.errors.some((error) => error.includes('must be relative')));
     assert.equal(fs.readlinkSync(`${compatibilityRoot}/demo`), '../not-demo');
   } finally {
     fs.rmSync(root, { recursive: true, force: true });

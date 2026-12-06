@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = process.cwd();
+const expectedTenant = 'quantumquirkxyz/DeepPharma';
+const projectMappingSnapshotPath = path.join(repoRoot, 'docs', 'quality', 'project-32-mapping.json');
 const requiredFields = [
   'id', 'title', 'type', 'initiative', 'milestone', 'area', 'owner',
   'priority', 'risk', 'effort', 'status', 'source', 'acceptanceCriteria',
@@ -94,6 +96,10 @@ function validateSkillsParity({
       errors.push(`parity: compatibility entry is not a symlink ${name}`);
       continue;
     }
+    const rawTarget = fs.readlinkSync(link);
+    if (path.isAbsolute(rawTarget)) {
+      errors.push(`parity: compatibility link must be relative ${name}`);
+    }
     try {
       if (fs.realpathSync(link) !== fs.realpathSync(skillDir)) {
         errors.push(`parity: compatibility link target mismatch ${name}`);
@@ -113,13 +119,29 @@ function validateSkillsParity({
   return { canonicalSkills: skills.size, compatibilityEntries: compatibilityNames.size, lockEntries: lockNames.size, errors };
 }
 
-function evaluateFixture(fixture, expectedTenant) {
+function readProjectMappingEvidence() {
+  const raw = fs.readFileSync(projectMappingSnapshotPath, 'utf8');
+  const snapshot = JSON.parse(raw);
+  const snapshotDigest = crypto.createHash('sha256').update(raw).digest('hex');
+  const errors = [];
+  if (snapshot.projectNumber !== 32) errors.push('project evidence: expected Project #32 snapshot');
+  if (snapshot.repository !== expectedTenant) errors.push(`project evidence: wrong tenant (${snapshot.repository})`);
+  if (!nonEmpty(snapshot.mappingDigest)) errors.push('project evidence: missing mappingDigest');
+  return {
+    snapshotPath: path.relative(repoRoot, projectMappingSnapshotPath),
+    snapshotDigest,
+    mappingDigest: snapshot.mappingDigest,
+    errors,
+  };
+}
+
+function evaluateFixture(fixture, expectedTenant, projectEvidence) {
   const mapping = fixture.projectMapping;
   const actualErrors = [
     ...validateItem(fixture.item, expectedTenant),
     ...(!mapping
       ? [`${fixture.id}: missing Project #32 mapping evidence`]
-      : mapping.expectedDigest !== mapping.actualDigest
+      : mapping.expectedDigest !== projectEvidence.mappingDigest
         ? [`${fixture.id}: stale project mapping`]
         : []),
   ];
@@ -130,11 +152,16 @@ function evaluateFixture(fixture, expectedTenant) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const input = JSON.parse(fs.readFileSync(args.input, 'utf8'));
-  const expectedTenant = input.tenant ?? 'quantumquirkxyz/DeepPharma';
+  const inputTenantErrors = input.tenant !== undefined && input.tenant !== expectedTenant
+    ? [`input: wrong tenant policy (expected ${expectedTenant})`]
+    : [];
   const fixtures = input.fixtures ?? [];
-  const fixtureResults = fixtures.map((fixture) => evaluateFixture(fixture, expectedTenant));
+  const projectEvidence = readProjectMappingEvidence();
+  const fixtureResults = fixtures.map((fixture) => evaluateFixture(fixture, expectedTenant, projectEvidence));
   const parity = validateSkillsParity();
   const errors = [
+    ...inputTenantErrors,
+    ...projectEvidence.errors,
     ...fixtureResults.filter((result) => !result.passed).map((result) => `${result.id}: fixture expectation failed`),
     ...parity.errors,
   ];
@@ -142,7 +169,7 @@ function main() {
     status: errors.length === 0 ? 'pass' : 'fail',
     input: path.relative(repoRoot, args.input),
     tenant: expectedTenant,
-    projectEvidence: { projectNumber: 32, mode: 'evidence-only', mutationPerformed: false },
+    projectEvidence: { ...projectEvidence, projectNumber: 32, mode: 'evidence-only', mutationPerformed: false },
     fixtures: fixtureResults,
     parity,
     errors,
@@ -163,4 +190,4 @@ if (invokedDirectly) {
   }
 }
 
-export { validateItem, validateSkillsParity, evaluateFixture };
+export { validateItem, validateSkillsParity, evaluateFixture, readProjectMappingEvidence };

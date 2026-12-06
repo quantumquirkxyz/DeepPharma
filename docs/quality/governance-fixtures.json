@@ -27,7 +27,7 @@
         "releaseTarget": "M1",
         "tenant": "quantumquirkxyz/DeepPharma"
       },
-      "projectMapping": { "expectedDigest": "project-32-v1", "actualDigest": "project-32-v1" }
+      "projectMapping": { "expectedDigest": "project-32-v1" }
     },
     {
       "id": "missing-owner",
@@ -65,7 +65,7 @@
         "releaseTarget": "M1",
         "tenant": "quantumquirkxyz/DeepPharma"
       },
-      "projectMapping": { "expectedDigest": "project-32-v2", "actualDigest": "project-32-v1" }
+      "projectMapping": { "expectedDigest": "project-32-v2" }
     },
     {
       "id": "missing-project-mapping",
