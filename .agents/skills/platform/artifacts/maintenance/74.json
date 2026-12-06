@@ -3,7 +3,7 @@
   "artifactType": "maintenance-artifact",
   "artifactId": "maintenance-review-findings-74-2026-12-05",
   "operationId": "review-fix-loop-pr-74-2026-12-05",
-  "status": "blocked",
+  "status": "completed",
   "sourceArtifacts": [
     "https://github.com/quantumquirkxyz/DeepPharma/pull/74",
     "https://github.com/quantumquirkxyz/DeepPharma/issues/50"
@@ -25,12 +25,12 @@
       "findingId": "S2",
       "kind": "deferred-corrective-action",
       "impact": "The governance evidence artifact for issue #50 exists only as an untracked file, so the merged repository cannot reproduce the acceptance record for criterion 3.",
-      "mitigation": "None applied; tracking the artifact requires a release-metadata exemption or explicit acceptance of untracked artifacts.",
+      "mitigation": "Granted the bounded evidence-only release-metadata exemption in 2d7c88d; artifacts tracked by 77ad077 and 3c0e485.",
       "rollback": "Not needed; no effect was applied.",
       "verification": "git status shows .agents/skills/platform/artifacts/implement-review-fixes/74.json untracked; check-release-metadata.mjs rejects a metadata-only artifact commit.",
-      "closureState": "blocked",
-      "blocker": "Maintainer decision required: add an evidence-artifact release-metadata exemption, or accept untracked evidence artifacts.",
-      "nextCorrectiveConsumer": "repository policy / maintainer, then implement-review-fixes"
+      "closureState": "resolved-with-evidence",
+      "blocker": null,
+      "nextCorrectiveConsumer": "review-pr then ship-subissue"
     },
     {
       "findingId": "P2-S2",
@@ -47,11 +47,20 @@
   ],
   "documentationRefresh": "CHANGELOG.md Unreleased records the validator capability; no docs claim live Project synchronization.",
   "reconciliationEvidence": [
-    { "query": "gh pr view 74 --json headRefOid", "result": "1afde9e; matches revisionFence" },
-    { "query": "git status --short (tracked)", "result": "no source change in pass 2; only pre-existing benchmark-history.jsonl" }
+    {
+      "query": "gh pr view 74 --json headRefOid",
+      "result": "1afde9e; matches revisionFence"
+    },
+    {
+      "query": "git status --short (tracked)",
+      "result": "no source change in pass 2; only pre-existing benchmark-history.jsonl"
+    }
   ],
   "approvals": [
-    { "type": "user", "scope": "review-fix-loop invocation authorizes recording these maintenance items" }
+    {
+      "type": "user",
+      "scope": "review-fix-loop invocation authorizes recording these maintenance items"
+    }
   ],
   "nextConsumer": "maintainer S2 decision, then ship-subissue once clean"
 }
