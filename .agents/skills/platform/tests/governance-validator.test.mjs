@@ -2,8 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
-import { evaluateFixture, readProjectMappingEvidence, validateItem, validateSkillsParity } from '../governance-validator.mjs';
+import path from 'node:path';
+import { evaluateFixture, readProjectMappingEvidence, validateItem, validateProjectMappingSnapshot, validateSkillsParity } from '../governance-validator.mjs';
 import fixtureData from '../../../../docs/quality/governance-fixtures.json' with { type: 'json' };
+
+const projectMappingPath = path.join(process.cwd(), 'docs', 'quality', 'project-32-mapping.json');
+const readSnapshot = () => JSON.parse(fs.readFileSync(projectMappingPath, 'utf8'));
 
 test('governance fixtures fail closed for missing metadata and wrong tenant', () => {
   const missingOwner = fixtureData.fixtures.find((fixture) => fixture.id === 'missing-owner');
@@ -38,6 +42,58 @@ test('Project #32 evidence is pinned to the canonical snapshot digest', () => {
   const evidence = readProjectMappingEvidence();
   assert.equal(evidence.errors.length, 0);
   assert.match(evidence.snapshotDigest, /^[a-f0-9]{64}$/);
+});
+
+test('Project #32 snapshot records one owner, complete membership and resolvable planning fields', () => {
+  const snapshot = readSnapshot();
+  const report = validateProjectMappingSnapshot(snapshot, fixtureData.tenant);
+  assert.deepEqual(report.errors, []);
+  assert.equal(report.owner, 'quantumquirkxyz');
+  assert.ok(report.membershipCount >= 23);
+  for (const issue of [49, 50, 51, 52, 53, 54, 55, 56, 57, 58]) {
+    assert.ok(
+      snapshot.membership.some((entry) => entry.number === issue && entry.type === 'Issue'),
+      `spec issue #${issue} must be recorded as a Project #32 member`,
+    );
+  }
+  for (const prefix of ['M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9']) {
+    assert.ok(
+      snapshot.milestoneOptions.some((option) => option.startsWith(`${prefix} `)),
+      `milestone option ${prefix} must be recorded`,
+    );
+  }
+});
+
+test('Project #32 snapshot fails closed for missing owner, membership, planning field or milestone option', () => {
+  const snapshot = readSnapshot();
+  const withoutOwner = validateProjectMappingSnapshot({ ...snapshot, owner: '' }, fixtureData.tenant);
+  assert.ok(withoutOwner.errors.some((error) => error.includes('owner')));
+
+  const withoutMembership = validateProjectMappingSnapshot({ ...snapshot, membership: [] }, fixtureData.tenant);
+  assert.ok(withoutMembership.errors.some((error) => error.includes('membership')));
+
+  const { priority, ...planningWithoutPriority } = snapshot.planningFields;
+  assert.ok(priority);
+  const withoutPlanningField = validateProjectMappingSnapshot(
+    { ...snapshot, planningFields: planningWithoutPriority },
+    fixtureData.tenant,
+  );
+  assert.ok(withoutPlanningField.errors.some((error) => error.includes('priority')));
+
+  const unresolvedField = validateProjectMappingSnapshot(
+    { ...snapshot, planningFields: { ...snapshot.planningFields, status: 'Missing field' } },
+    fixtureData.tenant,
+  );
+  assert.ok(unresolvedField.errors.some((error) => error.includes('status')));
+
+  const withoutMilestoneOptions = validateProjectMappingSnapshot(
+    { ...snapshot, milestoneOptions: [] },
+    fixtureData.tenant,
+  );
+  assert.ok(withoutMilestoneOptions.errors.some((error) => error.includes('milestone')));
+
+  const wrongTenant = validateProjectMappingSnapshot(snapshot, 'other/repository');
+  assert.ok(wrongTenant.errors.some((error) => error.includes('wrong tenant')));
 });
 
 test('parity mismatch is rejected without repairing the compatibility view', () => {
