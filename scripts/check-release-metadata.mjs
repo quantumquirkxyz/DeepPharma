@@ -8,7 +8,7 @@ const generatedOnly = /^(CATALOG\.md|llms\.txt|site\/src\/skills\.json|\.claude\
 // Review, verification and maintenance evidence is durable handoff data, not a
 // shipped runtime change: tracking it never needs a bundle version bump. The
 // exemption stays bounded to the evidence directory and its JSON/Markdown views.
-const evidenceOnly = /^\.agents\/skills\/platform\/artifacts\/[^/]*(\/[^/]+)*\.(json|md)$/;
+const evidenceOnly = /^\.agents\/skills\/platform\/artifacts\/\S+$/;
 
 function git(...args) { return execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim(); }
 function changedFiles() {

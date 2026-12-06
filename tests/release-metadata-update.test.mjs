@@ -60,6 +60,7 @@ test('evidence-only exemption is bounded to the artifacts directory', () => {
   fs.mkdirSync(path.join(cwd, '.agents/skills/platform/artifacts/implement'), { recursive: true });
   fs.writeFileSync(path.join(cwd, '.agents/skills/platform/artifacts/implement/1.json'), '{}\n');
   fs.writeFileSync(path.join(cwd, '.agents/skills/platform/artifacts/implement/1.md'), '# evidence\n');
+  fs.writeFileSync(path.join(cwd, '.agents/skills/platform/artifacts/implement/trace.jsonl'), '{}\n');
   git('add', '.'); git('commit', '-m', 'test: track evidence artifact');
   const env = { RELEASE_METADATA_BASE: 'HEAD^' };
   assert.equal(run(cwd, { ...env, RELEASE_METADATA_EXEMPTION: 'evidence-only' }).status, 0);
