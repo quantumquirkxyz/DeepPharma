@@ -32,7 +32,7 @@ claimed by this slice.
 
 ## 1. Requirements traceability
 
-The final local validation is verified by the root npm suite (**857 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
+The final local validation is verified by the root npm suite (**858 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
 
 | Need | Feature | Requirement | Use case | Scenario | Designed test/evidence |
 |---|---|---|---|---|---|
