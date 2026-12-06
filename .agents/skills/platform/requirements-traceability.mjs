@@ -126,6 +126,16 @@ function validate(root = ROOT) {
         errors.push(`${row.id}: scenario ${scenario} must link to ${expectedTest}`);
       }
     }
+    if ((row.scenarios ?? []).length !== (row.tests ?? []).length) {
+      errors.push(`${row.id}: scenarios and tests must have positional one-to-one coverage`);
+    } else {
+      row.scenarios.forEach((scenario, index) => {
+        const expectedTest = scenarioTests.get(scenario);
+        if (expectedTest && row.tests[index] !== expectedTest) {
+          errors.push(`${row.id}: scenario ${scenario} must be paired positionally with ${expectedTest}`);
+        }
+      });
+    }
     for (const adr of row.adrs ?? []) {
       if (!fileExistsWithPrefix(adrDir, `${adr}-`)) errors.push(`${row.id}: orphan ADR ${adr}`);
     }

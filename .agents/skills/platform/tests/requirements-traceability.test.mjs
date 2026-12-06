@@ -106,6 +106,18 @@ test('requirements traceability rejects scenario and test pairs swapped between 
   assert.ok(result.errors.some((error) => error.includes('scenario ESC-CU01-01 must link to CP-CU01-01')));
 });
 
+test('requirements traceability rejects tests reordered within a row', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  const row = ledger.requirements.find((candidate) => candidate.useCases.includes('CU-01'));
+  [row.tests[0], row.tests[1]] = [row.tests[1], row.tests[0]];
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('scenario ESC-CU01-01 must be paired positionally with CP-CU01-01')));
+});
+
 test('requirements traceability rejects ADR coverage removed from the ledger', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
