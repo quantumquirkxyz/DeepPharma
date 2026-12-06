@@ -28,8 +28,12 @@ function nonEmpty(value) {
 
 function validateItem(item, expectedTenant) {
   const errors = [];
+  const collectionFields = new Set(['acceptanceCriteria', 'dependencies', 'evidence', 'reviewers']);
   for (const field of requiredFields) {
-    if (item[field] === undefined || item[field] === null || item[field] === '') {
+    const missing = collectionFields.has(field)
+      ? item[field] === undefined || item[field] === null || item[field] === ''
+      : !nonEmpty(item[field]);
+    if (missing) {
       errors.push(`${item.id ?? '<unknown>'}: missing ${field}`);
     }
   }
@@ -110,10 +114,14 @@ function validateSkillsParity({
 }
 
 function evaluateFixture(fixture, expectedTenant) {
+  const mapping = fixture.projectMapping;
   const actualErrors = [
     ...validateItem(fixture.item, expectedTenant),
-    ...(fixture.projectMapping?.expectedDigest !== fixture.projectMapping?.actualDigest
-      ? [`${fixture.id}: stale project mapping`] : []),
+    ...(!mapping
+      ? [`${fixture.id}: missing Project #32 mapping evidence`]
+      : mapping.expectedDigest !== mapping.actualDigest
+        ? [`${fixture.id}: stale project mapping`]
+        : []),
   ];
   const passed = fixture.expect === 'pass' ? actualErrors.length === 0 : actualErrors.length > 0;
   return { id: fixture.id, expected: fixture.expect, passed, errors: actualErrors };

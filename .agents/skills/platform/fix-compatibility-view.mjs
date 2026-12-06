@@ -52,7 +52,8 @@ const viewDir = path.join(repoRoot, '.claude', 'skills');
 
 const HELP = `fix-compatibility-view options:
   (no flags)   dry-run: report the repairs the view needs, change nothing
-  --write      apply the repairs (create missing links, retarget wrong or absolute links, remove stale ones)
+   --dry-run    explicitly report repairs without changing the view (the default)
+   --write      apply the repairs (create missing links, retarget wrong or absolute links, remove stale ones)
   --json       emit the machine-readable report instead of the summary
   --help       show this help`;
 
@@ -62,6 +63,7 @@ function parseArgs(argv) {
   const flags = { write: false, json: false, help: false };
   for (const token of argv) {
     if (token === '--write') flags.write = true;
+    else if (token === '--dry-run') flags.write = false;
     else if (token === '--json') flags.json = true;
     else if (token === '--help' || token === '-h') flags.help = true;
     else throw new UsageError(`unknown argument: ${token}`);

@@ -66,6 +66,33 @@
         "tenant": "quantumquirkxyz/DeepPharma"
       },
       "projectMapping": { "expectedDigest": "project-32-v2", "actualDigest": "project-32-v1" }
+    },
+    {
+      "id": "missing-project-mapping",
+      "expect": "fail",
+      "item": {
+        "id": "missing-project-mapping",
+        "title": "fixture",
+        "type": "Ticket",
+        "initiative": "M1",
+        "milestone": "M1",
+        "area": "Skills",
+        "owner": "quantumquirkxyz",
+        "priority": "P1 High",
+        "risk": "R2 Medium",
+        "effort": "S",
+        "status": "Ready",
+        "source": "fixture",
+        "acceptanceCriteria": ["fixture"],
+        "dependencies": [],
+        "evidenceStatus": "Draft",
+        "evidence": ["fixture"],
+        "reviewers": ["quantumquirkxyz"],
+        "createdAt": "2026-12-05T00:00:00Z",
+        "updatedAt": "2026-12-05T00:00:00Z",
+        "releaseTarget": "M1",
+        "tenant": "quantumquirkxyz/DeepPharma"
+      }
     }
   ]
 }

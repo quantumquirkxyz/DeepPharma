@@ -10,6 +10,7 @@ test('governance fixtures fail closed for missing metadata and wrong tenant', ()
   const wrongTenant = fixtureData.fixtures.find((fixture) => fixture.id === 'wrong-tenant');
   assert.ok(validateItem(missingOwner.item, fixtureData.tenant).some((error) => error.includes('owner')));
   assert.ok(validateItem(wrongTenant.item, fixtureData.tenant).some((error) => error.includes('wrong tenant')));
+  assert.ok(validateItem({...missingOwner.item, title: '   '}, fixtureData.tenant).some((error) => error.includes('title')));
 });
 
 test('governance fixtures detect stale Project mapping without mutation', () => {
@@ -17,6 +18,13 @@ test('governance fixtures detect stale Project mapping without mutation', () => 
   const result = evaluateFixture(fixture, fixtureData.tenant);
   assert.equal(result.passed, true);
   assert.ok(result.errors.some((error) => error.includes('stale project mapping')));
+});
+
+test('governance fixtures reject missing Project mapping evidence', () => {
+  const fixture = fixtureData.fixtures.find((entry) => entry.id === 'missing-project-mapping');
+  const result = evaluateFixture(fixture, fixtureData.tenant);
+  assert.equal(result.passed, true);
+  assert.ok(result.errors.some((error) => error.includes('missing Project #32 mapping evidence')));
 });
 
 test('canonical Skills, compatibility links and lockfile are aligned', () => {
