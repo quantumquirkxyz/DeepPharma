@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "layers": [
+    "presentation",
+    "application",
+    "domain",
+    "infrastructure",
+    "data-ml",
+    "adapters",
+    "execution-plane"
+  ],
+  "allowedDirections": [
+    ["presentation", "application"],
+    ["application", "domain"],
+    ["application", "execution-plane"],
+    ["execution-plane", "application"],
+    ["execution-plane", "infrastructure"],
+    ["execution-plane", "data-ml"],
+    ["execution-plane", "adapters"],
+    ["infrastructure", "domain"],
+    ["data-ml", "domain"],
+    ["adapters", "domain"]
+  ],
+  "cases": [
+    { "name": "presentation calls application", "from": "presentation", "to": "application", "expected": true },
+    { "name": "application calls domain", "from": "application", "to": "domain", "expected": true },
+    { "name": "execution plane uses infrastructure", "from": "execution-plane", "to": "infrastructure", "expected": true },
+    { "name": "domain imports infrastructure", "from": "domain", "to": "infrastructure", "expected": false },
+    { "name": "domain imports presentation", "from": "domain", "to": "presentation", "expected": false },
+    { "name": "infrastructure calls application", "from": "infrastructure", "to": "application", "expected": false }
+  ]
+}
