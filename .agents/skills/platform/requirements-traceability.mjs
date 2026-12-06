@@ -12,6 +12,7 @@ const REQUIRED_FIELDS = [
   'criterion',
   'evidencePlan',
   'status',
+  'evidenceStatus',
   'useCases',
   'scenarios',
   'tests',
@@ -29,6 +30,7 @@ function validate(root = ROOT) {
   const nonFunctionalPath = path.join(root, 'docs', 'requirements', 'non-functional-requirements.md');
   const scenarioPath = path.join(root, 'docs', 'requirements', 'scenario-catalog.md');
   const testPath = path.join(root, 'docs', 'quality', 'test-catalog.md');
+  const matrixPath = path.join(root, 'docs', 'requirements', 'traceability-matrix.md');
   const adrDir = path.join(root, 'docs', 'adr');
   const requirementIds = new Set(
     [functionalPath, nonFunctionalPath]
@@ -36,9 +38,13 @@ function validate(root = ROOT) {
   );
   const scenarioText = fs.readFileSync(scenarioPath, 'utf8');
   const testText = fs.readFileSync(testPath, 'utf8');
+  const matrixText = fs.readFileSync(matrixPath, 'utf8');
   const scenarioPairs = [...scenarioText.matchAll(/\b(ESC-CU\d{2}-\d{2})\b[^\n]*?\b(CP-CU\d{2}-\d{2})\b/g)].map((match) => [match[1], match[2]]);
   const testIds = new Set([...testText.matchAll(/\bCP-CU\d{2}-\d{2}\b/g)].map((match) => match[0]));
   const scenarios = new Set(scenarioPairs.map(([scenario]) => scenario));
+  const ledgerScenarios = new Set();
+  const ledgerTests = new Set();
+  const matrixAdrs = new Set([...matrixText.matchAll(/\bADR-\d{3}\b/g)].map((match) => match[0]));
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
   const rows = Array.isArray(ledger.requirements) ? ledger.requirements : [];
   const seen = new Set();
@@ -63,8 +69,12 @@ function validate(root = ROOT) {
     if (!requirementIds.has(row.id)) errors.push(`${row.id}: orphan requirement id`);
     for (const source of row.source ?? []) {
       const [relative, anchor] = String(source).split('#');
-      if (!fs.existsSync(path.join(root, relative))) errors.push(`${row.id}: missing source file ${relative}`);
-      if (!anchor || !fs.readFileSync(path.join(root, relative), 'utf8').includes(anchor)) {
+      const sourcePath = path.join(root, relative);
+      if (!fs.existsSync(sourcePath)) {
+        errors.push(`${row.id}: missing source file ${relative}`);
+        continue;
+      }
+      if (!anchor || !fs.readFileSync(sourcePath, 'utf8').includes(anchor)) {
         errors.push(`${row.id}: source does not cite ${anchor ?? '(no anchor)'}`);
       }
     }
@@ -74,13 +84,21 @@ function validate(root = ROOT) {
       }
     }
     for (const scenario of row.scenarios ?? []) {
+      ledgerScenarios.add(scenario);
       if (!scenarios.has(scenario)) errors.push(`${row.id}: orphan scenario ${scenario}`);
     }
     for (const test of row.tests ?? []) {
+      ledgerTests.add(test);
       if (!testIds.has(test)) errors.push(`${row.id}: orphan test ${test}`);
     }
     for (const adr of row.adrs ?? []) {
       if (!fileExistsWithPrefix(adrDir, `${adr}-`)) errors.push(`${row.id}: orphan ADR ${adr}`);
+    }
+    if (!['pending', 'designed', 'documentary', 'partial', 'executed'].includes(row.evidenceStatus)) {
+      errors.push(`${row.id}: invalid evidenceStatus ${row.evidenceStatus}`);
+    }
+    if (row.evidenceStatus === 'executed' && testText.includes('The 87 cases are `Pending`')) {
+      errors.push(`${row.id}: pending catalog evidence cannot be marked executed`);
     }
   }
   for (const [scenario, test] of scenarioPairs) {
@@ -89,8 +107,15 @@ function validate(root = ROOT) {
   for (const test of testIds) {
     if (!scenarioPairs.some(([, paired]) => paired === test)) errors.push(`orphan catalog test ${test}`);
   }
-  for (const id of requirementIds) {
-    if (!rows.some((row) => row?.id === id)) errors.push(`unmapped requirement ${id}`);
+  for (const scenario of scenarios) {
+    if (!ledgerScenarios.has(scenario)) errors.push(`scenario missing from ledger: ${scenario}`);
+  }
+  for (const test of testIds) {
+    if (!ledgerTests.has(test)) errors.push(`test missing from ledger: ${test}`);
+  }
+  const ledgerAdrs = new Set(rows.flatMap((row) => row.adrs ?? []));
+  for (const adr of matrixAdrs) {
+    if (!ledgerAdrs.has(adr)) errors.push(`ADR missing from ledger: ${adr}`);
   }
 
   const payload = {

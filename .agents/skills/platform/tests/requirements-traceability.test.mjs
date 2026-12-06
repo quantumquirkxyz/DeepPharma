@@ -36,3 +36,57 @@ test('requirements traceability rejects a catalog scenario without its test', ()
   assert.equal(result.status, 'fail');
   assert.ok(result.errors.some((error) => error.includes('missing catalog test CP-CU03-01')));
 });
+
+test('requirements traceability rejects upgraded or missing evidence status', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  delete ledger.requirements[0].evidenceStatus;
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  const missing = validate(fixture);
+  assert.ok(missing.errors.some((error) => error.includes('RF-01: missing evidenceStatus')));
+  ledger.requirements[0].evidenceStatus = 'executed';
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  const upgraded = validate(fixture);
+  assert.ok(upgraded.errors.some((error) => error.includes('pending catalog evidence cannot be marked executed')));
+});
+
+test('requirements traceability reports a missing source without throwing', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  ledger.requirements[0].source = ['docs/requirements/missing.md#RF-01'];
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  assert.doesNotThrow(() => validate(fixture));
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('missing source file')));
+});
+
+test('requirements traceability rejects scenario and test coverage removed from the ledger', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  for (const row of ledger.requirements.filter((candidate) => candidate.useCases.includes('CU-01'))) {
+    row.scenarios = row.scenarios.slice(1);
+    row.tests = row.tests.slice(1);
+  }
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('scenario missing from ledger: ESC-CU01-01')));
+  assert.ok(result.errors.some((error) => error.includes('test missing from ledger: CP-CU01-01')));
+});
+
+test('requirements traceability rejects ADR coverage removed from the ledger', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  const row = ledger.requirements.find((candidate) => candidate.id === 'RF-02');
+  row.adrs = row.adrs.filter((adr) => adr !== 'ADR-005');
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('ADR missing from ledger: ADR-005')));
+});
