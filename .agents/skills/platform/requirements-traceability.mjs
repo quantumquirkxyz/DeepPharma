@@ -3,6 +3,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = process.cwd();
 const REQUIRED_FIELDS = [
@@ -225,7 +226,7 @@ function validate(root = ROOT) {
   return payload;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const payload = validate();
   console.log(process.argv.includes('--json') ? JSON.stringify(payload, null, 2) : `${payload.status}: ${payload.errors.length} error(s)`);
   process.exitCode = payload.status === 'pass' ? 0 : 1;
