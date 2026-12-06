@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -45,5 +46,28 @@ test('release metadata exemptions are explicit and bounded', () => {
   assert.equal(run(cwd, { ...env, RELEASE_METADATA_EXEMPTION: 'emergency-maintenance' }).status, 1);
   assert.equal(run(cwd, { ...env, RELEASE_METADATA_EXEMPTION: 'emergency-maintenance', RELEASE_METADATA_EXEMPTION_REASON: 'incident fix' }).status, 0);
   assert.equal(run(cwd, { ...env, RELEASE_METADATA_EXEMPTION: 'nope' }).status, 1);
+  fs.rmSync(cwd, { recursive: true, force: true });
+});
+
+test('evidence-only exemption is bounded to the artifacts directory', () => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'quirk-evidence-gate-'));
+  const git = (...args) => execFileSync('git', args, { cwd, stdio: 'ignore' });
+  git('init', '-b', 'main');
+  git('config', 'user.email', 'test@example.com');
+  git('config', 'user.name', 'Evidence Test');
+  fs.writeFileSync(path.join(cwd, 'README.md'), 'initial\n');
+  git('add', '.'); git('commit', '-m', 'test: initialize fixture');
+  fs.mkdirSync(path.join(cwd, '.agents/skills/platform/artifacts/implement'), { recursive: true });
+  fs.writeFileSync(path.join(cwd, '.agents/skills/platform/artifacts/implement/1.json'), '{}\n');
+  fs.writeFileSync(path.join(cwd, '.agents/skills/platform/artifacts/implement/1.md'), '# evidence\n');
+  git('add', '.'); git('commit', '-m', 'test: track evidence artifact');
+  const env = { RELEASE_METADATA_BASE: 'HEAD^' };
+  assert.equal(run(cwd, { ...env, RELEASE_METADATA_EXEMPTION: 'evidence-only' }).status, 0);
+
+  fs.writeFileSync(path.join(cwd, 'README.md'), 'shipping change\n');
+  git('add', 'README.md'); git('commit', '-m', 'test: add shipping change');
+  const mixed = run(cwd, { ...env, RELEASE_METADATA_EXEMPTION: 'evidence-only' });
+  assert.equal(mixed.status, 1);
+  assert.match(mixed.output, /non-evidence changes/);
   fs.rmSync(cwd, { recursive: true, force: true });
 });

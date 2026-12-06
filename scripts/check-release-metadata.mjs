@@ -5,6 +5,10 @@ import { execFileSync } from 'node:child_process';
 const root = process.cwd();
 const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const generatedOnly = /^(CATALOG\.md|llms\.txt|site\/src\/skills\.json|\.claude\/skills(?:\/|$)|\.claude-plugin\/marketplace\.json)$/;
+// Review, verification and maintenance evidence is durable handoff data, not a
+// shipped runtime change: tracking it never needs a bundle version bump. The
+// exemption stays bounded to the evidence directory and its JSON/Markdown views.
+const evidenceOnly = /^\.agents\/skills\/platform\/artifacts\/[^/]*(\/[^/]+)*\.(json|md)$/;
 
 function git(...args) { return execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim(); }
 function changedFiles() {
@@ -28,6 +32,12 @@ if (exemption === 'generated-only') {
   const invalid = files.filter((file) => !generatedOnly.test(file));
   if (invalid.length) fail(`generated-only exemption has non-generated changes: ${invalid.join(', ')}`);
   else console.log('release metadata: generated-only exemption accepted');
+  process.exit();
+}
+if (exemption === 'evidence-only') {
+  const invalid = files.filter((file) => !evidenceOnly.test(file));
+  if (invalid.length) fail(`evidence-only exemption has non-evidence changes: ${invalid.join(', ')}`);
+  else console.log('release metadata: evidence-only exemption accepted');
   process.exit();
 }
 if (exemption === 'emergency-maintenance') {
