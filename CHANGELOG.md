@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Document and validate the layered execution-plane seam for DeepPharma issue #62.
 - Canonical Quirk Skills bundle import (runtime, corpus, adapters, schemas, tests)
 - Validate recorded Project #32 planning fields, ownership, membership capture boundary and M0-M9 milestone options in the governance validator
 - Add fail-closed requirements traceability validation for RF/RNF, scenarios, tests, ADRs and continuity-state evidence.
