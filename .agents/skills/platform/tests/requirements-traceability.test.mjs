@@ -142,6 +142,20 @@ test('requirements traceability rejects conflated ERROR and VACIO states', () =>
   assert.ok(result.errors.some((error) => error.includes('conflated between ERROR and VACIO')));
 });
 
+test('requirements traceability rejects duplicate continuity-state rows', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const testCatalogPath = path.join(fixture, 'docs', 'quality', 'test-catalog.md');
+  const testCatalog = fs.readFileSync(testCatalogPath, 'utf8')
+    .replace(
+      '| `VACIO` | `ESC-CU04-02` | Focused empty-state coverage exists; academic acceptance remains pending |',
+      '| `VACIO` | `ESC-CU04-02` | Focused empty-state coverage exists; academic acceptance remains pending |\n| `VACIO` | `ESC-CU04-02` | Duplicate state fixture |',
+    );
+  fs.writeFileSync(testCatalogPath, testCatalog);
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('duplicate continuity state row: VACIO')));
+});
+
 test('requirements traceability rejects duplicate ledger scenario and test IDs', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });

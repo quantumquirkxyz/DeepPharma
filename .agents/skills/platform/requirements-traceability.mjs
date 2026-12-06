@@ -65,10 +65,11 @@ function validate(root = ROOT) {
     ERROR: ['ESC-CU04-03', 'ESC-CU04-06'],
     VACIO: ['ESC-CU04-02'],
   };
-  const continuityRows = new Map(
-    [...testText.matchAll(/^\|\s+`(INDETERMINADO|DESACTUALIZADO|FALLBACK_DETERMINISTA|ERROR|VACIO)`\s+\|\s+([^|]+)\|/gm)]
-      .map((match) => [match[1], new Set(match[2].match(/\bESC-CU\d{2}-\d{2}\b/g) ?? [])]),
-  );
+  const continuityRows = new Map();
+  for (const match of testText.matchAll(/^\|\s+`(INDETERMINADO|DESACTUALIZADO|FALLBACK_DETERMINISTA|ERROR|VACIO)`\s+\|\s+([^|]+)\|/gm)) {
+    if (continuityRows.has(match[1])) errors.push(`duplicate continuity state row: ${match[1]}`);
+    continuityRows.set(match[1], new Set(match[2].match(/\bESC-CU\d{2}-\d{2}\b/g) ?? []));
+  }
   for (const [state, expectedCases] of Object.entries(continuityStateCases)) {
     const cases = continuityRows.get(state);
     if (!cases) {
@@ -103,6 +104,10 @@ function validate(root = ROOT) {
     readRequired(
       path.join(root, 'docs', 'requirements', 'acceptance-traceability-mvp.md'),
       'acceptance-traceability-mvp.md',
+    ),
+    readRequired(
+      path.join(root, 'docs', 'requirements', 'clarifications.md'),
+      'clarifications.md',
     ),
     ...useCaseTexts,
   ];

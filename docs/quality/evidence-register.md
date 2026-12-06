@@ -4,7 +4,7 @@
 
 | Evidence | Scope | Status | Source |
 |---|---|---|---|
-| Root npm test suite | repository skills and shared test contracts | Executed 2026-12-05; **PASS (858 passed, 0 failed, 0 cancelled, 0 skipped)**; advisory diagnostic output from governance fixtures does not change the result | command: `npm test` |
+| Root npm test suite | repository skills and shared test contracts | Executed 2026-12-05; **PASS (859 passed, 0 failed, 0 cancelled, 0 skipped)**; advisory diagnostic output from governance fixtures does not change the result | command: `npm test` |
 | API unit/integration and transactional dataset tests | repository API validation scope | Executed 2026-12-05; **PASS (105 passed)** in a clean isolated SQLite database; **coverage not recorded by the manifest**; **2 advisory deprecation warnings** (LangGraph allowed-objects default and FastAPI/Starlette HTTP 422 constant) | command: `cd apps/api && uv run pytest` |
 | PostgreSQL append-only enforcement | migration 010 trigger/privilege/lock definition and SQLite-safe branch | **PASS in disposable Compose staging**: PostgreSQL migrations `001`–`012` executed; static migration-definition test **PASS**. No production or institutional assurance. | `apps/api/migrations/versions/010_append_only_postgres.py`, `apps/api/tests/test_migrations.py` |
 | Frontend tests | web application | Executed 2026-12-05; **PASS (7 passed)** | command: `cd apps/web && bun test` |
