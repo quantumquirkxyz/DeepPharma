@@ -47,6 +47,9 @@ test('requirements traceability rejects upgraded or missing evidence status', ()
   const missing = validate(fixture);
   assert.ok(missing.errors.some((error) => error.includes('RF-01: missing evidenceStatus')));
   ledger.requirements[0].evidenceStatus = 'executed';
+  const testCatalogPath = path.join(fixture, 'docs', 'quality', 'test-catalog.md');
+  const testCatalog = fs.readFileSync(testCatalogPath, 'utf8').replace('The 87 cases are `Pending`.', 'The catalog cases have not yet run.');
+  fs.writeFileSync(testCatalogPath, testCatalog);
   fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
   const upgraded = validate(fixture);
   assert.ok(upgraded.errors.some((error) => error.includes('pending catalog evidence cannot be marked executed')));

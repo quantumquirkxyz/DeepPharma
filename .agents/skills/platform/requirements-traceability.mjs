@@ -97,7 +97,7 @@ function validate(root = ROOT) {
     if (!['pending', 'designed', 'documentary', 'partial', 'executed'].includes(row.evidenceStatus)) {
       errors.push(`${row.id}: invalid evidenceStatus ${row.evidenceStatus}`);
     }
-    if (row.evidenceStatus === 'executed' && testText.includes('The 87 cases are `Pending`')) {
+    if (row.evidenceStatus === 'executed') {
       errors.push(`${row.id}: pending catalog evidence cannot be marked executed`);
     }
   }
