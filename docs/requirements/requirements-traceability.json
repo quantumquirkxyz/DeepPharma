@@ -1,0 +1,1370 @@
+{
+  "version": "1.0",
+  "status": "pending-execution-preserved",
+  "sourceOfTruth": [
+    "docs/requirements/functional-requirements.md",
+    "docs/requirements/non-functional-requirements.md",
+    "docs/requirements/scenario-catalog.md",
+    "docs/quality/test-catalog.md"
+  ],
+  "rules": [
+    "Every requirement row is joined to owner, actor, criterion, evidence plan, and status.",
+    "Designed or pending evidence is never promoted to executed.",
+    "Synthetic/public/authorized data does not satisfy institutional evidence.",
+    "INDETERMINADO, DESACTUALIZADO, ERROR, VACIO, fallback and audit remain independent."
+  ],
+  "requirements": [
+    {
+      "id": "RF-01",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-01"
+      ],
+      "owner": "Data owner",
+      "actors": [
+        "Data manager"
+      ],
+      "criterion": "The system must record historical sets of inventory with provenance, version, period, and status.",
+      "evidencePlan": "CP-CU01-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-01"
+      ],
+      "scenarios": [
+        "ESC-CU01-01",
+        "ESC-CU01-02",
+        "ESC-CU01-03",
+        "ESC-CU01-04"
+      ],
+      "tests": [
+        "CP-CU01-01",
+        "CP-CU01-02",
+        "CP-CU01-03",
+        "CP-CU01-04"
+      ],
+      "adrs": [
+        "ADR-008",
+        "ADR-021"
+      ]
+    },
+    {
+      "id": "RF-02",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-02"
+      ],
+      "owner": "ML engineer",
+      "actors": [
+        "ML engineer"
+      ],
+      "criterion": "The system must train and evaluate models using validated sets and registered configurations.",
+      "evidencePlan": "CP-CU02-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-02"
+      ],
+      "scenarios": [
+        "ESC-CU02-01",
+        "ESC-CU02-02",
+        "ESC-CU02-03",
+        "ESC-CU02-04"
+      ],
+      "tests": [
+        "CP-CU02-01",
+        "CP-CU02-02",
+        "CP-CU02-03",
+        "CP-CU02-04"
+      ],
+      "adrs": [
+        "ADR-009",
+        "ADR-017",
+        "ADR-005",
+        "ADR-026"
+      ]
+    },
+    {
+      "id": "RF-03",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-03"
+      ],
+      "owner": "Domain owner + ML engineer",
+      "actors": [
+        "ACT-01 / internal scheduled event"
+      ],
+      "criterion": "The system must generate risk predictions using an approved model or an explicitly identified deterministic fallback, and record traceability.",
+      "evidencePlan": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-03"
+      ],
+      "scenarios": [
+        "ESC-CU03-01",
+        "ESC-CU03-02",
+        "ESC-CU03-03",
+        "ESC-CU03-04",
+        "ESC-CU03-05"
+      ],
+      "tests": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "adrs": [
+        "ADR-024",
+        "ADR-057",
+        "ADR-059",
+        "ADR-029"
+      ]
+    },
+    {
+      "id": "RF-04",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-04"
+      ],
+      "owner": "Product owner + security owner",
+      "actors": [
+        "ACT-02 / ACT-05"
+      ],
+      "criterion": "The system must allow you to consult, filter and manage prioritized alerts within the authorized scope.",
+      "evidencePlan": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-04"
+      ],
+      "scenarios": [
+        "ESC-CU04-01",
+        "ESC-CU04-02",
+        "ESC-CU04-03",
+        "ESC-CU04-04",
+        "ESC-CU04-05",
+        "ESC-CU04-06"
+      ],
+      "tests": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "adrs": [
+        "ADR-018",
+        "ADR-031",
+        "ADR-059"
+      ]
+    },
+    {
+      "id": "RF-05",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-05"
+      ],
+      "owner": "Inventory owner",
+      "actors": [
+        "Pharmacist"
+      ],
+      "criterion": "The system must record and consult current inventory by medication and health center.",
+      "evidencePlan": "CP-CU05-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-05"
+      ],
+      "scenarios": [
+        "ESC-CU05-01",
+        "ESC-CU05-02",
+        "ESC-CU05-03",
+        "ESC-CU05-04",
+        "ESC-CU05-05"
+      ],
+      "tests": [
+        "CP-CU05-01",
+        "CP-CU05-02",
+        "CP-CU05-03",
+        "CP-CU05-04",
+        "CP-CU05-05"
+      ],
+      "adrs": [
+        "ADR-006"
+      ]
+    },
+    {
+      "id": "RF-06",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-06"
+      ],
+      "owner": "Academic manager",
+      "actors": [
+        "Academic evaluator"
+      ],
+      "criterion": "The project must execute a documented SUS assessment on the prototype.",
+      "evidencePlan": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Academic",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-06"
+      ],
+      "scenarios": [
+        "ESC-CU06-01",
+        "ESC-CU06-02",
+        "ESC-CU06-03",
+        "ESC-CU06-04"
+      ],
+      "tests": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "adrs": [
+        "ADR-023"
+      ]
+    },
+    {
+      "id": "RF-07",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-07"
+      ],
+      "owner": "Data owner",
+      "actors": [
+        "Data manager"
+      ],
+      "criterion": "The system must validate data sets against a versioned schema.",
+      "evidencePlan": "CP-CU07-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-07"
+      ],
+      "scenarios": [
+        "ESC-CU07-01",
+        "ESC-CU07-02",
+        "ESC-CU07-03",
+        "ESC-CU07-04"
+      ],
+      "tests": [
+        "CP-CU07-01",
+        "CP-CU07-02",
+        "CP-CU07-03",
+        "CP-CU07-04"
+      ],
+      "adrs": [
+        "ADR-002"
+      ]
+    },
+    {
+      "id": "RF-08",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-08"
+      ],
+      "owner": "ML engineer",
+      "actors": [
+        "ML engineer"
+      ],
+      "criterion": "The system must generate reproducible versions of preprocessed data.",
+      "evidencePlan": "CP-CU08-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-08"
+      ],
+      "scenarios": [
+        "ESC-CU08-01",
+        "ESC-CU08-02",
+        "ESC-CU08-03",
+        "ESC-CU08-04"
+      ],
+      "tests": [
+        "CP-CU08-01",
+        "CP-CU08-02",
+        "CP-CU08-03",
+        "CP-CU08-04"
+      ],
+      "adrs": [
+        "ADR-027"
+      ]
+    },
+    {
+      "id": "RF-09",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-09"
+      ],
+      "owner": "Integration owner",
+      "actors": [
+        "Integration manager"
+      ],
+      "criterion": "The system must synchronize inventory using adapters from authorized external sources.",
+      "evidencePlan": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-09"
+      ],
+      "scenarios": [
+        "ESC-CU09-01",
+        "ESC-CU09-02",
+        "ESC-CU09-03",
+        "ESC-CU09-04",
+        "ESC-CU09-05"
+      ],
+      "tests": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "adrs": [
+        "ADR-004",
+        "ADR-021"
+      ]
+    },
+    {
+      "id": "RF-10",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-10"
+      ],
+      "owner": "ML engineer",
+      "actors": [
+        "ML engineer"
+      ],
+      "criterion": "The system must produce model evaluation reports.",
+      "evidencePlan": "CP-CU10-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-10"
+      ],
+      "scenarios": [
+        "ESC-CU10-01",
+        "ESC-CU10-02",
+        "ESC-CU10-03",
+        "ESC-CU10-04",
+        "ESC-CU10-05"
+      ],
+      "tests": [
+        "CP-CU10-01",
+        "CP-CU10-02",
+        "CP-CU10-03",
+        "CP-CU10-04",
+        "CP-CU10-05"
+      ],
+      "adrs": [
+        "ADR-016",
+        "ADR-017"
+      ]
+    },
+    {
+      "id": "RF-11",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-11"
+      ],
+      "owner": "Model owner",
+      "actors": [
+        "Model approver"
+      ],
+      "criterion": "The system must record the life cycle of approved models.",
+      "evidencePlan": "CP-CU11-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-11"
+      ],
+      "scenarios": [
+        "ESC-CU11-01",
+        "ESC-CU11-02",
+        "ESC-CU11-03",
+        "ESC-CU11-04"
+      ],
+      "tests": [
+        "CP-CU11-01",
+        "CP-CU11-02",
+        "CP-CU11-03",
+        "CP-CU11-04"
+      ],
+      "adrs": [
+        "ADR-009",
+        "ADR-035"
+      ]
+    },
+    {
+      "id": "RF-12",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-12"
+      ],
+      "owner": "ML engineer",
+      "actors": [
+        "ACT-02 / ACT-05"
+      ],
+      "criterion": "The system must show available explanations of predictions with their model and version.",
+      "evidencePlan": "CP-CU12-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Candidate",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-12"
+      ],
+      "scenarios": [
+        "ESC-CU12-01",
+        "ESC-CU12-02",
+        "ESC-CU12-03",
+        "ESC-CU12-04"
+      ],
+      "tests": [
+        "CP-CU12-01",
+        "CP-CU12-02",
+        "CP-CU12-03",
+        "CP-CU12-04"
+      ],
+      "adrs": [
+        "ADR-028"
+      ]
+    },
+    {
+      "id": "RF-13",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-13"
+      ],
+      "owner": "Product owner",
+      "actors": [
+        "ACT-02 / ACT-05"
+      ],
+      "criterion": "The system must show the details and origin of an alert.",
+      "evidencePlan": "CP-CU14-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Candidate",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-14"
+      ],
+      "scenarios": [
+        "ESC-CU14-01",
+        "ESC-CU14-02",
+        "ESC-CU14-03",
+        "ESC-CU14-04"
+      ],
+      "tests": [
+        "CP-CU14-01",
+        "CP-CU14-02",
+        "CP-CU14-03",
+        "CP-CU14-04"
+      ],
+      "adrs": [
+        "ADR-025"
+      ]
+    },
+    {
+      "id": "RF-14",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-14"
+      ],
+      "owner": "Security owner",
+      "actors": [
+        "ACT-02 / ACT-05"
+      ],
+      "criterion": "The system must record recognition, review and resolution transitions of alerts according to ADR-018.",
+      "evidencePlan": "CP-CU15-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Candidate",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-15"
+      ],
+      "scenarios": [
+        "ESC-CU15-01",
+        "ESC-CU15-02",
+        "ESC-CU15-03",
+        "ESC-CU15-04",
+        "ESC-CU15-05"
+      ],
+      "tests": [
+        "CP-CU15-01",
+        "CP-CU15-02",
+        "CP-CU15-03",
+        "CP-CU15-04",
+        "CP-CU15-05"
+      ],
+      "adrs": [
+        "ADR-018",
+        "ADR-030"
+      ]
+    },
+    {
+      "id": "RF-15",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-15"
+      ],
+      "owner": "Product owner",
+      "actors": [
+        "System / authorized recipient"
+      ],
+      "criterion": "MVP: the system must record a simulated notification attempt for critical conditions; institutional delivery through authorized channels is outside MVP and requires a future contract.",
+      "evidencePlan": "CP-CU16-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-16"
+      ],
+      "scenarios": [
+        "ESC-CU16-01",
+        "ESC-CU16-02",
+        "ESC-CU16-03",
+        "ESC-CU16-04",
+        "ESC-CU16-05"
+      ],
+      "tests": [
+        "CP-CU16-01",
+        "CP-CU16-02",
+        "CP-CU16-03",
+        "CP-CU16-04",
+        "CP-CU16-05"
+      ],
+      "adrs": [
+        "ADR-019"
+      ]
+    },
+    {
+      "id": "RF-16",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-16"
+      ],
+      "owner": "Reporting owner",
+      "actors": [
+        "Authorized operator"
+      ],
+      "criterion": "The system must generate inventory, risk and management reports.",
+      "evidencePlan": "CP-CU17-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Candidate",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-17"
+      ],
+      "scenarios": [
+        "ESC-CU17-01",
+        "ESC-CU17-02",
+        "ESC-CU17-03",
+        "ESC-CU17-04",
+        "ESC-CU17-05"
+      ],
+      "tests": [
+        "CP-CU17-01",
+        "CP-CU17-02",
+        "CP-CU17-03",
+        "CP-CU17-04",
+        "CP-CU17-05"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RF-17",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-17"
+      ],
+      "owner": "Security owner",
+      "actors": [
+        "System administrator"
+      ],
+      "criterion": "The system must manage users, roles and access scopes.",
+      "evidencePlan": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Candidate",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-18"
+      ],
+      "scenarios": [
+        "ESC-CU18-01",
+        "ESC-CU18-02",
+        "ESC-CU18-03",
+        "ESC-CU18-04"
+      ],
+      "tests": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "adrs": [
+        "ADR-020",
+        "ADR-031"
+      ]
+    },
+    {
+      "id": "RF-18",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-18"
+      ],
+      "owner": "Integration owner",
+      "actors": [
+        "Integration manager"
+      ],
+      "criterion": "The system must allow configuring versioned sources and integrations.",
+      "evidencePlan": "CP-CU19-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Candidate",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-19"
+      ],
+      "scenarios": [
+        "ESC-CU19-01",
+        "ESC-CU19-02",
+        "ESC-CU19-03",
+        "ESC-CU19-04",
+        "ESC-CU19-05"
+      ],
+      "tests": [
+        "CP-CU19-01",
+        "CP-CU19-02",
+        "CP-CU19-03",
+        "CP-CU19-04",
+        "CP-CU19-05"
+      ],
+      "adrs": [
+        "ADR-004"
+      ]
+    },
+    {
+      "id": "RNF-01",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-01"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Data manager"
+      ],
+      "criterion": "Performance",
+      "evidencePlan": "CP-CU01-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-01"
+      ],
+      "scenarios": [
+        "ESC-CU01-01",
+        "ESC-CU01-02",
+        "ESC-CU01-03",
+        "ESC-CU01-04"
+      ],
+      "tests": [
+        "CP-CU01-01",
+        "CP-CU01-02",
+        "CP-CU01-03",
+        "CP-CU01-04"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-02",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-02"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "ML engineer"
+      ],
+      "criterion": "ML Performance",
+      "evidencePlan": "CP-CU02-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Slope measurement",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-02"
+      ],
+      "scenarios": [
+        "ESC-CU02-01",
+        "ESC-CU02-02",
+        "ESC-CU02-03",
+        "ESC-CU02-04"
+      ],
+      "tests": [
+        "CP-CU02-01",
+        "CP-CU02-02",
+        "CP-CU02-03",
+        "CP-CU02-04"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-03",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-03"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "ACT-01 / internal scheduled event"
+      ],
+      "criterion": "ML Performance",
+      "evidencePlan": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Evaluation objective; target pending",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-03"
+      ],
+      "scenarios": [
+        "ESC-CU03-01",
+        "ESC-CU03-02",
+        "ESC-CU03-03",
+        "ESC-CU03-04",
+        "ESC-CU03-05"
+      ],
+      "tests": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-04",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-04"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "ACT-02 / ACT-05"
+      ],
+      "criterion": "UI Performance",
+      "evidencePlan": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Evaluation objective; target pending",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-04"
+      ],
+      "scenarios": [
+        "ESC-CU04-01",
+        "ESC-CU04-02",
+        "ESC-CU04-03",
+        "ESC-CU04-04",
+        "ESC-CU04-05",
+        "ESC-CU04-06"
+      ],
+      "tests": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-05",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-05"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Pharmacist"
+      ],
+      "criterion": "Performance",
+      "evidencePlan": "CP-CU05-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Slope measurement",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-05"
+      ],
+      "scenarios": [
+        "ESC-CU05-01",
+        "ESC-CU05-02",
+        "ESC-CU05-03",
+        "ESC-CU05-04",
+        "ESC-CU05-05"
+      ],
+      "tests": [
+        "CP-CU05-01",
+        "CP-CU05-02",
+        "CP-CU05-03",
+        "CP-CU05-04",
+        "CP-CU05-05"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-06",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-06"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Academic evaluator"
+      ],
+      "criterion": "Usability",
+      "evidencePlan": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Academic",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-06"
+      ],
+      "scenarios": [
+        "ESC-CU06-01",
+        "ESC-CU06-02",
+        "ESC-CU06-03",
+        "ESC-CU06-04"
+      ],
+      "tests": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "adrs": [
+        "ADR-023"
+      ]
+    },
+    {
+      "id": "RNF-07",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-07"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Data manager"
+      ],
+      "criterion": "Reproducibility",
+      "evidencePlan": "CP-CU07-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-07"
+      ],
+      "scenarios": [
+        "ESC-CU07-01",
+        "ESC-CU07-02",
+        "ESC-CU07-03",
+        "ESC-CU07-04"
+      ],
+      "tests": [
+        "CP-CU07-01",
+        "CP-CU07-02",
+        "CP-CU07-03",
+        "CP-CU07-04"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-08",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-08"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "ML engineer"
+      ],
+      "criterion": "ML Reproducibility",
+      "evidencePlan": "CP-CU08-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-08"
+      ],
+      "scenarios": [
+        "ESC-CU08-01",
+        "ESC-CU08-02",
+        "ESC-CU08-03",
+        "ESC-CU08-04"
+      ],
+      "tests": [
+        "CP-CU08-01",
+        "CP-CU08-02",
+        "CP-CU08-03",
+        "CP-CU08-04"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-09",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-09"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Integration manager"
+      ],
+      "criterion": "Integration",
+      "evidencePlan": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-09"
+      ],
+      "scenarios": [
+        "ESC-CU09-01",
+        "ESC-CU09-02",
+        "ESC-CU09-03",
+        "ESC-CU09-04",
+        "ESC-CU09-05"
+      ],
+      "tests": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "adrs": [
+        "ADR-004"
+      ]
+    },
+    {
+      "id": "RNF-10",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-10"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "ML engineer"
+      ],
+      "criterion": "ML Evaluation",
+      "evidencePlan": "CP-CU10-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-10"
+      ],
+      "scenarios": [
+        "ESC-CU10-01",
+        "ESC-CU10-02",
+        "ESC-CU10-03",
+        "ESC-CU10-04",
+        "ESC-CU10-05"
+      ],
+      "tests": [
+        "CP-CU10-01",
+        "CP-CU10-02",
+        "CP-CU10-03",
+        "CP-CU10-04",
+        "CP-CU10-05"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-11",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-11"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Model approver"
+      ],
+      "criterion": "Auditability",
+      "evidencePlan": "CP-CU11-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-11"
+      ],
+      "scenarios": [
+        "ESC-CU11-01",
+        "ESC-CU11-02",
+        "ESC-CU11-03",
+        "ESC-CU11-04"
+      ],
+      "tests": [
+        "CP-CU11-01",
+        "CP-CU11-02",
+        "CP-CU11-03",
+        "CP-CU11-04"
+      ],
+      "adrs": [
+        "ADR-030"
+      ]
+    },
+    {
+      "id": "RNF-12",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-12"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "ACT-02 / ACT-05"
+      ],
+      "criterion": "Transparency",
+      "evidencePlan": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Candidate",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-04"
+      ],
+      "scenarios": [
+        "ESC-CU04-01",
+        "ESC-CU04-02",
+        "ESC-CU04-03",
+        "ESC-CU04-04",
+        "ESC-CU04-05",
+        "ESC-CU04-06"
+      ],
+      "tests": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "adrs": [
+        "ADR-024",
+        "ADR-025"
+      ]
+    },
+    {
+      "id": "RNF-13",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-13"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Pharmacist"
+      ],
+      "criterion": "Consultation",
+      "evidencePlan": "CP-CU13-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Evaluation objective; target pending",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-13"
+      ],
+      "scenarios": [
+        "ESC-CU13-01",
+        "ESC-CU13-02",
+        "ESC-CU13-03",
+        "ESC-CU13-04",
+        "ESC-CU13-05"
+      ],
+      "tests": [
+        "CP-CU13-01",
+        "CP-CU13-02",
+        "CP-CU13-03",
+        "CP-CU13-04",
+        "CP-CU13-05"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-14",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-14"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "ACT-01 / internal scheduled event"
+      ],
+      "criterion": "Traceability",
+      "evidencePlan": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-03"
+      ],
+      "scenarios": [
+        "ESC-CU03-01",
+        "ESC-CU03-02",
+        "ESC-CU03-03",
+        "ESC-CU03-04",
+        "ESC-CU03-05"
+      ],
+      "tests": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "adrs": [
+        "ADR-025",
+        "ADR-030"
+      ]
+    },
+    {
+      "id": "RNF-15",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-15"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "ACT-02 / ACT-05"
+      ],
+      "criterion": "Audit",
+      "evidencePlan": "CP-CU15-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-15"
+      ],
+      "scenarios": [
+        "ESC-CU15-01",
+        "ESC-CU15-02",
+        "ESC-CU15-03",
+        "ESC-CU15-04",
+        "ESC-CU15-05"
+      ],
+      "tests": [
+        "CP-CU15-01",
+        "CP-CU15-02",
+        "CP-CU15-03",
+        "CP-CU15-04",
+        "CP-CU15-05"
+      ],
+      "adrs": [
+        "ADR-018",
+        "ADR-030"
+      ]
+    },
+    {
+      "id": "RNF-16",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-16"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "System / authorized recipient"
+      ],
+      "criterion": "Notifications",
+      "evidencePlan": "CP-CU16-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Evaluation objective; target pending",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-16"
+      ],
+      "scenarios": [
+        "ESC-CU16-01",
+        "ESC-CU16-02",
+        "ESC-CU16-03",
+        "ESC-CU16-04",
+        "ESC-CU16-05"
+      ],
+      "tests": [
+        "CP-CU16-01",
+        "CP-CU16-02",
+        "CP-CU16-03",
+        "CP-CU16-04",
+        "CP-CU16-05"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-17",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-17"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Authorized operator"
+      ],
+      "criterion": "Reports",
+      "evidencePlan": "CP-CU17-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Slope measurement",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-17"
+      ],
+      "scenarios": [
+        "ESC-CU17-01",
+        "ESC-CU17-02",
+        "ESC-CU17-03",
+        "ESC-CU17-04",
+        "ESC-CU17-05"
+      ],
+      "tests": [
+        "CP-CU17-01",
+        "CP-CU17-02",
+        "CP-CU17-03",
+        "CP-CU17-04",
+        "CP-CU17-05"
+      ],
+      "adrs": [
+        "ADR-022"
+      ]
+    },
+    {
+      "id": "RNF-18",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-18"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "System administrator"
+      ],
+      "criterion": "Security",
+      "evidencePlan": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-18"
+      ],
+      "scenarios": [
+        "ESC-CU18-01",
+        "ESC-CU18-02",
+        "ESC-CU18-03",
+        "ESC-CU18-04"
+      ],
+      "tests": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "adrs": [
+        "ADR-006",
+        "ADR-020",
+        "ADR-031"
+      ]
+    },
+    {
+      "id": "RNF-19",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-19"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "System administrator"
+      ],
+      "criterion": "Security",
+      "evidencePlan": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-18"
+      ],
+      "scenarios": [
+        "ESC-CU18-01",
+        "ESC-CU18-02",
+        "ESC-CU18-03",
+        "ESC-CU18-04"
+      ],
+      "tests": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "adrs": [
+        "ADR-021",
+        "ADR-033"
+      ]
+    },
+    {
+      "id": "RNF-20",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-20"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Integration manager"
+      ],
+      "criterion": "Maintainability",
+      "evidencePlan": "CP-CU19-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-19"
+      ],
+      "scenarios": [
+        "ESC-CU19-01",
+        "ESC-CU19-02",
+        "ESC-CU19-03",
+        "ESC-CU19-04",
+        "ESC-CU19-05"
+      ],
+      "tests": [
+        "CP-CU19-01",
+        "CP-CU19-02",
+        "CP-CU19-03",
+        "CP-CU19-04",
+        "CP-CU19-05"
+      ],
+      "adrs": [
+        "ADR-001",
+        "ADR-011"
+      ]
+    },
+    {
+      "id": "RNF-21",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-21"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Integration manager"
+      ],
+      "criterion": "Availability",
+      "evidencePlan": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Proposed",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-09"
+      ],
+      "scenarios": [
+        "ESC-CU09-01",
+        "ESC-CU09-02",
+        "ESC-CU09-03",
+        "ESC-CU09-04",
+        "ESC-CU09-05"
+      ],
+      "tests": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "adrs": [
+        "ADR-004",
+        "ADR-024"
+      ]
+    },
+    {
+      "id": "RNF-22",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-22"
+      ],
+      "owner": "Technical owner",
+      "actors": [
+        "Academic evaluator"
+      ],
+      "criterion": "Accessibility",
+      "evidencePlan": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "Candidate",
+      "evidenceStatus": "pending",
+      "useCases": [
+        "CU-06"
+      ],
+      "scenarios": [
+        "ESC-CU06-01",
+        "ESC-CU06-02",
+        "ESC-CU06-03",
+        "ESC-CU06-04"
+      ],
+      "tests": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "adrs": [
+        "ADR-023"
+      ]
+    }
+  ]
+}

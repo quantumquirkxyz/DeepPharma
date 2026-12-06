@@ -53,7 +53,7 @@ scenario in the corresponding CU:
 
 | CU | Covered behavior | Executed evidence |
 |---|---|---|
-| Repository validation | Root test contracts and shared skills | `npm test`: 833 passed; no failed, cancelled or skipped tests |
+| Repository validation | Root test contracts and shared skills | `npm test`: 859 passed; no failed, cancelled or skipped tests |
 | CU-01, CU-07, CU-08 | JSON/CSV loading, schema checks, hashes, preprocessing and leakage rejection | `tests/test_data_pipeline_modules.py`: 8 passed |
 | CU-03 | Manual risk run and explicit `INDETERMINADO` result | `tests/test_risk_cu03_cu04.py`: focused test passed |
 | CU-04 | Critical dashboard filtering, explicit empty state and API alert transition regressions | `tests/test_risk_cu03_cu04.py` and `tests/test_health.py` |
@@ -72,3 +72,20 @@ retention, or recovery objectives.
 CU-02, CU-06, CU-10..CU-12 and CU-14..CU-18 have no complete executable
 acceptance coverage in this run. SUS, real ML evaluation, external security,
 institutional authorization and production deployment remain pending.
+
+## 5. Continuity-state reconciliation
+
+The CU-03/CU-04 cases retain independent states and evidence status:
+
+| State | Canonical cases | Current status |
+|---|---|---|
+| `INDETERMINADO` | `ESC-CU03-03`, `ESC-CU04-01` | Focused implementation coverage exists; academic acceptance remains pending |
+| `DESACTUALIZADO` | `ESC-CU03-05`, `ESC-CU04-05` | Designed/documentary; execution pending |
+| `FALLBACK_DETERMINISTA` | `ESC-CU03-04` | Designed/documentary; execution pending |
+| `ERROR` | `ESC-CU04-03`, `ESC-CU04-06` | Designed; must remain distinct from `VACIO` |
+| `VACIO` | `ESC-CU04-02` | Focused empty-state coverage exists; academic acceptance remains pending |
+| Audit | `ESC-CU03-01..05`, `ESC-CU04-01..06` | Required fields are documented; broader acceptance remains pending |
+
+No row above upgrades a designed or partial case to executed. The
+machine-checkable requirement joins and orphan checks are in
+[`requirements-traceability.json`](../requirements/requirements-traceability.json).

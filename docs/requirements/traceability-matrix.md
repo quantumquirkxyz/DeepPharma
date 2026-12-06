@@ -1,7 +1,13 @@
 # Traceability matrix
 
-**Version:** 0.5
-**Status:** Final local validation reconciled 2026-12-05; latest local implementation is verified, while institutional and production controls remain pending
+**Version:** 0.6
+**Status:** Final local validation reconciled 2026-12-05; row-level ledger validated, while institutional and production controls remain pending
+
+The canonical row-level ledger is
+[`requirements-traceability.json`](requirements-traceability.json). It is validated
+by `npm run traceability:requirements`; the ledger digest and validator output are
+recorded in the implementation artifact for issue #61. This matrix remains the
+human-readable view.
 
 ## 0. Implemented repository slices
 
@@ -26,7 +32,7 @@ claimed by this slice.
 
 ## 1. Requirements traceability
 
-The final local validation is verified by the root npm suite (**833 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
+The final local validation is verified by the root npm suite (**859 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
 
 | Need | Feature | Requirement | Use case | Scenario | Designed test/evidence |
 |---|---|---|---|---|---|
@@ -41,6 +47,11 @@ The final local validation is verified by the root npm suite (**833 passed**), *
 | NEC-09 Explain results | CAR-09 Transparency | RF-12,RNF-12 | CU-04,CU-12 | ESC-CU04-03,ESC-CU12-01 | CP-CU12-01; not executed |
 | NEC-10 Inform decisions | CAR-10 Reports | RF-16,RNF-17 | CU-17 | ESC-CU17-01 | CP-CU17-01; not executed |
 
+Every RF/RNF row in the ledger carries its source anchor, responsible owner,
+actor, verifiable criterion, evidence plan, use case, scenario, test case, ADR
+links, and current status. `pending` evidence means designed or documentary
+coverage only; it is not an execution claim.
+
 ## 2. F2/F3 realization
 
 | Realizacion | Artefactos | Catalogo canonico |
@@ -48,6 +59,17 @@ The final local validation is verified by the root npm suite (**833 passed**), *
 | `ESC-CU04-01` consulta/priorizacion | F2 sequence/communication 01, F3 `process-cu04-01` | `ESC-CU04-01`; invokes subflow `ESC-CU04-03` detail and `ESC-CU04-04` review |
 | `ESC-CU04-02` empty/explicit MEDIO | F2 sequence/communication 02, F3 `process-cu04-02` | `ESC-CU04-02`; does not redefine 03/04/05/06 |
 | `ESC-CU03-01` scheduled run | F3 `process-cu03-01`, logical/deployment views | `ESC-CU03-01`; failure and publication policy evidence |
+
+### 2.1 Continuity-state reconciliation
+
+| State/condition | CU-03/CU-04 treatment | Evidence status |
+|---|---|---|
+| `INDETERMINADO` | Missing denominator or insufficient data; never converted to `OK`, and displayed separately from `OK`. | Designed; focused implementation test exists, full academic case pending |
+| `DESACTUALIZADO` | Retain the prior result with date, origin and limitation; do not present it as current. | Designed/documentary; execution of `CP-CU03-05` and `CP-CU04-05` pending |
+| `FALLBACK_DETERMINISTA` | Explicit, auditable route only when authorised; never represented as `MODELO_ML`. | Designed/documentary; `CP-CU03-04` pending |
+| `ERROR` | Query or processing failure; do not reinterpret as empty or publish partial data as current. | Designed; `CP-CU04-03` and `CP-CU04-06` failure paths pending |
+| `VACIO` | No permitted matches; retain editable filters and distinguish from query error. | Designed; focused empty-state test exists, academic case pending |
+| Audit | Preserve actor, date, previous/new state, origin, version, data/cut and limitation fields. | Documentary; broader audit acceptance pending |
 
 ## 3. Architecture evidence additions
 
