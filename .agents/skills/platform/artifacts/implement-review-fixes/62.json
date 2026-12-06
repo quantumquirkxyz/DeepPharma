@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "operationId": "review-fix-loop-77-2026-12-06",
+  "planIdentity": "pr-77-review-plan-7463370295",
+  "planDigest": "sha256:5fe4dcef4680774c2bc05edc44ddf54a25f7fbad393eccc904c56c6db62a9397",
+  "fixedPoint": {
+    "ref": "main",
+    "commit": "e003bdfd67af731f46e0e1fa3dd1c61dff92d037",
+    "revisionFence": "70a24fd6af589683c7289c23975b02983fa43a11"
+  },
+  "branch": "feat/issue-62-layered-execution-plane",
+  "findingResults": [
+    {"id": "standards-direction-contradiction", "axis": "Standards", "status": "applied", "evidence": "Removed execution-plane -> application from the allowed direction fixture and aligned the execution-plane table wording."},
+    {"id": "standards-duplicated-forbidden-list", "axis": "Standards", "status": "applied", "evidence": "The test now derives one forbidden case from the fixture instead of repeating direction literals."},
+    {"id": "spec-forbidden-rejection", "axis": "Spec", "status": "applied", "evidence": "The test mutates a temporary fixture and asserts validator exit status 1."},
+    {"id": "spec-repository-import-enforcement", "axis": "Spec", "status": "deferred", "owner": "quantumquirkxyz", "followUpTicket": "#63", "evidence": "Current API modules combine presentation, application, and persistence concerns; the architecture document records the limitation and named follow-up."}
+  ],
+  "changedFiles": [
+    {"path": "docs/architecture/fixtures/layered-execution-plane.json", "before": "sha256:d1076f854fcf3eb6042e51cf3b00d3883d103ea0579ae0f0f796d17b4e4435de", "after": "sha256:28dcea2bbeb7a60c519f4c487d73f7852b47f658c8039ceae0b6c1c6bc185d2f"},
+    {"path": "docs/architecture/layered-execution-plane.md", "before": "sha256:466c3f6097015f173433288751d140d2be89f9eebbac7f5ab395bc3b0688a776", "after": "sha256:9347aedf4a1537c869b95711940ec6a31d1a7dfe7d5b11889817e371db2662bd"},
+    {"path": "tests/layered-execution-plane.test.mjs", "before": "sha256:4ee53dffed16634cf18843691d99f43ba4714a531075aadcc640e5dd4e2c87ca", "after": "sha256:9d2f9cee8039b5c221e1a064358d48d2587247dfff940fdd8316bffff1ed149f"}
+  ],
+  "validation": {
+    "commands": [
+      "node --test tests/layered-execution-plane.test.mjs",
+      "node scripts/validate-layered-execution-plane.mjs",
+      "npm test",
+      "git diff --check main...HEAD"
+    ],
+    "commandEvidence": [
+      {"argv": ["node", "--test", "tests/layered-execution-plane.test.mjs"], "exitStatus": 0, "outputDigest": "sha256:ff2d59d58f83cc55aac5a70aa43e1e14bd8690c96fc94a04fe6c45165288ab7c"},
+      {"argv": ["node", "scripts/validate-layered-execution-plane.mjs"], "exitStatus": 0, "outputDigest": "sha256:c06ee591d2a64947d2b61c1dc49e5ef1609c0d85b2ff779f85cf294414b7e627"},
+      {"argv": ["npm", "test"], "exitStatus": 0, "outputDigest": "sha256:d12f5b9ebc171a99f38a5a7320ce574b7d8d357b805e82276e9e22341cb4ad60"},
+      {"argv": ["git", "diff", "--check", "main...HEAD"], "exitStatus": 0, "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e464b9349ca495991b7852b855"}
+    ],
+    "testsRun": ["focused tests: 2 passed", "root tests: 861 passed"],
+    "testsSkipped": [],
+    "coverage": {"denominator": "2 focused tests plus root suite", "result": "all passed; no line coverage collector configured"},
+    "mutationEvidence": "The invalid temporary fixture mutation is rejected with exit status 1.",
+    "securityEvidence": "No runtime security surface changed.",
+    "performanceEvidence": "Static fixture validation remains bounded and local.",
+    "independentVerifier": {"identity": "post-fix repository command gates", "result": "pass at 853b92404002f610facc3e3147a4917d27982815"}
+  },
+  "deferredFindings": [
+    {"id": "spec-repository-import-enforcement", "owner": "quantumquirkxyz", "followUpTicket": "#63", "reason": "Requires a module-layer mapping because current API files combine layers; no runtime or broad refactor added to PR #77."}
+  ],
+  "blockers": [],
+  "nextConsumer": "review-pr"
+}
