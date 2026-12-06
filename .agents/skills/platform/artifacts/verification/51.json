@@ -12,7 +12,7 @@
     "docs/requirements/scenario-catalog.md"
   ],
   "sourceDigests": {
-    ".agents/skills/platform/artifacts/implement/51.json": "sha256:3125856b53fcfcc9ae4e78eb1233f803608f876fb38cb8de8d16fbe006aae09a",
+    ".agents/skills/platform/artifacts/implement/51.json": "sha256:c0f3ca9acfe029c4d89a223444ebff1469a30d4613db1679bd4c2811bd38c7b9",
     "docs/requirements/traceability-matrix.md": "sha256:8eb8b8cd0a7cd860904a2aead249086ed8bc0bc494b7763cc63b6a97d0220384",
     "docs/requirements/clarifications.md": "sha256:2eb9c93dcc9e8f5f7699e9b2eee0dc63941ed61529e992c1ecaf5e2fe42cddda",
     "docs/requirements/scenario-catalog.md": "sha256:01369073ded9df0e702dc498356d8db0d909d97fc62f07864ddb4f0404fec74d"
@@ -63,7 +63,7 @@
       {
         "path": ".agents/skills/platform/artifacts/implement/51.json",
         "beforeDigest": null,
-        "afterDigest": "sha256:3125856b53fcfcc9ae4e78eb1233f803608f876fb38cb8de8d16fbe006aae09a"
+        "afterDigest": "sha256:c0f3ca9acfe029c4d89a223444ebff1469a30d4613db1679bd4c2811bd38c7b9"
       },
       {
         "path": ".agents/skills/platform/artifacts/implement/51.md",

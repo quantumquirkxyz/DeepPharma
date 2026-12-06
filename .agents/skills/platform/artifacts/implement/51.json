@@ -54,7 +54,7 @@
       {
         "path": ".agents/skills/platform/artifacts/implement/51.json",
         "beforeDigest": null,
-        "afterDigest": "sha256:3125856b53fcfcc9ae4e78eb1233f803608f876fb38cb8de8d16fbe006aae09a"
+        "afterDigest": "sha256:c0f3ca9acfe029c4d89a223444ebff1469a30d4613db1679bd4c2811bd38c7b9"
       },
       {
         "path": ".agents/skills/platform/artifacts/implement/51.md",
@@ -232,7 +232,7 @@
   ],
   "blockers": [],
   "branch": "feat/issue-51-m2-requirements-and-grill",
-  "commitSha": "45398137d5d92bc69f5713780490dc88383ed6df",
+  "commitSha": "470d9eac3d7a25434fc2b673d24427a976dae015",
   "nextConsumer": "to-tickets",
   "riskRemaining": "Institutional clarifications and academic scenario execution remain open as explicitly documented; this artifact does not claim institutional production, clinical, SALMI, or release evidence.",
   "qualityGateResults": {
