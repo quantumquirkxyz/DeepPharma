@@ -39,7 +39,7 @@ negative fixture are:
 | Infrastructure | persistence and runtime services | repository/UoW, transaction, clock, telemetry | implements ports | SQLite/PostgreSQL adapter |
 | Data/ML | dataset/model lifecycle | validated input, model/result provenance, digest | implements data/ML ports | deterministic fixture |
 | External adapters | source/provider boundary | validated records, source identity, sync evidence | implements adapter ports | simulated-source contract |
-| Execution plane | job lifecycle orchestration | submit/status/result/cancel and transition evidence | consumes application commands and infrastructure ports | deterministic job-state fixture |
+| Execution plane | job lifecycle orchestration | submit/status/result/cancel and transition evidence | receives application commands and uses infrastructure ports | deterministic job-state fixture |
 
 The current checkout is only partially separated: `apps/api/app/*.py` combines
 route, application, and persistence concerns, and the referenced
@@ -92,7 +92,9 @@ future decision supported by the same contracts.
 ## Acceptance and limitations
 
 The negative fixture must reject domain-to-infrastructure and domain-to-
-presentation dependencies. The validator is intentionally static and does not
-claim to inspect every Python import. Runtime job behavior requires a separate
-approved implementation ticket, tests, security review, and operational
-evidence.
+presentation dependencies. The validator enforces the declared architecture
+fixture, not every Python import. Repository-wide import enforcement is
+deferred because the current API modules combine presentation, application, and
+persistence concerns; owner `quantumquirkxyz` will address that mapping in
+follow-up issue #63. Runtime job behavior requires a separate approved
+implementation ticket, tests, security review, and operational evidence.

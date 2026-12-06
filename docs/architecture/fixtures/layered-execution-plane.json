@@ -13,7 +13,6 @@
     ["presentation", "application"],
     ["application", "domain"],
     ["application", "execution-plane"],
-    ["execution-plane", "application"],
     ["execution-plane", "infrastructure"],
     ["execution-plane", "data-ml"],
     ["execution-plane", "adapters"],
