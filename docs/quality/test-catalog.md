@@ -82,7 +82,7 @@ The CU-03/CU-04 cases retain independent states and evidence status:
 | `INDETERMINADO` | `ESC-CU03-03`, `ESC-CU04-01` | Focused implementation coverage exists; academic acceptance remains pending |
 | `DESACTUALIZADO` | `ESC-CU03-05`, `ESC-CU04-05` | Designed/documentary; execution pending |
 | `FALLBACK_DETERMINISTA` | `ESC-CU03-04` | Designed/documentary; execution pending |
-| `ERROR` | `ESC-CU04-02`, `ESC-CU04-03`, `ESC-CU04-06` | Designed; must remain distinct from `VACIO` |
+| `ERROR` | `ESC-CU04-03`, `ESC-CU04-06` | Designed; must remain distinct from `VACIO` |
 | `VACIO` | `ESC-CU04-02` | Focused empty-state coverage exists; academic acceptance remains pending |
 | Audit | `ESC-CU03-01..05`, `ESC-CU04-01..06` | Required fields are documented; broader acceptance remains pending |
 
