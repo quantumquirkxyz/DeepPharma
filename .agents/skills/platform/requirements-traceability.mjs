@@ -69,14 +69,23 @@ function validate(root = ROOT) {
   const sourceAdrs = new Set(
     traceabilitySourceTexts.flatMap((text) => [...text.matchAll(/\bADR-\d{3}\b/g)].map((match) => match[0])),
   );
+  const ledgerText = readRequired(ledgerPath, 'requirements-traceability.json');
   let ledger = {};
   try {
-    ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+    ledger = JSON.parse(ledgerText);
   } catch {
     errors.push('missing or invalid requirements-traceability.json');
   }
   const rows = Array.isArray(ledger.requirements) ? ledger.requirements : [];
   const seen = new Set();
+  const catalogScenarios = new Set();
+  const catalogTests = new Set();
+  for (const [scenario, test] of scenarioPairs) {
+    if (catalogScenarios.has(scenario)) errors.push(`duplicate catalog scenario: ${scenario}`);
+    if (catalogTests.has(test)) errors.push(`duplicate catalog test: ${test}`);
+    catalogScenarios.add(scenario);
+    catalogTests.add(test);
+  }
 
   for (const id of requirementIds) {
     const row = rows.find((candidate) => candidate?.id === id);
@@ -170,7 +179,7 @@ function validate(root = ROOT) {
     rows: rows.length,
     scenarios: scenarios.size,
     tests: testIds.size,
-    ledgerDigest: `sha256:${crypto.createHash('sha256').update(fs.readFileSync(ledgerPath)).digest('hex')}`,
+    ledgerDigest: `sha256:${crypto.createHash('sha256').update(ledgerText).digest('hex')}`,
     errors,
   };
   return payload;

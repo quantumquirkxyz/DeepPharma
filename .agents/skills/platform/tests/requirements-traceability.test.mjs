@@ -118,6 +118,29 @@ test('requirements traceability rejects tests reordered within a row', () => {
   assert.ok(result.errors.some((error) => error.includes('scenario ESC-CU01-01 must be paired positionally with CP-CU01-01')));
 });
 
+test('requirements traceability rejects duplicate catalog pairs', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const scenarioPath = path.join(fixture, 'docs', 'requirements', 'scenario-catalog.md');
+  const scenarioText = fs.readFileSync(scenarioPath, 'utf8');
+  fs.writeFileSync(scenarioPath, scenarioText.replace(
+    '| ESC-CU03-01 | CU-03 | Main | Successful scheduled generation | CP-CU03-01 |',
+    '| ESC-CU03-01 | CU-03 | Main | Successful scheduled generation | CP-CU03-01 |\n| ESC-CU03-01 | CU-03 | Main | Successful scheduled generation | CP-CU03-01 |',
+  ));
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('duplicate catalog scenario: ESC-CU03-01')));
+});
+
+test('requirements traceability reports a missing ledger without throwing', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  fs.rmSync(path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json'));
+  assert.doesNotThrow(() => validate(fixture));
+  const result = validate(fixture);
+  assert.equal(result.status, 'fail');
+  assert.ok(result.errors.some((error) => error.includes('missing required source file requirements-traceability.json')));
+});
+
 test('requirements traceability rejects ADR coverage removed from the ledger', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
