@@ -189,3 +189,17 @@ test('requirements traceability scans ADR references in requirement sources', ()
   const result = validate(fixture);
   assert.ok(result.errors.some((error) => error.includes('ADR missing from ledger: ADR-057')));
 });
+
+test('requirements traceability scans ADR references in acceptance sources', () => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
+  const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  for (const row of ledger.requirements) {
+    row.adrs = row.adrs.filter((adr) => !['ADR-026', 'ADR-029'].includes(adr));
+  }
+  fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
+  const result = validate(fixture);
+  assert.ok(result.errors.some((error) => error.includes('ADR missing from ledger: ADR-026')));
+  assert.ok(result.errors.some((error) => error.includes('ADR missing from ledger: ADR-029')));
+});

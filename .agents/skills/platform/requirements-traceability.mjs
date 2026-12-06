@@ -100,6 +100,10 @@ function validate(root = ROOT) {
     nonFunctionalText,
     scenarioText,
     matrixText,
+    readRequired(
+      path.join(root, 'docs', 'requirements', 'acceptance-traceability-mvp.md'),
+      'acceptance-traceability-mvp.md',
+    ),
     ...useCaseTexts,
   ];
   const sourceAdrs = new Set(
