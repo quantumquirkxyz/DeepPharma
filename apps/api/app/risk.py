@@ -125,6 +125,7 @@ def evaluate_inventory(
 def evaluate_risk(
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+    limit: int = page_limit(),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
     correlation_id: str | None = Header(default=None, alias="X-Correlation-Id"),
     unidades_consumidas: int | None = Query(default=None, ge=0),
@@ -136,7 +137,9 @@ def evaluate_risk(
     trace_id = trace_id or str(uuid4())
     if medium_threshold < critical_threshold:
         raise HTTPException(status_code=422, detail="Umbrales de riesgo inconsistentes")
-    inventories = db.scalars(_scoped_inventory(db, user).order_by(InventarioActual.id)).all()
+    inventories = db.scalars(
+        _scoped_inventory(db, user).order_by(InventarioActual.id).limit(limit)
+    ).all()
     results = [
         evaluate_inventory(
             db,
