@@ -1,5 +1,5 @@
 {
-  "status": "partial",
+  "status": "completed",
   "issue": 52,
   "operationId": "implement-issue-52-2026-12-06",
   "source": {
@@ -8,12 +8,14 @@
   },
   "fixedPoint": {
     "ref": "docs/issue-52-m3-architecture-handoff",
-    "commit": "3c1601b16a0d478b195e600cfc67d13199de6779",
+    "commit": "3c3d2d617cbad01b2e27e09f352e3e5d1a15aa87",
     "sourceDigest": "sha256:d8c1d76739d8ed6c4f7992ce9c52b69a38cf5cc1c4096bb138ac2495a85ace4d"
   },
   "changes": [
     "docs/architecture/README.md",
-    "docs/architecture/m3-specification-and-architecture.md"
+    "docs/architecture/m3-specification-and-architecture.md",
+    ".agents/skills/platform/agent-cards/routing-qslp-autopilot.json",
+    ".agents/skills/platform/artifacts/implement/52.md"
   ],
   "validation": {
     "acceptanceCriteriaMet": true,
@@ -28,7 +30,7 @@
     "skipped": [
       "No runtime job queue, worker, broker, or asynchronous API was implemented because issue #52 is an architecture handoff."
     ],
-    "notes": "The focused architecture validator, architecture tests, API tests, frontend lint and commit whitespace check passed. The root suite is partial because two pre-existing generated-card reproducibility tests fail for routing-qslp-autopilot.json."
+    "notes": "The stale generated agent card and implementation-artifact whitespace were repaired. The focused architecture validator, architecture tests, API tests, frontend lint, root suite and commit whitespace check passed."
   },
   "payload": {
     "seam": "M3 documentation architecture handoff",
@@ -42,29 +44,39 @@
         "path": "docs/architecture/m3-specification-and-architecture.md",
         "before": null,
         "after": "sha256:a1941351b25055af96c18a4605a2fa98c9281b25f86887a25f03ab26840eab11"
+      },
+      {
+        "path": ".agents/skills/platform/agent-cards/routing-qslp-autopilot.json",
+        "before": "sha256:00447593a515f35214634d3716abd8017e1d86cd9e4e8bf05fc074a5232536c2",
+        "after": "sha256:c19e69a2178703d6109a13d89f1c799aa63b27ff7d68376835584a265bfa5452"
+      },
+      {
+        "path": ".agents/skills/platform/artifacts/implement/52.md",
+        "before": "sha256:0b635149868862aaacd87ec7375ee0f85a98a3c1a0177b6d8f4a7c3466b331d4",
+        "after": "sha256:d34aa178a136c5b97bcec0218cf0c1c5d491968f60bf3b8b23cb0dbd9f8fb2dd"
       }
     ],
     "commandEvidence": [
       {"argv": ["node", "scripts/validate-layered-execution-plane.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:c06ee591d2a64947d2b61c1dc49e5ef1609c0d85b2ff779f85cf294414b7e627", "timestamp": "2026-12-06T19:55:06-05:00"},
-      {"argv": ["node", "--test", "tests/layered-execution-plane.test.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:fa984478f2374c3e5925b59dff7e776af1ca79351600f1b1af25cf507ceea2f0", "timestamp": "2026-12-06T19:55:06-05:00"},
-      {"argv": ["uv", "run", "pytest"], "executable": "uv", "version": "0.8.22", "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api", "exitStatus": 0, "outputDigest": "sha256:9658a570decc0b126751c5537bfe6c67443a1897416a558cf45795560ec83352", "timestamp": "2026-12-06T19:55:06-05:00"},
+      {"argv": ["node", "--test", "tests/layered-execution-plane.test.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:0959f1d00331e3ccf1f7996f7c3d94a7627e2ef3f5516585b1339968069ebe6d", "timestamp": "2026-12-06T20:06:04-05:00"},
+      {"argv": ["uv", "run", "pytest"], "executable": "uv", "version": "0.8.22", "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api", "exitStatus": 0, "outputDigest": "sha256:ea0f84c97558dfd42ded02c76ab795faa44e35f74e65ef4049d4018d901107c9", "timestamp": "2026-12-06T20:06:04-05:00"},
       {"argv": ["npm", "--prefix", "apps/web", "run", "lint"], "executable": "npm", "version": "11.19.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:fc29980701db67a70d879f983e1b6ba685f74027502f7ae0e8717522d692be8c", "timestamp": "2026-12-06T19:55:06-05:00"},
-      {"argv": ["git", "show", "--check", "--oneline", "HEAD"], "executable": "git", "version": "2.43.0", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:324ff296165dba84bfdfa7f1089dbaeb13d1c5511f1420a580b98f34dbf800b6", "timestamp": "2026-12-06T19:55:06-05:00"},
-      {"argv": ["npm", "test"], "executable": "npm", "version": "11.19.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 1, "outputDigest": "sha256:c5382ac8bc2b6950c7a683587051e62b089dce380c4acd96bb262f33e0e44c56", "timestamp": "2026-12-06T19:55:06-05:00"}
+      {"argv": ["git", "show", "--check", "--oneline", "HEAD"], "executable": "git", "version": "2.43.0", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:2e82e7dfa31f0e9ba1942d5cc04dc6f7eb4c9c2f1899efb93236793dc7c8d18d", "timestamp": "2026-12-06T20:06:04-05:00"},
+      {"argv": ["npm", "test"], "executable": "npm", "version": "11.19.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:367ca7818e897756f3d2c8943649208fdc06dd95b5764fde724e1fa4ad2242e0", "timestamp": "2026-12-06T20:06:04-05:00"}
     ],
-    "testsRun": ["focused architecture tests: 2 passed", "API tests: 40 passed", "root tests: 859 passed, 2 failed"],
+    "testsRun": ["focused architecture tests: 2 passed", "API tests: 40 passed", "root tests: 861 passed"],
     "testsSkipped": [],
     "coverage": {"denominator": "5 issue acceptance criteria mapped in the handoff", "result": "5 of 5 documented and locally evidenced; no line coverage collector applies to Markdown"},
     "mutationEvidence": "No mutation testing configured; existing negative architecture fixture rejects forbidden dependency directions.",
     "securityEvidence": "Documentation-only change; no runtime, authentication, authorization or data handling behavior changed.",
     "performanceEvidence": "No product runtime path changed.",
-    "independentVerifier": {"identity": "post-commit repository command gates", "result": "focused gates match commit 3c1601b16a0d478b195e600cfc67d13199de6779; root suite remains red on unrelated generated-card drift"},
+    "independentVerifier": {"identity": "post-commit repository command gates", "result": "all gates match commit 3c3d2d617cbad01b2e27e09f352e3e5d1a15aa87"},
     "approvals": [{"type": "user-directed-bounded-documentation-fix", "approver": "user", "scope": "issue #52", "constraints": ["no runtime implementation", "no tracker mutation", "no push or PR"]}],
-    "blockers": ["Root npm test has two unrelated generated-card reproducibility failures."],
-    "riskRemaining": "The architecture is documented and locally validated, but runtime enforcement and execution-plane implementation remain separate tickets; the root suite must be repaired before a clean CI publication gate."
+    "blockers": [],
+    "riskRemaining": "Runtime enforcement and execution-plane implementation remain separate tickets; this issue documents the architecture and does not claim production readiness."
   },
   "branch": "docs/issue-52-m3-architecture-handoff",
-  "commitSha": "3c1601b16a0d478b195e600cfc67d13199de6779",
+  "commitSha": "3c3d2d617cbad01b2e27e09f352e3e5d1a15aa87",
   "nextConsumer": "publish-open-pr",
-  "qualityGateResults": {"gateIde": "pass", "gatePreCommit": "pass", "gateCi": "fail"}
+  "qualityGateResults": {"gateIde": "pass", "gatePreCommit": "pass", "gateCi": "pass"}
 }
