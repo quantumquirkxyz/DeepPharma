@@ -6,6 +6,37 @@ import path from 'node:path';
 import { validate } from '../requirements-traceability.mjs';
 
 const ROOT = process.cwd();
+const fixtures = new Set();
+const fixturePrefix = 'deeppharma-traceability-';
+const staleFixtureAgeMs = 60 * 60 * 1000;
+
+function removeStaleFixtures() {
+  for (const entry of fs.readdirSync(os.tmpdir())) {
+    if (!entry.startsWith(fixturePrefix)) continue;
+    const fixture = path.join(os.tmpdir(), entry);
+    const age = Date.now() - fs.statSync(fixture).mtimeMs;
+    if (age > staleFixtureAgeMs) {
+      fs.rmSync(fixture, { recursive: true, force: true });
+    }
+  }
+}
+
+function makeFixture() {
+  const fixture = fs.mkdtempSync(
+    path.join(os.tmpdir(), `${fixturePrefix}${process.pid}-`),
+  );
+  fixtures.add(fixture);
+  return fixture;
+}
+
+test.before(removeStaleFixtures);
+
+test.afterEach(() => {
+  for (const fixture of fixtures) {
+    fs.rmSync(fixture, { recursive: true, force: true });
+    fixtures.delete(fixture);
+  }
+});
 
 test('requirements traceability ledger passes and covers every requirement', () => {
   const result = validate(ROOT);
@@ -16,7 +47,7 @@ test('requirements traceability ledger passes and covers every requirement', () 
 });
 
 test('requirements traceability rejects an orphan requirement reference', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
@@ -28,7 +59,7 @@ test('requirements traceability rejects an orphan requirement reference', () => 
 });
 
 test('requirements traceability rejects a catalog scenario without its test', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const testCatalog = path.join(fixture, 'docs', 'quality', 'test-catalog.md');
   fs.writeFileSync(testCatalog, fs.readFileSync(testCatalog, 'utf8').replace('CP-CU03-01', 'CP-CU99-99'));
@@ -38,7 +69,7 @@ test('requirements traceability rejects a catalog scenario without its test', ()
 });
 
 test('requirements traceability rejects upgraded or missing evidence status', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
@@ -56,7 +87,7 @@ test('requirements traceability rejects upgraded or missing evidence status', ()
 });
 
 test('requirements traceability reports a missing source without throwing', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
@@ -68,7 +99,7 @@ test('requirements traceability reports a missing source without throwing', () =
 });
 
 test('requirements traceability reports missing required catalogs without throwing', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   fs.rmSync(path.join(fixture, 'docs', 'requirements', 'scenario-catalog.md'));
   assert.doesNotThrow(() => validate(fixture));
@@ -78,7 +109,7 @@ test('requirements traceability reports missing required catalogs without throwi
 });
 
 test('requirements traceability rejects scenario and test coverage removed from the ledger', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
@@ -93,7 +124,7 @@ test('requirements traceability rejects scenario and test coverage removed from 
 });
 
 test('requirements traceability rejects scenario and test pairs swapped between rows', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
@@ -107,7 +138,7 @@ test('requirements traceability rejects scenario and test pairs swapped between 
 });
 
 test('requirements traceability rejects tests reordered within a row', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
@@ -119,7 +150,7 @@ test('requirements traceability rejects tests reordered within a row', () => {
 });
 
 test('requirements traceability rejects duplicate catalog pairs', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const scenarioPath = path.join(fixture, 'docs', 'requirements', 'scenario-catalog.md');
   const scenarioText = fs.readFileSync(scenarioPath, 'utf8');
@@ -132,7 +163,7 @@ test('requirements traceability rejects duplicate catalog pairs', () => {
 });
 
 test('requirements traceability rejects conflated ERROR and VACIO states', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const testCatalogPath = path.join(fixture, 'docs', 'quality', 'test-catalog.md');
   const testCatalog = fs.readFileSync(testCatalogPath, 'utf8')
@@ -143,7 +174,7 @@ test('requirements traceability rejects conflated ERROR and VACIO states', () =>
 });
 
 test('requirements traceability rejects duplicate continuity-state rows', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const testCatalogPath = path.join(fixture, 'docs', 'quality', 'test-catalog.md');
   const testCatalog = fs.readFileSync(testCatalogPath, 'utf8')
@@ -157,7 +188,7 @@ test('requirements traceability rejects duplicate continuity-state rows', () => 
 });
 
 test('requirements traceability rejects duplicate ledger scenario and test IDs', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
@@ -170,7 +201,7 @@ test('requirements traceability rejects duplicate ledger scenario and test IDs',
 });
 
 test('requirements traceability reports a missing ledger without throwing', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   fs.rmSync(path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json'));
   assert.doesNotThrow(() => validate(fixture));
@@ -180,7 +211,7 @@ test('requirements traceability reports a missing ledger without throwing', () =
 });
 
 test('requirements traceability rejects ADR coverage removed from the ledger', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
@@ -192,7 +223,7 @@ test('requirements traceability rejects ADR coverage removed from the ledger', (
 });
 
 test('requirements traceability scans ADR references in requirement sources', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const functionalPath = path.join(fixture, 'docs', 'requirements', 'functional-requirements.md');
   fs.appendFileSync(functionalPath, '\nADR-057 is required for this source fixture.\n');
