@@ -207,6 +207,18 @@ def evaluate_risk(
         )
         for inventory in inventories
     ]
+    db.flush()
+    for prediction, alert in results:
+        if alert is not None:
+            db.refresh(alert)
+            notification = SimulatedNotificationAdapter(db).publish_critical(
+                alert_id=alert.id,
+                trace_id=trace_id,
+                correlation_id=correlation_id,
+                outcome=adapter_outcome,
+            )
+            prediction.adapter_outcome = notification.resultado
+    db.commit()
     db.add(
         ApiIdempotency(
             key=idempotency_key,
@@ -234,17 +246,6 @@ def evaluate_risk(
                 )
             )
         )
-    for prediction, alert in results:
-        if alert is not None:
-            db.refresh(alert)
-            notification = SimulatedNotificationAdapter(db).publish_critical(
-                alert_id=alert.id,
-                trace_id=trace_id,
-                correlation_id=correlation_id,
-                outcome=adapter_outcome,
-            )
-            prediction.adapter_outcome = notification.resultado
-    db.commit()
     return [prediction for prediction, _ in results]
 
 
