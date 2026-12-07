@@ -12,7 +12,19 @@ depends_on = None
 def upgrade() -> None:
     op.add_column(
         "predicciones_riesgo",
-        sa.Column("adapter_outcome", sa.String(length=30), nullable=True),
+        sa.Column(
+            "adapter_outcome",
+            sa.Enum(
+                "SIMULADO_REGISTRADO",
+                "SIMULADO_ERROR",
+                "TIMEOUT",
+                "INCOMPATIBLE",
+                "RECUPERADO",
+                native_enum=False,
+                length=30,
+            ),
+            nullable=True,
+        ),
     )
 
 

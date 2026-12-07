@@ -4,7 +4,7 @@ from uuid import uuid4
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import HTTPException, RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.security import OAuth2PasswordRequestForm
 
 from .auth import token_response
@@ -123,11 +123,30 @@ def health() -> dict[str, str]:
     return {"status": "ok", "service": "deeppharma-api"}
 
 
+def legacy_login(
+    form_data: OAuth2PasswordRequestForm = Depends(),
+    db=Depends(get_db),
+    response: Response = None,
+) -> dict[str, str]:
+    """Compatibility alias; clients must migrate to /api/v1/token."""
+    if response is not None:
+        response.headers["Deprecation"] = "true"
+        response.headers["Link"] = "</api/v1/token>; rel=successor-version"
+    return token_response(form_data, db)
+
+
+def legacy_health(response: Response) -> dict[str, str]:
+    """Compatibility alias; clients must migrate to /api/v1/health."""
+    response.headers["Deprecation"] = "true"
+    response.headers["Link"] = "</api/v1/health>; rel=successor-version"
+    return {"status": "ok", "service": "deeppharma-api"}
+
+
 app.add_api_route(
-    "/token", login, methods=["POST"], tags=["auth"], include_in_schema=False
+    "/token", legacy_login, methods=["POST"], tags=["auth"], include_in_schema=False
 )
 app.add_api_route(
-    "/health", health, methods=["GET"], tags=["system"], include_in_schema=False
+    "/health", legacy_health, methods=["GET"], tags=["system"], include_in_schema=False
 )
 
 _base_openapi = app.openapi

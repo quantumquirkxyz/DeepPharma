@@ -11,6 +11,7 @@ from .auth import authorized_center_ids, get_current_user
 from .contracts import page_limit
 from .database import get_db
 from .models import (
+    ApiIdempotency,
     CentroSalud,
     InventarioActual,
     Medicamento,
@@ -57,18 +58,16 @@ def create_inventory(
     ).hexdigest()
     idempotency_key = idempotency_key or f"inventory:{user.id}:{fingerprint}"
     existing = db.scalar(
-        select(InventarioActual).where(
-            InventarioActual.idempotency_key == idempotency_key
-        )
+        select(ApiIdempotency).where(ApiIdempotency.key == idempotency_key)
     )
     if existing is not None:
         if (
-            existing.idempotency_fingerprint != fingerprint
-            or existing.idempotency_user_id != user.id
-            or existing.idempotency_operation != "create"
+            existing.fingerprint != fingerprint
+            or existing.user_id != user.id
+            or existing.operation != "inventory"
         ):
             raise HTTPException(status_code=409, detail="Idempotency-Key ya usado")
-        return existing
+        return db.get(InventarioActual, existing.resource_ids[0])
     if db.get(Medicamento, payload.medicamento_id) is None:
         raise HTTPException(status_code=404, detail="Medicamento no encontrado")
     if db.get(CentroSalud, payload.centro_salud_id) is None:
@@ -93,13 +92,6 @@ def create_inventory(
                 medicamento_id=payload.medicamento_id,
                 centro_salud_id=payload.centro_salud_id,
                 stock_actual=payload.stock_actual,
-                idempotency_key=idempotency_key,
-                idempotency_fingerprint=fingerprint,
-                idempotency_user_id=user.id,
-                idempotency_scope=",".join(
-                    str(center) for center in sorted(authorized_center_ids(user))
-                ),
-                idempotency_operation="create",
             )
             db.add(inventory)
             db.flush()
@@ -140,9 +132,23 @@ def create_inventory(
                 trace_id=trace_id,
             )
         )
+        db.add(
+            ApiIdempotency(
+                key=idempotency_key,
+                fingerprint=fingerprint,
+                user_id=user.id,
+                operation="inventory",
+                resource_ids=[inventory.id],
+            )
+        )
         db.commit()
     except IntegrityError as error:
         db.rollback()
+        existing = db.scalar(
+            select(ApiIdempotency).where(ApiIdempotency.key == idempotency_key)
+        )
+        if existing is not None and existing.fingerprint == fingerprint:
+            return db.get(InventarioActual, existing.resource_ids[0])
         raise HTTPException(
             status_code=409,
             detail="Conflicto de inventario; reintente con la versión actual",
