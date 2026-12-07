@@ -20,7 +20,7 @@ dependencies:
   - supply-chain-security
 stopCondition: "Configuration inventory, baseline, drift and reproducibility assessment are complete; authorized records are saved; approvals and unresolved risks are explicit."
 risk: "high"
-trustTier: "2"
+trustTier: "4"
 maxIterations: "6"
 promptVersion: "2.0"
 artifactType: "configuration-management"

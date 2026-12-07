@@ -35,7 +35,7 @@ sideEffects: []
 dependencies: []
 stopCondition: Shift-left quality gate that runs on push-to-PR events complete; structured result returned; completion criteria checked.
 risk: medium
-trustTier: 1
+trustTier: 3
 maxIterations: 3
 modelTier: fast
 promptVersion: "2.0"

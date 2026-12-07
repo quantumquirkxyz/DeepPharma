@@ -14,7 +14,7 @@ sideEffects: []
 dependencies: []
 stopCondition: "OperationsArtifact is schema-valid, user journeys and dependencies are covered or explicitly blocked, budget and escalation math is recorded, runbooks and owners are actionable, rollback recovery is verified or marked unknown, and next consumers are identified."
 risk: "medium"
-trustTier: "1"
+trustTier: "3"
 maxIterations: "6"
 promptVersion: "2.0"
 artifactType: "operations"

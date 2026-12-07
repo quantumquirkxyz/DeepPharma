@@ -33,7 +33,7 @@ sideEffects: []
 dependencies: []
 stopCondition: Post-deployment quality gate triggered on merge-to-main events complete; structured result returned; completion criteria checked.
 risk: medium
-trustTier: 1
+trustTier: 3
 maxIterations: 3
 modelTier: fast
 promptVersion: "2.0"

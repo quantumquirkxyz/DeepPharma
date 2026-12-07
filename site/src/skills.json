@@ -3135,9 +3135,9 @@
     {
       "name": "qslp-autopilot",
       "category": "routing",
-      "description": "Run a bounded, vendor-neutral QSLP campaign over every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.",
-      "version": "3",
-      "maturity": "experimental",
+      "description": "Invoke the vendor-neutral QSLP protocol for every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.",
+      "version": "5",
+      "maturity": "stable",
       "risk": "high",
       "trustTier": "4",
       "capabilities": [
