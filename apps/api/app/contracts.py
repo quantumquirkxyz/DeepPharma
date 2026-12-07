@@ -13,6 +13,8 @@ class DatasetState(StrEnum):
     STALE = "DESACTUALIZADO"
     ERROR = "ERROR"
     EMPTY = "VACIO"
+    FALLBACK = "RESPALDO"
+    FAILURE = "FALLA"
 
 
 class RiskLevel(StrEnum):

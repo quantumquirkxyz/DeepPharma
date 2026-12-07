@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .auth import authorized_center_ids, get_current_user
-from .contracts import page_limit
+from .contracts import AdapterOutcome, page_limit
 from .database import get_db
 from .models import (
     AlertaDesabastecimiento,
@@ -128,6 +128,7 @@ def evaluate_risk(
     limit: int = page_limit(),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
     correlation_id: str | None = Header(default=None, alias="X-Correlation-Id"),
+    adapter_outcome: AdapterOutcome = Query(default=AdapterOutcome.REGISTERED),
     unidades_consumidas: int | None = Query(default=None, ge=0),
     dias_validos: int | None = Query(default=None, gt=0, le=365),
     ventana_dias: int = Query(default=30, gt=0, le=365),
@@ -154,14 +155,16 @@ def evaluate_risk(
         for inventory in inventories
     ]
     db.commit()
-    for _, alert in results:
+    for prediction, alert in results:
         if alert is not None:
             db.refresh(alert)
-            SimulatedNotificationAdapter(db).publish_critical(
+            notification = SimulatedNotificationAdapter(db).publish_critical(
                 alert_id=alert.id,
                 trace_id=trace_id,
                 correlation_id=correlation_id,
+                outcome=adapter_outcome,
             )
+            prediction.adapter_outcome = notification.resultado
     return [prediction for prediction, _ in results]
 
 

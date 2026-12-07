@@ -2,6 +2,7 @@
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from fastapi import HTTPException
 
 from .contracts import AdapterOutcome
 from .models import NotificacionSimulada
@@ -33,22 +34,33 @@ class SimulatedNotificationAdapter:
         outcome: AdapterOutcome | None = None,
     ) -> NotificacionSimulada:
         key = notification_idempotency_key(alert_id, correlation_id)
+        requested_outcome = (
+            outcome or (AdapterOutcome.ERROR if error else AdapterOutcome.REGISTERED)
+        ).value
         existing = (
             self.db.query(NotificacionSimulada)
             .filter_by(idempotency_key=key)
             .one_or_none()
         )
         if existing:
+            if (
+                existing.alerta_id != alert_id
+                or existing.resultado != requested_outcome
+                or existing.error != error
+                or existing.intento != attempt
+                or existing.correlation_id != correlation_id
+            ):
+                raise HTTPException(
+                    status_code=409,
+                    detail="Idempotency-Key ya usado para otro resultado de adaptador",
+                )
             return existing
         notification = NotificacionSimulada(
             alerta_id=alert_id,
             destinatario="scope-assigned-operators",
             evento=NOTIFICATION_EVENT,
             intento=attempt,
-            resultado=(
-                outcome
-                or (AdapterOutcome.ERROR if error else AdapterOutcome.REGISTERED)
-            ).value,
+            resultado=requested_outcome,
             error=error,
             idempotency_key=key,
             trace_id=trace_id,
@@ -62,6 +74,15 @@ class SimulatedNotificationAdapter:
             existing = (
                 self.db.query(NotificacionSimulada).filter_by(idempotency_key=key).one()
             )
+            if (
+                existing.resultado != requested_outcome
+                or existing.error != error
+                or existing.intento != attempt
+            ):
+                raise HTTPException(
+                    status_code=409,
+                    detail="Idempotency-Key ya usado para otro resultado de adaptador",
+                )
             return existing
         self.db.refresh(notification)
         return notification

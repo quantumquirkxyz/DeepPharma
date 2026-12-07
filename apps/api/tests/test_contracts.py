@@ -22,3 +22,13 @@ def test_adapter_outcomes_preserve_timeout_and_compatibility_failures() -> None:
 
 def test_public_collection_limit_is_bounded() -> None:
     assert MAX_PAGE_SIZE == 100
+
+
+def test_openapi_exposes_named_catalog_and_contract_headers() -> None:
+    from app.main import app
+
+    document = app.openapi()
+    assert "CatalogItem" in document["components"]["schemas"]
+    assert "/api/v1/catalog/medicamentos" in document["paths"]
+    assert "/api/v1/datasets" in document["paths"]
+    assert "Idempotency-Key" in str(document["paths"]["/api/v1/datasets"]["post"])
