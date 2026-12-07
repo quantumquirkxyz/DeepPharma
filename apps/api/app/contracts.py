@@ -1,6 +1,7 @@
 from enum import StrEnum
 
 from fastapi import Query
+from fastapi.params import Query as QueryParameter
 
 MAX_PAGE_SIZE = 100
 
@@ -36,6 +37,6 @@ class AdapterOutcome(StrEnum):
     INCOMPATIBLE = "INCOMPATIBLE"
 
 
-def page_limit() -> int:
+def page_limit() -> QueryParameter:
     """Shared bounded collection limit for every public list operation."""
     return Query(default=MAX_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE)
