@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Harden retry claims and adapter outcome persistence for DeepPharma issue #53.
 - Add versioned API contract idempotency, explicit adapter recovery outcomes, and structured OpenAPI errors for DeepPharma issue #53.
 - Add the M3 specification and architecture handoff for DeepPharma issue #52.
 - Document and validate the layered execution-plane seam for DeepPharma issue #62.
