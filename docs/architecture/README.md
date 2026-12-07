@@ -11,6 +11,7 @@ scope or are referenced as pending work. Current diagrams and data contracts use
 `RevisionAlerta` only; historical naming is isolated in the [migration note](notes/alerta-revision-migracion.md).
 
 - [Architecture document](architecture-document.md)
+- [M3 specification and architecture handoff](m3-specification-and-architecture.md)
 - [Promotion platform design record](promotion-platform.md)
 - [Follow-up 3](../follow-ups/seguimiento-3-vistas-arquitectura.md)
 - [Editable views](views/)
