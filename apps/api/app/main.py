@@ -22,8 +22,18 @@ app = FastAPI(
 
 allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
 
+
 def _error_code(status_code: int) -> str:
-    return {401: "AUTHENTICATION_REQUIRED", 403: "AUTHORIZATION_DENIED", 404: "RESOURCE_NOT_FOUND", 409: "CONFLICT", 422: "VALIDATION_ERROR", 429: "RATE_LIMITED"}.get(status_code, "REQUEST_REJECTED" if status_code < 500 else "INTERNAL_ERROR")
+    return {
+        401: "AUTHENTICATION_REQUIRED",
+        403: "AUTHORIZATION_DENIED",
+        404: "RESOURCE_NOT_FOUND",
+        409: "CONFLICT",
+        422: "VALIDATION_ERROR",
+        429: "RATE_LIMITED",
+    }.get(status_code, "REQUEST_REJECTED" if status_code < 500 else "INTERNAL_ERROR")
+
+
 @app.middleware("http")
 async def trace_requests(request: Request, call_next):
     trace_id = request.headers.get("X-Trace-Id") or str(uuid4())
@@ -38,7 +48,12 @@ async def validation_error(request: Request, exc: RequestValidationError):
     trace_id = getattr(request.state, "trace_id", str(uuid4()))
     return JSONResponse(
         status_code=422,
-        content={"code": "VALIDATION_ERROR", "message": "Entrada inválida", "details": [], "traceId": trace_id},
+        content={
+            "code": "VALIDATION_ERROR",
+            "message": "Entrada inválida",
+            "details": [],
+            "traceId": trace_id,
+        },
     )
 
 
@@ -48,7 +63,12 @@ async def http_error(request: Request, exc: HTTPException):
     detail = exc.detail if isinstance(exc.detail, str) else "Solicitud rechazada"
     return JSONResponse(
         status_code=exc.status_code,
-        content={"code": _error_code(exc.status_code), "message": detail, "details": [], "traceId": trace_id},
+        content={
+            "code": _error_code(exc.status_code),
+            "message": detail,
+            "details": [],
+            "traceId": trace_id,
+        },
         headers=exc.headers,
     )
 
@@ -56,7 +76,16 @@ async def http_error(request: Request, exc: HTTPException):
 @app.exception_handler(Exception)
 async def unexpected_error(request: Request, exc: Exception):
     trace_id = getattr(request.state, "trace_id", str(uuid4()))
-    return JSONResponse(status_code=500, content={"code": "INTERNAL_ERROR", "message": "No se pudo completar la solicitud", "details": [], "traceId": trace_id})
+    return JSONResponse(
+        status_code=500,
+        content={
+            "code": "INTERNAL_ERROR",
+            "message": "No se pudo completar la solicitud",
+            "details": [],
+            "traceId": trace_id,
+        },
+    )
+
 
 app.add_middleware(
     CORSMiddleware,
