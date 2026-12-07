@@ -2,6 +2,13 @@ from datetime import datetime
 
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, StrictInt
 
+from .contracts import AdapterOutcome, AlertState, RiskLevel
+
+
+class CatalogItem(BaseModel):
+    id: int
+    nombre: str
+
 
 class InventoryCreate(BaseModel):
     medicamento_id: StrictInt = Field(gt=0)
@@ -39,13 +46,16 @@ class PredictionRead(BaseModel):
     id: int
     inventario_id: int
     probabilidad: float
-    nivel: str
+    nivel: RiskLevel
     horizonte_dias: int
     modelo_version: str
     generado_en: datetime
     dias_cobertura: float | None = None
     origen: str
     trace_id: str | None = Field(default=None, serialization_alias="traceId")
+    adapter_outcome: AdapterOutcome | None = Field(
+        default=None, serialization_alias="adapterOutcome"
+    )
 
 
 class AlertRead(BaseModel):
@@ -54,15 +64,15 @@ class AlertRead(BaseModel):
     id: int
     inventario_id: int
     prediccion_id: int
-    nivel: str
-    estado: str
+    nivel: RiskLevel
+    estado: AlertState
     creada_en: datetime
 
 
 class AlertUpdate(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    estado: str = Field(min_length=1, max_length=30)
+    estado: AlertState
     observacion: str | None = Field(
         default=None,
         max_length=500,
@@ -87,4 +97,6 @@ class AlertManagementRead(BaseModel):
     observacion: str | None
     fecha: datetime
     trace_id: str | None = Field(default=None, serialization_alias="traceId")
-    correlation_id: str | None = Field(default=None, serialization_alias="correlationId")
+    correlation_id: str | None = Field(
+        default=None, serialization_alias="correlationId"
+    )

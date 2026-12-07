@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .auth import authorized_center_ids, get_current_user
+from .contracts import page_limit
 from .database import get_db
 from .models import (
     CentroSalud,
@@ -21,13 +22,14 @@ router = APIRouter(prefix="/api/v1/inventory", tags=["inventory"])
 
 @router.get("", response_model=list[InventoryRead])
 def list_inventory(
+    limit: int = page_limit(),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
 ) -> list[InventarioActual]:
     centers = authorized_center_ids(user)
     if not centers:
         return []
-    return list(db.scalars(select(InventarioActual).where(InventarioActual.centro_salud_id.in_(centers)).order_by(InventarioActual.id)))
+    return list(db.scalars(select(InventarioActual).where(InventarioActual.centro_salud_id.in_(centers)).order_by(InventarioActual.id).limit(limit)))
 
 
 @router.post("", response_model=InventoryRead, status_code=status.HTTP_201_CREATED)
@@ -106,6 +108,7 @@ def create_inventory(
 @router.get("/{inventory_id}/history", response_model=list[InventoryHistoryRead])
 def inventory_history(
     inventory_id: int,
+    limit: int = page_limit(),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
@@ -120,5 +123,6 @@ def inventory_history(
             select(RegistroInventario)
             .where(RegistroInventario.inventario_id == inventory_id)
             .order_by(RegistroInventario.registrado_en)
+            .limit(limit)
         )
     )

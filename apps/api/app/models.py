@@ -59,12 +59,19 @@ class ConjuntoDatos(Base):
     errores: Mapped[int] = mapped_column(Integer)
     datos: Mapped[list[dict[str, object]]] = mapped_column(JSON)
     trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    idempotency_key: Mapped[str | None] = mapped_column(String(160), nullable=True, unique=True)
-    idempotency_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    idempotency_key: Mapped[str | None] = mapped_column(
+        String(160), nullable=True, unique=True
+    )
+    idempotency_fingerprint: Mapped[str | None] = mapped_column(
+        String(64), nullable=True
+    )
     idempotency_user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     idempotency_scope: Mapped[str | None] = mapped_column(String(500), nullable=True)
     idempotency_operation: Mapped[str | None] = mapped_column(String(80), nullable=True)
-    error_details: Mapped[list[dict[str, object]] | None] = mapped_column(JSON, nullable=True)
+    error_details: Mapped[list[dict[str, object]] | None] = mapped_column(
+        JSON, nullable=True
+    )
+    limitaciones: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
     recibido_en: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -92,7 +99,9 @@ class InventarioActual(Base):
     medicamento_id: Mapped[int] = mapped_column(ForeignKey("medicamentos.id"))
     centro_salud_id: Mapped[int] = mapped_column(ForeignKey("centros_salud.id"))
     stock_actual: Mapped[int] = mapped_column(Integer)
-    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default="1"
+    )
     actualizado_en: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -118,7 +127,9 @@ class RegistroInventario(Base):
     )
     trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
     previous_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    integrity_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, default="")
+    integrity_hash: Mapped[str | None] = mapped_column(
+        String(64), nullable=True, default=""
+    )
 
     inventario: Mapped[InventarioActual] = relationship(back_populates="historial")
 
@@ -136,7 +147,9 @@ class PrediccionRiesgo(Base):
         DateTime(timezone=True), server_default=func.now()
     )
     dias_cobertura: Mapped[float | None] = mapped_column(Float, nullable=True)
-    origen: Mapped[str | None] = mapped_column(String(40), default="BASELINE_DETERMINISTA")
+    origen: Mapped[str | None] = mapped_column(
+        String(40), default="BASELINE_DETERMINISTA"
+    )
     trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
     inventario: Mapped[InventarioActual] = relationship()
@@ -176,7 +189,9 @@ class RevisionAlerta(Base):
     trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
     correlation_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
     previous_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    integrity_hash: Mapped[str | None] = mapped_column(String(64), nullable=True, default="")
+    integrity_hash: Mapped[str | None] = mapped_column(
+        String(64), nullable=True, default=""
+    )
 
     alerta: Mapped[AlertaDesabastecimiento] = relationship(back_populates="revisiones")
 
@@ -194,7 +209,9 @@ class NotificacionSimulada(Base):
     idempotency_key: Mapped[str] = mapped_column(String(160), unique=True)
     trace_id: Mapped[str] = mapped_column(String(100))
     correlation_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    creado_en: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    creado_en: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
 
 
 def _timestamp(value: datetime | None) -> str | None:
@@ -222,11 +239,16 @@ def calculate_inventory_integrity_hash(record: RegistroInventario) -> str:
     return hashlib.sha256(_inventory_payload(record).encode()).hexdigest()
 
 
-def verify_inventory_chain(session: OrmSession, inventory_id: int | None = None) -> bool:
+def verify_inventory_chain(
+    session: OrmSession, inventory_id: int | None = None
+) -> bool:
     query = select(RegistroInventario).order_by(RegistroInventario.id)
     previous_hash = None
     for record in session.scalars(query):
-        valid = record.previous_hash == previous_hash and record.integrity_hash == calculate_inventory_integrity_hash(record)
+        valid = (
+            record.previous_hash == previous_hash
+            and record.integrity_hash == calculate_inventory_integrity_hash(record)
+        )
         if (inventory_id is None or record.inventario_id == inventory_id) and not valid:
             return False
         previous_hash = record.integrity_hash
@@ -266,7 +288,9 @@ def _inventory_before_insert(mapper, connection, target: RegistroInventario) -> 
 @event.listens_for(RegistroInventario, "after_insert")
 def _inventory_after_insert(mapper, connection, target: RegistroInventario) -> None:
     target.registrado_en = connection.execute(
-        select(RegistroInventario.registrado_en).where(RegistroInventario.id == target.id)
+        select(RegistroInventario.registrado_en).where(
+            RegistroInventario.id == target.id
+        )
     ).scalar_one()
     target.integrity_hash = calculate_inventory_integrity_hash(target)
     connection.execute(
@@ -278,7 +302,9 @@ def _inventory_after_insert(mapper, connection, target: RegistroInventario) -> N
 
 @event.listens_for(RegistroInventario, "before_update")
 def _inventory_before_update(mapper, connection, target: RegistroInventario) -> None:
-    raise ValueError("RegistroInventario es append-only; use un nuevo registro compensatorio")
+    raise ValueError(
+        "RegistroInventario es append-only; use un nuevo registro compensatorio"
+    )
 
 
 @event.listens_for(RegistroInventario, "before_delete")
@@ -303,7 +329,9 @@ def _revision_after_insert(mapper, connection, target: RevisionAlerta) -> None:
     target.fecha = connection.execute(
         select(RevisionAlerta.fecha).where(RevisionAlerta.id == target.id)
     ).scalar_one()
-    target.integrity_hash = hashlib.sha256(_revision_payload(target).encode()).hexdigest()
+    target.integrity_hash = hashlib.sha256(
+        _revision_payload(target).encode()
+    ).hexdigest()
     connection.execute(
         RevisionAlerta.__table__.update()
         .where(RevisionAlerta.id == target.id)
@@ -325,5 +353,10 @@ def _revision_before_delete(mapper, connection, target: RevisionAlerta) -> None:
 def _reject_revision_bulk_mutation(state) -> None:
     statement = state.statement
     table = getattr(statement, "table", None)
-    if table is not None and table.name in {RevisionAlerta.__tablename__, RegistroInventario.__tablename__} and (state.is_update or state.is_delete):
+    if (
+        table is not None
+        and table.name
+        in {RevisionAlerta.__tablename__, RegistroInventario.__tablename__}
+        and (state.is_update or state.is_delete)
+    ):
         raise ValueError(f"{table.name} es append-only; use un nuevo evento")

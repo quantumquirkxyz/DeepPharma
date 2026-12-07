@@ -71,6 +71,10 @@ def auth_headers() -> dict[str, str]:
     }
 
 
+def dataset_headers(key: str) -> dict[str, str]:
+    return {**auth_headers(), "Idempotency-Key": key}
+
+
 def test_health_endpoint() -> None:
     response = client.get("/health")
 
@@ -210,7 +214,7 @@ def test_dataset_validation_persists_valid_source() -> None:
                 {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 25}
             ],
         },
-        headers=auth_headers(),
+        headers=dataset_headers("dataset-valid-source-1"),
     )
 
     assert response.status_code == 200
@@ -232,7 +236,7 @@ def test_invalid_dataset_does_not_change_inventory() -> None:
                 {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 5},
             ],
         },
-        headers=auth_headers(),
+        headers=dataset_headers("dataset-invalid-source-1"),
     )
 
     assert response.status_code == 200
@@ -261,6 +265,7 @@ def test_risk_evaluation_creates_prediction_and_critical_alert() -> None:
     assert evaluated.status_code == 200
     assert evaluated.json()[0]["nivel"] == "CRITICA"
     assert evaluated.json()[0]["modelo_version"] == "baseline-rules-1"
+    assert evaluated.json()[0]["adapterOutcome"] == "SIMULADO_REGISTRADO"
 
     alerts = client.get("/api/v1/alerts", headers=auth_headers())
     assert alerts.status_code == 200
@@ -295,7 +300,7 @@ def test_dataset_rejects_json_types_before_scope_check() -> None:
         response = client.post(
             "/api/v1/datasets",
             json={"version": "bad", "fuente": "test", "registros": [{"medicamento_id": 1, "centro_salud_id": value, "stock_actual": 1}]},
-            headers=auth_headers(),
+            headers=dataset_headers(f"dataset-type-{value}"),
         )
         assert response.status_code == 422
         assert response.json()["traceId"]
@@ -306,8 +311,8 @@ def test_dataset_canonical_endpoints_and_trace_id() -> None:
     trace_id = "dataset-trace-1"
     created = client.post(
         "/api/v1/datasets",
-        json={"version": "canonical", "fuente": "test", "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}]},
-        headers={**auth_headers(), "X-Trace-Id": trace_id},
+        json={"version": "canonical", "fuente": "test", "limitaciones": ["synthetic"], "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}]},
+        headers={**dataset_headers("dataset-canonical-1"), "X-Trace-Id": trace_id},
     )
     assert created.status_code == 200
     assert created.headers["X-Trace-Id"] == trace_id
@@ -316,6 +321,14 @@ def test_dataset_canonical_endpoints_and_trace_id() -> None:
     assert listed.status_code == 200
     assert listed.json()[-1]["datasetId"] == created.json()["dataset_id"]
     assert listed.json()[-1]["datos"] == [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}]
+    assert listed.json()[-1]["limitaciones"] == ["synthetic"]
+
+
+def test_risk_evaluation_honors_shared_collection_limit() -> None:
+    seed_reference_data()
+    evaluated = client.post("/api/v1/risk/evaluate?limit=1", headers=auth_headers())
+    assert evaluated.status_code == 200
+    assert len(evaluated.json()) == 0
 
 
 def test_revision_alerta_is_append_only() -> None:
@@ -433,6 +446,58 @@ def test_notification_retry_with_new_trace_id_is_idempotent() -> None:
     db.close()
 
 
+def test_notification_adapter_persists_explicit_failure_outcome() -> None:
+    from app.contracts import AdapterOutcome
+    from app.models import AlertaDesabastecimiento, NotificacionSimulada
+    from app.notifications import SimulatedNotificationAdapter
+
+    db = TestingSession()
+    alert = db.query(AlertaDesabastecimiento).first()
+    if alert is None:
+        seed_reference_data()
+        client.post(
+            "/api/v1/inventory",
+            json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1},
+            headers=auth_headers(),
+        )
+        client.post(
+            "/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10",
+            headers=auth_headers(),
+        )
+        alert = db.query(AlertaDesabastecimiento).first()
+    notification = SimulatedNotificationAdapter(db).publish_critical(
+        alert_id=alert.id,
+        trace_id="timeout-1",
+        correlation_id="timeout",
+        outcome=AdapterOutcome.TIMEOUT,
+    )
+    assert notification.resultado == AdapterOutcome.TIMEOUT.value
+    assert db.query(NotificacionSimulada).filter_by(
+        id=notification.id, resultado=AdapterOutcome.TIMEOUT.value
+    ).count() == 1
+    db.close()
+
+
+def test_notification_idempotency_rejects_changed_outcome() -> None:
+    from fastapi import HTTPException
+    from app.contracts import AdapterOutcome
+    from app.models import AlertaDesabastecimiento
+    from app.notifications import SimulatedNotificationAdapter
+
+    db = TestingSession()
+    alert = db.query(AlertaDesabastecimiento).first()
+    if alert is None:
+        seed_reference_data()
+        client.post("/api/v1/inventory", json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1}, headers=auth_headers())
+        client.post("/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10", headers=auth_headers())
+        alert = db.query(AlertaDesabastecimiento).first()
+    adapter = SimulatedNotificationAdapter(db)
+    adapter.publish_critical(alert_id=alert.id, trace_id="conflict-1", correlation_id="same")
+    with pytest.raises(HTTPException):
+        adapter.publish_critical(alert_id=alert.id, trace_id="conflict-2", correlation_id="same", outcome=AdapterOutcome.TIMEOUT)
+    db.close()
+
+
 def test_cors_allows_real_patch_endpoint() -> None:
     response = client.options(
         "/api/v1/alerts/1",
@@ -499,7 +564,7 @@ def test_valid_dataset_applies_inventory_and_audit_atomically() -> None:
             "fuente": "fixture-sintetico",
             "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 73}],
         },
-        headers={**auth_headers(), "X-Trace-Id": trace_id},
+        headers={**dataset_headers("dataset-apply-1"), "X-Trace-Id": trace_id},
     )
 
     assert response.status_code == 200
@@ -539,7 +604,7 @@ def test_dataset_scope_rejects_mixed_centers_before_any_inventory_write() -> Non
                 {"medicamento_id": 1, "centro_salud_id": 2, "stock_actual": 99},
             ],
         },
-        headers=auth_headers(),
+        headers=dataset_headers("dataset-mixed-centers-1"),
     )
 
     assert response.status_code == 403
@@ -576,7 +641,7 @@ def test_dataset_apply_database_error_rolls_back_dataset_and_inventory(monkeypat
             "fuente": "fixture-sintetico",
             "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 91}],
         },
-        headers=auth_headers(),
+        headers=dataset_headers("dataset-rollback-1"),
     )
 
     assert response.status_code == 409
