@@ -28,6 +28,7 @@ class DatasetPayload(BaseModel):
     version: str = Field(min_length=1, max_length=80)
     fuente: str = Field(min_length=1, max_length=200)
     registros: list[dict[str, Any]]
+    limitaciones: list[str] = Field(default_factory=list, max_length=20)
 
 
 class ValidationIssue(BaseModel):
@@ -41,6 +42,7 @@ class DatasetValidationResult(BaseModel):
     estado: DatasetState
     registros: int
     errores: list[ValidationIssue]
+    limitaciones: list[str] = Field(default_factory=list)
     trace_id: str | None = Field(default=None, serialization_alias="traceId")
 
 
@@ -54,6 +56,7 @@ class DatasetRead(BaseModel):
     registros: int
     errores: int
     datos: list[dict[str, Any]]
+    limitaciones: list[str] = Field(default_factory=list)
     trace_id: str | None = Field(default=None, serialization_alias="traceId")
 
 
@@ -178,6 +181,31 @@ def _payload_fingerprint(payload: DatasetPayload) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
+def _replay_dataset(
+    existing: ConjuntoDatos,
+    fingerprint: str,
+    user: Usuario,
+    scope: str,
+    operation: str,
+) -> DatasetValidationResult:
+    same_request = (
+        existing.idempotency_fingerprint == fingerprint
+        and existing.idempotency_user_id == user.id
+        and existing.idempotency_scope == scope
+        and existing.idempotency_operation == operation
+    )
+    if not same_request:
+        raise HTTPException(status_code=409, detail="Idempotency-Key ya usado para otra carga o ámbito")
+    return DatasetValidationResult(
+        dataset_id=existing.id,
+        estado=existing.estado,
+        registros=existing.registros,
+        errores=[ValidationIssue.model_validate(item) for item in (existing.error_details or [])],
+        limitaciones=existing.limitaciones or [],
+        trace_id=existing.trace_id,
+    )
+
+
 def _persist_dataset(
     payload: DatasetPayload,
     db: Session,
@@ -192,26 +220,18 @@ def _persist_dataset(
     if idempotency_key:
         existing = db.scalar(select(ConjuntoDatos).where(ConjuntoDatos.idempotency_key == idempotency_key))
         if existing is not None:
-            same_request = (
-                existing.idempotency_fingerprint == fingerprint
-                and existing.idempotency_user_id == user.id
-                and existing.idempotency_scope == scope
-                and existing.idempotency_operation == operation
-            )
-            if not same_request:
-                raise HTTPException(status_code=409, detail="Idempotency-Key ya usado para otra carga o ámbito")
-            return DatasetValidationResult(
-                dataset_id=existing.id,
-                estado=existing.estado,
-                registros=existing.registros,
-                errores=[ValidationIssue.model_validate(item) for item in (existing.error_details or [])],
-                trace_id=existing.trace_id,
-            )
+            return _replay_dataset(existing, fingerprint, user, scope, operation)
     issues, records = validate_records(payload.registros, db)
     dataset = ConjuntoDatos(
         version=payload.version,
         fuente=payload.fuente,
-        estado="VALIDO" if not issues else "RECHAZADO",
+        estado=(
+            DatasetState.EMPTY
+            if not payload.registros
+            else DatasetState.REJECTED
+            if issues
+            else DatasetState.VALID
+        ),
         registros=len(payload.registros),
         errores=len(issues),
         datos=records,
@@ -222,6 +242,7 @@ def _persist_dataset(
         idempotency_scope=scope,
         idempotency_operation=operation,
         error_details=[issue.model_dump() for issue in issues],
+        limitaciones=payload.limitaciones,
     )
     try:
         db.add(dataset)
@@ -230,10 +251,14 @@ def _persist_dataset(
         db.commit()
     except SQLAlchemyError as error:
         db.rollback()
+        if idempotency_key:
+            existing = db.scalar(select(ConjuntoDatos).where(ConjuntoDatos.idempotency_key == idempotency_key))
+            if existing is not None:
+                return _replay_dataset(existing, fingerprint, user, scope, operation)
         detail = "Conflicto de concurrencia; reintente con la versión actual" if "versión" in str(error) else "No se pudo aplicar el dataset; no se realizaron cambios"
         raise HTTPException(status_code=409, detail=detail) from error
     db.refresh(dataset)
-    return DatasetValidationResult(dataset_id=dataset.id, estado=dataset.estado, registros=dataset.registros, errores=issues, trace_id=trace_id)
+    return DatasetValidationResult(dataset_id=dataset.id, estado=dataset.estado, registros=dataset.registros, errores=issues, limitaciones=dataset.limitaciones or [], trace_id=trace_id)
 
 
 @router.get("", response_model=list[DatasetRead])
@@ -256,6 +281,7 @@ def list_datasets(limit: int = page_limit(), db: Session = Depends(get_db), user
                         "registros": len(records),
                         "errores": dataset.errores,
                         "datos": records,
+                        "limitaciones": dataset.limitaciones or [],
                         "trace_id": dataset.trace_id,
                     }
                 )
