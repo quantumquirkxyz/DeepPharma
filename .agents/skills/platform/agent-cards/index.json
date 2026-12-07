@@ -1,6 +1,6 @@
 {
   "totalCards": 273,
-  "generatedAt": "2026-12-01T05:28:20.625Z",
+  "generatedAt": "2026-12-07T01:28:42.255Z",
   "cards": [
     {
       "name": "accessibility",
@@ -7101,9 +7101,9 @@
     },
     {
       "name": "qslp-autopilot",
-      "description": "Run a bounded, vendor-neutral QSLP campaign over every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.",
+      "description": "Invoke the vendor-neutral QSLP protocol for every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.",
       "url": "https://github.com/quantumquirkxyz/skills-quirk/blob/main/.agents/skills/routing/qslp-autopilot/SKILL.md",
-      "version": "3",
+      "version": "5",
       "capabilities": {
         "skillInvocation": true,
         "artifactProduction": true,
@@ -7118,7 +7118,7 @@
         {
           "id": "routing/qslp-autopilot",
           "name": "qslp-autopilot",
-          "description": "Run a bounded, vendor-neutral QSLP campaign over every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.",
+          "description": "Invoke the vendor-neutral QSLP protocol for every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.",
           "tags": [
             "routing",
             "qslp",
@@ -7130,7 +7130,7 @@
           "parameters": {
             "trustTier": "4",
             "modelTier": "router",
-            "artifactType": "qslp-autopilot"
+            "artifactType": "autopilot"
           }
         }
       ]
