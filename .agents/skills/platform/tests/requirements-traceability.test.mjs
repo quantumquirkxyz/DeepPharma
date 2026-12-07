@@ -236,7 +236,7 @@ test('requirements traceability scans ADR references in requirement sources', ()
 });
 
 test('requirements traceability scans ADR references in acceptance sources', () => {
-  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'deeppharma-traceability-'));
+  const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
