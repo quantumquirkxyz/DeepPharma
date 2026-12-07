@@ -165,6 +165,7 @@ def evaluate_risk(
                 outcome=adapter_outcome,
             )
             prediction.adapter_outcome = notification.resultado
+    db.commit()
     return [prediction for prediction, _ in results]
 
 

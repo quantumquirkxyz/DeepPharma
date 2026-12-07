@@ -151,6 +151,7 @@ class PrediccionRiesgo(Base):
         String(40), default="BASELINE_DETERMINISTA"
     )
     trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    adapter_outcome: Mapped[str | None] = mapped_column(String(30), nullable=True)
 
     inventario: Mapped[InventarioActual] = relationship()
 
