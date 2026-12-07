@@ -1,8 +1,8 @@
 """MVP notification port: records intent only, never sends externally."""
 
+from fastapi import HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from fastapi import HTTPException
 
 from .contracts import AdapterOutcome
 from .models import NotificacionSimulada
