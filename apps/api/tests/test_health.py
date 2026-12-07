@@ -265,6 +265,7 @@ def test_risk_evaluation_creates_prediction_and_critical_alert() -> None:
     assert evaluated.status_code == 200
     assert evaluated.json()[0]["nivel"] == "CRITICA"
     assert evaluated.json()[0]["modelo_version"] == "baseline-rules-1"
+    assert evaluated.json()[0]["adapterOutcome"] == "SIMULADO_REGISTRADO"
 
     alerts = client.get("/api/v1/alerts", headers=auth_headers())
     assert alerts.status_code == 200
@@ -474,6 +475,26 @@ def test_notification_adapter_persists_explicit_failure_outcome() -> None:
     assert db.query(NotificacionSimulada).filter_by(
         id=notification.id, resultado=AdapterOutcome.TIMEOUT.value
     ).count() == 1
+    db.close()
+
+
+def test_notification_idempotency_rejects_changed_outcome() -> None:
+    from fastapi import HTTPException
+    from app.contracts import AdapterOutcome
+    from app.models import AlertaDesabastecimiento
+    from app.notifications import SimulatedNotificationAdapter
+
+    db = TestingSession()
+    alert = db.query(AlertaDesabastecimiento).first()
+    if alert is None:
+        seed_reference_data()
+        client.post("/api/v1/inventory", json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 1}, headers=auth_headers())
+        client.post("/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10", headers=auth_headers())
+        alert = db.query(AlertaDesabastecimiento).first()
+    adapter = SimulatedNotificationAdapter(db)
+    adapter.publish_critical(alert_id=alert.id, trace_id="conflict-1", correlation_id="same")
+    with pytest.raises(HTTPException):
+        adapter.publish_critical(alert_id=alert.id, trace_id="conflict-2", correlation_id="same", outcome=AdapterOutcome.TIMEOUT)
     db.close()
 
 
