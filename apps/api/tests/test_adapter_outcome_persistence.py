@@ -72,6 +72,12 @@ def test_risk_prediction_persists_adapter_outcome_for_later_reads(
     )
     assert response.status_code == 200
     prediction_id = response.json()[0]["id"]
+    replay = client.post(
+        "/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10&adapter_outcome=TIMEOUT",
+        headers=headers,
+    )
+    assert replay.status_code == 200
+    assert replay.json()[0]["id"] == prediction_id
 
     db = TestingSession()
     prediction = db.get(PrediccionRiesgo, prediction_id)

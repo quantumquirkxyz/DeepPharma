@@ -24,7 +24,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 password_hash = PasswordHash.recommended()
 oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/token",
+    tokenUrl="/api/v1/token",
     scopes={
         "inventory:read": "Consultar inventario",
         "inventory:write": "Actualizar inventario",

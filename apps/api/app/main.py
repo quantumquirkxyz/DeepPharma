@@ -13,12 +13,21 @@ from .database import get_db
 from .datasets import router as datasets_router
 from .inventory import router as inventory_router
 from .risk import router as risk_router
+from .schemas import ErrorResponse
 
 app = FastAPI(
     title="DeepPharma API",
     version="0.1.0",
     description="Tracer bullet API for inventory and prediction workflows.",
 )
+
+
+def _openapi_errors() -> dict[int, dict[str, object]]:
+    return {
+        code: {"model": ErrorResponse}
+        for code in (400, 401, 403, 404, 409, 422, 429, 500)
+    }
+
 
 allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
 
@@ -101,7 +110,7 @@ app.include_router(risk_router)
 app.include_router(datasets_router)
 
 
-@app.post("/token", tags=["auth"])
+@app.post("/api/v1/token", tags=["auth"], responses=_openapi_errors())
 def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     db=Depends(get_db),
@@ -109,6 +118,37 @@ def login(
     return token_response(form_data, db)
 
 
-@app.get("/health", tags=["system"])
+@app.get("/api/v1/health", tags=["system"], responses=_openapi_errors())
 def health() -> dict[str, str]:
     return {"status": "ok", "service": "deeppharma-api"}
+
+
+app.add_api_route(
+    "/token", login, methods=["POST"], tags=["auth"], include_in_schema=False
+)
+app.add_api_route(
+    "/health", health, methods=["GET"], tags=["system"], include_in_schema=False
+)
+
+_base_openapi = app.openapi
+
+
+def _contract_openapi():
+    document = _base_openapi()
+    error_schema = {"$ref": "#/components/schemas/ErrorResponse"}
+    for path in document["paths"].values():
+        for operation in path.values():
+            if isinstance(operation, dict) and "responses" in operation:
+                operation["responses"].update(
+                    {
+                        str(code): {
+                            "description": "Structured API error",
+                            "content": {"application/json": {"schema": error_schema}},
+                        }
+                        for code in (400, 401, 403, 404, 409, 422, 429, 500)
+                    }
+                )
+    return document
+
+
+app.openapi = _contract_openapi

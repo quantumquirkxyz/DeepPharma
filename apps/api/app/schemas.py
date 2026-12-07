@@ -5,6 +5,13 @@ from pydantic import AliasChoices, BaseModel, ConfigDict, Field, StrictInt
 from .contracts import AdapterOutcome, AlertState, RiskLevel
 
 
+class ErrorResponse(BaseModel):
+    code: str
+    message: str
+    details: list[dict[str, object]] = Field(default_factory=list)
+    trace_id: str = Field(serialization_alias="traceId")
+
+
 class CatalogItem(BaseModel):
     id: int
     nombre: str

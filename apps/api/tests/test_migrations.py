@@ -126,6 +126,19 @@ def assert_head_schema(database: Path) -> None:
     assert {"previous_hash", "integrity_hash"} <= columns["revision_alerta"]
     assert {"previous_hash", "integrity_hash"} <= columns["registro_inventario"]
     assert "version" in columns["inventario_actual"]
+    assert {
+        "idempotency_key",
+        "idempotency_fingerprint",
+        "idempotency_user_id",
+        "idempotency_scope",
+        "idempotency_operation",
+    } <= columns["inventario_actual"]
+    assert {
+        "adapter_outcome",
+        "idempotency_key",
+        "idempotency_fingerprint",
+        "idempotency_user_id",
+    } <= columns["predicciones_riesgo"]
     assert "idempotency_key" in columns["conjuntos_datos"]
     assert "trace_id" in columns["conjuntos_datos"]
     assert {

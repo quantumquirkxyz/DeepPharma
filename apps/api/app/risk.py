@@ -1,3 +1,5 @@
+import hashlib
+import json
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Security
@@ -75,6 +77,9 @@ def evaluate_inventory(
     ventana_dias: int = 30,
     critical_threshold: int = 10,
     medium_threshold: int = 30,
+    idempotency_key: str | None = None,
+    idempotency_fingerprint: str | None = None,
+    idempotency_user_id: int | None = None,
 ) -> tuple[PrediccionRiesgo, AlertaDesabastecimiento | None]:
     coverage = calculate_coverage(
         inventory.stock_actual,
@@ -99,6 +104,9 @@ def evaluate_inventory(
         dias_cobertura=coverage,
         origen="BASELINE_DETERMINISTA",
         trace_id=trace_id,
+        idempotency_key=idempotency_key,
+        idempotency_fingerprint=idempotency_fingerprint,
+        idempotency_user_id=idempotency_user_id,
     )
     db.add(prediction)
     db.flush()
@@ -118,6 +126,8 @@ def evaluate_inventory(
                 estado="NUEVA",
             )
             db.add(alert)
+        else:
+            alert = active_alert
     return prediction, alert
 
 
@@ -128,6 +138,9 @@ def evaluate_risk(
     limit: int = page_limit(),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
     correlation_id: str | None = Header(default=None, alias="X-Correlation-Id"),
+    idempotency_key: str | None = Header(
+        default=None, min_length=1, max_length=160, alias="Idempotency-Key"
+    ),
     adapter_outcome: AdapterOutcome = Query(default=AdapterOutcome.REGISTERED),
     unidades_consumidas: int | None = Query(default=None, ge=0),
     dias_validos: int | None = Query(default=None, gt=0, le=365),
@@ -136,6 +149,33 @@ def evaluate_risk(
     medium_threshold: int = Query(default=30, ge=0),
 ) -> list[PrediccionRiesgo]:
     trace_id = trace_id or str(uuid4())
+    request_fingerprint = hashlib.sha256(
+        json.dumps(
+            {
+                "limit": limit,
+                "unidades_consumidas": unidades_consumidas,
+                "dias_validos": dias_validos,
+                "ventana_dias": ventana_dias,
+                "critical_threshold": critical_threshold,
+                "medium_threshold": medium_threshold,
+                "adapter_outcome": adapter_outcome.value,
+            },
+            sort_keys=True,
+        ).encode()
+    ).hexdigest()
+    idempotency_key = idempotency_key or f"risk:{user.id}:{request_fingerprint}"
+    existing = db.scalars(
+        select(PrediccionRiesgo).where(
+            PrediccionRiesgo.idempotency_key == idempotency_key,
+            PrediccionRiesgo.idempotency_user_id == user.id,
+        )
+    ).all()
+    if existing:
+        if any(
+            item.idempotency_fingerprint != request_fingerprint for item in existing
+        ):
+            raise HTTPException(status_code=409, detail="Idempotency-Key ya usado")
+        return existing
     if medium_threshold < critical_threshold:
         raise HTTPException(status_code=422, detail="Umbrales de riesgo inconsistentes")
     inventories = db.scalars(
@@ -151,6 +191,9 @@ def evaluate_risk(
             ventana_dias,
             critical_threshold,
             medium_threshold,
+            idempotency_key,
+            request_fingerprint,
+            user.id,
         )
         for inventory in inventories
     ]

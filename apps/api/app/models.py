@@ -105,6 +105,15 @@ class InventarioActual(Base):
     actualizado_en: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+    idempotency_key: Mapped[str | None] = mapped_column(
+        String(160), nullable=True, unique=True
+    )
+    idempotency_fingerprint: Mapped[str | None] = mapped_column(
+        String(64), nullable=True
+    )
+    idempotency_user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    idempotency_scope: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    idempotency_operation: Mapped[str | None] = mapped_column(String(80), nullable=True)
 
     medicamento: Mapped[Medicamento] = relationship()
     centro_salud: Mapped[CentroSalud] = relationship()
@@ -151,7 +160,17 @@ class PrediccionRiesgo(Base):
         String(40), default="BASELINE_DETERMINISTA"
     )
     trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    adapter_outcome: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    adapter_outcome: Mapped[str | None] = mapped_column(
+        String(30),
+        nullable=True,
+    )
+    idempotency_key: Mapped[str | None] = mapped_column(
+        String(160), nullable=True, index=True
+    )
+    idempotency_fingerprint: Mapped[str | None] = mapped_column(
+        String(64), nullable=True
+    )
+    idempotency_user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     inventario: Mapped[InventarioActual] = relationship()
 

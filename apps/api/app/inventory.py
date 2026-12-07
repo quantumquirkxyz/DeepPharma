@@ -1,3 +1,5 @@
+import hashlib
+import json
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Security, status
@@ -45,8 +47,28 @@ def create_inventory(
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:write"]),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
+    idempotency_key: str | None = Header(
+        default=None, min_length=1, max_length=160, alias="Idempotency-Key"
+    ),
 ) -> InventarioActual:
     trace_id = trace_id or str(uuid4())
+    fingerprint = hashlib.sha256(
+        json.dumps(payload.model_dump(mode="json"), sort_keys=True).encode()
+    ).hexdigest()
+    idempotency_key = idempotency_key or f"inventory:{user.id}:{fingerprint}"
+    existing = db.scalar(
+        select(InventarioActual).where(
+            InventarioActual.idempotency_key == idempotency_key
+        )
+    )
+    if existing is not None:
+        if (
+            existing.idempotency_fingerprint != fingerprint
+            or existing.idempotency_user_id != user.id
+            or existing.idempotency_operation != "create"
+        ):
+            raise HTTPException(status_code=409, detail="Idempotency-Key ya usado")
+        return existing
     if db.get(Medicamento, payload.medicamento_id) is None:
         raise HTTPException(status_code=404, detail="Medicamento no encontrado")
     if db.get(CentroSalud, payload.centro_salud_id) is None:
@@ -71,6 +93,13 @@ def create_inventory(
                 medicamento_id=payload.medicamento_id,
                 centro_salud_id=payload.centro_salud_id,
                 stock_actual=payload.stock_actual,
+                idempotency_key=idempotency_key,
+                idempotency_fingerprint=fingerprint,
+                idempotency_user_id=user.id,
+                idempotency_scope=",".join(
+                    str(center) for center in sorted(authorized_center_ids(user))
+                ),
+                idempotency_operation="create",
             )
             db.add(inventory)
             db.flush()
