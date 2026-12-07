@@ -24,7 +24,6 @@
   "changes": [
     "docs/architecture/README.md",
     "docs/architecture/m3-specification-and-architecture.md",
-    ".agents/skills/platform/agent-cards/routing-qslp-autopilot.json",
     ".agents/skills/platform/artifacts/implement/52.md"
   ],
   "validation": {
@@ -40,7 +39,7 @@
     "skipped": [
       "No runtime job queue, worker, broker, or asynchronous API was implemented because issue #52 is an architecture handoff."
     ],
-    "notes": "The stale generated agent card and implementation-artifact whitespace were repaired. The focused architecture validator, architecture tests, API tests, frontend lint, root suite and commit whitespace check passed."
+    "notes": "The architecture handoff and implementation-artifact envelope were reconciled. The unrelated generated agent-card change is intentionally excluded from this issue. The focused architecture validator, architecture tests, API tests, frontend lint, root suite and commit whitespace check passed."
   },
   "payload": {
     "seam": "M3 documentation architecture handoff",
@@ -54,11 +53,6 @@
         "path": "docs/architecture/m3-specification-and-architecture.md",
         "before": null,
         "after": "sha256:a1941351b25055af96c18a4605a2fa98c9281b25f86887a25f03ab26840eab11"
-      },
-      {
-        "path": ".agents/skills/platform/agent-cards/routing-qslp-autopilot.json",
-        "before": "sha256:00447593a515f35214634d3716abd8017e1d86cd9e4e8bf05fc074a5232536c2",
-        "after": "sha256:c19e69a2178703d6109a13d89f1c799aa63b27ff7d68376835584a265bfa5452"
       },
       {
         "path": ".agents/skills/platform/artifacts/implement/52.md",
