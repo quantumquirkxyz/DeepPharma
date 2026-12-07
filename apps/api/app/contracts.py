@@ -37,6 +37,7 @@ class AdapterOutcome(StrEnum):
     ERROR = "SIMULADO_ERROR"
     TIMEOUT = "TIMEOUT"
     INCOMPATIBLE = "INCOMPATIBLE"
+    RECOVERED = "RECUPERADO"
 
 
 def page_limit() -> QueryParameter:

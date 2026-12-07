@@ -5,6 +5,7 @@ from sqlalchemy import (
     JSON,
     Column,
     DateTime,
+    Enum,
     Float,
     ForeignKey,
     Integer,
@@ -18,6 +19,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.orm import Session as OrmSession
 
+from .contracts import AdapterOutcome
 from .database import Base
 
 usuario_centro = Table(
@@ -105,6 +107,15 @@ class InventarioActual(Base):
     actualizado_en: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+    idempotency_key: Mapped[str | None] = mapped_column(
+        String(160), nullable=True, unique=True
+    )
+    idempotency_fingerprint: Mapped[str | None] = mapped_column(
+        String(64), nullable=True
+    )
+    idempotency_user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    idempotency_scope: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    idempotency_operation: Mapped[str | None] = mapped_column(String(80), nullable=True)
 
     medicamento: Mapped[Medicamento] = relationship()
     centro_salud: Mapped[CentroSalud] = relationship()
@@ -151,8 +162,38 @@ class PrediccionRiesgo(Base):
         String(40), default="BASELINE_DETERMINISTA"
     )
     trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    adapter_outcome: Mapped[AdapterOutcome | None] = mapped_column(
+        Enum(
+            AdapterOutcome,
+            native_enum=False,
+            values_callable=lambda values: [item.value for item in values],
+            length=30,
+        ),
+        nullable=True,
+    )
+    idempotency_key: Mapped[str | None] = mapped_column(
+        String(160), nullable=True, index=True
+    )
+    idempotency_fingerprint: Mapped[str | None] = mapped_column(
+        String(64), nullable=True
+    )
+    idempotency_user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     inventario: Mapped[InventarioActual] = relationship()
+
+
+class ApiIdempotency(Base):
+    __tablename__ = "api_idempotency"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    key: Mapped[str] = mapped_column(String(160), unique=True)
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    user_id: Mapped[int] = mapped_column(Integer)
+    operation: Mapped[str] = mapped_column(String(80))
+    resource_ids: Mapped[list[int]] = mapped_column(JSON)
+    creado_en: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
 
 
 class AlertaDesabastecimiento(Base):

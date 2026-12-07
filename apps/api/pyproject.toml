@@ -23,6 +23,9 @@ dev = [
 [tool.uv]
 package = false
 
+[tool.ruff.lint]
+extend-ignore = ["B008"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]

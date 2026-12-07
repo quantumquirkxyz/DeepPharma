@@ -18,6 +18,7 @@ def test_adapter_outcomes_preserve_timeout_and_compatibility_failures() -> None:
     assert AdapterOutcome.TIMEOUT.value == "TIMEOUT"
     assert AdapterOutcome.INCOMPATIBLE.value == "INCOMPATIBLE"
     assert AdapterOutcome.ERROR.value != AdapterOutcome.REGISTERED.value
+    assert AdapterOutcome.RECOVERED.value == "RECUPERADO"
 
 
 def test_public_collection_limit_is_bounded() -> None:
@@ -32,3 +33,5 @@ def test_openapi_exposes_named_catalog_and_contract_headers() -> None:
     assert "/api/v1/catalog/medicamentos" in document["paths"]
     assert "/api/v1/datasets" in document["paths"]
     assert "Idempotency-Key" in str(document["paths"]["/api/v1/datasets"]["post"])
+    assert "/api/v1/health" in document["paths"]
+    assert "ErrorResponse" in document["components"]["schemas"]

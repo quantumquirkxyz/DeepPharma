@@ -1,7 +1,10 @@
+import hashlib
+import json
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Security
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .auth import authorized_center_ids, get_current_user
@@ -9,6 +12,7 @@ from .contracts import AdapterOutcome, page_limit
 from .database import get_db
 from .models import (
     AlertaDesabastecimiento,
+    ApiIdempotency,
     InventarioActual,
     PrediccionRiesgo,
     RevisionAlerta,
@@ -75,6 +79,9 @@ def evaluate_inventory(
     ventana_dias: int = 30,
     critical_threshold: int = 10,
     medium_threshold: int = 30,
+    idempotency_key: str | None = None,
+    idempotency_fingerprint: str | None = None,
+    idempotency_user_id: int | None = None,
 ) -> tuple[PrediccionRiesgo, AlertaDesabastecimiento | None]:
     coverage = calculate_coverage(
         inventory.stock_actual,
@@ -99,6 +106,9 @@ def evaluate_inventory(
         dias_cobertura=coverage,
         origen="BASELINE_DETERMINISTA",
         trace_id=trace_id,
+        idempotency_key=idempotency_key,
+        idempotency_fingerprint=idempotency_fingerprint,
+        idempotency_user_id=idempotency_user_id,
     )
     db.add(prediction)
     db.flush()
@@ -118,6 +128,8 @@ def evaluate_inventory(
                 estado="NUEVA",
             )
             db.add(alert)
+        else:
+            alert = active_alert
     return prediction, alert
 
 
@@ -128,6 +140,9 @@ def evaluate_risk(
     limit: int = page_limit(),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
     correlation_id: str | None = Header(default=None, alias="X-Correlation-Id"),
+    idempotency_key: str | None = Header(
+        default=None, min_length=1, max_length=160, alias="Idempotency-Key"
+    ),
     adapter_outcome: AdapterOutcome = Query(default=AdapterOutcome.REGISTERED),
     unidades_consumidas: int | None = Query(default=None, ge=0),
     dias_validos: int | None = Query(default=None, gt=0, le=365),
@@ -136,6 +151,41 @@ def evaluate_risk(
     medium_threshold: int = Query(default=30, ge=0),
 ) -> list[PrediccionRiesgo]:
     trace_id = trace_id or str(uuid4())
+    request_fingerprint = hashlib.sha256(
+        json.dumps(
+            {
+                "limit": limit,
+                "unidades_consumidas": unidades_consumidas,
+                "dias_validos": dias_validos,
+                "ventana_dias": ventana_dias,
+                "critical_threshold": critical_threshold,
+                "medium_threshold": medium_threshold,
+                "adapter_outcome": adapter_outcome.value,
+            },
+            sort_keys=True,
+        ).encode()
+    ).hexdigest()
+    idempotency_key = idempotency_key or f"risk:{user.id}:{request_fingerprint}"
+    existing_claim = db.scalar(
+        select(ApiIdempotency).where(ApiIdempotency.key == idempotency_key)
+    )
+    if existing_claim is not None:
+        if any(
+            value != expected
+            for value, expected in (
+                (existing_claim.fingerprint, request_fingerprint),
+                (existing_claim.user_id, user.id),
+                (existing_claim.operation, "risk-evaluate"),
+            )
+        ):
+            raise HTTPException(status_code=409, detail="Idempotency-Key ya usado")
+        return list(
+            db.scalars(
+                select(PrediccionRiesgo).where(
+                    PrediccionRiesgo.id.in_(existing_claim.resource_ids)
+                )
+            )
+        )
     if medium_threshold < critical_threshold:
         raise HTTPException(status_code=422, detail="Umbrales de riesgo inconsistentes")
     inventories = db.scalars(
@@ -151,10 +201,13 @@ def evaluate_risk(
             ventana_dias,
             critical_threshold,
             medium_threshold,
+            idempotency_key,
+            request_fingerprint,
+            user.id,
         )
         for inventory in inventories
     ]
-    db.commit()
+    db.flush()
     for prediction, alert in results:
         if alert is not None:
             db.refresh(alert)
@@ -165,6 +218,34 @@ def evaluate_risk(
                 outcome=adapter_outcome,
             )
             prediction.adapter_outcome = notification.resultado
+    db.commit()
+    db.add(
+        ApiIdempotency(
+            key=idempotency_key,
+            fingerprint=request_fingerprint,
+            user_id=user.id,
+            operation="risk-evaluate",
+            resource_ids=[prediction.id for prediction, _ in results],
+        )
+    )
+    try:
+        db.commit()
+    except IntegrityError as error:
+        db.rollback()
+        existing_claim = db.scalar(
+            select(ApiIdempotency).where(ApiIdempotency.key == idempotency_key)
+        )
+        if existing_claim is None or existing_claim.fingerprint != request_fingerprint:
+            raise HTTPException(
+                status_code=409, detail="Idempotency-Key ya usado"
+            ) from error
+        return list(
+            db.scalars(
+                select(PrediccionRiesgo).where(
+                    PrediccionRiesgo.id.in_(existing_claim.resource_ids)
+                )
+            )
+        )
     return [prediction for prediction, _ in results]
 
 
