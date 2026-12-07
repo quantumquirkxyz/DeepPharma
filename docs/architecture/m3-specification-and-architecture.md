@@ -54,7 +54,8 @@ ADR-052 defines the hierarchy:
 1. A **Parent Spec** is published from an approved, non-stale
    `RequirementsArtifact`.
 2. A **Sub-Spec** is derived from the parent and must have concrete criteria,
-   risks, dependencies and an approved architecture/design handoff.
+   risks, dependencies, an approved architecture/design handoff, and a native
+   GitHub sub-issue link to its parent.
 3. A **Ticket** is generated only from a concrete, approved sub-spec and
    declares its blocking edges, owner, evidence and test seam.
 4. Implementation creates a short-lived issue branch, validates each tracer
@@ -67,11 +68,16 @@ than being regenerated from conversation context.
 
 ## 4. Alternatives and rejected complexity
 
-Microservice extraction is rejected for M3. It would introduce broker,
-deployment, network-authentication and distributed-transaction failure modes
-before the MVP has stable contracts or institutional operating objectives.
-Keeping the seams inside the modular monolith preserves the option to extract
-later without paying distributed-system complexity now.
+| Alternative | Benefits | Costs / risks | M3 decision |
+|---|---|---|---|
+| Layered modular monolith | One deployment boundary, local transactions, explicit ports and a reversible extraction path | Requires discipline to keep dependency directions enforceable | **Selected** for the MVP |
+| Microservices | Independent deployment and service-level scaling | Adds broker, network authentication, deployment and distributed-transaction failure modes before contracts and operating objectives are stable | Rejected for M3 |
+| Serverless/event-first runtime | Elastic execution and managed infrastructure | Adds provider coupling, asynchronous debugging and delivery/replay complexity before the execution contract is implemented | Deferred; not justified by current MVP needs |
+
+The modular monolith is selected because it satisfies the required boundaries
+without paying distributed-system complexity before stable contracts or
+institutional operating objectives exist. Microservice extraction remains a
+future option supported by the same ports and contracts.
 
 The current API is only partially separated: route, application and persistence
 concerns still coexist in some modules. This is a recorded implementation gap,

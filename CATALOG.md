@@ -1,6 +1,6 @@
 # Quirk Skills Catalog
 
-> Generated from quirk-skills v4.5.1
+> Generated from quirk-skills v4.5.2
 > 273 skills across 37 categories
 
 ## Skills by Category
@@ -389,7 +389,7 @@
 | [knowledge-curator](.agents/skills/routing/knowledge-curator) | 1 | stable | low | 2 | Keep context, ADRs, registry entries, and research coherent over time — with ... |
 | [parallel-issue-fleet](.agents/skills/routing/parallel-issue-fleet) | 2 | experimental | high | 4 | Orchestrate a dependency-aware fleet of issue agents in isolated local worktr... |
 | [publish-open-pr](.agents/skills/routing/publish-open-pr) | 2 | stable | medium | 3 | Use when the user wants to publish a finished subissue as an open GitHub pull... |
-| [qslp-autopilot](.agents/skills/routing/qslp-autopilot) | 3 | experimental | high | 4 | Run a bounded, vendor-neutral QSLP campaign over every canonical Skill, produ... |
+| [qslp-autopilot](.agents/skills/routing/qslp-autopilot) | 5 | stable | high | 4 | Invoke the vendor-neutral QSLP protocol for every canonical Skill, producing ... |
 | [ship-subissue](.agents/skills/routing/ship-subissue) | 1 | stable | high | 4 | Use when a finished subissue already has a clean PR and you need to merge it,... |
 | [triage](.agents/skills/routing/triage) | 1 | stable | medium | 3 | Move issues and external PRs through a state machine of triage roles — catego... |
 | [wayfinder](.agents/skills/routing/wayfinder) | 1 | stable | low | 1 | Plan a huge chunk of work — more than one agent session can hold — as a map o... |
