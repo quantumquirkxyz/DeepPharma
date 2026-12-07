@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .auth import authorized_center_ids, get_current_user
+from .contracts import page_limit
 from .database import get_db
 from .models import (
     AlertaDesabastecimiento,
@@ -163,6 +164,7 @@ def evaluate_risk(
 
 @router.get("/predictions", response_model=list[PredictionRead])
 def list_predictions(
+    limit: int = page_limit(),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
 ) -> list[PrediccionRiesgo]:
@@ -175,12 +177,14 @@ def list_predictions(
             .join(InventarioActual)
             .where(InventarioActual.centro_salud_id.in_(centers))
             .order_by(PrediccionRiesgo.id)
+            .limit(limit)
         )
     )
 
 
 @router.get("/alerts", response_model=list[AlertRead])
 def list_alerts(
+    limit: int = page_limit(),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
 ) -> list[AlertaDesabastecimiento]:
@@ -196,6 +200,7 @@ def list_alerts(
                 AlertaDesabastecimiento.estado != "RESUELTA",
             )
             .order_by(AlertaDesabastecimiento.id)
+            .limit(limit)
         )
     )
 
@@ -247,6 +252,7 @@ def update_alert(
 @router.get("/alerts/{alert_id}/revisions", response_model=list[AlertManagementRead])
 def alert_history(
     alert_id: int,
+    limit: int = page_limit(),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
 ) -> list[RevisionAlerta]:
@@ -265,5 +271,6 @@ def alert_history(
             select(RevisionAlerta)
             .where(RevisionAlerta.alerta_id == alert_id)
             .order_by(RevisionAlerta.id)
+            .limit(limit)
         )
     )

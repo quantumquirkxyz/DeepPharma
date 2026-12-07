@@ -2,6 +2,8 @@ from datetime import datetime
 
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, StrictInt
 
+from .contracts import AlertState, RiskLevel
+
 
 class InventoryCreate(BaseModel):
     medicamento_id: StrictInt = Field(gt=0)
@@ -39,7 +41,7 @@ class PredictionRead(BaseModel):
     id: int
     inventario_id: int
     probabilidad: float
-    nivel: str
+    nivel: RiskLevel
     horizonte_dias: int
     modelo_version: str
     generado_en: datetime
@@ -54,15 +56,15 @@ class AlertRead(BaseModel):
     id: int
     inventario_id: int
     prediccion_id: int
-    nivel: str
-    estado: str
+    nivel: RiskLevel
+    estado: AlertState
     creada_en: datetime
 
 
 class AlertUpdate(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    estado: str = Field(min_length=1, max_length=30)
+    estado: AlertState
     observacion: str | None = Field(
         default=None,
         max_length=500,

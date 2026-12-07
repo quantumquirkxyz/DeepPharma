@@ -71,6 +71,10 @@ def auth_headers() -> dict[str, str]:
     }
 
 
+def dataset_headers(key: str) -> dict[str, str]:
+    return {**auth_headers(), "Idempotency-Key": key}
+
+
 def test_health_endpoint() -> None:
     response = client.get("/health")
 
@@ -210,7 +214,7 @@ def test_dataset_validation_persists_valid_source() -> None:
                 {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 25}
             ],
         },
-        headers=auth_headers(),
+        headers=dataset_headers("dataset-valid-source-1"),
     )
 
     assert response.status_code == 200
@@ -232,7 +236,7 @@ def test_invalid_dataset_does_not_change_inventory() -> None:
                 {"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 5},
             ],
         },
-        headers=auth_headers(),
+        headers=dataset_headers("dataset-invalid-source-1"),
     )
 
     assert response.status_code == 200
@@ -295,7 +299,7 @@ def test_dataset_rejects_json_types_before_scope_check() -> None:
         response = client.post(
             "/api/v1/datasets",
             json={"version": "bad", "fuente": "test", "registros": [{"medicamento_id": 1, "centro_salud_id": value, "stock_actual": 1}]},
-            headers=auth_headers(),
+            headers=dataset_headers(f"dataset-type-{value}"),
         )
         assert response.status_code == 422
         assert response.json()["traceId"]
@@ -307,7 +311,7 @@ def test_dataset_canonical_endpoints_and_trace_id() -> None:
     created = client.post(
         "/api/v1/datasets",
         json={"version": "canonical", "fuente": "test", "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 2}]},
-        headers={**auth_headers(), "X-Trace-Id": trace_id},
+        headers={**dataset_headers("dataset-canonical-1"), "X-Trace-Id": trace_id},
     )
     assert created.status_code == 200
     assert created.headers["X-Trace-Id"] == trace_id
@@ -499,7 +503,7 @@ def test_valid_dataset_applies_inventory_and_audit_atomically() -> None:
             "fuente": "fixture-sintetico",
             "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 73}],
         },
-        headers={**auth_headers(), "X-Trace-Id": trace_id},
+        headers={**dataset_headers("dataset-apply-1"), "X-Trace-Id": trace_id},
     )
 
     assert response.status_code == 200
@@ -539,7 +543,7 @@ def test_dataset_scope_rejects_mixed_centers_before_any_inventory_write() -> Non
                 {"medicamento_id": 1, "centro_salud_id": 2, "stock_actual": 99},
             ],
         },
-        headers=auth_headers(),
+        headers=dataset_headers("dataset-mixed-centers-1"),
     )
 
     assert response.status_code == 403
@@ -576,7 +580,7 @@ def test_dataset_apply_database_error_rolls_back_dataset_and_inventory(monkeypat
             "fuente": "fixture-sintetico",
             "registros": [{"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 91}],
         },
-        headers=auth_headers(),
+        headers=dataset_headers("dataset-rollback-1"),
     )
 
     assert response.status_code == 409

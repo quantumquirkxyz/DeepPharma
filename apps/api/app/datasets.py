@@ -10,6 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from .auth import authorized_center_ids, get_current_user
+from .contracts import DatasetState, page_limit
 from .database import get_db
 from .models import (
     CentroSalud,
@@ -37,7 +38,7 @@ class ValidationIssue(BaseModel):
 
 class DatasetValidationResult(BaseModel):
     dataset_id: int
-    estado: str
+    estado: DatasetState
     registros: int
     errores: list[ValidationIssue]
     trace_id: str | None = Field(default=None, serialization_alias="traceId")
@@ -49,7 +50,7 @@ class DatasetRead(BaseModel):
     dataset_id: int = Field(validation_alias="id", serialization_alias="datasetId")
     version: str
     fuente: str
-    estado: str
+    estado: DatasetState
     registros: int
     errores: int
     datos: list[dict[str, Any]]
@@ -236,11 +237,11 @@ def _persist_dataset(
 
 
 @router.get("", response_model=list[DatasetRead])
-def list_datasets(db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:read"])) -> list[ConjuntoDatos]:
+def list_datasets(limit: int = page_limit(), db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:read"])) -> list[ConjuntoDatos]:
     centers = authorized_center_ids(user)
     if not centers:
         return []
-    datasets = db.scalars(select(ConjuntoDatos).order_by(ConjuntoDatos.id)).all()
+    datasets = db.scalars(select(ConjuntoDatos).order_by(ConjuntoDatos.id).limit(limit)).all()
     projected: list[DatasetRead] = []
     for dataset in datasets:
         records = filter_authorized_records(dataset.datos or [], centers)
@@ -263,10 +264,10 @@ def list_datasets(db: Session = Depends(get_db), user: Usuario = Security(get_cu
 
 
 @router.post("", response_model=DatasetValidationResult)
-def create_dataset(payload: DatasetPayload, db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:write"]), trace_id: str | None = Header(default=None, alias="X-Trace-Id"), idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")) -> DatasetValidationResult:
+def create_dataset(payload: DatasetPayload, db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:write"]), trace_id: str | None = Header(default=None, alias="X-Trace-Id"), idempotency_key: str = Header(..., min_length=1, max_length=160, alias="Idempotency-Key")) -> DatasetValidationResult:
     return _persist_dataset(payload, db, user, trace_id or str(uuid4()), idempotency_key, "create")
 
 
 @router.post("/validate", response_model=DatasetValidationResult)
-def validate_dataset(payload: DatasetPayload, db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:write"]), trace_id: str | None = Header(default=None, alias="X-Trace-Id"), idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")) -> DatasetValidationResult:
+def validate_dataset(payload: DatasetPayload, db: Session = Depends(get_db), user: Usuario = Security(get_current_user, scopes=["inventory:write"]), trace_id: str | None = Header(default=None, alias="X-Trace-Id"), idempotency_key: str = Header(..., min_length=1, max_length=160, alias="Idempotency-Key")) -> DatasetValidationResult:
     return _persist_dataset(payload, db, user, trace_id or str(uuid4()), idempotency_key, "validate")
