@@ -7,6 +7,7 @@ type InventoryItem = {
   medicamento_id: number;
   centro_salud_id: number;
   stock_actual: number;
+  periodo: string | null;
   actualizado_en: string;
   version: number;
   estado: string;
@@ -16,6 +17,17 @@ type InventoryItem = {
     registrado_en: string;
     traceId?: string;
   } | null;
+};
+type InventoryHistoryItem = {
+  id: number;
+  stock_anterior: number;
+  stock_nuevo: number;
+  fuente: string;
+  registrado_en: string;
+  periodo: string | null;
+  version: number;
+  estado: string;
+  actualizado_en: string;
 };
 
 type CatalogItem = { id: number; nombre: string };
@@ -42,6 +54,13 @@ export function InventoryPanel() {
   const [centroSaludId, setCentroSaludId] = useState("");
   const [stockActual, setStockActual] = useState("");
   const [formMessage, setFormMessage] = useState("");
+  const [selectedInventoryId, setSelectedInventoryId] = useState<number | null>(
+    null,
+  );
+  const [history, setHistory] = useState<InventoryHistoryItem[]>([]);
+  const [historyState, setHistoryState] = useState<
+    "idle" | "loading" | "ready" | "error"
+  >("idle");
 
   const loadInventory = useCallback(() => {
     if (!token) return;
@@ -161,6 +180,21 @@ export function InventoryPanel() {
     }
   }
 
+  async function loadHistory(inventoryId: number) {
+    setSelectedInventoryId(inventoryId);
+    setHistoryState("loading");
+    const response = await fetch(
+      `${apiUrl}/api/v1/inventory/${inventoryId}/history`,
+      { headers: { Authorization: `Bearer ${token}` } },
+    );
+    if (!response.ok) {
+      setHistoryState("error");
+      return;
+    }
+    setHistory((await response.json()) as InventoryHistoryItem[]);
+    setHistoryState("ready");
+  }
+
   if (!token) {
     return (
       <form className="login-form" onSubmit={login}>
@@ -266,12 +300,39 @@ export function InventoryPanel() {
                   item.centro_salud_id}{" "}
                 · <strong>{item.stock_actual} unidades</strong> ·{" "}
                  <small>
-                   v{item.version} · {item.provenance?.fuente ?? "Sin procedencia"} ·{" "}
-                   {item.estado} · Actualizado: {item.actualizado_en}
+                   Periodo: {item.periodo ?? "Sin periodo"} · v{item.version} ·{" "}
+                   {item.provenance?.fuente ?? "Sin procedencia"} · {item.estado} ·{" "}
+                   Actualizado: {item.actualizado_en}
                  </small>
-              </li>
-          ))}
-        </ul>
+                 <button type="button" onClick={() => loadHistory(item.id)}>
+                   Ver historial
+                 </button>
+               </li>
+           ))}
+         </ul>
+       )}
+      {selectedInventoryId !== null && (
+        <section aria-labelledby="history-title">
+          <h3 id="history-title">
+            Historial del inventario {selectedInventoryId}
+          </h3>
+          {historyState === "loading" && <p>Cargando historial…</p>}
+          {historyState === "error" && (
+            <p role="alert">No se pudo cargar el historial.</p>
+          )}
+          {historyState === "ready" && (
+            <ul>
+              {history.map((entry) => (
+                <li key={entry.id}>
+                  {entry.registrado_en}: {entry.stock_anterior} →{" "}
+                  {entry.stock_nuevo} · {entry.fuente} · {entry.estado} ·{" "}
+                  Periodo: {entry.periodo ?? "Sin periodo"} · v{entry.version} ·{" "}
+                  Actualizado: {entry.actualizado_en}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
     </>
   );
