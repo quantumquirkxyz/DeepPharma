@@ -12,7 +12,7 @@ from sqlalchemy.pool import StaticPool
 from app.auth import create_access_token, password_hash
 from app.database import Base, get_db
 from app.main import app
-from app.models import CentroSalud, Medicamento, Usuario
+from app.models import AuditoriaLecturaInventario, CentroSalud, Medicamento, Usuario
 
 engine = create_engine(
     "sqlite://",
@@ -88,6 +88,46 @@ def test_inventory_starts_with_explicit_empty_state() -> None:
 
     assert response.status_code == 200
     assert response.json() == []
+    db = TestingSession()
+    audit = db.query(AuditoriaLecturaInventario).one()
+    assert (audit.actor, audit.resultado, audit.centros_autorizados) == (
+        "test.user",
+        "VACIO",
+        [1],
+    )
+    db.close()
+
+
+def test_inventory_requires_an_explicit_center_scope() -> None:
+    db = TestingSession()
+    db.add(
+        Usuario(
+            username="unscoped.user",
+            hashed_password=password_hash.hash("test-password"),
+            rol="farmaceutico",
+        )
+    )
+    db.commit()
+    db.close()
+    token = create_access_token(
+        "unscoped.user", ["inventory:read", "inventory:write", "alerts:manage"]
+    )
+
+    response = client.get(
+        "/api/v1/inventory",
+        headers={"Authorization": f"Bearer {token}", "X-Trace-Id": "scope-denied"},
+    )
+
+    assert response.status_code == 403
+    assert response.json()["traceId"] == "scope-denied"
+    db = TestingSession()
+    audit = db.query(AuditoriaLecturaInventario).one()
+    assert (audit.actor, audit.resultado, audit.trace_id) == (
+        "unscoped.user",
+        "DENEGADO_SIN_AMBITO",
+        "scope-denied",
+    )
+    db.close()
 
 
 def test_inventory_rejects_negative_stock() -> None:
@@ -137,6 +177,14 @@ def test_inventory_creates_valid_update() -> None:
         (0, 50),
         (50, 40),
     ]
+    current = client.get(
+        "/api/v1/inventory",
+        headers={**auth_headers(), "X-Trace-Id": "inventory-read"},
+    )
+    assert current.status_code == 200
+    assert current.json()[0]["estado"] == "ACTUAL"
+    assert current.json()[0]["provenance"]["fuente"] == "MANUAL"
+    assert current.json()[0]["provenance"]["traceId"]
 
 
 def test_inventory_rejects_unknown_reference() -> None:
@@ -978,3 +1026,11 @@ def test_inventory_history_denies_other_center() -> None:
         ).status_code
         == 403
     )
+    db = TestingSession()
+    audit = (
+        db.query(AuditoriaLecturaInventario)
+        .filter_by(resultado="DENEGADO_FUERA_DE_AMBITO")
+        .one()
+    )
+    assert audit.inventario_id is None
+    db.close()

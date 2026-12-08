@@ -145,6 +145,20 @@ class RegistroInventario(Base):
     inventario: Mapped[InventarioActual] = relationship(back_populates="historial")
 
 
+class AuditoriaLecturaInventario(Base):
+    __tablename__ = "auditoria_lectura_inventario"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    actor: Mapped[str] = mapped_column(String(120))
+    centros_autorizados: Mapped[list[int]] = mapped_column(JSON)
+    resultado: Mapped[str] = mapped_column(String(40))
+    inventario_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    trace_id: Mapped[str] = mapped_column(String(100))
+    leido_en: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
 class PrediccionRiesgo(Base):
     __tablename__ = "predicciones_riesgo"
 

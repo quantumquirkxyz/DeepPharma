@@ -8,6 +8,14 @@ type InventoryItem = {
   centro_salud_id: number;
   stock_actual: number;
   actualizado_en: string;
+  version: number;
+  estado: string;
+  provenance?: {
+    fuente: string;
+    actor: string;
+    registrado_en: string;
+    traceId?: string;
+  } | null;
 };
 
 type CatalogItem = { id: number; nombre: string };
@@ -256,7 +264,11 @@ export function InventoryPanel() {
                 · Centro{" "}
                 {centros.find((center) => center.id === item.centro_salud_id)?.nombre ??
                   item.centro_salud_id}{" "}
-                · <strong>{item.stock_actual} unidades</strong>
+                · <strong>{item.stock_actual} unidades</strong> ·{" "}
+                <small>
+                  v{item.version} · {item.provenance?.fuente ?? "Sin procedencia"} ·{" "}
+                  {item.estado}
+                </small>
               </li>
           ))}
         </ul>

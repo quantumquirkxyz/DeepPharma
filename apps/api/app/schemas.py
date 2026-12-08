@@ -24,12 +24,23 @@ class InventoryCreate(BaseModel):
     expected_version: StrictInt | None = Field(default=None, ge=1)
 
 
+class InventoryProvenanceRead(BaseModel):
+    fuente: str
+    actor: str
+    registrado_en: datetime
+    trace_id: str | None = Field(default=None, serialization_alias="traceId")
+    previous_hash: str | None = None
+    integrity_hash: str | None = None
+
+
 class InventoryRead(InventoryCreate):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
     version: int
     actualizado_en: datetime
+    estado: str = "ACTUAL"
+    provenance: InventoryProvenanceRead | None = None
 
 
 class InventoryHistoryRead(BaseModel):

@@ -12,6 +12,7 @@ from .contracts import page_limit
 from .database import get_db
 from .models import (
     ApiIdempotency,
+    AuditoriaLecturaInventario,
     CentroSalud,
     InventarioActual,
     Medicamento,
@@ -28,11 +29,23 @@ def list_inventory(
     limit: int = page_limit(),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
-) -> list[InventarioActual]:
+    trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
+) -> list[dict[str, object]]:
+    trace_id = trace_id or str(uuid4())
     centers = authorized_center_ids(user)
     if not centers:
-        return []
-    return list(
+        db.add(
+            AuditoriaLecturaInventario(
+                actor=user.username,
+                centros_autorizados=[],
+                resultado="DENEGADO_SIN_AMBITO",
+                trace_id=trace_id,
+            )
+        )
+        db.commit()
+        raise HTTPException(status_code=403, detail="Ámbito autorizado requerido")
+
+    records = list(
         db.scalars(
             select(InventarioActual)
             .where(InventarioActual.centro_salud_id.in_(centers))
@@ -40,6 +53,60 @@ def list_inventory(
             .limit(limit)
         )
     )
+    db.add_all(
+        AuditoriaLecturaInventario(
+            actor=user.username,
+            centros_autorizados=sorted(centers),
+            resultado="LEIDO",
+            inventario_id=record.id,
+            trace_id=trace_id,
+        )
+        for record in records
+    )
+    if not records:
+        db.add(
+            AuditoriaLecturaInventario(
+                actor=user.username,
+                centros_autorizados=sorted(centers),
+                resultado="VACIO",
+                trace_id=trace_id,
+            )
+        )
+    db.commit()
+    return [_inventory_read_payload(record, db) for record in records]
+
+
+def _inventory_read_payload(
+    inventory: InventarioActual, db: Session
+) -> dict[str, object]:
+    history = db.scalar(
+        select(RegistroInventario)
+        .where(RegistroInventario.inventario_id == inventory.id)
+        .order_by(RegistroInventario.id.desc())
+        .limit(1)
+    )
+    provenance = (
+        {
+            "fuente": history.fuente,
+            "actor": history.actor,
+            "registrado_en": history.registrado_en,
+            "trace_id": history.trace_id,
+            "previous_hash": history.previous_hash,
+            "integrity_hash": history.integrity_hash,
+        }
+        if history is not None
+        else None
+    )
+    return {
+        "id": inventory.id,
+        "medicamento_id": inventory.medicamento_id,
+        "centro_salud_id": inventory.centro_salud_id,
+        "stock_actual": inventory.stock_actual,
+        "version": inventory.version,
+        "actualizado_en": inventory.actualizado_en,
+        "estado": "ACTUAL",
+        "provenance": provenance,
+    }
 
 
 @router.post("", response_model=InventoryRead, status_code=status.HTTP_201_CREATED)
@@ -165,14 +232,35 @@ def inventory_history(
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
 ) -> list[RegistroInventario]:
+    trace_id = trace_id or str(uuid4())
     inventory = db.get(InventarioActual, inventory_id)
     if inventory is None:
+        db.add(
+            AuditoriaLecturaInventario(
+                actor=user.username,
+                centros_autorizados=sorted(authorized_center_ids(user)),
+                resultado="NO_ENCONTRADO",
+                inventario_id=inventory_id,
+                trace_id=trace_id,
+            )
+        )
+        db.commit()
         raise HTTPException(status_code=404, detail="Inventario no encontrado")
     if inventory.centro_salud_id not in authorized_center_ids(user):
+        db.add(
+            AuditoriaLecturaInventario(
+                actor=user.username,
+                centros_autorizados=sorted(authorized_center_ids(user)),
+                resultado="DENEGADO_FUERA_DE_AMBITO",
+                trace_id=trace_id,
+                inventario_id=None,
+            )
+        )
+        db.commit()
         raise HTTPException(
             status_code=403, detail="Centro fuera del ámbito autorizado"
         )
-    return list(
+    records = list(
         db.scalars(
             select(RegistroInventario)
             .where(RegistroInventario.inventario_id == inventory_id)
@@ -180,3 +268,14 @@ def inventory_history(
             .limit(limit)
         )
     )
+    db.add(
+        AuditoriaLecturaInventario(
+            actor=user.username,
+            centros_autorizados=sorted(authorized_center_ids(user)),
+            resultado="LEIDO" if records else "VACIO",
+            inventario_id=inventory_id,
+            trace_id=trace_id,
+        )
+    )
+    db.commit()
+    return records
