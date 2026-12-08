@@ -182,6 +182,7 @@ class PrediccionRiesgo(Base):
         DateTime(timezone=True), server_default=func.now()
     )
     dias_cobertura: Mapped[float | None] = mapped_column(Float, nullable=True)
+    limitaciones: Mapped[list[str]] = mapped_column(JSON, default=list)
     origen: Mapped[str | None] = mapped_column(
         String(40), default="BASELINE_DETERMINISTA"
     )

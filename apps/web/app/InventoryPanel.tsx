@@ -41,6 +41,14 @@ type AlertItem = {
   nivel: string;
   estado: string;
 };
+type PredictionItem = {
+  id: number;
+  nivel: string;
+  modelo_version: string;
+  origen: string;
+  dias_cobertura: number | null;
+  traceId?: string;
+};
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -53,6 +61,7 @@ export function InventoryPanel() {
   const [medicamentos, setMedicamentos] = useState<CatalogItem[]>([]);
   const [centros, setCentros] = useState<CatalogItem[]>([]);
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
+  const [predictions, setPredictions] = useState<PredictionItem[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [medicamentoId, setMedicamentoId] = useState("");
   const [centroSaludId, setCentroSaludId] = useState("");
@@ -110,16 +119,21 @@ export function InventoryPanel() {
       fetch(`${apiUrl}/api/v1/alerts`, {
         headers: { Authorization: `Bearer ${token}` },
       }).then((response) => response.json()),
+      fetch(`${apiUrl}/api/v1/predictions`, {
+        headers: { Authorization: `Bearer ${token}` },
+      }).then((response) => response.json()),
     ])
       .then(
-        ([medicineData, centerData, alertData]: [
+        ([medicineData, centerData, alertData, predictionData]: [
           CatalogItem[],
           CatalogItem[],
           AlertItem[],
+          PredictionItem[],
         ]) => {
         setMedicamentos(medicineData);
         setCentros(centerData);
-        setAlerts(alertData);
+         setAlerts(alertData);
+         setPredictions(predictionData);
         setMedicamentoId(String(medicineData[0]?.id ?? ""));
         setCentroSaludId(String(centerData[0]?.id ?? ""));
         },
@@ -173,6 +187,12 @@ export function InventoryPanel() {
       method: "POST",
       headers: { Authorization: `Bearer ${token}` },
     });
+    const predictionsResponse = await fetch(`${apiUrl}/api/v1/predictions`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (predictionsResponse.ok) {
+      setPredictions((await predictionsResponse.json()) as PredictionItem[]);
+    }
     const alertsResponse = await fetch(`${apiUrl}/api/v1/alerts`, {
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -351,6 +371,29 @@ export function InventoryPanel() {
             ))}
           </ul>
         </aside>
+      )}
+      {predictions.length > 0 && (
+        <section className="risk-panel" aria-labelledby="risk-title">
+          <h3 id="risk-title">Riesgo operativo</h3>
+          <p className="risk-disclaimer">
+            Este baseline determinista apoya la revisión de inventario. No es una
+            predicción clínica ni representa una verdad institucional.
+          </p>
+          <ul className="inventory-list">
+            {predictions.map((prediction) => (
+              <li key={prediction.id}>
+                <span aria-label={`Nivel ${prediction.nivel}`}>
+                  Estado: {prediction.nivel}
+                </span>{" "}
+                · Origen: {prediction.origen} · Modelo:{" "}
+                {prediction.modelo_version} · Cobertura:{" "}
+                {prediction.dias_cobertura === null
+                  ? "Indeterminada"
+                  : `${prediction.dias_cobertura.toFixed(1)} días`}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       {items.length === 0 ? (
         <p>No hay inventario registrado todavía.</p>
