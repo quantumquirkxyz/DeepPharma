@@ -343,6 +343,10 @@ def preprocess_dataset(
             elif operation == "sort":
                 result.sort(key=canonical_json)
             elif operation == "normalize_numeric":
+                if not result:
+                    raise DatasetError(
+                        "INSUFFICIENT_RESULT", "El resultado preprocesado está vacío"
+                    )
                 numeric = [
                     key
                     for key in result[0]

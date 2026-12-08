@@ -124,6 +124,22 @@ def test_precision_recall_area_is_not_rank_auc() -> None:
     assert metrics.pr_auc == pytest.approx(0.25)
 
 
+def test_empty_preprocessing_result_returns_stable_failure() -> None:
+    schema = DatasetSchema(
+        version="nullable-1",
+        required_fields=frozenset({"signal"}),
+    )
+    checked = validate_dataset([{"signal": None}], schema)
+    result = preprocess_dataset(
+        checked,
+        PreprocessConfig(
+            version="drop-empty", operations=("drop_nulls", "normalize_numeric")
+        ),
+    )
+    assert result.state is DatasetState.FAILED
+    assert result.error == "INSUFFICIENT_RESULT"
+
+
 def test_pipeline_contracts_are_exposed_under_versioned_api() -> None:
     from app.main import app
 
