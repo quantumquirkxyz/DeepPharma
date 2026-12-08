@@ -276,6 +276,41 @@ def test_inventory_marks_past_period_as_stale() -> None:
     assert current.json()[0]["estado"] == "DESACTUALIZADO"
 
 
+def test_inventory_applies_query_filters() -> None:
+    seed_reference_data()
+    created = client.post(
+        "/api/v1/inventory",
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 50,
+            "periodo": "2020-01",
+        },
+        headers=auth_headers(),
+    )
+    assert created.status_code == 201
+
+    filtered = client.get(
+        "/api/v1/inventory",
+        params={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "periodo": "2020-01",
+            "estado": "DESACTUALIZADO",
+        },
+        headers=auth_headers(),
+    )
+    assert filtered.status_code == 200
+    assert len(filtered.json()) == 1
+
+    invalid = client.get(
+        "/api/v1/inventory",
+        params={"estado": "INVALIDO"},
+        headers=auth_headers(),
+    )
+    assert invalid.status_code == 422
+
+
 def test_inventory_rejects_unknown_reference() -> None:
     seed_reference_data()
     response = client.post(

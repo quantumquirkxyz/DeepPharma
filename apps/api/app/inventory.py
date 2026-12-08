@@ -1,10 +1,10 @@
 import hashlib
 import json
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Security, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Security, status
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -70,6 +70,11 @@ def _inventory_state(periodo: str | None) -> str:
 @router.get("", response_model=list[InventoryRead])
 def list_inventory(
     limit: int = page_limit(),
+    medicamento_id: int | None = Query(default=None, gt=0),
+    centro_salud_id: int | None = Query(default=None, gt=0),
+    periodo: str | None = Query(default=None, min_length=1, max_length=80),
+    fecha: date | None = Query(default=None),
+    estado: str | None = Query(default=None),
     db: Session = Depends(get_db),
     context: InventoryReadContext = Depends(inventory_read_context),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
@@ -77,6 +82,11 @@ def list_inventory(
     trace_id = trace_id or str(uuid4())
     user = context.user
     centers = context.centers
+    if estado is not None and estado not in {"ACTUAL", "DESACTUALIZADO"}:
+        raise HTTPException(
+            status_code=422,
+            detail="estado debe ser ACTUAL o DESACTUALIZADO",
+        )
     if not centers:
         _record_inventory_read(
             db,
@@ -89,14 +99,30 @@ def list_inventory(
         db.commit()
         raise HTTPException(status_code=403, detail="Ámbito autorizado requerido")
 
-    records = list(
-        db.scalars(
-            select(InventarioActual)
-            .where(InventarioActual.centro_salud_id.in_(centers))
-            .order_by(InventarioActual.id)
-            .limit(limit)
-        )
+    query = (
+        select(InventarioActual)
+        .where(InventarioActual.centro_salud_id.in_(centers))
+        .order_by(InventarioActual.id)
     )
+    if medicamento_id is not None:
+        query = query.where(InventarioActual.medicamento_id == medicamento_id)
+    if centro_salud_id is not None:
+        query = query.where(InventarioActual.centro_salud_id == centro_salud_id)
+    if periodo is not None:
+        query = query.where(InventarioActual.periodo == periodo)
+    records = list(db.scalars(query))
+    if fecha is not None:
+        records = [
+            record
+            for record in records
+            if record.actualizado_en is not None
+            and record.actualizado_en.date() == fecha
+        ]
+    if estado is not None:
+        records = [
+            record for record in records if _inventory_state(record.periodo) == estado
+        ]
+    records = records[:limit]
     for record in records:
         _record_inventory_read(
             db,

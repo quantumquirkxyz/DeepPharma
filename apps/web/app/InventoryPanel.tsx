@@ -54,6 +54,11 @@ export function InventoryPanel() {
   const [centroSaludId, setCentroSaludId] = useState("");
   const [stockActual, setStockActual] = useState("");
   const [formMessage, setFormMessage] = useState("");
+  const [filterMedicineId, setFilterMedicineId] = useState("");
+  const [filterCenterId, setFilterCenterId] = useState("");
+  const [filterPeriod, setFilterPeriod] = useState("");
+  const [filterDate, setFilterDate] = useState("");
+  const [filterState, setFilterState] = useState("");
   const [selectedInventoryId, setSelectedInventoryId] = useState<number | null>(
     null,
   );
@@ -64,7 +69,14 @@ export function InventoryPanel() {
 
   const loadInventory = useCallback(() => {
     if (!token) return;
-    fetch(`${apiUrl}/api/v1/inventory`, {
+    const params = new URLSearchParams();
+    if (filterMedicineId) params.set("medicamento_id", filterMedicineId);
+    if (filterCenterId) params.set("centro_salud_id", filterCenterId);
+    if (filterPeriod) params.set("periodo", filterPeriod);
+    if (filterDate) params.set("fecha", filterDate);
+    if (filterState) params.set("estado", filterState);
+    const query = params.toString();
+    fetch(`${apiUrl}/api/v1/inventory${query ? `?${query}` : ""}`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((response) => {
@@ -76,7 +88,14 @@ export function InventoryPanel() {
         setState("ready");
       })
       .catch(() => setState("error"));
-  }, [token]);
+  }, [
+    filterCenterId,
+    filterDate,
+    filterMedicineId,
+    filterPeriod,
+    filterState,
+    token,
+  ]);
 
   useEffect(() => {
     loadInventory();
@@ -220,6 +239,49 @@ export function InventoryPanel() {
   if (state === "error") return <p role="alert">No se pudo cargar el inventario.</p>;
   return (
     <>
+      <form className="inventory-filters" onSubmit={(event) => event.preventDefault()}>
+        <fieldset>
+          <legend>Filtros de inventario</legend>
+          <label>
+            Medicamento
+            <select value={filterMedicineId} onChange={(event) => setFilterMedicineId(event.target.value)}>
+              <option value="">Todos</option>
+              {medicamentos.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.nombre}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Centro de salud
+            <select value={filterCenterId} onChange={(event) => setFilterCenterId(event.target.value)}>
+              <option value="">Todos</option>
+              {centros.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.nombre}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Periodo
+            <input value={filterPeriod} onChange={(event) => setFilterPeriod(event.target.value)} />
+          </label>
+          <label>
+            Fecha de actualización
+            <input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} />
+          </label>
+          <label>
+            Estado
+            <select value={filterState} onChange={(event) => setFilterState(event.target.value)}>
+              <option value="">Todos</option>
+              <option value="ACTUAL">Actual</option>
+              <option value="DESACTUALIZADO">Desactualizado</option>
+            </select>
+          </label>
+        </fieldset>
+      </form>
       <form className="inventory-form" onSubmit={submitUpdate}>
         <label>
           Medicamento
