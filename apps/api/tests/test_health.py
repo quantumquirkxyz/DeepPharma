@@ -12,7 +12,13 @@ from sqlalchemy.pool import StaticPool
 from app.auth import create_access_token, password_hash
 from app.database import Base, get_db
 from app.main import app
-from app.models import CentroSalud, Medicamento, Usuario
+from app.models import (
+    AuditoriaLecturaInventario,
+    CentroSalud,
+    Medicamento,
+    Usuario,
+    calculate_inventory_read_audit_hash,
+)
 
 engine = create_engine(
     "sqlite://",
@@ -88,6 +94,52 @@ def test_inventory_starts_with_explicit_empty_state() -> None:
 
     assert response.status_code == 200
     assert response.json() == []
+    db = TestingSession()
+    audit = db.query(AuditoriaLecturaInventario).one()
+    assert (audit.actor, audit.accion, audit.resultado, audit.centros_autorizados) == (
+        "test.user",
+        "LISTAR_INVENTARIO",
+        "VACIO",
+        [1],
+    )
+    assert audit.integrity_hash
+    original_hash = calculate_inventory_read_audit_hash(audit)
+    audit.leido_en = audit.leido_en.replace(year=2020)
+    assert calculate_inventory_read_audit_hash(audit) != original_hash
+    db.close()
+
+
+def test_inventory_requires_an_explicit_center_scope() -> None:
+    db = TestingSession()
+    db.add(
+        Usuario(
+            username="unscoped.user",
+            hashed_password=password_hash.hash("test-password"),
+            rol="farmaceutico",
+        )
+    )
+    db.commit()
+    db.close()
+    token = create_access_token(
+        "unscoped.user", ["inventory:read", "inventory:write", "alerts:manage"]
+    )
+
+    response = client.get(
+        "/api/v1/inventory",
+        headers={"Authorization": f"Bearer {token}", "X-Trace-Id": "scope-denied"},
+    )
+
+    assert response.status_code == 403
+    assert response.json()["traceId"] == "scope-denied"
+    db = TestingSession()
+    audit = db.query(AuditoriaLecturaInventario).one()
+    assert (audit.actor, audit.accion, audit.resultado, audit.trace_id) == (
+        "unscoped.user",
+        "LISTAR_INVENTARIO",
+        "DENEGADO_SIN_AMBITO",
+        "scope-denied",
+    )
+    db.close()
 
 
 def test_inventory_rejects_negative_stock() -> None:
@@ -106,7 +158,12 @@ def test_inventory_creates_valid_update() -> None:
 
     response = client.post(
         "/api/v1/inventory",
-        json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 50},
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 50,
+            "periodo": "2026-12",
+        },
         headers=auth_headers(),
     )
 
@@ -121,7 +178,7 @@ def test_inventory_creates_valid_update() -> None:
             "stock_actual": 40,
             "expected_version": 1,
         },
-        headers=auth_headers(),
+        headers={**auth_headers(), "X-Trace-Id": "latest-inventory-history"},
     )
     assert update.status_code == 201
 
@@ -137,6 +194,133 @@ def test_inventory_creates_valid_update() -> None:
         (0, 50),
         (50, 40),
     ]
+    assert {
+        key: history.json()[-1][key]
+        for key in (
+            "medicamento_id",
+            "centro_salud_id",
+            "periodo",
+            "version",
+            "estado",
+            "actualizado_en",
+        )
+    } == {
+        "medicamento_id": 1,
+        "centro_salud_id": 1,
+        "periodo": "2026-12",
+        "version": 2,
+        "estado": "ACTUAL",
+        "actualizado_en": history.json()[-1]["actualizado_en"],
+    }
+    current = client.get(
+        "/api/v1/inventory",
+        headers={**auth_headers(), "X-Trace-Id": "inventory-read"},
+    )
+    assert current.status_code == 200
+    assert current.json()[0]["estado"] == "ACTUAL"
+    assert current.json()[0]["provenance"]["fuente"] == "MANUAL"
+    assert current.json()[0]["provenance"]["traceId"] == "latest-inventory-history"
+    detail = client.get(
+        "/api/v1/inventory/1",
+        headers={**auth_headers(), "X-Trace-Id": "inventory-detail"},
+    )
+    assert detail.status_code == 200
+    assert detail.json()["id"] == 1
+    assert detail.json()["periodo"] == "2026-12"
+    db = TestingSession()
+    audit = (
+        db.query(AuditoriaLecturaInventario)
+        .filter_by(accion="DETALLE_INVENTARIO", trace_id="inventory-detail")
+        .one()
+    )
+    assert audit.integrity_hash
+    db.close()
+
+
+def test_inventory_list_excludes_other_centers() -> None:
+    seed_reference_data()
+    db = TestingSession()
+    other_center = CentroSalud(id=2, nombre="Centro no autorizado")
+    db.add(other_center)
+    db.flush()
+    from app.models import InventarioActual
+
+    db.add(InventarioActual(medicamento_id=1, centro_salud_id=1, stock_actual=10))
+    db.add(InventarioActual(medicamento_id=1, centro_salud_id=2, stock_actual=99))
+    db.commit()
+    db.close()
+
+    response = client.get("/api/v1/inventory", headers=auth_headers())
+
+    assert response.status_code == 200
+    assert [item["centro_salud_id"] for item in response.json()] == [1]
+
+
+def test_inventory_marks_past_period_as_stale() -> None:
+    seed_reference_data()
+
+    response = client.post(
+        "/api/v1/inventory",
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 50,
+            "periodo": "2020-01",
+        },
+        headers=auth_headers(),
+    )
+
+    assert response.status_code == 201
+    current = client.get("/api/v1/inventory", headers=auth_headers())
+    assert current.status_code == 200
+    assert current.json()[0]["estado"] == "DESACTUALIZADO"
+
+
+def test_inventory_applies_query_filters() -> None:
+    seed_reference_data()
+    created = client.post(
+        "/api/v1/inventory",
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 50,
+            "periodo": "2020-01",
+        },
+        headers=auth_headers(),
+    )
+    assert created.status_code == 201
+
+    filtered = client.get(
+        "/api/v1/inventory",
+        params={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "periodo": "2020-01",
+            "estado": "DESACTUALIZADO",
+        },
+        headers=auth_headers(),
+    )
+    assert filtered.status_code == 200
+    assert len(filtered.json()) == 1
+
+    invalid = client.get(
+        "/api/v1/inventory",
+        params={"estado": "INVALIDO"},
+        headers=auth_headers(),
+    )
+    assert invalid.status_code == 422
+
+
+def test_inventory_filter_rejects_unauthorized_center() -> None:
+    seed_reference_data()
+
+    response = client.get(
+        "/api/v1/inventory",
+        params={"centro_salud_id": 999},
+        headers=auth_headers(),
+    )
+
+    assert response.status_code == 403
 
 
 def test_inventory_rejects_unknown_reference() -> None:
@@ -978,3 +1162,41 @@ def test_inventory_history_denies_other_center() -> None:
         ).status_code
         == 403
     )
+    db = TestingSession()
+    audit = (
+        db.query(AuditoriaLecturaInventario)
+        .filter_by(resultado="DENEGADO_FUERA_DE_AMBITO")
+        .one()
+    )
+    assert (audit.accion, audit.inventario_id, audit.integrity_hash) == (
+        "HISTORIAL_INVENTARIO",
+        None,
+        audit.integrity_hash,
+    )
+    assert audit.integrity_hash
+    db.close()
+
+
+def test_inventory_history_denies_unscoped_before_lookup() -> None:
+    seed_reference_data()
+    db = TestingSession()
+    db.add(
+        Usuario(
+            username="history-unscoped.user",
+            hashed_password=password_hash.hash("test-password"),
+            rol="farmaceutico",
+        )
+    )
+    db.commit()
+    db.close()
+    token = create_access_token(
+        "history-unscoped.user",
+        ["inventory:read", "inventory:write", "alerts:manage"],
+    )
+
+    response = client.get(
+        "/api/v1/inventory/999/history",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 403

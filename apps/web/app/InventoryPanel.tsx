@@ -7,7 +7,31 @@ type InventoryItem = {
   medicamento_id: number;
   centro_salud_id: number;
   stock_actual: number;
+  periodo: string | null;
   actualizado_en: string;
+  version: number;
+  estado: string;
+  provenance?: {
+    fuente: string;
+    actor: string;
+    registrado_en: string;
+    traceId?: string;
+    previous_hash?: string | null;
+    integrity_hash?: string | null;
+  } | null;
+};
+type InventoryHistoryItem = {
+  id: number;
+  stock_anterior: number;
+  stock_nuevo: number;
+  fuente: string;
+  registrado_en: string;
+  periodo: string | null;
+  version: number;
+  estado: string;
+  actualizado_en: string;
+  previous_hash: string | null;
+  integrity_hash: string | null;
 };
 
 type CatalogItem = { id: number; nombre: string };
@@ -34,10 +58,29 @@ export function InventoryPanel() {
   const [centroSaludId, setCentroSaludId] = useState("");
   const [stockActual, setStockActual] = useState("");
   const [formMessage, setFormMessage] = useState("");
+  const [filterMedicineId, setFilterMedicineId] = useState("");
+  const [filterCenterId, setFilterCenterId] = useState("");
+  const [filterPeriod, setFilterPeriod] = useState("");
+  const [filterDate, setFilterDate] = useState("");
+  const [filterState, setFilterState] = useState("");
+  const [selectedInventoryId, setSelectedInventoryId] = useState<number | null>(
+    null,
+  );
+  const [history, setHistory] = useState<InventoryHistoryItem[]>([]);
+  const [historyState, setHistoryState] = useState<
+    "idle" | "loading" | "ready" | "error"
+  >("idle");
 
   const loadInventory = useCallback(() => {
     if (!token) return;
-    fetch(`${apiUrl}/api/v1/inventory`, {
+    const params = new URLSearchParams();
+    if (filterMedicineId) params.set("medicamento_id", filterMedicineId);
+    if (filterCenterId) params.set("centro_salud_id", filterCenterId);
+    if (filterPeriod) params.set("periodo", filterPeriod);
+    if (filterDate) params.set("fecha", filterDate);
+    if (filterState) params.set("estado", filterState);
+    const query = params.toString();
+    fetch(`${apiUrl}/api/v1/inventory${query ? `?${query}` : ""}`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((response) => {
@@ -49,7 +92,14 @@ export function InventoryPanel() {
         setState("ready");
       })
       .catch(() => setState("error"));
-  }, [token]);
+  }, [
+    filterCenterId,
+    filterDate,
+    filterMedicineId,
+    filterPeriod,
+    filterState,
+    token,
+  ]);
 
   useEffect(() => {
     loadInventory();
@@ -153,6 +203,21 @@ export function InventoryPanel() {
     }
   }
 
+  async function loadHistory(inventoryId: number) {
+    setSelectedInventoryId(inventoryId);
+    setHistoryState("loading");
+    const response = await fetch(
+      `${apiUrl}/api/v1/inventory/${inventoryId}/history`,
+      { headers: { Authorization: `Bearer ${token}` } },
+    );
+    if (!response.ok) {
+      setHistoryState("error");
+      return;
+    }
+    setHistory((await response.json()) as InventoryHistoryItem[]);
+    setHistoryState("ready");
+  }
+
   if (!token) {
     return (
       <form className="login-form" onSubmit={login}>
@@ -178,6 +243,49 @@ export function InventoryPanel() {
   if (state === "error") return <p role="alert">No se pudo cargar el inventario.</p>;
   return (
     <>
+      <form className="inventory-filters" onSubmit={(event) => event.preventDefault()}>
+        <fieldset>
+          <legend>Filtros de inventario</legend>
+          <label>
+            Medicamento
+            <select value={filterMedicineId} onChange={(event) => setFilterMedicineId(event.target.value)}>
+              <option value="">Todos</option>
+              {medicamentos.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.nombre}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Centro de salud
+            <select value={filterCenterId} onChange={(event) => setFilterCenterId(event.target.value)}>
+              <option value="">Todos</option>
+              {centros.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.nombre}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Periodo
+            <input value={filterPeriod} onChange={(event) => setFilterPeriod(event.target.value)} />
+          </label>
+          <label>
+            Fecha de actualización
+            <input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} />
+          </label>
+          <label>
+            Estado
+            <select value={filterState} onChange={(event) => setFilterState(event.target.value)}>
+              <option value="">Todos</option>
+              <option value="ACTUAL">Actual</option>
+              <option value="DESACTUALIZADO">Desactualizado</option>
+            </select>
+          </label>
+        </fieldset>
+      </form>
       <form className="inventory-form" onSubmit={submitUpdate}>
         <label>
           Medicamento
@@ -256,10 +364,45 @@ export function InventoryPanel() {
                 · Centro{" "}
                 {centros.find((center) => center.id === item.centro_salud_id)?.nombre ??
                   item.centro_salud_id}{" "}
-                · <strong>{item.stock_actual} unidades</strong>
-              </li>
-          ))}
-        </ul>
+                · <strong>{item.stock_actual} unidades</strong> ·{" "}
+                 <small>
+                   Periodo: {item.periodo ?? "Sin periodo"} · v{item.version} ·{" "}
+                   {item.provenance?.fuente ?? "Sin procedencia"} · {item.estado} ·{" "}
+                   Actualizado: {item.actualizado_en} · Integridad:{" "}
+                   {item.provenance?.integrity_hash ?? "Sin hash"} · Previo:{" "}
+                   {item.provenance?.previous_hash ?? "Sin hash"}
+                 </small>
+                 <button type="button" onClick={() => loadHistory(item.id)}>
+                   Ver historial
+                 </button>
+               </li>
+           ))}
+         </ul>
+       )}
+      {selectedInventoryId !== null && (
+        <section aria-labelledby="history-title">
+          <h3 id="history-title">
+            Historial del inventario {selectedInventoryId}
+          </h3>
+          {historyState === "loading" && <p>Cargando historial…</p>}
+          {historyState === "error" && (
+            <p role="alert">No se pudo cargar el historial.</p>
+          )}
+          {historyState === "ready" && (
+            <ul>
+              {history.map((entry) => (
+                <li key={entry.id}>
+                  {entry.registrado_en}: {entry.stock_anterior} →{" "}
+                  {entry.stock_nuevo} · {entry.fuente} · {entry.estado} ·{" "}
+                  Periodo: {entry.periodo ?? "Sin periodo"} · v{entry.version} ·{" "}
+                  Actualizado: {entry.actualizado_en} · Integridad:{" "}
+                  {entry.integrity_hash ?? "Sin hash"} · Previo:{" "}
+                  {entry.previous_hash ?? "Sin hash"}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
     </>
   );

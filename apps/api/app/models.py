@@ -1,5 +1,6 @@
 import hashlib
-from datetime import datetime
+import json
+from datetime import UTC, datetime
 
 from sqlalchemy import (
     JSON,
@@ -101,6 +102,7 @@ class InventarioActual(Base):
     medicamento_id: Mapped[int] = mapped_column(ForeignKey("medicamentos.id"))
     centro_salud_id: Mapped[int] = mapped_column(ForeignKey("centros_salud.id"))
     stock_actual: Mapped[int] = mapped_column(Integer)
+    periodo: Mapped[str | None] = mapped_column(String(80), nullable=True)
     version: Mapped[int] = mapped_column(
         Integer, nullable=False, default=1, server_default="1"
     )
@@ -141,8 +143,30 @@ class RegistroInventario(Base):
     integrity_hash: Mapped[str | None] = mapped_column(
         String(64), nullable=True, default=""
     )
+    periodo: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    estado: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    actualizado_en: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     inventario: Mapped[InventarioActual] = relationship(back_populates="historial")
+
+
+class AuditoriaLecturaInventario(Base):
+    __tablename__ = "auditoria_lectura_inventario"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    actor: Mapped[str] = mapped_column(String(120))
+    centros_autorizados: Mapped[list[int]] = mapped_column(JSON)
+    accion: Mapped[str] = mapped_column(String(40))
+    resultado: Mapped[str] = mapped_column(String(40))
+    inventario_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    trace_id: Mapped[str] = mapped_column(String(100))
+    leido_en: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    integrity_hash: Mapped[str] = mapped_column(String(64), default="")
 
 
 class PrediccionRiesgo(Base):
@@ -271,6 +295,10 @@ def _inventory_payload(record: RegistroInventario) -> str:
             record.fuente,
             record.actor,
             record.trace_id,
+            record.periodo,
+            record.version,
+            record.estado,
+            _timestamp(record.actualizado_en),
             record.previous_hash,
         )
     )
@@ -278,6 +306,25 @@ def _inventory_payload(record: RegistroInventario) -> str:
 
 def calculate_inventory_integrity_hash(record: RegistroInventario) -> str:
     return hashlib.sha256(_inventory_payload(record).encode()).hexdigest()
+
+
+def _inventory_read_audit_payload(record: AuditoriaLecturaInventario) -> str:
+    return "|".join(
+        str(value) if value is not None else ""
+        for value in (
+            record.actor,
+            json.dumps(record.centros_autorizados, separators=(",", ":")),
+            record.accion,
+            record.resultado,
+            record.inventario_id,
+            record.trace_id,
+            _timestamp(record.leido_en),
+        )
+    )
+
+
+def calculate_inventory_read_audit_hash(record: AuditoriaLecturaInventario) -> str:
+    return hashlib.sha256(_inventory_read_audit_payload(record).encode()).hexdigest()
 
 
 def verify_inventory_chain(
@@ -312,6 +359,28 @@ def _revision_payload(revision: RevisionAlerta) -> str:
             revision.previous_hash,
         )
     )
+
+
+@event.listens_for(AuditoriaLecturaInventario, "before_insert")
+def _inventory_read_audit_before_insert(
+    mapper, connection, target: AuditoriaLecturaInventario
+) -> None:
+    target.leido_en = target.leido_en or datetime.now(UTC)
+    target.integrity_hash = calculate_inventory_read_audit_hash(target)
+
+
+@event.listens_for(AuditoriaLecturaInventario, "before_update")
+def _inventory_read_audit_before_update(
+    mapper, connection, target: AuditoriaLecturaInventario
+) -> None:
+    raise ValueError("AuditoriaLecturaInventario es append-only; no se puede modificar")
+
+
+@event.listens_for(AuditoriaLecturaInventario, "before_delete")
+def _inventory_read_audit_before_delete(
+    mapper, connection, target: AuditoriaLecturaInventario
+) -> None:
+    raise ValueError("AuditoriaLecturaInventario es append-only; no se puede eliminar")
 
 
 @event.listens_for(RegistroInventario, "before_insert")
@@ -397,7 +466,11 @@ def _reject_revision_bulk_mutation(state) -> None:
     if (
         table is not None
         and table.name
-        in {RevisionAlerta.__tablename__, RegistroInventario.__tablename__}
+        in {
+            RevisionAlerta.__tablename__,
+            RegistroInventario.__tablename__,
+            AuditoriaLecturaInventario.__tablename__,
+        }
         and (state.is_update or state.is_delete)
     ):
         raise ValueError(f"{table.name} es append-only; use un nuevo evento")

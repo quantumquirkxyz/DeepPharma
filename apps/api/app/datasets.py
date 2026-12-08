@@ -225,6 +225,10 @@ def _apply_valid_records(
                 fuente="DATASET",
                 actor=user.username,
                 trace_id=trace_id,
+                periodo=inventory.periodo,
+                version=inventory.version,
+                estado="ACTUAL",
+                actualizado_en=inventory.actualizado_en,
             )
         )
 
