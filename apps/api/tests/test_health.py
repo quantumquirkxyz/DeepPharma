@@ -311,6 +311,18 @@ def test_inventory_applies_query_filters() -> None:
     assert invalid.status_code == 422
 
 
+def test_inventory_filter_rejects_unauthorized_center() -> None:
+    seed_reference_data()
+
+    response = client.get(
+        "/api/v1/inventory",
+        params={"centro_salud_id": 999},
+        headers=auth_headers(),
+    )
+
+    assert response.status_code == 403
+
+
 def test_inventory_rejects_unknown_reference() -> None:
     seed_reference_data()
     response = client.post(

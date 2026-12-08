@@ -98,6 +98,19 @@ def list_inventory(
         )
         db.commit()
         raise HTTPException(status_code=403, detail="Ámbito autorizado requerido")
+    if centro_salud_id is not None and centro_salud_id not in centers:
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "LISTAR_INVENTARIO",
+            "DENEGADO_FUERA_DE_AMBITO",
+            trace_id,
+        )
+        db.commit()
+        raise HTTPException(
+            status_code=403, detail="Centro fuera del ámbito autorizado"
+        )
 
     query = (
         select(InventarioActual)
