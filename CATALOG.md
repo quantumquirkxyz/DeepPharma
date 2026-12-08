@@ -1,6 +1,6 @@
 # Quirk Skills Catalog
 
-> Generated from quirk-skills v4.5.6
+> Generated from quirk-skills v4.5.2
 > 273 skills across 37 categories
 
 ## Skills by Category
