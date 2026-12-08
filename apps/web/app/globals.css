@@ -159,7 +159,13 @@ h1 {
 
 .inventory-form input,
 .inventory-form select,
-.inventory-form button {
+.inventory-form button,
+.inventory-filters input,
+.inventory-filters select,
+.review-panel input,
+.review-panel select,
+.review-panel textarea,
+button {
   border: 1px solid #2a6c6d;
   border-radius: 0.5rem;
   padding: 0.7rem;
@@ -171,4 +177,100 @@ h1 {
   color: #062223;
   cursor: pointer;
   font-weight: 700;
+}
+
+.inventory-filters {
+  margin-bottom: 1.5rem;
+}
+
+.inventory-filters fieldset {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  border: 1px solid #2a6c6d;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.inventory-filters label,
+.review-panel label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+}
+
+.state-legend,
+.state-panel,
+.review-panel {
+  border: 1px solid #2a6c6d;
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+  padding: 1rem;
+}
+
+.state-legend {
+  background: #102f38;
+}
+
+.state-legend h3,
+.review-panel h3 {
+  margin-top: 0;
+}
+
+.error-state {
+  background: #3a2520;
+  border-color: #d9895f;
+}
+
+.empty-state {
+  background: #17343a;
+  color: var(--muted);
+}
+
+.state-note {
+  color: #ffd4b8;
+}
+
+.badge {
+  border: 1px solid #7dd7d7;
+  border-radius: 999px;
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+}
+
+.badge.warning {
+  border-color: #ffd4b8;
+  color: #ffd4b8;
+  font-weight: 700;
+}
+
+.review-panel form {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+}
+
+.review-panel textarea {
+  min-height: 6rem;
+}
+
+button {
+  background: var(--accent);
+  color: #062223;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 4rem 1rem;
+  }
 }
