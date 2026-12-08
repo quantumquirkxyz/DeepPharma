@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { OperationalCharts, SimpleOperationalChart } from "./OperationalCharts";
 
 type InventoryItem = {
   id: number;
@@ -10,29 +11,26 @@ type InventoryItem = {
   periodo: string | null;
   actualizado_en: string;
   version: number;
-  estado: "ACTUAL" | "DESACTUALIZADO" | string;
+  estado: string;
   provenance?: {
     fuente: string;
     actor: string;
     registrado_en: string;
     traceId?: string;
-    previous_hash?: string | null;
-    integrity_hash?: string | null;
+    trace_id?: string;
   } | null;
 };
 type InventoryHistoryItem = {
   id: number;
+  inventario_id: number;
   stock_anterior: number;
   stock_nuevo: number;
   fuente: string;
   actor: string;
   registrado_en: string;
   periodo: string | null;
-  version: number;
-  estado: string;
-  actualizado_en: string;
-  previous_hash: string | null;
-  integrity_hash: string | null;
+  version: number | null;
+  estado: string | null;
 };
 type CatalogItem = { id: number; nombre: string };
 type AlertState =
@@ -52,7 +50,9 @@ type AlertItem = {
 type PredictionItem = {
   id: number;
   inventario_id: number;
+  probabilidad: number;
   nivel: string;
+  horizonte_dias: number;
   modelo_version: string;
   origen: string;
   generado_en: string;
@@ -70,455 +70,1553 @@ type Revision = {
   traceId?: string;
   correlationId?: string | null;
 };
-type RequestError = { message: string; traceId?: string };
+type RequestError = { message: string; traceId?: string; status?: number };
+type View =
+  | "alerts"
+  | "inventory"
+  | "sync"
+  | "predictions"
+  | "history"
+  | "reports"
+  | "admin";
+type Filters = {
+  centerId: string;
+  medicineId: string;
+  level: string;
+  dateRange: string;
+  alertState: string;
+};
+type InventoryFilters = {
+  centerId: string;
+  medicineId: string;
+  period: string;
+  date: string;
+  state: string;
+};
+type LoadOptions = {
+  silent?: boolean;
+};
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-const stateLabel: Record<string, string> = {
+const labels: Record<string, string> = {
   ACTUAL: "Vigente",
-  DESACTUALIZADO: "Desactualizado",
-  INDETERMINADO: "Indeterminado",
-  CRITICA: "Crítica",
-  MEDIA: "Media",
-  BAJA: "Baja",
+  DESACTUALIZADO: "Stale",
+  INDETERMINADO: "Undetermined",
+  CRITICA: "Critical",
+  MEDIA: "Medium",
+  BAJA: "Low",
+  NUEVA: "Pending",
+  RECONOCIDA: "Acknowledged",
+  EN_REVISION: "Under review",
+  RESUELTA: "Resolved",
+  DESCARTADA: "Dismissed",
   MODELO_ML: "Modelo ML",
   FALLBACK_DETERMINISTA: "Baseline determinista",
   BASELINE_DETERMINISTA: "Baseline determinista",
 };
+const transitions: Record<AlertState, AlertState[]> = {
+  NUEVA: ["RECONOCIDA", "EN_REVISION", "DESCARTADA"],
+  RECONOCIDA: ["EN_REVISION", "DESCARTADA"],
+  EN_REVISION: ["RESUELTA", "DESCARTADA"],
+  RESUELTA: [],
+  DESCARTADA: [],
+};
+const viewTitles: Record<View, string> = {
+  alerts: "Stockout Alert Dashboard",
+  inventory: "Inventario",
+  sync: "Inventory synchronization",
+  predictions: "Risk predictions",
+  history: "Inventory history",
+  reports: "Risk reports",
+  admin: "Administration",
+};
+const navItems: { id: View; label: string }[] = [
+  { id: "alerts", label: "Alertas" },
+  { id: "inventory", label: "Inventario" },
+  { id: "sync", label: "Synchronization" },
+  { id: "predictions", label: "Predicciones" },
+  { id: "history", label: "Historial" },
+  { id: "reports", label: "Reportes" },
+  { id: "admin", label: "Administration" },
+];
+
+const blankFilters: Filters = {
+  centerId: "",
+  medicineId: "",
+  level: "",
+  dateRange: "30",
+  alertState: "",
+};
+const blankInventoryFilters: InventoryFilters = {
+  centerId: "",
+  medicineId: "",
+  period: "",
+  date: "",
+  state: "",
+};
 
 function label(value: string | null | undefined) {
-  return value ? stateLabel[value] ?? value.replaceAll("_", " ") : "No disponible";
+  return value ? labels[value] ?? value.replaceAll("_", " ") : "Unavailable";
 }
 
-function ageLabel(timestamp: string | null | undefined) {
-  if (!timestamp) return "Edad no disponible";
-  const ageDays = Math.max(
-    0,
-    Math.floor((Date.now() - new Date(timestamp).getTime()) / 86400000),
-  );
-  return `${ageDays} ${ageDays === 1 ? "día" : "días"} de antigüedad`;
+function dateLabel(value: string | null | undefined) {
+  if (!value) return "Unavailable";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "Unavailable";
+  return new Intl.DateTimeFormat("es", {
+    dateStyle: "short",
+    timeStyle: "short",
+  }).format(parsed);
 }
 
 async function readResponse<T>(response: Response): Promise<T> {
   if (response.ok) return response.json() as Promise<T>;
-  let body: { detail?: string; traceId?: string } = {};
+  let body: { detail?: string; message?: string; traceId?: string } = {};
   try {
     body = (await response.json()) as typeof body;
   } catch {
-    // Keep the response generic; never render an unknown payload.
+    // Unknown response bodies are intentionally not rendered.
   }
-  const error: RequestError = {
-    message: body.detail ?? `La consulta no pudo completarse (${response.status}).`,
+  throw {
+    message:
+      body.message ??
+      body.detail ??
+      `The request could not be completed (${response.status}).`,
     traceId: body.traceId,
-  };
-  throw error;
+    status: response.status,
+  } satisfies RequestError;
+}
+
+function Metric({
+  label: title,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string | number;
+  tone?: "critical" | "warning" | "success";
+}) {
+  return (
+    <article className={`metric${tone ? ` metric--${tone}` : ""}`}>
+      <span>{title}</span>
+      <strong>{value}</strong>
+    </article>
+  );
+}
+
+function StateNotice({
+  title,
+  children,
+  tone = "info",
+}: {
+  title: string;
+  children: React.ReactNode;
+  tone?: "info" | "warning" | "error" | "success";
+}) {
+  const titleId = useId();
+  return (
+    <section className={`notice notice--${tone}`} aria-labelledby={titleId}>
+      <h3 id={titleId}>{title}</h3>
+      <div>{children}</div>
+    </section>
+  );
 }
 
 export function InventoryPanel() {
   const [token, setToken] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [authMessage, setAuthMessage] = useState("");
-  const [items, setItems] = useState<InventoryItem[]>([]);
-  const [medicamentos, setMedicamentos] = useState<CatalogItem[]>([]);
-  const [centros, setCentros] = useState<CatalogItem[]>([]);
+  const [authError, setAuthError] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [view, setView] = useState<View>("alerts");
+  const [inventory, setInventory] = useState<InventoryItem[]>([]);
+  const [inventoryViewData, setInventoryViewData] = useState<InventoryItem[]>([]);
+  const [medicines, setMedicines] = useState<CatalogItem[]>([]);
+  const [centers, setCenters] = useState<CatalogItem[]>([]);
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
   const [predictions, setPredictions] = useState<PredictionItem[]>([]);
-  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
-  const [requestError, setRequestError] = useState<RequestError | null>(null);
-  const [medicamentoId, setMedicamentoId] = useState("");
-  const [centroSaludId, setCentroSaludId] = useState("");
-  const [stockActual, setStockActual] = useState("");
-  const [formMessage, setFormMessage] = useState("");
-  const [filterMedicineId, setFilterMedicineId] = useState("");
-  const [filterCenterId, setFilterCenterId] = useState("");
-  const [filterPeriod, setFilterPeriod] = useState("");
-  const [filterDate, setFilterDate] = useState("");
-  const [filterState, setFilterState] = useState("");
-  const [filterLevel, setFilterLevel] = useState("");
-  const [filterAlertState, setFilterAlertState] = useState("");
-  const [selectedInventoryId, setSelectedInventoryId] = useState<number | null>(null);
+  const [dataState, setDataState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [dataError, setDataError] = useState<RequestError | null>(null);
+  const [refreshMessage, setRefreshMessage] = useState("");
+  const [draftFilters, setDraftFilters] = useState<Filters>(blankFilters);
+  const [filters, setFilters] = useState<Filters>(blankFilters);
+  const [filterNow, setFilterNow] = useState(0);
+  const [inventoryDraftFilters, setInventoryDraftFilters] =
+    useState<InventoryFilters>(blankInventoryFilters);
+  const [inventoryFilters, setInventoryFilters] =
+    useState<InventoryFilters>(blankInventoryFilters);
+  const [inventoryFilterBusy, setInventoryFilterBusy] = useState(false);
+  const [inventoryFilterMessage, setInventoryFilterMessage] = useState("");
   const [selectedAlertId, setSelectedAlertId] = useState<number | null>(null);
   const [selectedAlertSnapshot, setSelectedAlertSnapshot] = useState<AlertItem | null>(null);
-  const [history, setHistory] = useState<InventoryHistoryItem[]>([]);
   const [alertHistory, setAlertHistory] = useState<Revision[]>([]);
   const [historyState, setHistoryState] = useState<"idle" | "loading" | "ready" | "error">("idle");
-  const [alertHistoryState, setAlertHistoryState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [selectedInventoryId, setSelectedInventoryId] = useState<number | null>(null);
+  const [inventoryHistory, setInventoryHistory] = useState<InventoryHistoryItem[]>([]);
+  const [inventoryHistoryState, setInventoryHistoryState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [reviewState, setReviewState] = useState<AlertState>("RECONOCIDA");
   const [reviewNote, setReviewNote] = useState("");
+  const [pendingReview, setPendingReview] = useState(false);
   const [reviewMessage, setReviewMessage] = useState("");
   const [reviewConfirmation, setReviewConfirmation] = useState<Revision | null>(null);
-  const [exportMessage, setExportMessage] = useState("");
+  const [mutationBusy, setMutationBusy] = useState(false);
+  const [predictionMessage, setPredictionMessage] = useState("");
+  const [predictionBusy, setPredictionBusy] = useState(false);
+  const [syncState, setSyncState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [apiHealth, setApiHealth] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState("");
+  const [inventoryMessage, setInventoryMessage] = useState("");
+  const [editingInventory, setEditingInventory] = useState<InventoryItem | null>(null);
+  const [formMedicine, setFormMedicine] = useState("");
+  const [formCenter, setFormCenter] = useState("");
+  const [formStock, setFormStock] = useState("");
+  const [formPeriod, setFormPeriod] = useState("");
+  const workspaceRequestId = useRef(0);
+  const alertHistoryRequestId = useRef(0);
+  const inventoryHistoryRequestId = useRef(0);
+  const inventoryFilterRequestId = useRef(0);
+  const sessionGeneration = useRef(0);
 
-  const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
-  const visibleInventoryIds = useMemo(
-    () => new Set(items.map((item) => item.id)),
-    [items],
+  const headers = useMemo(
+    () => ({ Authorization: `Bearer ${token}` }),
+    [token],
   );
   const inventoryById = useMemo(
-    () => new Map(items.map((item) => [item.id, item])),
-    [items],
+    () => new Map(inventory.map((item) => [item.id, item])),
+    [inventory],
+  );
+  const medicineById = useMemo(
+    () => new Map(medicines.map((item) => [item.id, item])),
+    [medicines],
+  );
+  const centerById = useMemo(
+    () => new Map(centers.map((item) => [item.id, item])),
+    [centers],
   );
   const predictionById = useMemo(
-    () => new Map(predictions.map((prediction) => [prediction.id, prediction])),
+    () => new Map(predictions.map((item) => [item.id, item])),
     [predictions],
   );
-  const visiblePredictions = useMemo(
-    () =>
-      predictions.filter(
-        (prediction) =>
-          visibleInventoryIds.has(prediction.inventario_id) &&
-          (!filterLevel || prediction.nivel === filterLevel),
-      ),
-    [filterLevel, predictions, visibleInventoryIds],
-  );
-  const visibleAlerts = useMemo(() => {
-    const priority = { CRITICA: 0, MEDIA: 1, BAJA: 2, INDETERMINADO: 3 };
-    return alerts
-      .filter(
-        (alert) =>
-          visibleInventoryIds.has(alert.inventario_id) &&
-          (!filterLevel || alert.nivel === filterLevel) &&
-          (!filterAlertState || alert.estado === filterAlertState),
-      )
-      .sort(
-        (left, right) =>
-          (priority[left.nivel as keyof typeof priority] ?? 4) -
-          (priority[right.nivel as keyof typeof priority] ?? 4),
-      );
-  }, [alerts, filterAlertState, filterLevel, visibleInventoryIds]);
-  const hasMediumAlerts = alerts.some(
-    (alert) =>
-      visibleInventoryIds.has(alert.inventario_id) &&
-      alert.nivel === "MEDIA" &&
-      (!filterAlertState || alert.estado === filterAlertState),
-  );
   const selectedAlert =
-    visibleAlerts.find((alert) => alert.id === selectedAlertId) ??
-    selectedAlertSnapshot;
-  const selectedPrediction = selectedAlert
-    ? predictionById.get(selectedAlert.prediccion_id)
-    : undefined;
+    alerts.find((item) => item.id === selectedAlertId) ?? selectedAlertSnapshot;
   const selectedInventory = selectedAlert
     ? inventoryById.get(selectedAlert.inventario_id)
     : undefined;
+  const selectedPrediction = selectedAlert
+    ? predictionById.get(selectedAlert.prediccion_id)
+    : undefined;
+  const validNextStates = selectedAlert ? transitions[selectedAlert.estado] : [];
+  const unmatchedAlertCount = alerts.filter(
+    (alert) => !inventoryById.has(alert.inventario_id),
+  ).length;
+  const stockByMedicine = medicines.map((medicine) => {
+    const items = inventoryViewData.filter((item) => item.medicamento_id === medicine.id);
+    return {
+      label: medicine.nombre,
+      value: items.length ? Math.round(items.reduce((sum, item) => sum + item.stock_actual, 0) / items.length) : 0,
+    };
+  }).filter((item) => item.value > 0);
+  const predictionByMedicine = medicines.map((medicine) => {
+    const items = predictions.filter((prediction) => inventoryById.get(prediction.inventario_id)?.medicamento_id === medicine.id);
+    return {
+      label: medicine.nombre,
+      value: items.length ? Math.round((items.reduce((sum, item) => sum + item.probabilidad, 0) / items.length) * 100) : 0,
+    };
+  }).filter((item) => item.value > 0);
+  const coverageByMedicine = medicines.map((medicine) => {
+    const items = predictions.filter((prediction) => inventoryById.get(prediction.inventario_id)?.medicamento_id === medicine.id);
+    const coverage = items.filter((item) => item.dias_cobertura !== null);
+    return {
+      label: medicine.nombre,
+      value: coverage.length ? Math.round(coverage.reduce((sum, item) => sum + (item.dias_cobertura ?? 0), 0) / coverage.length) : 0,
+    };
+  }).filter((item) => item.value > 0);
 
-  const loadDashboard = useCallback(async () => {
-    if (!token) return;
-    setState("loading");
-    setRequestError(null);
-    try {
-      const [inventory, medicine, center, alert, prediction] = await Promise.all([
-        fetch(`${apiUrl}/api/v1/inventory${new URLSearchParams({
-          ...(filterMedicineId ? { medicamento_id: filterMedicineId } : {}),
-          ...(filterCenterId ? { centro_salud_id: filterCenterId } : {}),
-          ...(filterPeriod ? { periodo: filterPeriod } : {}),
-          ...(filterDate ? { fecha: filterDate } : {}),
-          ...(filterState ? { estado: filterState } : {}),
-        })}`, { headers }).then(readResponse<InventoryItem[]>),
-        fetch(`${apiUrl}/api/v1/catalog/medicamentos`, { headers }).then(
-          readResponse<CatalogItem[]>,
-        ),
-        fetch(`${apiUrl}/api/v1/catalog/centros-salud`, { headers }).then(
-          readResponse<CatalogItem[]>,
-        ),
-        fetch(`${apiUrl}/api/v1/alerts`, { headers }).then(readResponse<AlertItem[]>),
-        fetch(`${apiUrl}/api/v1/predictions`, { headers }).then(readResponse<PredictionItem[]>),
-      ]);
-      setItems(inventory);
-      setMedicamentos(medicine);
-      setCentros(center);
-      setAlerts(alert);
-      setPredictions(prediction);
-      setMedicamentoId((current) => current || String(medicine[0]?.id ?? ""));
-      setCentroSaludId((current) => current || String(center[0]?.id ?? ""));
-      setState("ready");
-    } catch (error) {
-      setRequestError(error as RequestError);
-      setState("error");
+  const loadWorkspace = useCallback(async (
+    accessToken = token,
+    options: LoadOptions = {},
+  ) => {
+    if (!accessToken) return;
+    const requestId = ++workspaceRequestId.current;
+    inventoryFilterRequestId.current += 1;
+    setInventoryFilterBusy(false);
+    const silent = options.silent ?? false;
+    const currentInventoryFilters = inventoryFilters;
+    if (!silent) {
+      setDataState("loading");
+      setDataError(null);
     }
-  }, [filterCenterId, filterDate, filterMedicineId, filterPeriod, filterState, headers, token]);
-
-  useEffect(() => {
-    // The effect synchronizes the client view with the API after auth/filter changes.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void loadDashboard();
-  }, [loadDashboard]);
-
-  useEffect(() => {
-    // A changed filter must not leave a detail from the previous result set visible.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSelectedAlertId(null);
-    setSelectedAlertSnapshot(null);
-    setReviewConfirmation(null);
-    setSelectedInventoryId(null);
-    setHistory([]);
-    setHistoryState("idle");
-  }, [
-    filterAlertState,
-    filterCenterId,
-    filterDate,
-    filterLevel,
-    filterMedicineId,
-    filterPeriod,
-    filterState,
-  ]);
-
-  async function login(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setAuthMessage("");
+    setRefreshMessage("");
+    const requestHeaders = { Authorization: `Bearer ${accessToken}` };
+    const filteredQuery = new URLSearchParams({ limit: "100" });
+    if (currentInventoryFilters.medicineId) {
+      filteredQuery.set("medicamento_id", currentInventoryFilters.medicineId);
+    }
+    if (currentInventoryFilters.centerId) {
+      filteredQuery.set("centro_salud_id", currentInventoryFilters.centerId);
+    }
+    if (currentInventoryFilters.period) {
+      filteredQuery.set("periodo", currentInventoryFilters.period);
+    }
+    if (currentInventoryFilters.date) {
+      filteredQuery.set("fecha", currentInventoryFilters.date);
+    }
+    if (currentInventoryFilters.state) {
+      filteredQuery.set("estado", currentInventoryFilters.state);
+    }
+    const allInventoryRequest = fetch(`${apiUrl}/api/v1/inventory?limit=100`, {
+      headers: requestHeaders,
+    }).then(readResponse<InventoryItem[]>);
+    const filteredInventoryRequest =
+      filteredQuery.toString() === "limit=100"
+        ? allInventoryRequest
+        : fetch(`${apiUrl}/api/v1/inventory?${filteredQuery}`, {
+            headers: requestHeaders,
+          }).then(readResponse<InventoryItem[]>);
     try {
-      const response = await fetch(`${apiUrl}/token`, {
+      const [
+        inventoryData,
+        inventoryView,
+        medicineData,
+        centerData,
+        alertData,
+        predictionData,
+      ] = await Promise.all([
+          allInventoryRequest,
+          filteredInventoryRequest,
+          fetch(`${apiUrl}/api/v1/catalog/medicamentos`, { headers: requestHeaders }).then(readResponse<CatalogItem[]>),
+          fetch(`${apiUrl}/api/v1/catalog/centros-salud`, { headers: requestHeaders }).then(readResponse<CatalogItem[]>),
+          fetch(`${apiUrl}/api/v1/alerts`, { headers: requestHeaders }).then(readResponse<AlertItem[]>),
+          fetch(`${apiUrl}/api/v1/predictions`, { headers: requestHeaders }).then(readResponse<PredictionItem[]>),
+        ]);
+      if (requestId !== workspaceRequestId.current) return;
+      setInventory(inventoryData);
+      setInventoryViewData(inventoryView);
+      setMedicines(medicineData);
+      setCenters(centerData);
+      setAlerts(alertData);
+      setPredictions(predictionData);
+      setFormMedicine((current) => current || String(medicineData[0]?.id ?? ""));
+      setFormCenter((current) => current || String(centerData[0]?.id ?? ""));
+      setInventoryFilterMessage("");
+      setDataState("ready");
+    } catch (error) {
+      if (requestId !== workspaceRequestId.current) return;
+      const requestError = error as RequestError;
+      if (silent) {
+        setRefreshMessage(
+          `Operation completed, but the view could not be refreshed: ${requestError.message}`,
+        );
+      } else {
+        setDataError(requestError);
+        setDataState("error");
+      }
+      if (requestError.status === 401) {
+        setToken("");
+        setAuthError("Your session expired. Sign in again.");
+      }
+    }
+  }, [inventoryFilters, token]);
+
+  useEffect(() => {
+    if (view !== "sync" || !token) return;
+    let cancelled = false;
+    fetch(`${apiUrl}/api/v1/health`)
+      .then(readResponse<{ status: string; service?: string }>)
+      .then((health) => {
+        if (cancelled) return;
+        setApiHealth(health.status);
+        setSyncState("ready");
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setApiHealth(null);
+        setSyncError("Could not query API status.");
+        setSyncState("error");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [token, view]);
+
+  const filteredAlerts = useMemo(() => {
+    const cutoff =
+      filters.dateRange === "all" || filterNow === 0
+        ? null
+        : filterNow - Number(filters.dateRange) * 24 * 60 * 60 * 1000;
+    const order: Record<string, number> = {
+      CRITICA: 0,
+      MEDIA: 1,
+      BAJA: 2,
+      INDETERMINADO: 3,
+    };
+    return alerts
+      .filter((alert) => {
+        const record = inventoryById.get(alert.inventario_id);
+        if (!record) return false;
+        if (filters.centerId && String(record.centro_salud_id) !== filters.centerId) return false;
+        if (filters.medicineId && String(record.medicamento_id) !== filters.medicineId) return false;
+        if (filters.level && alert.nivel !== filters.level) return false;
+        if (filters.alertState && alert.estado !== filters.alertState) return false;
+        if (cutoff && new Date(alert.creada_en).getTime() < cutoff) return false;
+        return true;
+      })
+      .sort((left, right) => (order[left.nivel] ?? 4) - (order[right.nivel] ?? 4));
+  }, [alerts, filterNow, filters, inventoryById]);
+  const criticalCount = filteredAlerts.filter((item) => item.nivel === "CRITICA").length;
+  const mediumCount = filteredAlerts.filter((item) => item.nivel === "MEDIA").length;
+  const reviewedCount = filteredAlerts.filter((item) =>
+    ["RECONOCIDA", "EN_REVISION"].includes(item.estado),
+  ).length;
+  const pendingCount = filteredAlerts.filter((item) => item.estado === "NUEVA").length;
+  const hasMediumAlerts = useMemo(() => {
+    const cutoff =
+      filters.dateRange === "all" || filterNow === 0
+        ? null
+        : filterNow - Number(filters.dateRange) * 24 * 60 * 60 * 1000;
+    return alerts.some((alert) => {
+      if (alert.nivel !== "MEDIA") return false;
+      const item = inventoryById.get(alert.inventario_id);
+      if (!item) return false;
+      if (filters.centerId && String(item.centro_salud_id) !== filters.centerId) return false;
+      if (filters.medicineId && String(item.medicamento_id) !== filters.medicineId) return false;
+      if (filters.alertState && alert.estado !== filters.alertState) return false;
+      return !cutoff || new Date(alert.creada_en).getTime() >= cutoff;
+    });
+  }, [alerts, filterNow, filters, inventoryById]);
+
+  async function signIn(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAuthBusy(true);
+    setAuthError("");
+    try {
+      const response = await fetch(`${apiUrl}/api/v1/token`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ username, password }),
       });
-      const data = await readResponse<{ access_token: string }>(response);
-      setToken(data.access_token);
+      const result = await readResponse<{ access_token: string }>(response);
+      sessionGeneration.current += 1;
+      setToken(result.access_token);
+      setPassword("");
+      setFilterNow(Date.now());
+      void loadWorkspace(result.access_token);
     } catch {
-      setAuthMessage("Credenciales inválidas o servicio no disponible.");
+      setAuthError("Sign-in failed. Check your credentials and connection.");
+    } finally {
+      setAuthBusy(false);
     }
   }
 
-  async function submitUpdate(event: React.FormEvent<HTMLFormElement>) {
+  function signOut() {
+    sessionGeneration.current += 1;
+    workspaceRequestId.current += 1;
+    alertHistoryRequestId.current += 1;
+    inventoryHistoryRequestId.current += 1;
+    inventoryFilterRequestId.current += 1;
+    setInventoryFilterBusy(false);
+    setToken("");
+    setPassword("");
+    setInventory([]);
+    setInventoryViewData([]);
+    setAlerts([]);
+    setPredictions([]);
+    setSelectedAlertId(null);
+    setSelectedAlertSnapshot(null);
+    setSelectedInventoryId(null);
+    setDataState("idle");
+    setFilterNow(0);
+    setInventoryDraftFilters(blankInventoryFilters);
+    setInventoryFilters(blankInventoryFilters);
+    setView("alerts");
+  }
+
+  function applyFilters(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setFormMessage("");
+    setFilters(draftFilters);
+    setFilterNow(Date.now());
+    setSelectedAlertId(null);
+    setSelectedAlertSnapshot(null);
+    alertHistoryRequestId.current += 1;
+    setReviewConfirmation(null);
+    setReviewMessage("");
+  }
+
+  function clearFilters() {
+    setDraftFilters(blankFilters);
+    setFilters(blankFilters);
+    setFilterNow(Date.now());
+    setSelectedAlertId(null);
+    setSelectedAlertSnapshot(null);
+    alertHistoryRequestId.current += 1;
+  }
+
+  async function requestInventoryView(filtersToApply: InventoryFilters) {
+    const requestId = ++inventoryFilterRequestId.current;
+    setInventoryFilterBusy(true);
+    setInventoryFilterMessage("");
+    const query = new URLSearchParams({ limit: "100" });
+    if (filtersToApply.medicineId) query.set("medicamento_id", filtersToApply.medicineId);
+    if (filtersToApply.centerId) query.set("centro_salud_id", filtersToApply.centerId);
+    if (filtersToApply.period) query.set("periodo", filtersToApply.period);
+    if (filtersToApply.date) query.set("fecha", filtersToApply.date);
+    if (filtersToApply.state) query.set("estado", filtersToApply.state);
     try {
-      await readResponse(await fetch(`${apiUrl}/api/v1/inventory`, {
-        method: "POST",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          medicamento_id: Number(medicamentoId),
-          centro_salud_id: Number(centroSaludId),
-          stock_actual: Number(stockActual),
-        }),
-      }));
-      setStockActual("");
-      setFormMessage("Actualización registrada; se conserva su procedencia.");
-      await readResponse(await fetch(`${apiUrl}/api/v1/risk/evaluate`, { method: "POST", headers }));
-      await loadDashboard();
+      const result = await readResponse<InventoryItem[]>(
+        await fetch(`${apiUrl}/api/v1/inventory?${query}`, { headers }),
+      );
+      if (requestId !== inventoryFilterRequestId.current) return;
+      setInventoryViewData(result);
+      setInventoryFilters(filtersToApply);
     } catch (error) {
-      setFormMessage(`No se pudo completar la actualización: ${(error as RequestError).message}`);
+      if (requestId !== inventoryFilterRequestId.current) return;
+      setInventoryFilterMessage(
+        `Filters were not applied; the previous query is preserved. ${(error as RequestError).message}`,
+      );
+    } finally {
+      if (requestId === inventoryFilterRequestId.current) setInventoryFilterBusy(false);
     }
   }
 
-  async function loadHistory(inventoryId: number) {
-    setSelectedInventoryId(inventoryId);
-    setHistoryState("loading");
-    try {
-      setHistory(await readResponse(await fetch(`${apiUrl}/api/v1/inventory/${inventoryId}/history`, { headers })));
-      setHistoryState("ready");
-    } catch {
-      setHistoryState("error");
-    }
+  function applyInventoryFilters(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void requestInventoryView(inventoryDraftFilters);
   }
 
-  async function loadAlertHistory(
-    alertId: number,
-    snapshot?: AlertItem,
-  ) {
-    setSelectedAlertId(alertId);
-    setSelectedAlertSnapshot(
-      snapshot ?? alerts.find((alert) => alert.id === alertId) ?? null,
-    );
-    setAlertHistoryState("loading");
+  function clearInventoryFilters() {
+    setInventoryDraftFilters(blankInventoryFilters);
+    void requestInventoryView(blankInventoryFilters);
+  }
+
+  async function openAlert(alert: AlertItem) {
+    const requestId = ++alertHistoryRequestId.current;
+    setSelectedAlertId(alert.id);
+    setSelectedAlertSnapshot(alert);
     setReviewMessage("");
     setReviewConfirmation(null);
+    setPendingReview(false);
+    setReviewNote("");
+    setHistoryState("loading");
     try {
-      setAlertHistory(await readResponse(await fetch(`${apiUrl}/api/v1/alerts/${alertId}/history`, { headers })));
-      setAlertHistoryState("ready");
+      const revisions = await readResponse<Revision[]>(
+        await fetch(`${apiUrl}/api/v1/alerts/${alert.id}/history`, { headers }),
+      );
+      if (requestId !== alertHistoryRequestId.current) return;
+      setAlertHistory(revisions);
+      setHistoryState("ready");
+      const next = transitions[alert.estado][0];
+      setReviewState(next ?? "RECONOCIDA");
     } catch {
-      setAlertHistoryState("error");
+      if (requestId !== alertHistoryRequestId.current) return;
+      setAlertHistory([]);
+      setHistoryState("error");
     }
   }
 
   async function submitReview(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (selectedAlertId === null) return;
+    if (!selectedAlert) return;
+    if (!pendingReview) {
+      setPendingReview(true);
+      return;
+    }
+    setMutationBusy(true);
     setReviewMessage("");
-    const previousRevisionMaxId = Math.max(
-      0,
-      ...alertHistory.map((revision) => revision.id),
-    );
+    const generation = sessionGeneration.current;
+    const selectionRequestId = alertHistoryRequestId.current;
     const correlationId = crypto.randomUUID();
+    const previousMaxId = Math.max(0, ...alertHistory.map((revision) => revision.id));
     try {
-      const updatedAlert = await readResponse<AlertItem>(await fetch(`${apiUrl}/api/v1/alerts/${selectedAlertId}`, {
-        method: "PATCH",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          estado: reviewState,
-          observacion: reviewNote,
-          correlation_id: correlationId,
+      const updatedAlert = await readResponse<AlertItem>(
+        await fetch(`${apiUrl}/api/v1/alerts/${selectedAlert.id}`, {
+          method: "PATCH",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            estado: reviewState,
+            observacion: reviewNote.trim(),
+            correlation_id: correlationId,
+          }),
         }),
-      }));
-      setSelectedAlertSnapshot((current) =>
-        current ? { ...current, estado: updatedAlert.estado } : updatedAlert,
       );
+      if (generation !== sessionGeneration.current) return;
+      if (selectionRequestId !== alertHistoryRequestId.current) {
+        await loadWorkspace(token, { silent: true });
+        return;
+      }
+      setSelectedAlertSnapshot(updatedAlert);
+      setReviewState(transitions[updatedAlert.estado][0] ?? "RECONOCIDA");
+      setPendingReview(false);
       setReviewNote("");
-      await loadDashboard();
-      await loadAlertHistory(selectedAlertId, updatedAlert);
-      const historyResponse = await fetch(
-        `${apiUrl}/api/v1/alerts/${selectedAlertId}/history`,
-        { headers },
-      );
-      const persistedHistory = await readResponse<Revision[]>(historyResponse);
-      const persistedRevision =
-        persistedHistory.find(
+      let revisions: Revision[];
+      try {
+        revisions = await readResponse<Revision[]>(
+          await fetch(`${apiUrl}/api/v1/alerts/${selectedAlert.id}/history`, { headers }),
+        );
+      } catch {
+        setReviewConfirmation(null);
+        setHistoryState("error");
+        setReviewMessage(
+          "The API accepted the transition, but its history could not be verified.",
+        );
+        await loadWorkspace(token, { silent: true });
+        return;
+      }
+      if (generation !== sessionGeneration.current) return;
+      if (selectionRequestId !== alertHistoryRequestId.current) {
+        await loadWorkspace(token, { silent: true });
+        return;
+      }
+      const confirmation =
+        revisions.find(
           (revision) =>
-            revision.id > previousRevisionMaxId &&
+            revision.id > previousMaxId &&
             revision.estado_nuevo === reviewState &&
             revision.correlationId === correlationId,
         ) ?? null;
-      setReviewConfirmation(persistedRevision);
+      setAlertHistory(revisions);
+      setReviewConfirmation(confirmation);
       setReviewMessage(
-        persistedRevision
-          ? "Transición persistida y confirmada por una nueva revisión coincidente. No se creó un estado REVISADA."
-          : "La API aceptó la transición, pero no se pudo verificar una nueva revisión coincidente.",
+        confirmation
+          ? "The transition was persisted and verified in history."
+          : "The API accepted the request, but the new revision could not be verified.",
       );
+      await loadWorkspace(token, { silent: true });
     } catch (error) {
-      setReviewMessage(`La transición no se registró: ${(error as RequestError).message}`);
+      setReviewMessage(
+        `Transition was not confirmed: ${(error as RequestError).message}`,
+      );
+    } finally {
+      setMutationBusy(false);
     }
   }
 
-  function exportAlerts() {
-    setExportMessage(
-      "La exportación auditada no está disponible: requiere un endpoint que revalide el ámbito y registre actor, filtros y resultado. No se generó ningún archivo.",
-    );
+  async function openInventoryHistory(item: InventoryItem) {
+    const requestId = ++inventoryHistoryRequestId.current;
+    setSelectedInventoryId(item.id);
+    setInventoryHistoryState("loading");
+    setInventoryHistory([]);
+    setView("history");
+    try {
+      const history = await readResponse<InventoryHistoryItem[]>(
+        await fetch(`${apiUrl}/api/v1/inventory/${item.id}/history`, { headers }),
+      );
+      if (requestId !== inventoryHistoryRequestId.current) return;
+      setInventoryHistory(history);
+      setInventoryHistoryState("ready");
+    } catch {
+      if (requestId !== inventoryHistoryRequestId.current) return;
+      setInventoryHistoryState("error");
+    }
+  }
+
+  async function runPredictions() {
+    setPredictionBusy(true);
+    setPredictionMessage("");
+    const generation = sessionGeneration.current;
+    try {
+      const result = await readResponse<PredictionItem[]>(
+        await fetch(`${apiUrl}/api/v1/risk/evaluate`, {
+          method: "POST",
+          headers: {
+            ...headers,
+            "Idempotency-Key": `risk-ui:${crypto.randomUUID()}`,
+            "X-Correlation-Id": crypto.randomUUID(),
+          },
+        }),
+      );
+      if (generation !== sessionGeneration.current) return;
+      setPredictionMessage(
+        `The API recorded ${result.length} result${result.length === 1 ? "" : "s"}. Visible information comes from the authorized service.`,
+      );
+      await loadWorkspace(token, { silent: true });
+    } catch (error) {
+      setPredictionMessage(
+        `Analysis could not be executed: ${(error as RequestError).message}`,
+      );
+    } finally {
+      setPredictionBusy(false);
+    }
+  }
+
+  async function saveInventory(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setInventoryMessage("");
+    if (!formMedicine || !formCenter) {
+      setInventoryMessage("No authorized medicine or center is available to record inventory.");
+      return;
+    }
+    if (
+      editingInventory &&
+      (Number(formMedicine) !== editingInventory.medicamento_id ||
+        Number(formCenter) !== editingInventory.centro_salud_id)
+    ) {
+      setInventoryMessage("The medicine or center cannot be changed for an existing record.");
+      return;
+    }
+    const payload: Record<string, number | string> = {
+      medicamento_id: Number(formMedicine),
+      centro_salud_id: Number(formCenter),
+      stock_actual: Number(formStock),
+    };
+    if (formPeriod.trim()) payload.periodo = formPeriod.trim();
+    if (editingInventory) payload.expected_version = editingInventory.version;
+    setMutationBusy(true);
+    const generation = sessionGeneration.current;
+    try {
+      await readResponse<InventoryItem>(
+        // The API upserts the unique medicine/center pair and requires expected_version on edits.
+        await fetch(`${apiUrl}/api/v1/inventory`, {
+          method: "POST",
+          headers: {
+            ...headers,
+            "Content-Type": "application/json",
+            "Idempotency-Key": `inventory-ui:${crypto.randomUUID()}`,
+          },
+          body: JSON.stringify(payload),
+        }),
+      );
+      if (generation !== sessionGeneration.current) return;
+      setInventoryMessage("The update was recorded in the authorized inventory.");
+      setFormStock("");
+      setEditingInventory(null);
+      await loadWorkspace(token, { silent: true });
+    } catch (error) {
+      setInventoryMessage(
+        `Inventory could not be saved: ${(error as RequestError).message}`,
+      );
+    } finally {
+      setMutationBusy(false);
+    }
+  }
+
+  function editItem(item: InventoryItem) {
+    setEditingInventory(item);
+    setFormMedicine(String(item.medicamento_id));
+    setFormCenter(String(item.centro_salud_id));
+    setFormStock(String(item.stock_actual));
+    setFormPeriod(item.periodo ?? "");
+    setView("inventory");
+    window.setTimeout(() => document.getElementById("inventory-form-title")?.focus(), 0);
   }
 
   if (!token) {
     return (
-      <form className="login-form" onSubmit={login}>
-        <label htmlFor="username">Usuario</label>
-        <input id="username" required value={username} onChange={(event) => setUsername(event.target.value)} />
-        <label htmlFor="password">Contraseña</label>
-        <input id="password" required type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
-        <button type="submit">Iniciar sesión</button>
-        {authMessage && <p role="alert">{authMessage}</p>}
-      </form>
-    );
-  }
-  if (state === "loading") return <p role="status" aria-live="polite">Consultando inventario, riesgo y alertas…</p>;
-  if (state === "error") {
-    return (
-      <section className="state-panel error-state" role="alert" aria-labelledby="load-error-title">
-        <h3 id="load-error-title">No se pudo consultar el estado actual</h3>
-        <p>{requestError?.message ?? "El servicio no respondió."}</p>
-        {requestError?.traceId && <small>Traza: {requestError.traceId}</small>}
-        <button type="button" onClick={() => void loadDashboard()}>Reintentar</button>
-      </section>
+      <div className="app-frame app-frame--login">
+        <header className="topbar">
+          <strong>Acceso al sistema</strong>
+          <span>DeepPharma</span>
+        </header>
+        <main className="login-stage">
+          <form className="login-card" onSubmit={signIn}>
+            <h1>Sign in</h1>
+            <label htmlFor="username">Username</label>
+            <input
+              autoComplete="username"
+              id="username"
+              name="username"
+              required
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+            />
+            <label htmlFor="password">Password</label>
+            <input
+              autoComplete="current-password"
+              id="password"
+              name="password"
+              required
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+            {authError && <p className="form-error" role="alert">{authError}</p>}
+            <button className="button button--primary" disabled={authBusy} type="submit">
+              {authBusy ? "Ingresando…" : "Sign in"}
+            </button>
+            <p className="login-help">
+              Si no puedes acceder, contacta al administrador del sistema.
+            </p>
+            <p className="data-boundary">
+              Academic and experimental tool. Not a clinical decision system.
+            </p>
+          </form>
+        </main>
+      </div>
     );
   }
 
   return (
-    <>
-      <section className="state-legend" aria-labelledby="state-title">
-        <h3 id="state-title">Lectura transparente</h3>
-        <p>Los datos provienen de la API autorizada. La prioridad es un criterio de revisión, no una orden de compra ni una decisión clínica.</p>
-        <ul>
-          <li><strong>Origen:</strong> Modelo ML y baseline determinista se muestran por separado.</li>
-          <li><strong>Vigencia:</strong> Desactualizado no se presenta como actual.</li>
-          <li><strong>Indeterminado:</strong> no se convierte en OK por falta de datos.</li>
-        </ul>
-      </section>
-      <form className="inventory-filters" onSubmit={(event) => event.preventDefault()}>
-        <fieldset>
-          <legend>Filtros de inventario</legend>
-          <label>Medicamento<select value={filterMedicineId} onChange={(event) => setFilterMedicineId(event.target.value)}><option value="">Todos</option>{medicamentos.map((item) => <option key={item.id} value={item.id}>{item.nombre}</option>)}</select></label>
-          <label>Centro de salud<select value={filterCenterId} onChange={(event) => setFilterCenterId(event.target.value)}><option value="">Todos</option>{centros.map((item) => <option key={item.id} value={item.id}>{item.nombre}</option>)}</select></label>
-          <label>Periodo<input value={filterPeriod} onChange={(event) => setFilterPeriod(event.target.value)} /></label>
-          <label>Fecha de actualización<input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} /></label>
-          <label>Vigencia<select value={filterState} onChange={(event) => setFilterState(event.target.value)}><option value="">Todos</option><option value="ACTUAL">Vigente</option><option value="DESACTUALIZADO">Desactualizado</option></select></label>
-          <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICA">Crítica</option><option value="MEDIA">Media</option><option value="BAJA">Baja</option><option value="INDETERMINADO">Indeterminado</option></select></label>
-          <label>Estado de alerta<select value={filterAlertState} onChange={(event) => setFilterAlertState(event.target.value)}><option value="">Todos</option><option value="NUEVA">Nueva</option><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="DESCARTADA">Descartada</option></select></label>
-        </fieldset>
-      </form>
-      <form className="inventory-form" onSubmit={submitUpdate}>
-        <label>Medicamento<select required value={medicamentoId} onChange={(event) => setMedicamentoId(event.target.value)}><option value="">Seleccionar medicamento</option>{medicamentos.map((item) => <option key={item.id} value={item.id}>{item.nombre}</option>)}</select></label>
-        <label>Centro de salud<select required value={centroSaludId} onChange={(event) => setCentroSaludId(event.target.value)}><option value="">Seleccionar centro</option>{centros.map((item) => <option key={item.id} value={item.id}>{item.nombre}</option>)}</select></label>
-        <label>Stock actual<input min="0" required type="number" value={stockActual} onChange={(event) => setStockActual(event.target.value)} /></label>
-        <button type="submit">Registrar actualización</button>
-      </form>
-      {formMessage && <p role="status" aria-live="polite">{formMessage}</p>}
-      <div className="export-row">
-        <button type="button" onClick={exportAlerts}>Consultar disponibilidad de exportación</button>
-        {exportMessage && <p role="status" aria-live="polite">{exportMessage}</p>}
-      </div>
-      {visibleAlerts.length === 0 ? <div className="state-panel empty-state"><p>{filterLevel === "CRITICA" ? "No hay alertas críticas para los filtros seleccionados." : "No hay alertas dentro del ámbito y filtros seleccionados."} Esto es un estado vacío, no un error.</p>{filterLevel === "CRITICA" && hasMediumAlerts && <button type="button" onClick={() => setFilterLevel("MEDIA")}>Ver alertas MEDIA</button>}</div> : (
-        <section className="alert-panel" aria-labelledby="alerts-title">
-          <h3 id="alerts-title">Alertas priorizadas para revisión</h3>
-          <p>Orden visible: Crítica → Media → Baja → Indeterminado. Es un criterio candidato bajo validación, no una regla clínica.</p>
-          <ul className="inventory-list">{visibleAlerts.map((alert) => {
-            const prediction = predictionById.get(alert.prediccion_id);
-            const inventory = inventoryById.get(alert.inventario_id);
-            return <li key={alert.id}><strong>{label(alert.nivel)}</strong> · Estado: {label(alert.estado)} · {inventory?.estado === "DESACTUALIZADO" && <span className="badge warning">DESACTUALIZADO</span>}<br /><small>Origen: {label(prediction?.origen)} · Cobertura: {prediction?.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Creada: {alert.creada_en}</small><br /><button type="button" onClick={() => void loadAlertHistory(alert.id)}>Abrir detalle y registrar revisión</button></li>;
-          })}</ul>
-        </section>
-      )}
-      <section className="risk-panel" aria-labelledby="risk-title">
-        <h3 id="risk-title">Riesgo operativo</h3>
-        <p className="risk-disclaimer">Baseline operativa para apoyar la revisión de inventario. No es una predicción clínica ni representa una verdad institucional.</p>
-        {visiblePredictions.length === 0 ? <p className="state-panel empty-state">No hay resultados de riesgo disponibles.</p> : <ul className="inventory-list">{visiblePredictions.map((prediction) => { const inventory = inventoryById.get(prediction.inventario_id); return <li key={prediction.id}><strong>{label(prediction.nivel)}</strong> · Origen: {label(prediction.origen)} · Modelo/versión: {prediction.modelo_version} · Cobertura: {prediction.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Generado: {prediction.generado_en} · Vigencia: {inventory?.estado ? label(inventory.estado) : "No declarada"}{inventory?.estado === "DESACTUALIZADO" && <span className="badge warning"> DESACTUALIZADO</span>}{prediction.nivel === "INDETERMINADO" && <p className="state-note">Resultado indeterminado: faltan datos suficientes para calcular un nivel.</p>}{prediction.limitaciones.length > 0 && <small>Limitaciones: {prediction.limitaciones.join("; ")}</small>}</li>; })}</ul>}
-      </section>
-      <section aria-labelledby="inventory-list-title">
-        <h3 id="inventory-list-title">Inventario dentro del ámbito</h3>
-        {items.length === 0 ? <p className="state-panel empty-state">No hay inventario registrado para estos filtros.</p> : <ul className="inventory-list">{items.map((item) => <li key={item.id}><strong>{item.stock_actual} unidades</strong> · {medicamentos.find((medicine) => medicine.id === item.medicamento_id)?.nombre ?? `Medicamento ${item.medicamento_id}`} · {centros.find((center) => center.id === item.centro_salud_id)?.nombre ?? `Centro ${item.centro_salud_id}`}<br /><small><span className={item.estado === "DESACTUALIZADO" ? "badge warning" : "badge"}>{label(item.estado)}</span> · Periodo: {item.periodo ?? "No disponible"} · v{item.version} · Fuente: {item.provenance?.fuente ?? "No disponible"} · Actor: {item.provenance?.actor ?? "No disponible"} · Actualizado: {item.actualizado_en}</small> <button type="button" onClick={() => void loadHistory(item.id)}>Ver historial</button></li>)}</ul>}
-      </section>
-      {selectedInventoryId !== null && <section aria-labelledby="history-title"><h3 id="history-title">Historial del inventario {selectedInventoryId}</h3>{historyState === "loading" && <p role="status">Cargando historial…</p>}{historyState === "error" && <p role="alert">No se pudo cargar el historial.</p>}{historyState === "ready" && (history.length === 0 ? <p className="state-panel empty-state">No hay transiciones registradas.</p> : <ul>{history.map((entry) => <li key={entry.id}>{entry.registrado_en}: {entry.stock_anterior} → {entry.stock_nuevo} · {entry.fuente} · {label(entry.estado)} · Actor: {entry.actor}</li>)}</ul>)}</section>}
-      {selectedAlertId !== null && (
-        <section className="review-panel" aria-labelledby="review-title">
-          <h3 id="review-title">Detalle y revisión de alerta {selectedAlertId}</h3>
-          {alertHistoryState === "loading" && <p role="status">Cargando detalle…</p>}
-          {alertHistoryState === "error" && <p role="alert">No se pudo cargar el detalle.</p>}
-          {selectedAlert && selectedInventory && (
-            <dl className="detail-grid">
-              <dt>Medicamento</dt>
-              <dd>{medicamentos.find((item) => item.id === selectedInventory.medicamento_id)?.nombre ?? selectedInventory.medicamento_id}</dd>
-              <dt>Centro</dt>
-              <dd>{centros.find((item) => item.id === selectedInventory.centro_salud_id)?.nombre ?? selectedInventory.centro_salud_id}</dd>
-              <dt>Nivel / estado</dt>
-              <dd>{label(selectedAlert.nivel)} / {label(selectedAlert.estado)}</dd>
-              <dt>Origen y modelo</dt>
-              <dd>{selectedPrediction ? `${label(selectedPrediction.origen)} / ${selectedPrediction.modelo_version}` : "No disponible en la API"}</dd>
-              <dt>Resultado</dt>
-              <dd>{selectedPrediction?.nivel ? label(selectedPrediction.nivel) : "Estado de resultado no disponible en la API"}</dd>
-              <dt>Cobertura</dt>
-              <dd>{selectedPrediction?.dias_cobertura == null ? "Indeterminada" : `${selectedPrediction.dias_cobertura.toFixed(1)} días`}</dd>
-              <dt>Fecha de corte</dt>
-              <dd>No disponible en el contrato API</dd>
-              <dt>Vigencia y edad</dt>
-              <dd><span className={selectedInventory.estado === "DESACTUALIZADO" ? "badge warning" : "badge"}>{label(selectedInventory.estado)}</span> · {ageLabel(selectedInventory.actualizado_en)}</dd>
-              <dt>Explicación</dt>
-              <dd>No disponible en el contrato API; no se inventa una explicación.</dd>
-              <dt>Limitaciones</dt>
-              <dd>{selectedPrediction?.limitaciones.length ? selectedPrediction.limitaciones.join("; ") : "No declaradas por la API"}</dd>
-              <dt>Acción sugerida</dt>
-              <dd>Revisar inventario y registrar una transición autorizada; no es una orden de compra.</dd>
-            </dl>
-          )}
-          <p>El detalle conserva el estado canónico y no usa REVISADA. La acción sugerida es informativa.</p>
-          {alertHistoryState === "ready" && (
-            <>
-              {alertHistory.length === 0 ? <p>No hay revisiones anteriores.</p> : <ul>{alertHistory.map((revision) => <li key={revision.id}>{revision.fecha}: {label(revision.estado_anterior)} → {label(revision.estado_nuevo)} · {revision.actor} · {revision.observacion ?? "Sin observación"}</li>)}</ul>}
-              <form onSubmit={submitReview}>
-                <label>Estado objetivo<select value={reviewState} onChange={(event) => setReviewState(event.target.value as AlertState)}><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="RESUELTA">Resuelta</option><option value="DESCARTADA">Descartada</option></select></label>
-                <label>Observación<textarea required value={reviewNote} onChange={(event) => setReviewNote(event.target.value)} /></label>
-                <button type="submit">Confirmar transición</button>
-              </form>
-            </>
-          )}
-          {reviewMessage && <p role="status" aria-live="polite">{reviewMessage}</p>}
-          {reviewConfirmation && (
-            <dl className="confirmation-grid" aria-label="Confirmación persistida">
-              <dt>Actor</dt><dd>{reviewConfirmation.actor}</dd>
-              <dt>Fecha</dt><dd>{reviewConfirmation.fecha}</dd>
-              <dt>Estado anterior</dt><dd>{label(reviewConfirmation.estado_anterior)}</dd>
-              <dt>Estado nuevo</dt><dd>{label(reviewConfirmation.estado_nuevo)}</dd>
-              <dt>Observación</dt><dd>{reviewConfirmation.observacion ?? "Sin observación"}</dd>
-              <dt>Persistencia</dt><dd>Confirmada por la respuesta de historial</dd>
-            </dl>
-          )}
-        </section>
-      )}
-    </>
+    <div className="app-frame">
+      <header className="topbar">
+        <div className="topbar__identity">
+          <strong>{viewTitles[view]}</strong>
+          <span className="topbar__role">Session: {username || "authenticated user"}</span>
+        </div>
+        <div className="topbar__actions">
+          <span>DeepPharma</span>
+          <button className="button button--quiet" onClick={signOut} type="button">
+            Sign out
+          </button>
+        </div>
+      </header>
+      <a className="skip-link" href="#main-content">Saltar al contenido principal</a>
+      <nav className="workspace-nav" aria-label="Secciones del sistema">
+        {navItems.map((item) => (
+          <button
+            aria-current={view === item.id ? "page" : undefined}
+            className={view === item.id ? "workspace-nav__item is-active" : "workspace-nav__item"}
+            key={item.id}
+            onClick={() => {
+              if (item.id === "sync") {
+                setSyncState("loading");
+                setSyncError("");
+              }
+              alertHistoryRequestId.current += 1;
+              inventoryHistoryRequestId.current += 1;
+              setView(item.id);
+              setSelectedAlertId(null);
+              setReviewMessage("");
+            }}
+            type="button"
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
+      <main className="workspace" id="main-content">
+        <div className="workspace__heading">
+          <div>
+            <p className="eyebrow">DeepPharma · inventory operations</p>
+            <h1>{viewTitles[view]}</h1>
+          </div>
+          <p className="scope-note">
+            The server limits every query to this account’s authorized scope.
+          </p>
+        </div>
+        <div className="boundary-banner" role="note">
+          Operational risk baseline for human review. It is not a clinical prediction,
+          a purchase order, or an institutional claim.
+        </div>
+        {dataState === "loading" && (
+          <p className="state-line" role="status">Loading authorized inventory and alerts…</p>
+        )}
+        {dataState === "error" && (
+          <StateNotice title="Information could not be loaded" tone="error">
+            <p>{dataError?.message ?? "The service did not respond."}</p>
+            {dataError?.traceId && <small>Traza: {dataError.traceId}</small>}
+            <button className="button" onClick={() => void loadWorkspace()} type="button">
+              Retry
+            </button>
+          </StateNotice>
+        )}
+        {refreshMessage && (
+          <StateNotice title="The view is preserving previous data" tone="warning">
+            <p>{refreshMessage}</p>
+            <button
+              className="button"
+              onClick={() => void loadWorkspace(token, { silent: true })}
+              type="button"
+            >
+              Retry refresh
+            </button>
+          </StateNotice>
+        )}
+        {dataState === "ready" && (
+          <>
+            {view === "alerts" && (
+              <section aria-labelledby="alerts-view-title">
+                <h2 className="visually-hidden" id="alerts-view-title">Alert panel</h2>
+                <form className="filters" onSubmit={applyFilters}>
+                  <label>
+                    Health center
+                    <select
+                      value={draftFilters.centerId}
+                      onChange={(event) => setDraftFilters({ ...draftFilters, centerId: event.target.value })}
+                    >
+                      <option value="">All los centros</option>
+                      {centers.map((center) => <option key={center.id} value={center.id}>{center.nombre}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Medicine
+                    <select
+                      value={draftFilters.medicineId}
+                      onChange={(event) => setDraftFilters({ ...draftFilters, medicineId: event.target.value })}
+                    >
+                      <option value="">All</option>
+                      {medicines.map((medicine) => <option key={medicine.id} value={medicine.id}>{medicine.nombre}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Risk level
+                    <select
+                      value={draftFilters.level}
+                      onChange={(event) => setDraftFilters({ ...draftFilters, level: event.target.value })}
+                    >
+                      <option value="">All</option>
+                      <option value="CRITICA">Critical</option>
+                      <option value="MEDIA">Medium</option>
+                      <option value="BAJA">Low</option>
+                      <option value="INDETERMINADO">Undetermined</option>
+                    </select>
+                  </label>
+                  <label>
+                    Date
+                    <select
+                      value={draftFilters.dateRange}
+                      onChange={(event) => setDraftFilters({ ...draftFilters, dateRange: event.target.value })}
+                    >
+                      <option value="30">Last 30 days</option>
+                      <option value="7">Last 7 days</option>
+                      <option value="all">All time</option>
+                    </select>
+                  </label>
+                  <label>
+                    Review status
+                    <select
+                      value={draftFilters.alertState}
+                      onChange={(event) => setDraftFilters({ ...draftFilters, alertState: event.target.value })}
+                    >
+                      <option value="">All</option>
+                      <option value="NUEVA">Pending</option>
+                      <option value="RECONOCIDA">Acknowledged</option>
+                      <option value="EN_REVISION">Under review</option>
+                      <option value="DESCARTADA">Dismissed</option>
+                    </select>
+                  </label>
+                  <div className="filter-actions">
+                    <button className="button button--dark" type="submit">Apply</button>
+                    <button className="button" onClick={clearFilters} type="button">Clear</button>
+                  </div>
+                </form>
+
+                <div className="metrics" aria-label="Alert summary">
+                  <Metric label="Active alerts" value={filteredAlerts.length} />
+                  <Metric label="Critical" value={criticalCount} tone="critical" />
+                  <Metric label="Medium" value={mediumCount} tone="warning" />
+                  <Metric label="Acknowledged / under review" value={reviewedCount} tone="success" />
+                  <Metric label="Pendings" value={pendingCount} tone="warning" />
+                </div>
+                <OperationalCharts
+                  alerts={filteredAlerts}
+                  inventory={inventory}
+                  predictions={predictions}
+                />
+                {unmatchedAlertCount > 0 && (
+                  <StateNotice title="Resumen parcial" tone="warning">
+                    <p>
+                      {unmatchedAlertCount} alert(s) refer to inventory records that are not present
+                      in the available query. They are excluded from the table and totals; the API
+                      limita cada lista a 100 registros.
+                    </p>
+                  </StateNotice>
+                )}
+
+                {filteredAlerts.length === 0 ? (
+                  <StateNotice title="Sin coincidencias">
+                    <p>
+                      There are no active alerts for the selected scope and filters. This empty state
+                      does not indicate an error or absence of risk.
+                    </p>
+                    {filters.level === "CRITICA" && hasMediumAlerts && (
+                      <button
+                        className="button button--dark"
+                        onClick={() => {
+                          const next = { ...filters, level: "MEDIA" };
+                          setFilters(next);
+                          setDraftFilters(next);
+                        }}
+                        type="button"
+                      >
+                        Switch to medium risk
+                      </button>
+                    )}
+                  </StateNotice>
+                ) : (
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">Medicine</th>
+                          <th scope="col">Health center</th>
+                          <th scope="col">Riesgo</th>
+                          <th scope="col">Current stock</th>
+                          <th scope="col">Cobertura</th>
+                          <th scope="col">Prediction</th>
+                          <th scope="col">Estado</th>
+                          <th scope="col">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredAlerts.map((alert) => {
+                          const item = inventoryById.get(alert.inventario_id);
+                          const prediction = predictionById.get(alert.prediccion_id);
+                          return (
+                            <tr key={alert.id}>
+                              <td>{item ? medicineById.get(item.medicamento_id)?.nombre ?? "Unavailable" : "Unavailable"}</td>
+                              <td>{item ? centerById.get(item.centro_salud_id)?.nombre ?? "Unavailable" : "Unavailable"}</td>
+                              <td><span className={`risk-tag risk-tag--${alert.nivel.toLowerCase()}`}>{label(alert.nivel)}</span></td>
+                              <td>{item ? `${item.stock_actual} units` : "Unavailable"}</td>
+                              <td>{prediction?.dias_cobertura == null ? "Undetermined" : `${prediction.dias_cobertura.toFixed(1)} days`}</td>
+                              <td>{prediction ? dateLabel(prediction.generado_en) : "Unavailable"}</td>
+                              <td>{label(alert.estado)}{item?.estado === "DESACTUALIZADO" && <span className="badge badge--warning"> · Stale</span>}</td>
+                              <td><button className="button button--link" onClick={() => void openAlert(alert)} type="button">Ver detalle</button></td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {selectedAlert && (
+                  <section className="detail-card" aria-labelledby="alert-detail-title">
+                    <div className="section-heading">
+                      <div>
+                        <p className="eyebrow">Alert detail · {label(selectedAlert.nivel)}</p>
+                        <h2 id="alert-detail-title">
+                          {selectedInventory ? medicineById.get(selectedInventory.medicamento_id)?.nombre : "Alerta"}
+                          {" · "}
+                          {selectedInventory ? centerById.get(selectedInventory.centro_salud_id)?.nombre : "Center unavailable"}
+                        </h2>
+                      </div>
+                      <button className="button" onClick={() => setSelectedAlertId(null)} type="button">
+                        Volver al dashboard
+                      </button>
+                    </div>
+                    <dl className="detail-grid">
+                      <dt>Current stock</dt><dd>{selectedInventory ? `${selectedInventory.stock_actual} units` : "Unavailable"}</dd>
+                      <dt>Estimated coverage</dt><dd>{selectedPrediction?.dias_cobertura == null ? "Undetermined" : `${selectedPrediction.dias_cobertura.toFixed(1)} days`}</dd>
+                      <dt>Prediction date</dt><dd>{dateLabel(selectedPrediction?.generado_en)}</dd>
+                      <dt>Source and version</dt><dd>{selectedPrediction ? `${label(selectedPrediction.origen)} · ${selectedPrediction.modelo_version}` : "Unavailable"}</dd>
+                      <dt>Inventory status</dt><dd>{label(selectedInventory?.estado)}</dd>
+                      <dt>Projected stock</dt><dd>Unavailable in the current contract</dd>
+                      <dt>Limitaciones</dt><dd>{selectedPrediction?.limitaciones.length ? selectedPrediction.limitaciones.join("; ") : "Not declared by the API"}</dd>
+                      <dt>Informational action</dt><dd>Review inventory and record an authorized transition. This is not a purchase order.</dd>
+                    </dl>
+                    {historyState === "loading" && <p className="state-line" role="status">Loading review history…</p>}
+                    {historyState === "error" && <p className="form-error" role="alert">Could not load this alert history.</p>}
+                    {historyState === "ready" && (
+                      <>
+                        <h3>Review history</h3>
+                        {alertHistory.length === 0 ? (
+                          <p className="muted">No previous transitions recorded.</p>
+                        ) : (
+                          <ol className="audit-list">
+                            {alertHistory.map((revision) => (
+                              <li key={revision.id}>
+                                <strong>{label(revision.estado_anterior)} → {label(revision.estado_nuevo)}</strong>
+                                <span>{revision.actor} · {dateLabel(revision.fecha)}</span>
+                                <span>{revision.observacion ?? "No note"}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+                        {validNextStates.length > 0 && (
+                          <form className="review-form" onSubmit={submitReview}>
+                            <h3>Record transition</h3>
+                            <label>
+                              Estado siguiente
+                              <select
+                                value={reviewState}
+                                onChange={(event) => setReviewState(event.target.value as AlertState)}
+                              >
+                                {validNextStates.map((state) => <option key={state} value={state}>{label(state)}</option>)}
+                              </select>
+                            </label>
+                            <label>
+                              Note
+                              <textarea
+                                maxLength={500}
+                                required
+                                value={reviewNote}
+                                onChange={(event) => setReviewNote(event.target.value)}
+                              />
+                            </label>
+                            {pendingReview ? (
+                              <div className="confirm-row" role="group" aria-label="Confirm transition">
+                                <p>Confirm the change to <strong>{label(reviewState)}</strong>. The API will validate permission and transition.</p>
+                                <button className="button button--primary" disabled={mutationBusy} type="submit">
+                                  {mutationBusy ? "Saving…" : "Confirm transition"}
+                                </button>
+                                <button className="button" onClick={() => setPendingReview(false)} type="button">Cancel</button>
+                              </div>
+                            ) : (
+                              <button className="button button--primary" type="submit">Review transition</button>
+                            )}
+                          </form>
+                        )}
+                        {reviewMessage && <p className="state-line" role="status">{reviewMessage}</p>}
+                        {reviewConfirmation && (
+                          <StateNotice title="Transition verified" tone="success">
+                            <p>
+                              {label(reviewConfirmation.estado_anterior)} → {label(reviewConfirmation.estado_nuevo)}
+                              {" · "}{reviewConfirmation.actor} · {dateLabel(reviewConfirmation.fecha)}
+                            </p>
+                            <p>{reviewConfirmation.observacion ?? "No note"}</p>
+                          </StateNotice>
+                        )}
+                      </>
+                    )}
+                  </section>
+                )}
+                <p className="footnote">
+                  Display priority: Critical → Medium → Low → Undetermined.
+                  This is a review order, not an institutional rule. The API returns
+                  up to 100 alerts per query and omits resolved alerts.
+                </p>
+              </section>
+            )}
+
+            {view === "inventory" && (
+              <section aria-labelledby="inventory-view-title">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">Query within authorized scope</p>
+                    <h2 id="inventory-view-title">Current inventory</h2>
+                  </div>
+                  <span className="scope-note">{centers.length} center(s) available according to the API</span>
+                </div>
+                <form className="filters inventory-filters" onSubmit={applyInventoryFilters}>
+                  <label>
+                    Health center
+                    <select
+                      value={inventoryDraftFilters.centerId}
+                      onChange={(event) =>
+                        setInventoryDraftFilters({
+                          ...inventoryDraftFilters,
+                          centerId: event.target.value,
+                        })
+                      }
+                    >
+                      <option value="">All los centros</option>
+                      {centers.map((center) => (
+                        <option key={center.id} value={center.id}>{center.nombre}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Medicine
+                    <select
+                      value={inventoryDraftFilters.medicineId}
+                      onChange={(event) =>
+                        setInventoryDraftFilters({
+                          ...inventoryDraftFilters,
+                          medicineId: event.target.value,
+                        })
+                      }
+                    >
+                      <option value="">All</option>
+                      {medicines.map((medicine) => (
+                        <option key={medicine.id} value={medicine.id}>{medicine.nombre}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Period
+                    <input
+                      maxLength={80}
+                      placeholder="AAAA-MM"
+                      value={inventoryDraftFilters.period}
+                      onChange={(event) =>
+                        setInventoryDraftFilters({
+                          ...inventoryDraftFilters,
+                          period: event.target.value,
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Last updated
+                    <input
+                      type="date"
+                      value={inventoryDraftFilters.date}
+                      onChange={(event) =>
+                        setInventoryDraftFilters({
+                          ...inventoryDraftFilters,
+                          date: event.target.value,
+                        })
+                      }
+                    />
+                  </label>
+                  <label>
+                    Freshness
+                    <select
+                      value={inventoryDraftFilters.state}
+                      onChange={(event) =>
+                        setInventoryDraftFilters({
+                          ...inventoryDraftFilters,
+                          state: event.target.value,
+                        })
+                      }
+                    >
+                      <option value="">Todas</option>
+                      <option value="ACTUAL">Vigente</option>
+                      <option value="DESACTUALIZADO">Stale</option>
+                    </select>
+                  </label>
+                  <div className="filter-actions">
+                    <button className="button button--dark" disabled={inventoryFilterBusy} type="submit">
+                      {inventoryFilterBusy ? "Aplicando…" : "Apply"}
+                    </button>
+                    <button className="button" disabled={inventoryFilterBusy} onClick={clearInventoryFilters} type="button">
+                      Clear
+                    </button>
+                  </div>
+                </form>
+                {inventoryFilterMessage && (
+                  <p className="form-error" role="alert">{inventoryFilterMessage}</p>
+                )}
+                <p className="footnote">Filtros aplicados: {[
+                  inventoryFilters.centerId && "centro",
+                  inventoryFilters.medicineId && "medicamento",
+                  inventoryFilters.period && "periodo",
+                  inventoryFilters.date && "fecha",
+                  inventoryFilters.state && "vigencia",
+                ].filter(Boolean).join(", ") || "none"}. The general inventory query and filtered view remain separate; the API limits each list to 100 records.</p>
+                <SimpleOperationalChart
+                  eyebrow="Inventory reading"
+                  kind="inventory"
+                  items={stockByMedicine}
+                  title="Stock by medicine"
+                />
+                <form className="inventory-form" onSubmit={saveInventory}>
+                  <h3 id="inventory-form-title" tabIndex={-1}>
+                    {editingInventory ? `Update inventory · version ${editingInventory.version}` : "Record inventory"}
+                  </h3>
+                  {centers.length === 0 || medicines.length === 0 ? (
+                    <p className="form-help">
+                      No authorized centers or medicines are available. Inventory cannot be recorded.
+                    </p>
+                  ) : null}
+                  {editingInventory && (
+                    <p className="form-help">
+                      The API identifies the record by medicine and center and validates the current version before saving.
+                    </p>
+                  )}
+                  <label>
+                    Medicine
+                    <select disabled={Boolean(editingInventory)} required value={formMedicine} onChange={(event) => setFormMedicine(event.target.value)}>
+                      {medicines.map((medicine) => <option key={medicine.id} value={medicine.id}>{medicine.nombre}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Health center
+                    <select disabled={Boolean(editingInventory)} required value={formCenter} onChange={(event) => setFormCenter(event.target.value)}>
+                      {centers.map((center) => <option key={center.id} value={center.id}>{center.nombre}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Current stock
+                    <input min="0" required type="number" value={formStock} onChange={(event) => setFormStock(event.target.value)} />
+                  </label>
+                  <label>
+                    Period
+                    <input maxLength={80} placeholder="AAAA-MM (opcional)" value={formPeriod} onChange={(event) => setFormPeriod(event.target.value)} />
+                  </label>
+                  <div className="form-actions">
+                    <button className="button button--primary" disabled={mutationBusy || centers.length === 0 || medicines.length === 0} type="submit">
+                      {mutationBusy ? "Saving…" : editingInventory ? "Save update" : "Record"}
+                    </button>
+                    {editingInventory && (
+                      <button className="button" onClick={() => setEditingInventory(null)} type="button">Cancel edit</button>
+                    )}
+                  </div>
+                </form>
+                {inventoryMessage && <p className="state-line" role="status">{inventoryMessage}</p>}
+                {inventoryViewData.length === 0 ? (
+                  <StateNotice title="No inventory available">
+                    No records are available for the authorized scope. An empty result does not mean stock is sufficient.
+                  </StateNotice>
+                ) : (
+                  <div className="table-wrap">
+                    <table>
+                      <thead><tr><th scope="col">Medicine</th><th scope="col">Center</th><th scope="col">Stock</th><th scope="col">Freshness</th><th scope="col">Source</th><th scope="col">Last updated</th><th scope="col">Action</th></tr></thead>
+                      <tbody>
+                        {inventoryViewData.map((item) => (
+                          <tr key={item.id}>
+                            <td>{medicineById.get(item.medicamento_id)?.nombre ?? "Unavailable"}</td>
+                            <td>{centerById.get(item.centro_salud_id)?.nombre ?? "Unavailable"}</td>
+                            <td>{item.stock_actual} units</td>
+                            <td>{label(item.estado)}</td>
+                            <td>{item.provenance?.fuente ?? "Unavailable"}</td>
+                            <td>{dateLabel(item.actualizado_en)}</td>
+                            <td className="table-actions">
+                              <button className="button button--link" onClick={() => editItem(item)} type="button">Editar</button>
+                              <button className="button button--link" onClick={() => void openInventoryHistory(item)} type="button">Historial</button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {view === "sync" && (
+              <section aria-labelledby="sync-title">
+                <h2 id="sync-title">Connectivity status</h2>
+                <div className="metrics metrics--sync">
+                  <Metric label="API" value={syncState === "loading" ? "Consultando…" : apiHealth === "ok" ? "Available" : syncState === "error" ? "Sin respuesta" : "—"} tone={apiHealth === "ok" ? "success" : syncState === "error" ? "critical" : undefined} />
+                  <Metric label="Visible authorized centers" value={centers.length} />
+                  <Metric label="Last external synchronization" value="Unavailable" />
+                  <Metric label="Records received" value="Unavailable" />
+                </div>
+                <SimpleOperationalChart
+                  eyebrow="Connectivity scope"
+                  kind="sync"
+                  items={[
+                    { label: "API", value: apiHealth === "ok" ? 1 : 0 },
+                    { label: "SALMI", value: 0 },
+                  ]}
+                  title="Available data sources"
+                />
+                {syncState === "error" && <StateNotice title="Could not query the API" tone="error">{syncError}</StateNotice>}
+                <StateNotice title="SALMI connection not configured" tone="warning">
+                  <p>
+                    The API may be available, but this project has no verified
+                    SALMI integration. No simulated synchronization will be started.
+                  </p>
+                  <button className="button" disabled type="button">Sync now · unavailable</button>
+                </StateNotice>
+                <div className="table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">Health center autorizado</th><th scope="col">Synchronization result</th><th scope="col">Evidence</th></tr></thead>
+                    <tbody>
+                      {centers.length === 0 ? (
+                        <tr><td colSpan={3}>No assigned centers are visible in the API.</td></tr>
+                      ) : centers.map((center) => (
+                        <tr key={center.id}><td>{center.nombre}</td><td>Unavailable</td><td>No source adapter configured</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="footnote">API health does not establish synchronization, freshness, or institutional validity of the data.</p>
+              </section>
+            )}
+
+            {view === "predictions" && (
+              <section aria-labelledby="prediction-title">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">Operational review · API-defined horizon</p>
+                    <h2 id="prediction-title">Risk runs</h2>
+                  </div>
+                  <button className="button button--primary" disabled={predictionBusy} onClick={() => void runPredictions()} type="button">
+                    {predictionBusy ? "Running…" : "Run analysis"}
+                  </button>
+                </div>
+                <div className="metrics">
+                  <Metric label="Available results" value={predictions.length} />
+                  <Metric label="Criticals" value={predictions.filter((item) => item.nivel === "CRITICA").length} tone="critical" />
+                  <Metric label="Mediums" value={predictions.filter((item) => item.nivel === "MEDIA").length} tone="warning" />
+                  <Metric label="Undetermineds" value={predictions.filter((item) => item.nivel === "INDETERMINADO" || item.dias_cobertura == null).length} />
+                </div>
+                <SimpleOperationalChart
+                  eyebrow="30-day operating horizon"
+                  kind="prediction"
+                  items={predictionByMedicine}
+                  title="Stockout probability curve"
+                />
+                <SimpleOperationalChart
+                  eyebrow="Projected inventory runway"
+                  kind="history"
+                  items={coverageByMedicine}
+                  title="Average coverage by medicine"
+                />
+                {predictionBusy && (
+                  <div className="progress-state">
+                    <label htmlFor="prediction-progress">Solicitud en curso</label>
+                    <progress id="prediction-progress" />
+                    <span role="status">Waiting for the authorized API result…</span>
+                  </div>
+                )}
+                {predictionMessage && <p className="state-line" role="status">{predictionMessage}</p>}
+                <StateNotice title="Result scope">
+                  <p>
+                    Each result includes its source, version, coverage, and limitations. Missing values
+                    remain undetermined; they are not converted into low risk or “OK”.
+                  </p>
+                </StateNotice>
+                {predictions.length === 0 ? (
+                  <StateNotice title="No risk results available">
+                    Run the authorized analysis to request results for accessible inventory.
+                  </StateNotice>
+                ) : (
+                  <div className="table-wrap">
+                    <table>
+                      <thead><tr><th scope="col">Medicine</th><th scope="col">Center</th><th scope="col">Nivel</th><th scope="col">Cobertura</th><th scope="col">Source / version</th><th scope="col">Date</th><th scope="col">Limitaciones</th></tr></thead>
+                      <tbody>
+                        {predictions.map((prediction) => {
+                          const item = inventoryById.get(prediction.inventario_id);
+                          return (
+                            <tr key={prediction.id}>
+                              <td>{item ? medicineById.get(item.medicamento_id)?.nombre ?? "Unavailable" : "Unavailable"}</td>
+                              <td>{item ? centerById.get(item.centro_salud_id)?.nombre ?? "Unavailable" : "Unavailable"}</td>
+                              <td><span className={`risk-tag risk-tag--${prediction.nivel.toLowerCase()}`}>{label(prediction.nivel)}</span></td>
+                              <td>{prediction.dias_cobertura == null ? "Undetermined" : `${prediction.dias_cobertura.toFixed(1)} days`}</td>
+                              <td>{label(prediction.origen)} · {prediction.modelo_version}</td>
+                              <td>{dateLabel(prediction.generado_en)}</td>
+                              <td>{prediction.limitaciones.length ? prediction.limitaciones.join("; ") : "Not declared"}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                <p className="footnote">Execution history is not exposed by the current API; this list contains only accessible results (maximum 100 per query).</p>
+              </section>
+            )}
+
+            {view === "history" && (
+              <section aria-labelledby="history-title">
+                <h2 id="history-title">Inventory history</h2>
+                {selectedInventoryId === null ? (
+                  <div className="table-wrap">
+                    <table>
+                      <thead><tr><th scope="col">Medicine</th><th scope="col">Center</th><th scope="col">Current stock</th><th scope="col">Action</th></tr></thead>
+                      <tbody>
+                        {inventory.map((item) => (
+                          <tr key={item.id}>
+                            <td>{medicineById.get(item.medicamento_id)?.nombre ?? "Unavailable"}</td>
+                            <td>{centerById.get(item.centro_salud_id)?.nombre ?? "Unavailable"}</td>
+                            <td>{item.stock_actual} units</td>
+                            <td><button className="button button--link" onClick={() => void openInventoryHistory(item)} type="button">View history</button></td>
+                          </tr>
+                        ))}
+                        {inventory.length === 0 && <tr><td colSpan={4}>No inventory records.</td></tr>}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <>
+                    <button className="button" onClick={() => setSelectedInventoryId(null)} type="button">Back to inventory</button>
+                    <h3>
+                      {(() => {
+                        const item = inventoryById.get(selectedInventoryId);
+                        return item
+                          ? `${medicineById.get(item.medicamento_id)?.nombre ?? "Medicine"} · ${centerById.get(item.centro_salud_id)?.nombre ?? "Center"}`
+                          : `Inventario ${selectedInventoryId}`;
+                      })()}
+                    </h3>
+                    {inventoryHistoryState === "loading" && <p className="state-line" role="status">Loading history…</p>}
+                    {inventoryHistoryState === "error" && <StateNotice title="Could not load history" tone="error">Retry from the inventory list.</StateNotice>}
+                    {inventoryHistoryState === "ready" && (
+                      inventoryHistory.length === 0 ? (
+                        <StateNotice title="No movements recorded">No transitions are available for this record.</StateNotice>
+                      ) : (
+                        <>
+                          <SimpleOperationalChart
+                            eyebrow="Change traceability"
+                            kind="history"
+                            items={inventoryHistory.map((entry) => ({
+                              label: dateLabel(entry.registrado_en),
+                              value: entry.stock_nuevo,
+                            }))}
+                            title="Stock evolution"
+                          />
+                          <div className="table-wrap">
+                            <table>
+                              <thead><tr><th scope="col">Date</th><th scope="col">Previous stock</th><th scope="col">New stock</th><th scope="col">Source</th><th scope="col">Actor</th><th scope="col">Version</th></tr></thead>
+                              <tbody>{inventoryHistory.map((entry) => (
+                                <tr key={entry.id}><td>{dateLabel(entry.registrado_en)}</td><td>{entry.stock_anterior}</td><td>{entry.stock_nuevo}</td><td>{entry.fuente}</td><td>{entry.actor}</td><td>{entry.version ?? "Unavailable"}</td></tr>
+                              ))}</tbody>
+                            </table>
+                          </div>
+                        </>
+                      )
+                    )}
+                  </>
+                )}
+              </section>
+            )}
+
+            {view === "reports" && (
+              <section aria-labelledby="reports-title">
+                <h2 id="reports-title">Generate risk report</h2>
+                <form className="filters" onSubmit={applyFilters}>
+                  <label>
+                    Health center
+                    <select value={draftFilters.centerId} onChange={(event) => setDraftFilters({ ...draftFilters, centerId: event.target.value })}>
+                      <option value="">All los centros autorizados</option>
+                      {centers.map((center) => <option key={center.id} value={center.id}>{center.nombre}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Risk level
+                    <select value={draftFilters.level} onChange={(event) => setDraftFilters({ ...draftFilters, level: event.target.value })}>
+                      <option value="">All</option><option value="CRITICA">Critical</option><option value="MEDIA">Medium</option><option value="BAJA">Low</option><option value="INDETERMINADO">Undetermined</option>
+                    </select>
+                  </label>
+                  <label>
+                    Medicine
+                    <select value={draftFilters.medicineId} onChange={(event) => setDraftFilters({ ...draftFilters, medicineId: event.target.value })}>
+                      <option value="">All</option>
+                      {medicines.map((medicine) => <option key={medicine.id} value={medicine.id}>{medicine.nombre}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Period
+                    <select
+                      value={draftFilters.dateRange}
+                      onChange={(event) => setDraftFilters({ ...draftFilters, dateRange: event.target.value })}
+                    >
+                      <option value="30">Last 30 days</option>
+                      <option value="7">Last 7 days</option>
+                      <option value="all">All time</option>
+                    </select>
+                  </label>
+                  <button className="button button--dark" type="submit">Update preview</button>
+                </form>
+                <h3>Preview · data within authorized scope</h3>
+                <OperationalCharts
+                  alerts={filteredAlerts}
+                  inventory={inventory}
+                  predictions={predictions}
+                />
+                <div className="table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">Medicine</th><th scope="col">Center</th><th scope="col">Risk</th><th scope="col">Coverage</th><th scope="col">Source</th><th scope="col">Date</th></tr></thead>
+                    <tbody>
+                      {filteredAlerts.map((alert) => {
+                        const item = inventoryById.get(alert.inventario_id);
+                        const prediction = predictionById.get(alert.prediccion_id);
+                        return <tr key={alert.id}><td>{item ? medicineById.get(item.medicamento_id)?.nombre ?? "Unavailable" : "Unavailable"}</td><td>{item ? centerById.get(item.centro_salud_id)?.nombre ?? "Unavailable" : "Unavailable"}</td><td>{label(alert.nivel)}</td><td>{prediction?.dias_cobertura == null ? "Undetermined" : `${prediction.dias_cobertura.toFixed(1)} days`}</td><td>{prediction ? label(prediction.origen) : "Unavailable"}</td><td>{dateLabel(alert.creada_en)}</td></tr>;
+                      })}
+                      {filteredAlerts.length === 0 && <tr><td colSpan={6}>No results for the applied filters.</td></tr>}
+                    </tbody>
+                  </table>
+                </div>
+                <StateNotice title="Export unavailable" tone="warning">
+                  <p>
+                    This preview uses data returned by the API within the authorized scope.
+                    The API does not yet provide an export that records filters, actor, and evidence;
+                    no file will be generated without that control.
+                  </p>
+                  <button className="button" disabled type="button">Export · unavailable</button>
+                </StateNotice>
+              </section>
+            )}
+
+            {view === "admin" && (
+              <section aria-labelledby="admin-title">
+                <h2 id="admin-title">User and parameter administration</h2>
+                <StateNotice title="Administration unavailable" tone="warning">
+                  <p>
+                    The current API does not expose operations to manage users, roles,
+                    center assignments, or thresholds. Accounts and values will not be shown
+                    as illustrative real configuration.
+                  </p>
+                  <p>
+                    Permissions and request scope are validated by the server.
+                    Contact the system administrator for access changes.
+                  </p>
+                </StateNotice>
+              </section>
+            )}
+          </>
+        )}
+      </main>
+    </div>
   );
 }
