@@ -43,15 +43,24 @@ const alerts = [
 ];
 
 test.beforeEach(async ({ page }) => {
-  await page.route("http://localhost:8000/**", async (route) => {
+  const corsHeaders = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type",
+  };
+  await page.route("**/*", async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
 
-    if (path === "/token" && request.method() === "POST") {
+    if (path.endsWith("/token")) {
       await route.fulfill({
         contentType: "application/json",
+        headers: corsHeaders,
         body: JSON.stringify({ access_token: "e2e-token" }),
       });
+      return;
+    }
+    if (!path.startsWith("/api/v1/")) {
+      await route.continue();
       return;
     }
 
@@ -66,12 +75,13 @@ test.beforeEach(async ({ page }) => {
     if (path in responses) {
       await route.fulfill({
         contentType: "application/json",
+        headers: corsHeaders,
         body: JSON.stringify(responses[path]),
       });
       return;
     }
 
-    await route.fulfill({ status: 404, body: "Not found" });
+    await route.fulfill({ status: 404, headers: corsHeaders, body: "Not found" });
   });
 });
 
@@ -86,8 +96,10 @@ async function signIn(page: Page) {
 test("loads authorized API states and exposes keyboard-readable controls", async ({ page }) => {
   await signIn(page);
 
-  await expect(page.getByText("Media", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Origen: Baseline determinista")).toBeVisible();
+  await expect(
+    page.getByRole("listitem").filter({ hasText: "Media" }).first(),
+  ).toBeVisible();
+  await expect(page.getByText("Origen: Baseline determinista").first()).toBeVisible();
 
   const riskFilter = page.getByLabel("Nivel de riesgo");
   await riskFilter.focus();

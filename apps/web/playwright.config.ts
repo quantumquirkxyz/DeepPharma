@@ -15,8 +15,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "node .next/standalone/server.js",
+    command:
+      "mkdir -p .next/standalone/.next/static && cp -R .next/static/. .next/standalone/.next/static/ && node .next/standalone/server.js",
     url: "http://127.0.0.1:3000",
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
   },
 });
