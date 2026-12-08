@@ -5,8 +5,10 @@ import pytest
 def reset_database() -> None:
     from test_health import engine
 
-    with engine.begin() as connection:
-        from app.database import Base
+    from app.database import Base
 
+    # Collection order can register models after the shared engine is built.
+    Base.metadata.create_all(engine)
+    with engine.begin() as connection:
         for table in reversed(Base.metadata.sorted_tables):
             connection.execute(table.delete())
