@@ -244,6 +244,22 @@ export function InventoryPanel() {
     void loadDashboard();
   }, [loadDashboard]);
 
+  useEffect(() => {
+    // A changed filter must not leave a detail from the previous result set visible.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSelectedAlertId(null);
+    setSelectedAlertSnapshot(null);
+    setReviewConfirmation(null);
+  }, [
+    filterAlertState,
+    filterCenterId,
+    filterDate,
+    filterLevel,
+    filterMedicineId,
+    filterPeriod,
+    filterState,
+  ]);
+
   async function login(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAuthMessage("");
@@ -293,10 +309,13 @@ export function InventoryPanel() {
     }
   }
 
-  async function loadAlertHistory(alertId: number) {
+  async function loadAlertHistory(
+    alertId: number,
+    snapshot?: AlertItem,
+  ) {
     setSelectedAlertId(alertId);
     setSelectedAlertSnapshot(
-      alerts.find((alert) => alert.id === alertId) ?? null,
+      snapshot ?? alerts.find((alert) => alert.id === alertId) ?? null,
     );
     setAlertHistoryState("loading");
     setReviewMessage("");
@@ -333,7 +352,7 @@ export function InventoryPanel() {
       );
       setReviewNote("");
       await loadDashboard();
-      await loadAlertHistory(selectedAlertId);
+      await loadAlertHistory(selectedAlertId, updatedAlert);
       const historyResponse = await fetch(
         `${apiUrl}/api/v1/alerts/${selectedAlertId}/history`,
         { headers },
@@ -407,7 +426,7 @@ export function InventoryPanel() {
           <label>Fecha de actualización<input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} /></label>
           <label>Vigencia<select value={filterState} onChange={(event) => setFilterState(event.target.value)}><option value="">Todos</option><option value="ACTUAL">Vigente</option><option value="DESACTUALIZADO">Desactualizado</option></select></label>
           <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICA">Crítica</option><option value="MEDIA">Media</option><option value="BAJA">Baja</option><option value="INDETERMINADO">Indeterminado</option></select></label>
-          <label>Estado de alerta<select value={filterAlertState} onChange={(event) => setFilterAlertState(event.target.value)}><option value="">Todos</option><option value="NUEVA">Nueva</option><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="RESUELTA">Resuelta</option><option value="DESCARTADA">Descartada</option></select></label>
+          <label>Estado de alerta<select value={filterAlertState} onChange={(event) => setFilterAlertState(event.target.value)}><option value="">Todos</option><option value="NUEVA">Nueva</option><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="DESCARTADA">Descartada</option></select></label>
         </fieldset>
       </form>
       <form className="inventory-form" onSubmit={submitUpdate}>
@@ -424,7 +443,7 @@ export function InventoryPanel() {
       {visibleAlerts.length === 0 ? <div className="state-panel empty-state"><p>{filterLevel === "CRITICA" ? "No hay alertas críticas para los filtros seleccionados." : "No hay alertas dentro del ámbito y filtros seleccionados."} Esto es un estado vacío, no un error.</p>{filterLevel === "CRITICA" && hasMediumAlerts && <button type="button" onClick={() => setFilterLevel("MEDIA")}>Ver alertas MEDIA</button>}</div> : (
         <section className="alert-panel" aria-labelledby="alerts-title">
           <h3 id="alerts-title">Alertas priorizadas para revisión</h3>
-          <p>Orden visible: Crítica → Media → Baja → OK → Indeterminado. Es un criterio candidato bajo validación, no una regla clínica.</p>
+          <p>Orden visible: Crítica → Media → Baja → Indeterminado. Es un criterio candidato bajo validación, no una regla clínica.</p>
           <ul className="inventory-list">{visibleAlerts.map((alert) => {
             const prediction = predictionById.get(alert.prediccion_id);
             const inventory = inventoryById.get(alert.inventario_id);
