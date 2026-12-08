@@ -57,6 +57,12 @@ class InventoryHistoryRead(BaseModel):
     trace_id: str | None = Field(default=None, serialization_alias="traceId")
     previous_hash: str | None = None
     integrity_hash: str | None = None
+    medicamento_id: int
+    centro_salud_id: int
+    periodo: str | None = None
+    version: int
+    estado: str
+    actualizado_en: datetime
 
 
 class PredictionRead(BaseModel):

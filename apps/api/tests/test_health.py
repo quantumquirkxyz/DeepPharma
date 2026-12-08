@@ -194,6 +194,24 @@ def test_inventory_creates_valid_update() -> None:
         (0, 50),
         (50, 40),
     ]
+    assert {
+        key: history.json()[-1][key]
+        for key in (
+            "medicamento_id",
+            "centro_salud_id",
+            "periodo",
+            "version",
+            "estado",
+            "actualizado_en",
+        )
+    } == {
+        "medicamento_id": 1,
+        "centro_salud_id": 1,
+        "periodo": "2026-12",
+        "version": 2,
+        "estado": "ACTUAL",
+        "actualizado_en": history.json()[-1]["actualizado_en"],
+    }
     current = client.get(
         "/api/v1/inventory",
         headers={**auth_headers(), "X-Trace-Id": "inventory-read"},

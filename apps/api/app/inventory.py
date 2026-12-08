@@ -379,4 +379,25 @@ def inventory_history(
         inventory_id,
     )
     db.commit()
-    return records
+    current = _inventory_read_payload(inventory, db)
+    return [
+        {
+            "id": record.id,
+            "inventario_id": record.inventario_id,
+            "stock_anterior": record.stock_anterior,
+            "stock_nuevo": record.stock_nuevo,
+            "fuente": record.fuente,
+            "actor": record.actor,
+            "registrado_en": record.registrado_en,
+            "trace_id": record.trace_id,
+            "previous_hash": record.previous_hash,
+            "integrity_hash": record.integrity_hash,
+            "medicamento_id": current["medicamento_id"],
+            "centro_salud_id": current["centro_salud_id"],
+            "periodo": current["periodo"],
+            "version": current["version"],
+            "estado": current["estado"],
+            "actualizado_en": current["actualizado_en"],
+        }
+        for record in records
+    ]
