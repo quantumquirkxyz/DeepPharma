@@ -160,6 +160,36 @@ def downgrade() -> None:
             "ON auditoria_lectura_inventario"
         )
         op.execute("DROP FUNCTION IF EXISTS dp_inventory_read_audit_append_only()")
+        op.execute(
+            """
+CREATE OR REPLACE FUNCTION dp_inventory_chain_insert() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE predecessor text;
+BEGIN
+  PERFORM pg_advisory_xact_lock(hashtext('deepPharma:registro_inventario'));
+  NEW.registrado_en := COALESCE(NEW.registrado_en, clock_timestamp());
+  SELECT integrity_hash INTO predecessor
+    FROM registro_inventario ORDER BY id DESC LIMIT 1;
+  IF NEW.previous_hash IS DISTINCT FROM predecessor THEN
+    RAISE EXCEPTION
+      'registro_inventario: previous_hash no coincide con la cadena actual'
+      USING ERRCODE = '55000';
+  END IF;
+  NEW.integrity_hash := encode(
+    digest(
+      concat_ws(
+        '|', NEW.id::text, NEW.registrado_en::text, NEW.inventario_id::text,
+        NEW.stock_anterior::text, NEW.stock_nuevo::text, NEW.fuente,
+        NEW.actor, COALESCE(NEW.trace_id, ''), COALESCE(predecessor, '')
+      ),
+      'sha256'
+    ),
+    'hex'
+  );
+  RETURN NEW;
+END $$;
+"""
+        )
     op.drop_table("auditoria_lectura_inventario")
     for column in ("actualizado_en", "estado", "version", "periodo"):
         op.drop_column("registro_inventario", column)
