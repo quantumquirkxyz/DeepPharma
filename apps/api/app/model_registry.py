@@ -240,9 +240,7 @@ class ModelRegistryService:
         reason: str = "candidate_registered",
     ) -> RegisteredModel:
         normalized = digest.lower()
-        if len(normalized) != 64 or any(
-            char not in "0123456789abcdef" for char in normalized
-        ):
+        if not _is_sha256(normalized):
             raise ModelRegistryError(
                 "INVALID_DIGEST", "digest must be a SHA-256 hex digest"
             )
