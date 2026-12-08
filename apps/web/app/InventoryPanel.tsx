@@ -68,6 +68,7 @@ type Revision = {
   observacion: string | null;
   fecha: string;
   traceId?: string;
+  correlationId?: string | null;
 };
 type RequestError = { message: string; traceId?: string };
 
@@ -171,7 +172,7 @@ export function InventoryPanel() {
     [filterLevel, predictions, visibleInventoryIds],
   );
   const visibleAlerts = useMemo(() => {
-    const priority = { CRITICA: 0, MEDIA: 1, BAJA: 2, OK: 3, INDETERMINADO: 4 };
+    const priority = { CRITICA: 0, MEDIA: 1, BAJA: 2, INDETERMINADO: 3 };
     return alerts
       .filter(
         (alert) =>
@@ -316,11 +317,16 @@ export function InventoryPanel() {
       0,
       ...alertHistory.map((revision) => revision.id),
     );
+    const correlationId = crypto.randomUUID();
     try {
       const updatedAlert = await readResponse<AlertItem>(await fetch(`${apiUrl}/api/v1/alerts/${selectedAlertId}`, {
         method: "PATCH",
         headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({ estado: reviewState, observacion: reviewNote }),
+        body: JSON.stringify({
+          estado: reviewState,
+          observacion: reviewNote,
+          correlation_id: correlationId,
+        }),
       }));
       setSelectedAlertSnapshot((current) =>
         current ? { ...current, estado: updatedAlert.estado } : updatedAlert,
@@ -337,7 +343,8 @@ export function InventoryPanel() {
         persistedHistory.find(
           (revision) =>
             revision.id > previousRevisionMaxId &&
-            revision.estado_nuevo === reviewState,
+            revision.estado_nuevo === reviewState &&
+            revision.correlationId === correlationId,
         ) ?? null;
       setReviewConfirmation(persistedRevision);
       setReviewMessage(
@@ -399,7 +406,7 @@ export function InventoryPanel() {
           <label>Periodo<input value={filterPeriod} onChange={(event) => setFilterPeriod(event.target.value)} /></label>
           <label>Fecha de actualización<input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} /></label>
           <label>Vigencia<select value={filterState} onChange={(event) => setFilterState(event.target.value)}><option value="">Todos</option><option value="ACTUAL">Vigente</option><option value="DESACTUALIZADO">Desactualizado</option></select></label>
-          <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICA">Crítica</option><option value="MEDIA">Media</option><option value="BAJA">Baja</option><option value="OK">OK</option><option value="INDETERMINADO">Indeterminado</option></select></label>
+          <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICA">Crítica</option><option value="MEDIA">Media</option><option value="BAJA">Baja</option><option value="INDETERMINADO">Indeterminado</option></select></label>
           <label>Estado de alerta<select value={filterAlertState} onChange={(event) => setFilterAlertState(event.target.value)}><option value="">Todos</option><option value="NUEVA">Nueva</option><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="RESUELTA">Resuelta</option><option value="DESCARTADA">Descartada</option></select></label>
         </fieldset>
       </form>
