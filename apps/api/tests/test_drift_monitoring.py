@@ -38,7 +38,14 @@ def register(registry: ModelRegistryService):
         version="1",
         digest=digest_bytes(b"artifact"),
         owner="engineer",
-        model_card={"limitations": ["synthetic evaluation"]},
+        model_card={
+            "dataset_hash": digest_bytes(b"dataset"),
+            "schema_version": "inventory-1",
+            "configuration_hash": digest_bytes(b"config"),
+            "seed": 42,
+            "metrics": {"precision": 0.9},
+            "limitations": ["synthetic evaluation"],
+        },
         baseline={"accuracy": 0.9},
     )
 

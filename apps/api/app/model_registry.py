@@ -41,24 +41,76 @@ class ModelRegistryError(ValueError):
 
 
 class ModelState(StrEnum):
-    CANDIDATE = "candidate"
-    APPROVED = "approved"
-    ENABLED = "enabled"
-    RETIRED = "retired"
-    ROLLED_BACK = "rolled_back"
+    """ADR-009 lifecycle states; values mirror ``ExperimentState``."""
+
+    TRAINED = "ENTRENADO"
+    EVALUATED = "EVALUADO"
+    APPROVED = "APROBADO"
+    RETIRED = "RETIRADO"
 
 
 _ALLOWED_TRANSITIONS = {
-    ModelState.CANDIDATE: {ModelState.APPROVED, ModelState.RETIRED},
-    ModelState.APPROVED: {
-        ModelState.ENABLED,
-        ModelState.RETIRED,
-        ModelState.ROLLED_BACK,
-    },
-    ModelState.ENABLED: {ModelState.RETIRED, ModelState.ROLLED_BACK},
+    ModelState.TRAINED: {ModelState.EVALUATED},
+    ModelState.EVALUATED: {ModelState.APPROVED, ModelState.RETIRED},
+    ModelState.APPROVED: {ModelState.RETIRED},
     ModelState.RETIRED: set(),
-    ModelState.ROLLED_BACK: set(),
 }
+
+# ADR-009 requires every model to retain its dataset, configuration, seed,
+# metrics and limitations before it can be evaluated or approved.
+REQUIRED_MODEL_CARD_FIELDS = (
+    "dataset_hash",
+    "schema_version",
+    "configuration_hash",
+    "seed",
+    "metrics",
+    "limitations",
+)
+
+
+def _is_sha256(value: Any) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(char in "0123456789abcdef" for char in value.lower())
+    )
+
+
+def _validate_model_card(model_card: dict[str, Any]) -> None:
+    missing = [field for field in REQUIRED_MODEL_CARD_FIELDS if field not in model_card]
+    if missing:
+        raise ModelRegistryError(
+            "MODEL_CARD_INCOMPLETE",
+            f"model_card missing required evidence: {', '.join(missing)}",
+        )
+    for field in ("dataset_hash", "configuration_hash"):
+        if not _is_sha256(model_card[field]):
+            raise ModelRegistryError(
+                "INVALID_MODEL_CARD", f"{field} must be a SHA-256 hex digest"
+            )
+    if (
+        not isinstance(model_card["schema_version"], str)
+        or not model_card["schema_version"].strip()
+    ):
+        raise ModelRegistryError(
+            "INVALID_MODEL_CARD", "schema_version must be a non-empty string"
+        )
+    seed = model_card["seed"]
+    if not isinstance(seed, int) or isinstance(seed, bool) or seed < 0:
+        raise ModelRegistryError(
+            "INVALID_MODEL_CARD", "seed must be a non-negative integer"
+        )
+    if not isinstance(model_card["metrics"], dict) or not model_card["metrics"]:
+        raise ModelRegistryError("INVALID_MODEL_CARD", "metrics must be non-empty")
+    limitations = model_card["limitations"]
+    if (
+        not isinstance(limitations, list)
+        or not limitations
+        or not all(isinstance(item, str) and item.strip() for item in limitations)
+    ):
+        raise ModelRegistryError(
+            "INVALID_MODEL_CARD", "limitations must be a non-empty list of strings"
+        )
 
 
 def canonical_json(value: Any) -> str:
@@ -81,7 +133,7 @@ class RegisteredModel(RegistryBase):
     version: Mapped[str] = mapped_column(String(120), nullable=False)
     digest: Mapped[str] = mapped_column(String(64), nullable=False)
     state: Mapped[str] = mapped_column(
-        String(20), nullable=False, default=ModelState.CANDIDATE.value
+        String(20), nullable=False, default=ModelState.TRAINED.value
     )
     owner: Mapped[str] = mapped_column(String(120), nullable=False)
     model_card: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
@@ -178,8 +230,7 @@ class ModelRegistryService:
             raise ModelRegistryError(
                 "INVALID_DIGEST", "digest must be a SHA-256 hex digest"
             )
-        if not model_card:
-            raise ModelRegistryError("MODEL_CARD_REQUIRED", "model_card is required")
+        _validate_model_card(model_card)
         name = _require(name, code="INVALID_MODEL", message="name is required")
         version = _require(version, code="INVALID_MODEL", message="version is required")
         owner = _require(owner, code="INVALID_MODEL", message="owner is required")
@@ -197,7 +248,7 @@ class ModelRegistryService:
             name=name,
             version=version,
             digest=normalized,
-            state=ModelState.CANDIDATE.value,
+            state=ModelState.TRAINED.value,
             owner=owner,
             model_card=model_card,
             baseline=baseline or {},
@@ -245,8 +296,6 @@ class ModelRegistryService:
                 message="approving a model requires an approval reference",
             )
             scope["approval_ref"] = approval_ref
-        if target is ModelState.ENABLED and model.kill_switch_enabled:
-            raise ModelRegistryError("KILL_SWITCH_ENABLED", "kill-switch is enabled")
         model.state = target.value
         model.updated_at = self.clock()
         self._event(model, "state_change", actor, reason, scope, "applied")
@@ -277,6 +326,15 @@ class ModelRegistryService:
         self.session.commit()
         self.session.refresh(model)
         return model
+
+    def is_operational(self, model_id: str) -> bool:
+        """ADR-009: only an approved model without an active kill switch may infer."""
+
+        model = self.get(model_id)
+        return (
+            ModelState(model.state) is ModelState.APPROVED
+            and not model.kill_switch_enabled
+        )
 
     def history(self, model_id: str) -> list[ModelRegistryEvent]:
         self.get(model_id)
