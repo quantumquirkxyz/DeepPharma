@@ -13,6 +13,7 @@ from .data_pipeline import pipeline_router
 from .database import get_db
 from .datasets import router as datasets_router
 from .inventory import router as inventory_router
+from .jobs_api import router as jobs_router
 from .ml_pipeline import ml_pipeline_router
 from .risk import router as risk_router
 from .schemas import ErrorResponse
@@ -112,6 +113,7 @@ app.include_router(risk_router)
 app.include_router(datasets_router)
 app.include_router(pipeline_router)
 app.include_router(ml_pipeline_router)
+app.include_router(jobs_router)
 
 
 @app.post("/api/v1/token", tags=["auth"], responses=_openapi_errors())
