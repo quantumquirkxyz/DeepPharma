@@ -77,6 +77,8 @@ const stateLabel: Record<string, string> = {
   DESACTUALIZADO: "Desactualizado",
   INDETERMINADO: "Indeterminado",
   CRITICA: "Crítica",
+  MEDIA: "Media",
+  BAJA: "Baja",
   MODELO_ML: "Modelo ML",
   FALLBACK_DETERMINISTA: "Baseline determinista",
   BASELINE_DETERMINISTA: "Baseline determinista",
@@ -135,6 +137,7 @@ export function InventoryPanel() {
   const [filterAlertState, setFilterAlertState] = useState("");
   const [selectedInventoryId, setSelectedInventoryId] = useState<number | null>(null);
   const [selectedAlertId, setSelectedAlertId] = useState<number | null>(null);
+  const [selectedAlertSnapshot, setSelectedAlertSnapshot] = useState<AlertItem | null>(null);
   const [history, setHistory] = useState<InventoryHistoryItem[]>([]);
   const [alertHistory, setAlertHistory] = useState<Revision[]>([]);
   const [historyState, setHistoryState] = useState<"idle" | "loading" | "ready" | "error">("idle");
@@ -168,7 +171,7 @@ export function InventoryPanel() {
     [filterLevel, predictions, visibleInventoryIds],
   );
   const visibleAlerts = useMemo(() => {
-    const priority = { CRITICA: 0, MEDIO: 1, OK: 2, INDETERMINADO: 3 };
+    const priority = { CRITICA: 0, MEDIA: 1, BAJA: 2, OK: 3, INDETERMINADO: 4 };
     return alerts
       .filter(
         (alert) =>
@@ -185,10 +188,12 @@ export function InventoryPanel() {
   const hasMediumAlerts = alerts.some(
     (alert) =>
       visibleInventoryIds.has(alert.inventario_id) &&
-      alert.nivel === "MEDIO" &&
+      alert.nivel === "MEDIA" &&
       (!filterAlertState || alert.estado === filterAlertState),
   );
-  const selectedAlert = visibleAlerts.find((alert) => alert.id === selectedAlertId);
+  const selectedAlert =
+    visibleAlerts.find((alert) => alert.id === selectedAlertId) ??
+    selectedAlertSnapshot;
   const selectedPrediction = selectedAlert
     ? predictionById.get(selectedAlert.prediccion_id)
     : undefined;
@@ -289,8 +294,12 @@ export function InventoryPanel() {
 
   async function loadAlertHistory(alertId: number) {
     setSelectedAlertId(alertId);
+    setSelectedAlertSnapshot(
+      alerts.find((alert) => alert.id === alertId) ?? null,
+    );
     setAlertHistoryState("loading");
     setReviewMessage("");
+    setReviewConfirmation(null);
     try {
       setAlertHistory(await readResponse(await fetch(`${apiUrl}/api/v1/alerts/${alertId}/history`, { headers })));
       setAlertHistoryState("ready");
@@ -308,11 +317,14 @@ export function InventoryPanel() {
       ...alertHistory.map((revision) => revision.id),
     );
     try {
-      await readResponse(await fetch(`${apiUrl}/api/v1/alerts/${selectedAlertId}`, {
+      const updatedAlert = await readResponse<AlertItem>(await fetch(`${apiUrl}/api/v1/alerts/${selectedAlertId}`, {
         method: "PATCH",
         headers: { ...headers, "Content-Type": "application/json" },
         body: JSON.stringify({ estado: reviewState, observacion: reviewNote }),
       }));
+      setSelectedAlertSnapshot((current) =>
+        current ? { ...current, estado: updatedAlert.estado } : updatedAlert,
+      );
       setReviewNote("");
       await loadDashboard();
       await loadAlertHistory(selectedAlertId);
@@ -387,7 +399,7 @@ export function InventoryPanel() {
           <label>Periodo<input value={filterPeriod} onChange={(event) => setFilterPeriod(event.target.value)} /></label>
           <label>Fecha de actualización<input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} /></label>
           <label>Vigencia<select value={filterState} onChange={(event) => setFilterState(event.target.value)}><option value="">Todos</option><option value="ACTUAL">Vigente</option><option value="DESACTUALIZADO">Desactualizado</option></select></label>
-          <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICA">Crítica</option><option value="MEDIO">Medio</option><option value="OK">OK</option><option value="INDETERMINADO">Indeterminado</option></select></label>
+          <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICA">Crítica</option><option value="MEDIA">Media</option><option value="BAJA">Baja</option><option value="OK">OK</option><option value="INDETERMINADO">Indeterminado</option></select></label>
           <label>Estado de alerta<select value={filterAlertState} onChange={(event) => setFilterAlertState(event.target.value)}><option value="">Todos</option><option value="NUEVA">Nueva</option><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="RESUELTA">Resuelta</option><option value="DESCARTADA">Descartada</option></select></label>
         </fieldset>
       </form>
@@ -402,10 +414,10 @@ export function InventoryPanel() {
         <button type="button" onClick={exportAlerts}>Consultar disponibilidad de exportación</button>
         {exportMessage && <p role="status" aria-live="polite">{exportMessage}</p>}
       </div>
-      {visibleAlerts.length === 0 ? <div className="state-panel empty-state"><p>{filterLevel === "CRITICA" ? "No hay alertas críticas para los filtros seleccionados." : "No hay alertas dentro del ámbito y filtros seleccionados."} Esto es un estado vacío, no un error.</p>{filterLevel === "CRITICA" && hasMediumAlerts && <button type="button" onClick={() => setFilterLevel("MEDIO")}>Ver alertas MEDIO</button>}</div> : (
+      {visibleAlerts.length === 0 ? <div className="state-panel empty-state"><p>{filterLevel === "CRITICA" ? "No hay alertas críticas para los filtros seleccionados." : "No hay alertas dentro del ámbito y filtros seleccionados."} Esto es un estado vacío, no un error.</p>{filterLevel === "CRITICA" && hasMediumAlerts && <button type="button" onClick={() => setFilterLevel("MEDIA")}>Ver alertas MEDIA</button>}</div> : (
         <section className="alert-panel" aria-labelledby="alerts-title">
           <h3 id="alerts-title">Alertas priorizadas para revisión</h3>
-          <p>Orden visible: Crítico → Medio → OK → Indeterminado. Es un criterio candidato bajo validación, no una regla clínica.</p>
+          <p>Orden visible: Crítica → Media → Baja → OK → Indeterminado. Es un criterio candidato bajo validación, no una regla clínica.</p>
           <ul className="inventory-list">{visibleAlerts.map((alert) => {
             const prediction = predictionById.get(alert.prediccion_id);
             const inventory = inventoryById.get(alert.inventario_id);
