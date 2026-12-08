@@ -94,10 +94,6 @@ function ageLabel(timestamp: string | null | undefined) {
   return `${ageDays} ${ageDays === 1 ? "día" : "días"} de antigüedad`;
 }
 
-function csvCell(value: string | number | null | undefined) {
-  return `"${String(value ?? "No disponible").replaceAll('"', '""')}"`;
-}
-
 async function readResponse<T>(response: Response): Promise<T> {
   if (response.ok) return response.json() as Promise<T>;
   let body: { detail?: string; traceId?: string } = {};
@@ -185,6 +181,12 @@ export function InventoryPanel() {
           (priority[right.nivel as keyof typeof priority] ?? 4),
       );
   }, [alerts, filterAlertState, filterLevel, visibleInventoryIds]);
+  const hasMediumAlerts = alerts.some(
+    (alert) =>
+      visibleInventoryIds.has(alert.inventario_id) &&
+      alert.nivel === "MEDIO" &&
+      (!filterAlertState || alert.estado === filterAlertState),
+  );
   const selectedAlert = visibleAlerts.find((alert) => alert.id === selectedAlertId);
   const selectedPrediction = selectedAlert
     ? predictionById.get(selectedAlert.prediccion_id)
@@ -327,47 +329,9 @@ export function InventoryPanel() {
   }
 
   function exportAlerts() {
-    setExportMessage("");
-    if (visibleAlerts.length === 0) {
-      setExportMessage("No hay alertas filtradas para exportar.");
-      return;
-    }
-    const rows = [
-      ["Alerta", "Nivel", "Estado", "Origen", "Cobertura", "Vigencia", "Limitaciones"],
-      ...visibleAlerts.map((alert) => {
-        const prediction = predictionById.get(alert.prediccion_id);
-        const inventory = inventoryById.get(alert.inventario_id);
-        return [
-          alert.id,
-          alert.nivel,
-          alert.estado,
-          prediction?.origen,
-          prediction?.dias_cobertura == null
-            ? "INDETERMINADA"
-            : `${prediction.dias_cobertura} días`,
-          inventory?.estado,
-          prediction?.limitaciones.join("; "),
-        ];
-      }),
-    ];
-    try {
-      const csv = rows.map((row) => row.map(csvCell).join(",")).join("\n");
-      const url = URL.createObjectURL(
-        new Blob([csv], { type: "text/csv;charset=utf-8" }),
-      );
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "deep-pharma-alertas-filtradas.csv";
-      link.click();
-      URL.revokeObjectURL(url);
-      setExportMessage(
-        `Exportación CSV generada con ${visibleAlerts.length} alerta(s) del ámbito autorizado.`,
-      );
-    } catch {
-      setExportMessage(
-        "No se pudo generar la exportación. No se presentó ningún archivo como completado.",
-      );
-    }
+    setExportMessage(
+      "La exportación auditada no está disponible: requiere un endpoint que revalide el ámbito y registre actor, filtros y resultado. No se generó ningún archivo.",
+    );
   }
 
   if (!token) {
@@ -425,10 +389,10 @@ export function InventoryPanel() {
       </form>
       {formMessage && <p role="status" aria-live="polite">{formMessage}</p>}
       <div className="export-row">
-        <button type="button" onClick={exportAlerts}>Exportar alertas filtradas (CSV)</button>
+        <button type="button" onClick={exportAlerts}>Consultar disponibilidad de exportación</button>
         {exportMessage && <p role="status" aria-live="polite">{exportMessage}</p>}
       </div>
-      {visibleAlerts.length === 0 ? <p className="state-panel empty-state">No hay alertas dentro del ámbito y filtros seleccionados. Esto es un estado vacío, no un error.</p> : (
+      {visibleAlerts.length === 0 ? <div className="state-panel empty-state"><p>{filterLevel === "CRITICO" ? "No hay alertas críticas para los filtros seleccionados." : "No hay alertas dentro del ámbito y filtros seleccionados."} Esto es un estado vacío, no un error.</p>{filterLevel === "CRITICO" && hasMediumAlerts && <button type="button" onClick={() => setFilterLevel("MEDIO")}>Ver alertas MEDIO</button>}</div> : (
         <section className="alert-panel" aria-labelledby="alerts-title">
           <h3 id="alerts-title">Alertas priorizadas para revisión</h3>
           <p>Orden visible: Crítico → Medio → OK → Indeterminado. Es un criterio candidato bajo validación, no una regla clínica.</p>
