@@ -122,6 +122,8 @@ def assert_head_schema(database: Path) -> None:
         "usuarios_centros",
         "notificaciones_simuladas",
         "conjuntos_datos",
+        "registered_models",
+        "model_registry_events",
     } <= tables
     assert {"previous_hash", "integrity_hash"} <= columns["revision_alerta"]
     assert {"previous_hash", "integrity_hash"} <= columns["registro_inventario"]
@@ -148,6 +150,17 @@ def assert_head_schema(database: Path) -> None:
         "idempotency_operation",
         "error_details",
     } <= columns["conjuntos_datos"]
+    assert {
+        "previous_hash",
+        "event_hash",
+        "scope",
+        "outcome",
+    } <= columns["model_registry_events"]
+    assert {
+        "digest",
+        "state",
+        "kill_switch_enabled",
+    } <= columns["registered_models"]
     assert "ix_medicamentos_nombre" in indexes["medicamentos"]
     assert "ix_centros_salud_nombre" in indexes["centros_salud"]
     assert "ix_usuarios_username" in indexes["usuarios"]

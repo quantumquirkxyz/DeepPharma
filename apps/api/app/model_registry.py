@@ -1,0 +1,357 @@
+"""Local, auditable model registry service.
+
+The module deliberately exposes services instead of HTTP routes so existing API
+composition remains unchanged. Records contain metadata and immutable digests;
+model bytes are owned by the caller's artifact store.
+
+Every lifecycle change is approval-gated by the transition table, appended as a
+hash-linked audit event and never edited or deleted in place.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import UTC, datetime
+from enum import StrEnum
+from typing import Any
+from uuid import uuid4
+
+from sqlalchemy import JSON, DateTime, Index, String, UniqueConstraint, event, select
+from sqlalchemy.orm import Mapped, Session, mapped_column
+
+from .database import Base
+
+# Registry tables share the application's metadata so Alembic and test fixtures
+# discover one coherent schema. The service remains independent from HTTP layers.
+RegistryBase = Base
+
+
+def create_schema(engine) -> None:
+    RegistryBase.metadata.create_all(engine)
+
+
+class ModelRegistryError(ValueError):
+    """A deterministic, caller-actionable registry error."""
+
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+        self.message = message
+
+
+class ModelState(StrEnum):
+    CANDIDATE = "candidate"
+    APPROVED = "approved"
+    ENABLED = "enabled"
+    RETIRED = "retired"
+    ROLLED_BACK = "rolled_back"
+
+
+_ALLOWED_TRANSITIONS = {
+    ModelState.CANDIDATE: {ModelState.APPROVED, ModelState.RETIRED},
+    ModelState.APPROVED: {
+        ModelState.ENABLED,
+        ModelState.RETIRED,
+        ModelState.ROLLED_BACK,
+    },
+    ModelState.ENABLED: {ModelState.RETIRED, ModelState.ROLLED_BACK},
+    ModelState.RETIRED: set(),
+    ModelState.ROLLED_BACK: set(),
+}
+
+
+def canonical_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+
+
+def digest_bytes(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
+class RegisteredModel(RegistryBase):
+    __tablename__ = "registered_models"
+    __table_args__ = (
+        UniqueConstraint("name", "version", name="uq_registered_model_name_version"),
+        Index("ix_registered_models_state", "state"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    name: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
+    version: Mapped[str] = mapped_column(String(120), nullable=False)
+    digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    state: Mapped[str] = mapped_column(
+        String(20), nullable=False, default=ModelState.CANDIDATE.value
+    )
+    owner: Mapped[str] = mapped_column(String(120), nullable=False)
+    model_card: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    baseline: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    kill_switch_enabled: Mapped[bool] = mapped_column(nullable=False, default=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class ModelRegistryEvent(RegistryBase):
+    __tablename__ = "model_registry_events"
+    __table_args__ = (
+        Index("ix_model_registry_events_model_time", "model_id", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    model_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    action: Mapped[str] = mapped_column(String(40), nullable=False)
+    actor: Mapped[str] = mapped_column(String(120), nullable=False)
+    reason: Mapped[str] = mapped_column(String(500), nullable=False)
+    scope: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
+    outcome: Mapped[str] = mapped_column(String(40), nullable=False)
+    created_at: Mapped[str] = mapped_column(String(40), nullable=False)
+    previous_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    event_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+@event.listens_for(ModelRegistryEvent, "before_update")
+def _registry_event_before_update(
+    mapper, connection, target: ModelRegistryEvent
+) -> None:
+    raise ValueError("ModelRegistryEvent es append-only; no se puede modificar")
+
+
+@event.listens_for(ModelRegistryEvent, "before_delete")
+def _registry_event_before_delete(
+    mapper, connection, target: ModelRegistryEvent
+) -> None:
+    raise ValueError("ModelRegistryEvent es append-only; no se puede eliminar")
+
+
+def _event_hash(payload: dict[str, Any]) -> str:
+    return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()
+
+
+def _model_payload(model: RegisteredModel) -> dict[str, Any]:
+    return {
+        "id": model.id,
+        "name": model.name,
+        "version": model.version,
+        "digest": model.digest,
+        "state": model.state,
+        "owner": model.owner,
+        "model_card": model.model_card,
+        "baseline": model.baseline,
+        "kill_switch_enabled": model.kill_switch_enabled,
+        "created_at": model.created_at.isoformat(),
+        "updated_at": model.updated_at.isoformat(),
+    }
+
+
+def _require(value: str, *, code: str, message: str) -> str:
+    if not value or not value.strip():
+        raise ModelRegistryError(code, message)
+    return value.strip()
+
+
+class ModelRegistryService:
+    """Port for local model lifecycle operations and auditable containment."""
+
+    def __init__(self, session: Session, clock=None):
+        self.session = session
+        self.clock = clock or (lambda: datetime.now(UTC))
+
+    def register_candidate(
+        self,
+        *,
+        name: str,
+        version: str,
+        digest: str,
+        owner: str,
+        model_card: dict[str, Any],
+        baseline: dict[str, Any] | None = None,
+        reason: str = "candidate_registered",
+    ) -> RegisteredModel:
+        normalized = digest.lower()
+        if len(normalized) != 64 or any(
+            char not in "0123456789abcdef" for char in normalized
+        ):
+            raise ModelRegistryError(
+                "INVALID_DIGEST", "digest must be a SHA-256 hex digest"
+            )
+        if not model_card:
+            raise ModelRegistryError("MODEL_CARD_REQUIRED", "model_card is required")
+        name = _require(name, code="INVALID_MODEL", message="name is required")
+        version = _require(version, code="INVALID_MODEL", message="version is required")
+        owner = _require(owner, code="INVALID_MODEL", message="owner is required")
+        if self.session.scalar(
+            select(RegisteredModel).where(
+                RegisteredModel.name == name, RegisteredModel.version == version
+            )
+        ):
+            raise ModelRegistryError(
+                "DUPLICATE_MODEL_VERSION", "model version already registered"
+            )
+        now = self.clock()
+        model = RegisteredModel(
+            id=str(uuid4()),
+            name=name,
+            version=version,
+            digest=normalized,
+            state=ModelState.CANDIDATE.value,
+            owner=owner,
+            model_card=model_card,
+            baseline=baseline or {},
+            kill_switch_enabled=False,
+            created_at=now,
+            updated_at=now,
+        )
+        self.session.add(model)
+        self.session.flush()
+        self._event(model, "register", owner, reason, {}, "recorded")
+        self.session.commit()
+        self.session.refresh(model)
+        return model
+
+    def get(self, model_id: str) -> RegisteredModel:
+        model = self.session.get(RegisteredModel, model_id)
+        if model is None:
+            raise ModelRegistryError("MODEL_NOT_FOUND", "model not found")
+        return model
+
+    def transition(
+        self,
+        model_id: str,
+        target: ModelState | str,
+        *,
+        actor: str,
+        reason: str,
+        approval_ref: str | None = None,
+    ) -> RegisteredModel:
+        model = self.get(model_id)
+        target = ModelState(target)
+        current = ModelState(model.state)
+        if target not in _ALLOWED_TRANSITIONS[current]:
+            raise ModelRegistryError(
+                "INVALID_TRANSITION",
+                f"invalid model transition: {current.value} -> {target.value}",
+            )
+        actor = _require(actor, code="ACTOR_REQUIRED", message="actor is required")
+        reason = _require(reason, code="REASON_REQUIRED", message="reason is required")
+        scope: dict[str, Any] = {"from": current.value, "to": target.value}
+        if target is ModelState.APPROVED:
+            approval_ref = _require(
+                approval_ref or "",
+                code="APPROVAL_REQUIRED",
+                message="approving a model requires an approval reference",
+            )
+            scope["approval_ref"] = approval_ref
+        if target is ModelState.ENABLED and model.kill_switch_enabled:
+            raise ModelRegistryError("KILL_SWITCH_ENABLED", "kill-switch is enabled")
+        model.state = target.value
+        model.updated_at = self.clock()
+        self._event(model, "state_change", actor, reason, scope, "applied")
+        self.session.commit()
+        self.session.refresh(model)
+        return model
+
+    def set_kill_switch(
+        self,
+        model_id: str,
+        *,
+        enabled: bool,
+        actor: str,
+        reason: str,
+        scope: dict[str, Any] | None = None,
+    ) -> RegisteredModel:
+        model = self.get(model_id)
+        model.kill_switch_enabled = enabled
+        model.updated_at = self.clock()
+        self._event(
+            model,
+            "kill_switch",
+            actor,
+            reason,
+            scope or {},
+            "disabled" if enabled else "recovered",
+        )
+        self.session.commit()
+        self.session.refresh(model)
+        return model
+
+    def history(self, model_id: str) -> list[ModelRegistryEvent]:
+        self.get(model_id)
+        return list(
+            self.session.scalars(
+                select(ModelRegistryEvent)
+                .where(ModelRegistryEvent.model_id == model_id)
+                .order_by(ModelRegistryEvent.id)
+            )
+        )
+
+    def verify_history(self, model_id: str) -> bool:
+        """Return True only when every event links to its predecessor by hash."""
+
+        previous = None
+        for entry in self.history(model_id):
+            payload = {
+                "model_id": entry.model_id,
+                "action": entry.action,
+                "actor": entry.actor,
+                "reason": entry.reason,
+                "scope": entry.scope,
+                "outcome": entry.outcome,
+                "created_at": entry.created_at,
+                "previous_hash": entry.previous_hash,
+            }
+            if entry.previous_hash != previous or entry.event_hash != _event_hash(
+                payload
+            ):
+                return False
+            previous = entry.event_hash
+        return True
+
+    def _event(
+        self,
+        model: RegisteredModel,
+        action: str,
+        actor: str,
+        reason: str,
+        scope: dict[str, Any],
+        outcome: str,
+    ) -> ModelRegistryEvent:
+        previous = self.session.scalar(
+            select(ModelRegistryEvent.event_hash)
+            .where(ModelRegistryEvent.model_id == model.id)
+            .order_by(ModelRegistryEvent.id.desc())
+        )
+        now = self.clock()
+        payload = {
+            "model_id": model.id,
+            "action": action,
+            "actor": actor,
+            "reason": reason,
+            "scope": scope,
+            "outcome": outcome,
+            "created_at": now.isoformat(),
+            "previous_hash": previous,
+        }
+        event = ModelRegistryEvent(**payload, event_hash=_event_hash(payload))
+        self.session.add(event)
+        return event
+
+
+def serialize_model(model: RegisteredModel) -> dict[str, Any]:
+    return _model_payload(model)
+
+
+__all__ = [
+    "ModelRegistryError",
+    "ModelRegistryEvent",
+    "ModelRegistryService",
+    "ModelState",
+    "RegisteredModel",
+    "canonical_json",
+    "create_schema",
+    "digest_bytes",
+    "serialize_model",
+]
