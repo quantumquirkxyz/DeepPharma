@@ -378,6 +378,17 @@ def inventory_history(
     trace_id = trace_id or str(uuid4())
     user = context.user
     centers = context.centers
+    if not centers:
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "HISTORIAL_INVENTARIO",
+            "DENEGADO_SIN_AMBITO",
+            trace_id,
+        )
+        db.commit()
+        raise HTTPException(status_code=403, detail="Ámbito autorizado requerido")
     inventory = db.get(InventarioActual, inventory_id)
     if inventory is None:
         _record_inventory_read(

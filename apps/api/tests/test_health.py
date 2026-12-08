@@ -1175,3 +1175,28 @@ def test_inventory_history_denies_other_center() -> None:
     )
     assert audit.integrity_hash
     db.close()
+
+
+def test_inventory_history_denies_unscoped_before_lookup() -> None:
+    seed_reference_data()
+    db = TestingSession()
+    db.add(
+        Usuario(
+            username="history-unscoped.user",
+            hashed_password=password_hash.hash("test-password"),
+            rol="farmaceutico",
+        )
+    )
+    db.commit()
+    db.close()
+    token = create_access_token(
+        "history-unscoped.user",
+        ["inventory:read", "inventory:write", "alerts:manage"],
+    )
+
+    response = client.get(
+        "/api/v1/inventory/999/history",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 403
