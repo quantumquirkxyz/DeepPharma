@@ -76,6 +76,7 @@ const stateLabel: Record<string, string> = {
   ACTUAL: "Vigente",
   DESACTUALIZADO: "Desactualizado",
   INDETERMINADO: "Indeterminado",
+  CRITICA: "Crítica",
   MODELO_ML: "Modelo ML",
   FALLBACK_DETERMINISTA: "Baseline determinista",
   BASELINE_DETERMINISTA: "Baseline determinista",
@@ -167,7 +168,7 @@ export function InventoryPanel() {
     [filterLevel, predictions, visibleInventoryIds],
   );
   const visibleAlerts = useMemo(() => {
-    const priority = { CRITICO: 0, MEDIO: 1, OK: 2, INDETERMINADO: 3 };
+    const priority = { CRITICA: 0, MEDIO: 1, OK: 2, INDETERMINADO: 3 };
     return alerts
       .filter(
         (alert) =>
@@ -302,6 +303,10 @@ export function InventoryPanel() {
     event.preventDefault();
     if (selectedAlertId === null) return;
     setReviewMessage("");
+    const previousRevisionMaxId = Math.max(
+      0,
+      ...alertHistory.map((revision) => revision.id),
+    );
     try {
       await readResponse(await fetch(`${apiUrl}/api/v1/alerts/${selectedAlertId}`, {
         method: "PATCH",
@@ -316,12 +321,17 @@ export function InventoryPanel() {
         { headers },
       );
       const persistedHistory = await readResponse<Revision[]>(historyResponse);
-      const persistedRevision = persistedHistory.at(-1) ?? null;
+      const persistedRevision =
+        persistedHistory.find(
+          (revision) =>
+            revision.id > previousRevisionMaxId &&
+            revision.estado_nuevo === reviewState,
+        ) ?? null;
       setReviewConfirmation(persistedRevision);
       setReviewMessage(
         persistedRevision
-          ? "Transición persistida y confirmada. No se creó un estado REVISADA."
-          : "La API aceptó la transición, pero no devolvió su auditoría persistida.",
+          ? "Transición persistida y confirmada por una nueva revisión coincidente. No se creó un estado REVISADA."
+          : "La API aceptó la transición, pero no se pudo verificar una nueva revisión coincidente.",
       );
     } catch (error) {
       setReviewMessage(`La transición no se registró: ${(error as RequestError).message}`);
@@ -377,7 +387,7 @@ export function InventoryPanel() {
           <label>Periodo<input value={filterPeriod} onChange={(event) => setFilterPeriod(event.target.value)} /></label>
           <label>Fecha de actualización<input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} /></label>
           <label>Vigencia<select value={filterState} onChange={(event) => setFilterState(event.target.value)}><option value="">Todos</option><option value="ACTUAL">Vigente</option><option value="DESACTUALIZADO">Desactualizado</option></select></label>
-          <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICO">Crítico</option><option value="MEDIO">Medio</option><option value="OK">OK</option><option value="INDETERMINADO">Indeterminado</option></select></label>
+          <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICA">Crítica</option><option value="MEDIO">Medio</option><option value="OK">OK</option><option value="INDETERMINADO">Indeterminado</option></select></label>
           <label>Estado de alerta<select value={filterAlertState} onChange={(event) => setFilterAlertState(event.target.value)}><option value="">Todos</option><option value="NUEVA">Nueva</option><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="RESUELTA">Resuelta</option><option value="DESCARTADA">Descartada</option></select></label>
         </fieldset>
       </form>
@@ -392,7 +402,7 @@ export function InventoryPanel() {
         <button type="button" onClick={exportAlerts}>Consultar disponibilidad de exportación</button>
         {exportMessage && <p role="status" aria-live="polite">{exportMessage}</p>}
       </div>
-      {visibleAlerts.length === 0 ? <div className="state-panel empty-state"><p>{filterLevel === "CRITICO" ? "No hay alertas críticas para los filtros seleccionados." : "No hay alertas dentro del ámbito y filtros seleccionados."} Esto es un estado vacío, no un error.</p>{filterLevel === "CRITICO" && hasMediumAlerts && <button type="button" onClick={() => setFilterLevel("MEDIO")}>Ver alertas MEDIO</button>}</div> : (
+      {visibleAlerts.length === 0 ? <div className="state-panel empty-state"><p>{filterLevel === "CRITICA" ? "No hay alertas críticas para los filtros seleccionados." : "No hay alertas dentro del ámbito y filtros seleccionados."} Esto es un estado vacío, no un error.</p>{filterLevel === "CRITICA" && hasMediumAlerts && <button type="button" onClick={() => setFilterLevel("MEDIO")}>Ver alertas MEDIO</button>}</div> : (
         <section className="alert-panel" aria-labelledby="alerts-title">
           <h3 id="alerts-title">Alertas priorizadas para revisión</h3>
           <p>Orden visible: Crítico → Medio → OK → Indeterminado. Es un criterio candidato bajo validación, no una regla clínica.</p>
