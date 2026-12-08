@@ -1,0 +1,194 @@
+{
+  "status": "completed",
+  "operationId": "review-fix-loop-85-main-2026-12-08-pass4",
+  "loopId": "review-fix-loop-pr85-main",
+  "ledgerRef": "github-pr-85-comments-and-reviews",
+  "budget": {
+    "maxRepairPasses": 4,
+    "repairPassesUsed": 4,
+    "reviewPasses": 4,
+    "effects": {
+      "planComments": 3,
+      "implementationComments": 0,
+      "reviewComments": 4,
+      "commits": 4,
+      "pushes": 3
+    }
+  },
+  "checkpoint": {
+    "state": "reconciled",
+    "pr": 85,
+    "branch": "feat/issue-65-reproduce-validated-data-ml-run",
+    "head": "55283753cfbc138bb487b0d4f6f30e9e9fbcc05f",
+    "fixedPoint": "89097e7f06e810eaf84de535a20e33eba8ec2fa9",
+    "lastReview": "clean",
+    "reviewUrl": "https://github.com/quantumquirkxyz/DeepPharma/pull/85"
+  },
+  "fixedPoint": "main@89097e7f06e810eaf84de535a20e33eba8ec2fa9",
+  "revisionFence": "PR#85 head 55283753cfbc138bb487b0d4f6f30e9e9fbcc05f",
+  "checkpoints": [
+    {
+      "state": "review",
+      "pass": 1,
+      "head": "e5a54839adb5d013f24e3b42fcc0576d79d42e96",
+      "standardsFindings": 2,
+      "specFindings": 6
+    },
+    {
+      "state": "plan-fixes",
+      "status": "posted",
+      "comment": "https://github.com/quantumquirkxyz/DeepPharma/pull/85#issuecomment-7510353103"
+    },
+    {
+      "state": "implement-fixes",
+      "pass": 1,
+      "commits": [
+        "0b529c2fc8fbe6d9b681f7e364c9dd24a3b8571a",
+        "e5a54839adb5d013f24e3b42fcc0576d79d42e96"
+      ],
+      "validation": "API 70 passed, JS 288 passed, Ruff, web lint/build, release metadata passed"
+    },
+    {
+      "state": "verify",
+      "pass": 2,
+      "head": "8371cba1b2d4242e5e50320eda3c46b805fe4c4f",
+      "standardsFindings": 0,
+      "specFindings": 1
+    },
+    {
+      "state": "plan-fixes",
+      "status": "superseded",
+      "comment": "https://github.com/quantumquirkxyz/DeepPharma/pull/85#issuecomment-7510578534"
+    },
+    {
+      "state": "implement-fixes",
+      "pass": 2,
+      "commit": "67c67fa4657da25b12065d1507f41648a81f3102",
+      "validation": "API 71 passed, JS 288 passed, Ruff, web lint/build, release metadata passed"
+    },
+    {
+      "state": "verify",
+      "pass": 3,
+      "head": "67c67fa4657da25b12065d1507f41648a81f3102",
+      "standardsFindings": 0,
+      "specFindings": 3
+    },
+    {
+      "state": "budget-exceeded",
+      "nextConsumer": "implement-review-fixes"
+    },
+    {
+      "state": "plan-fixes",
+      "status": "posted",
+      "comment": "https://github.com/quantumquirkxyz/DeepPharma/pull/85#issuecomment-7520574308",
+      "planDigest": "f6100b58eb33895f375946695d4c9320c30d9afce93fe001f0b2ed1b9b7c5529"
+    },
+    {
+      "state": "implement-fixes",
+      "pass": 3,
+      "commit": "55283753cfbc138bb487b0d4f6f30e9e9fbcc05f",
+      "validation": "API 75 passed, JS 288 passed, Ruff, web lint/build, release metadata passed"
+    },
+    {
+      "state": "verify",
+      "pass": 4,
+      "head": "55283753cfbc138bb487b0d4f6f30e9e9fbcc05f",
+      "standardsFindings": 0,
+      "specFindings": 0
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "commands": [
+      "cd apps/api && uv run pytest -q: 75 passed",
+      "cd apps/api && uv run ruff check . && uv run ruff format --check .: passed",
+      "bun test: 288 passed",
+      "cd apps/web && bun run lint && bun run build: passed",
+      "RELEASE_METADATA_BASE=main node scripts/check-release-metadata.mjs: passed",
+      "git diff --check: passed"
+    ],
+    "skipped": [
+      "Mutation testing: not configured",
+      "Dedicated security scan: not run",
+      "Performance benchmark: not configured",
+      "External CI status: pending/unavailable at review time"
+    ]
+  },
+  "blockers": [],
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "progressEvidence": [
+    "Initial Standards/Spec review published on PR #85",
+    "Review Fix Plan posted and superseded once by digest",
+    "Three scoped repair commits applied and pushed",
+    "Final Standards review returned no findings",
+    "Final Spec review returned three new findings; repair budget exhausted",
+    "Superseding pass-4 plan posted",
+    "Traceability, unavailable-model fallback, and automatic leakage rejection implemented in 5528375",
+    "Final Standards/Spec review returned no findings"
+  ],
+  "reconciliationEvidence": [
+    {
+      "effect": "plan-comment",
+      "status": "reconciled",
+      "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/85#issuecomment-7510353103"
+    },
+    {
+      "effect": "superseding-plan-comment",
+      "status": "reconciled",
+      "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/85#issuecomment-7510578534"
+    },
+    {
+      "effect": "push",
+      "status": "reconciled",
+      "head": "67c67fa4657da25b12065d1507f41648a81f3102"
+    },
+    {
+      "effect": "final-review",
+      "status": "reconciled",
+      "statusAxes": {
+        "standards": 0,
+        "spec": 3
+      }
+    },
+    {
+      "effect": "pass-4-plan",
+      "status": "reconciled",
+      "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/85#issuecomment-7520574308"
+    },
+    {
+      "effect": "push",
+      "status": "reconciled",
+      "head": "55283753cfbc138bb487b0d4f6f30e9e9fbcc05f"
+    },
+    {
+      "effect": "final-review",
+      "status": "reconciled",
+      "statusAxes": {
+        "standards": 0,
+        "spec": 0
+      }
+    }
+  ],
+  "recoveryPolicy": "completed after a separately approved fourth bounded repair pass; no further repair pass is required",
+  "saga": {
+    "dryRun": false,
+    "fixedPoint": "89097e7f06e810eaf84de535a20e33eba8ec2fa9",
+    "revisionFence": "55283753cfbc138bb487b0d4f6f30e9e9fbcc05f",
+    "checkpoints": [
+      "review-1",
+      "plan-1",
+      "implement-1",
+      "review-2",
+      "plan-2",
+      "implement-2",
+      "review-3-budget-exceeded",
+      "plan-4",
+      "implement-4",
+      "review-4-clean"
+    ],
+    "rollbackEvidence": "none required; all operation-owned effects reconciled"
+  },
+  "nextConsumer": null,
+  "createdAt": "2026-12-08T08:17:42.096922+00:00"
+}
