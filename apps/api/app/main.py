@@ -32,7 +32,10 @@ def _openapi_errors() -> dict[int, dict[str, object]]:
     }
 
 
-allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+allowed_origins = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:3000,http://127.0.0.1:3000",
+).split(",")
 
 
 def _error_code(status_code: int) -> str:

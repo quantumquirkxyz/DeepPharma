@@ -2777,7 +2777,7 @@
     "qslp-autopilot": {
       "domain": "routing",
       "tier": "4",
-      "artifactType": "qslp-autopilot",
+      "artifactType": "autopilot",
       "capabilities": [
         "activate an all-canonical-skills QSLP campaign",
         "inventory every canonical Skill and its owned evidence",
@@ -2786,7 +2786,7 @@
         "preserve authority, approvals, provenance, recovery, and bounded-loop state",
         "fail closed on omission, ambiguity, stale state, unsupported capability, or unknown outcome"
       ],
-      "description": "Run a bounded, vendor-neutral QSLP campaign over every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.",
+      "description": "Invoke the vendor-neutral QSLP protocol for every canonical Skill, producing auditable inventory, review, research, prioritization, issue-slicing, dependency-wave, validation, release, and post-release artifacts without assuming a particular agent runtime.",
       "path": ".agents/skills/routing/qslp-autopilot"
     },
     "ship-subissue": {
