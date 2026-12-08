@@ -265,10 +265,10 @@ export function InventoryPanel() {
                 {centros.find((center) => center.id === item.centro_salud_id)?.nombre ??
                   item.centro_salud_id}{" "}
                 · <strong>{item.stock_actual} unidades</strong> ·{" "}
-                <small>
-                  v{item.version} · {item.provenance?.fuente ?? "Sin procedencia"} ·{" "}
-                  {item.estado}
-                </small>
+                 <small>
+                   v{item.version} · {item.provenance?.fuente ?? "Sin procedencia"} ·{" "}
+                   {item.estado} · Actualizado: {item.actualizado_en}
+                 </small>
               </li>
           ))}
         </ul>
