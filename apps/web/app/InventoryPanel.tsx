@@ -85,6 +85,19 @@ function label(value: string | null | undefined) {
   return value ? stateLabel[value] ?? value.replaceAll("_", " ") : "No disponible";
 }
 
+function ageLabel(timestamp: string | null | undefined) {
+  if (!timestamp) return "Edad no disponible";
+  const ageDays = Math.max(
+    0,
+    Math.floor((Date.now() - new Date(timestamp).getTime()) / 86400000),
+  );
+  return `${ageDays} ${ageDays === 1 ? "día" : "días"} de antigüedad`;
+}
+
+function csvCell(value: string | number | null | undefined) {
+  return `"${String(value ?? "No disponible").replaceAll('"', '""')}"`;
+}
+
 async function readResponse<T>(response: Response): Promise<T> {
   if (response.ok) return response.json() as Promise<T>;
   let body: { detail?: string; traceId?: string } = {};
@@ -121,6 +134,7 @@ export function InventoryPanel() {
   const [filterPeriod, setFilterPeriod] = useState("");
   const [filterDate, setFilterDate] = useState("");
   const [filterState, setFilterState] = useState("");
+  const [filterLevel, setFilterLevel] = useState("");
   const [selectedInventoryId, setSelectedInventoryId] = useState<number | null>(null);
   const [selectedAlertId, setSelectedAlertId] = useState<number | null>(null);
   const [history, setHistory] = useState<InventoryHistoryItem[]>([]);
@@ -130,8 +144,38 @@ export function InventoryPanel() {
   const [reviewState, setReviewState] = useState<AlertState>("RECONOCIDA");
   const [reviewNote, setReviewNote] = useState("");
   const [reviewMessage, setReviewMessage] = useState("");
+  const [exportMessage, setExportMessage] = useState("");
 
   const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
+  const visibleInventoryIds = useMemo(
+    () => new Set(items.map((item) => item.id)),
+    [items],
+  );
+  const visiblePredictions = useMemo(
+    () =>
+      predictions.filter(
+        (prediction) =>
+          visibleInventoryIds.has(prediction.inventario_id) &&
+          (!filterLevel || prediction.nivel === filterLevel),
+      ),
+    [filterLevel, predictions, visibleInventoryIds],
+  );
+  const visibleAlerts = useMemo(
+    () =>
+      alerts.filter(
+        (alert) =>
+          visibleInventoryIds.has(alert.inventario_id) &&
+          (!filterLevel || alert.nivel === filterLevel),
+      ),
+    [alerts, filterLevel, visibleInventoryIds],
+  );
+  const selectedAlert = visibleAlerts.find((alert) => alert.id === selectedAlertId);
+  const selectedPrediction = predictions.find(
+    (prediction) => prediction.id === selectedAlert?.prediccion_id,
+  );
+  const selectedInventory = items.find(
+    (item) => item.id === selectedAlert?.inventario_id,
+  );
 
   const loadDashboard = useCallback(async () => {
     if (!token) return;
@@ -146,8 +190,12 @@ export function InventoryPanel() {
           ...(filterDate ? { fecha: filterDate } : {}),
           ...(filterState ? { estado: filterState } : {}),
         })}`, { headers }).then(readResponse<InventoryItem[]>),
-        fetch(`${apiUrl}/api/v1/catalog/medicamentos`).then(readResponse<CatalogItem[]>),
-        fetch(`${apiUrl}/api/v1/catalog/centros-salud`).then(readResponse<CatalogItem[]>),
+        fetch(`${apiUrl}/api/v1/catalog/medicamentos`, { headers }).then(
+          readResponse<CatalogItem[]>,
+        ),
+        fetch(`${apiUrl}/api/v1/catalog/centros-salud`, { headers }).then(
+          readResponse<CatalogItem[]>,
+        ),
         fetch(`${apiUrl}/api/v1/alerts`, { headers }).then(readResponse<AlertItem[]>),
         fetch(`${apiUrl}/api/v1/predictions`, { headers }).then(readResponse<PredictionItem[]>),
       ]);
@@ -251,6 +299,46 @@ export function InventoryPanel() {
     }
   }
 
+  function exportAlerts() {
+    setExportMessage("");
+    if (visibleAlerts.length === 0) {
+      setExportMessage("No hay alertas filtradas para exportar.");
+      return;
+    }
+    const rows = [
+      ["Alerta", "Nivel", "Estado", "Origen", "Cobertura", "Vigencia", "Limitaciones"],
+      ...visibleAlerts.map((alert) => {
+        const prediction = predictions.find(
+          (item) => item.id === alert.prediccion_id,
+        );
+        const inventory = items.find((item) => item.id === alert.inventario_id);
+        return [
+          alert.id,
+          alert.nivel,
+          alert.estado,
+          prediction?.origen,
+          prediction?.dias_cobertura == null
+            ? "INDETERMINADA"
+            : `${prediction.dias_cobertura} días`,
+          inventory?.estado,
+          prediction?.limitaciones.join("; "),
+        ];
+      }),
+    ];
+    const csv = rows.map((row) => row.map(csvCell).join(",")).join("\n");
+    const url = URL.createObjectURL(
+      new Blob([csv], { type: "text/csv;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "deep-pharma-alertas-filtradas.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+    setExportMessage(
+      `Exportación CSV generada con ${visibleAlerts.length} alerta(s) del ámbito autorizado.`,
+    );
+  }
+
   if (!token) {
     return (
       <form className="login-form" onSubmit={login}>
@@ -294,6 +382,7 @@ export function InventoryPanel() {
           <label>Periodo<input value={filterPeriod} onChange={(event) => setFilterPeriod(event.target.value)} /></label>
           <label>Fecha de actualización<input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} /></label>
           <label>Vigencia<select value={filterState} onChange={(event) => setFilterState(event.target.value)}><option value="">Todos</option><option value="ACTUAL">Vigente</option><option value="DESACTUALIZADO">Desactualizado</option></select></label>
+          <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICO">Crítico</option><option value="MEDIO">Medio</option><option value="OK">OK</option><option value="INDETERMINADO">Indeterminado</option></select></label>
         </fieldset>
       </form>
       <form className="inventory-form" onSubmit={submitUpdate}>
@@ -303,11 +392,15 @@ export function InventoryPanel() {
         <button type="submit">Registrar actualización</button>
       </form>
       {formMessage && <p role="status" aria-live="polite">{formMessage}</p>}
-      {alerts.length === 0 ? <p className="state-panel empty-state">No hay alertas dentro del ámbito y filtros seleccionados. Esto es un estado vacío, no un error.</p> : (
+      <div className="export-row">
+        <button type="button" onClick={exportAlerts}>Exportar alertas filtradas (CSV)</button>
+        {exportMessage && <p role="status" aria-live="polite">{exportMessage}</p>}
+      </div>
+      {visibleAlerts.length === 0 ? <p className="state-panel empty-state">No hay alertas dentro del ámbito y filtros seleccionados. Esto es un estado vacío, no un error.</p> : (
         <section className="alert-panel" aria-labelledby="alerts-title">
           <h3 id="alerts-title">Alertas priorizadas para revisión</h3>
           <p>Orden visible actual: nivel reportado por la API. Los umbrales siguen bajo validación.</p>
-          <ul className="inventory-list">{alerts.map((alert) => {
+          <ul className="inventory-list">{visibleAlerts.map((alert) => {
             const prediction = predictions.find((item) => item.id === alert.prediccion_id);
             const inventory = items.find((item) => item.id === alert.inventario_id);
             return <li key={alert.id}><strong>{label(alert.nivel)}</strong> · Estado: {label(alert.estado)} · {inventory?.estado === "DESACTUALIZADO" && <span className="badge warning">DESACTUALIZADO</span>}<br /><small>Origen: {label(prediction?.origen)} · Cobertura: {prediction?.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Creada: {alert.creada_en}</small><br /><button type="button" onClick={() => void loadAlertHistory(alert.id)}>Abrir detalle y registrar revisión</button></li>;
@@ -317,14 +410,52 @@ export function InventoryPanel() {
       <section className="risk-panel" aria-labelledby="risk-title">
         <h3 id="risk-title">Riesgo operativo</h3>
         <p className="risk-disclaimer">Baseline operativa para apoyar la revisión de inventario. No es una predicción clínica ni representa una verdad institucional.</p>
-        {predictions.length === 0 ? <p className="state-panel empty-state">No hay resultados de riesgo disponibles.</p> : <ul className="inventory-list">{predictions.map((prediction) => <li key={prediction.id}><strong>{label(prediction.nivel)}</strong> · Origen: {label(prediction.origen)} · Modelo/versión: {prediction.modelo_version} · Cobertura: {prediction.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Generado: {prediction.generado_en}{prediction.nivel === "INDETERMINADO" && <p className="state-note">Resultado indeterminado: faltan datos suficientes para calcular un nivel.</p>}{prediction.limitaciones.length > 0 && <small>Limitaciones: {prediction.limitaciones.join("; ")}</small>}</li>)}</ul>}
+        {visiblePredictions.length === 0 ? <p className="state-panel empty-state">No hay resultados de riesgo disponibles.</p> : <ul className="inventory-list">{visiblePredictions.map((prediction) => <li key={prediction.id}><strong>{label(prediction.nivel)}</strong> · Origen: {label(prediction.origen)} · Modelo/versión: {prediction.modelo_version} · Cobertura: {prediction.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Generado: {prediction.generado_en}{prediction.nivel === "INDETERMINADO" && <p className="state-note">Resultado indeterminado: faltan datos suficientes para calcular un nivel.</p>}{prediction.limitaciones.length > 0 && <small>Limitaciones: {prediction.limitaciones.join("; ")}</small>}</li>)}</ul>}
       </section>
       <section aria-labelledby="inventory-list-title">
         <h3 id="inventory-list-title">Inventario dentro del ámbito</h3>
         {items.length === 0 ? <p className="state-panel empty-state">No hay inventario registrado para estos filtros.</p> : <ul className="inventory-list">{items.map((item) => <li key={item.id}><strong>{item.stock_actual} unidades</strong> · {medicamentos.find((medicine) => medicine.id === item.medicamento_id)?.nombre ?? `Medicamento ${item.medicamento_id}`} · {centros.find((center) => center.id === item.centro_salud_id)?.nombre ?? `Centro ${item.centro_salud_id}`}<br /><small><span className={item.estado === "DESACTUALIZADO" ? "badge warning" : "badge"}>{label(item.estado)}</span> · Periodo: {item.periodo ?? "No disponible"} · v{item.version} · Fuente: {item.provenance?.fuente ?? "No disponible"} · Actor: {item.provenance?.actor ?? "No disponible"} · Actualizado: {item.actualizado_en}</small> <button type="button" onClick={() => void loadHistory(item.id)}>Ver historial</button></li>)}</ul>}
       </section>
       {selectedInventoryId !== null && <section aria-labelledby="history-title"><h3 id="history-title">Historial del inventario {selectedInventoryId}</h3>{historyState === "loading" && <p role="status">Cargando historial…</p>}{historyState === "error" && <p role="alert">No se pudo cargar el historial.</p>}{historyState === "ready" && (history.length === 0 ? <p className="state-panel empty-state">No hay transiciones registradas.</p> : <ul>{history.map((entry) => <li key={entry.id}>{entry.registrado_en}: {entry.stock_anterior} → {entry.stock_nuevo} · {entry.fuente} · {label(entry.estado)} · Actor: {entry.actor}</li>)}</ul>)}</section>}
-      {selectedAlertId !== null && <section className="review-panel" aria-labelledby="review-title"><h3 id="review-title">Detalle y revisión de alerta {selectedAlertId}</h3>{alertHistoryState === "loading" && <p role="status">Cargando detalle…</p>}{alertHistoryState === "error" && <p role="alert">No se pudo cargar el detalle.</p>}<p>El detalle conserva el estado canónico y no usa REVISADA. La acción sugerida es informativa.</p>{alertHistoryState === "ready" && <>{alertHistory.length === 0 ? <p>No hay revisiones anteriores.</p> : <ul>{alertHistory.map((revision) => <li key={revision.id}>{revision.fecha}: {label(revision.estado_anterior)} → {label(revision.estado_nuevo)} · {revision.actor} · {revision.observacion ?? "Sin observación"}</li>)}</ul>}<form onSubmit={submitReview}><label>Estado objetivo<select value={reviewState} onChange={(event) => setReviewState(event.target.value as AlertState)}><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="RESUELTA">Resuelta</option><option value="DESCARTADA">Descartada</option></select></label><label>Observación<textarea required value={reviewNote} onChange={(event) => setReviewNote(event.target.value)} /></label><button type="submit">Confirmar transición</button></form></>}{reviewMessage && <p role="status" aria-live="polite">{reviewMessage}</p>}</section>}
+      {selectedAlertId !== null && (
+        <section className="review-panel" aria-labelledby="review-title">
+          <h3 id="review-title">Detalle y revisión de alerta {selectedAlertId}</h3>
+          {alertHistoryState === "loading" && <p role="status">Cargando detalle…</p>}
+          {alertHistoryState === "error" && <p role="alert">No se pudo cargar el detalle.</p>}
+          {selectedAlert && selectedPrediction && selectedInventory && (
+            <dl className="detail-grid">
+              <dt>Medicamento</dt>
+              <dd>{medicamentos.find((item) => item.id === selectedInventory.medicamento_id)?.nombre ?? selectedInventory.medicamento_id}</dd>
+              <dt>Centro</dt>
+              <dd>{centros.find((item) => item.id === selectedInventory.centro_salud_id)?.nombre ?? selectedInventory.centro_salud_id}</dd>
+              <dt>Nivel / estado</dt>
+              <dd>{label(selectedAlert.nivel)} / {label(selectedAlert.estado)}</dd>
+              <dt>Origen y modelo</dt>
+              <dd>{label(selectedPrediction.origen)} / {selectedPrediction.modelo_version}</dd>
+              <dt>Cobertura</dt>
+              <dd>{selectedPrediction.dias_cobertura == null ? "Indeterminada" : `${selectedPrediction.dias_cobertura.toFixed(1)} días`}</dd>
+              <dt>Vigencia y edad</dt>
+              <dd><span className={selectedInventory.estado === "DESACTUALIZADO" ? "badge warning" : "badge"}>{label(selectedInventory.estado)}</span> · {ageLabel(selectedInventory.actualizado_en)}</dd>
+              <dt>Limitaciones</dt>
+              <dd>{selectedPrediction.limitaciones.length > 0 ? selectedPrediction.limitaciones.join("; ") : "No declaradas por la API"}</dd>
+              <dt>Acción sugerida</dt>
+              <dd>Revisar inventario y registrar una transición autorizada; no es una orden de compra.</dd>
+            </dl>
+          )}
+          <p>El detalle conserva el estado canónico y no usa REVISADA. La acción sugerida es informativa.</p>
+          {alertHistoryState === "ready" && (
+            <>
+              {alertHistory.length === 0 ? <p>No hay revisiones anteriores.</p> : <ul>{alertHistory.map((revision) => <li key={revision.id}>{revision.fecha}: {label(revision.estado_anterior)} → {label(revision.estado_nuevo)} · {revision.actor} · {revision.observacion ?? "Sin observación"}</li>)}</ul>}
+              <form onSubmit={submitReview}>
+                <label>Estado objetivo<select value={reviewState} onChange={(event) => setReviewState(event.target.value as AlertState)}><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="RESUELTA">Resuelta</option><option value="DESCARTADA">Descartada</option></select></label>
+                <label>Observación<textarea required value={reviewNote} onChange={(event) => setReviewNote(event.target.value)} /></label>
+                <button type="submit">Confirmar transición</button>
+              </form>
+            </>
+          )}
+          {reviewMessage && <p role="status" aria-live="polite">{reviewMessage}</p>}
+        </section>
+      )}
     </>
   );
 }

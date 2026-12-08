@@ -254,6 +254,25 @@ button {
   min-height: 6rem;
 }
 
+.export-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.detail-grid {
+  display: grid;
+  gap: 0.5rem 1rem;
+  grid-template-columns: minmax(8rem, 0.4fr) 1fr;
+  line-height: 1.5;
+}
+
+.detail-grid dd {
+  margin: 0;
+}
+
 button {
   background: var(--accent);
   color: #062223;
