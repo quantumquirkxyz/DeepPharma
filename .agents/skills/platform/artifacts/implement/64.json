@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "issue": 64,
+  "operationId": "implement-issue-64-2026-12-08",
+  "source": {
+    "reference": "https://github.com/quantumquirkxyz/DeepPharma/issues/64",
+    "digest": "sha256:2ff02e03b43255f7eaca8abbca037ce1f2d57e343d61d69ff2f3e282ee68836c"
+  },
+  "fixedPoint": {
+    "ref": "feat/issue-64-scoped-inventory-reads",
+    "commit": "4620e0f8365aba25ee8d3956a4ce22b10f4a24eb",
+    "sourceDigest": "sha256:2ff02e03b43255f7eaca8abbca037ce1f2d57e343d61d69ff2f3e282ee68836c"
+  },
+  "changes": [
+    "apps/api/app/inventory.py",
+    "apps/api/app/models.py",
+    "apps/api/app/schemas.py",
+    "apps/api/migrations/versions/016_inventory_read_audit.py",
+    "apps/api/tests/test_health.py",
+    "apps/web/app/InventoryPanel.tsx"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "cd apps/api && uv run pytest tests/test_health.py -q (36 passed)",
+      "cd apps/api && uv run pytest -q (49 passed)",
+      "cd apps/api && uv run pytest tests/test_migrations.py -q (5 passed)",
+      "cd apps/api && DATABASE_URL=sqlite:////tmp/opencode/issue64-migration.db uv run alembic upgrade head (passed)",
+      "cd apps/api && uv run ruff check app tests && uv run ruff format --check app tests (passed)",
+      "cd apps/web && bun run lint && bun x tsc --noEmit && bun run build (passed)",
+      "git diff --check (passed)"
+    ],
+    "skipped": [
+      "alembic check against the repository's existing deeppharma.db: pre-existing conjuntos_datos unique-index/constraint drift"
+    ],
+    "notes": "Read list and history paths enforce explicit center scope, emit persisted actor/scope/outcome/trace evidence, and redact out-of-scope resources. List rows expose ACTUAL state and latest inventory provenance/integrity references. Synthetic two-center, empty, denied, and history regression coverage is included."
+  },
+  "payload": {
+    "operationId": "implement-issue-64-2026-12-08",
+    "seam": "FastAPI /api/v1 inventory read and history boundary plus existing inventory panel",
+    "fixedPoint": {
+      "ref": "feat/issue-64-scoped-inventory-reads",
+      "commit": "4620e0f8365aba25ee8d3956a4ce22b10f4a24eb",
+      "sourceDigest": "sha256:2ff02e03b43255f7eaca8abbca037ce1f2d57e343d61d69ff2f3e282ee68836c"
+    },
+    "changedFiles": [
+      {"path": "apps/api/app/inventory.py", "before": "sha256:8eb76c479ec6dbff1a004ce90fd935d2f9f8840b1c96cef5dce1bca7310f95d7", "after": "sha256:e577db33902ce83bae4bd201c199582d9ee7a5507b0f72308315d1e4ca3b8c7f"},
+      {"path": "apps/api/app/models.py", "before": "sha256:e7f8599878c431fe6363878fc18d3cde9b22fac3bfcc76e5c5aabc24680f38ac", "after": "sha256:647d022608435cb1fa7d100457379cd29c4d5c53be6a948afa1b795f23bc6033"},
+      {"path": "apps/api/app/schemas.py", "before": "sha256:97824bfecda0734fea688a533d02f626768cd1259a908aeb1e95f39c405c2f17", "after": "sha256:32d9d02bc865b4c451886469ad7cbf9cf86d4b6d33283c6b7ce6c55b2d2bb2fa"},
+      {"path": "apps/api/migrations/versions/016_inventory_read_audit.py", "before": null, "after": "sha256:06c0312bfa36be1454b1c28f0b78e93df181bd9fd7fdc815c2a4eb8cc6469ae6"},
+      {"path": "apps/api/tests/test_health.py", "before": "sha256:905950a978b3024e8cdba2dd0af02d10125836495e8cfe3f109219383c3860d7", "after": "sha256:16d3423d2e9b3853ab938a7979b0cad2316329329a9b611653bcc6990b5a143d"},
+      {"path": "apps/web/app/InventoryPanel.tsx", "before": "sha256:9dc5c55c4b59fb9225371a6cd72805935c91fe89767a043985dddc6b2f0243fe", "after": "sha256:b6acba66d0fed2bf45a1dfc8f0fbfb54cb08924fa2bb8bb633523730492d691d"}
+    ],
+    "commandEvidence": [
+      {"argv": ["uv", "run", "pytest", "-q"], "executable": "uv", "version": "0.11.3", "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api", "exitStatus": 0},
+      {"argv": ["bun", "run", "lint"], "executable": "bun", "version": "1.4.0", "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web", "exitStatus": 0},
+      {"argv": ["bun", "x", "tsc", "--noEmit"], "executable": "bun", "version": "1.4.0", "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web", "exitStatus": 0},
+      {"argv": ["bun", "run", "build"], "executable": "bun", "version": "1.4.0", "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web", "exitStatus": 0}
+    ],
+    "testsRun": ["API focused suite: 36 passed", "API full suite: 49 passed", "migration tests: 5 passed", "frontend lint/typecheck/build: passed"],
+    "testsSkipped": [{"name": "repository database alembic check", "reason": "pre-existing conjuntos_datos schema drift; isolated upgrade to head passed"}],
+    "coverage": {"denominator": "49 API tests plus focused inventory regressions", "result": "passed; no coverage collector configured"},
+    "mutationEvidence": "No mutation testing tool configured; scope-denial, empty-state, history-denial, and integrity provenance assertions pass.",
+    "securityEvidence": "Explicit scope assignment is required; out-of-scope responses contain no inventory row and use structured redacted errors with traceId.",
+    "performanceEvidence": "Existing bounded page limit remains applied; no benchmark configured.",
+    "independentVerifier": {"identity": "post-implementation API, migration, frontend, and diff gates", "result": "passed at fixed point; unrelated repository alembic drift remains documented"},
+    "approvals": [{"type": "implementation", "approver": "user", "scope": "issue #64; no push, PR, issue closure, or unrelated cleanup"}],
+    "blockers": ["Pre-existing alembic check drift in conjuntos_datos is outside issue #64."],
+    "canonicalStatus": "completed"
+  },
+  "branch": "feat/issue-64-scoped-inventory-reads",
+  "commitSha": "4620e0f8365aba25ee8d3956a4ce22b10f4a24eb",
+  "nextConsumer": "publish-open-pr",
+  "qualityGateResults": {"gateIde": "pass", "gatePreCommit": "pass", "gateCi": "pass"},
+  "riskRemaining": "Local auth remains demo identity, and institutional scope assignments plus production SALMI integration remain out of scope."
+}
