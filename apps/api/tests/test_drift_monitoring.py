@@ -46,6 +46,7 @@ def register(registry: ModelRegistryService):
             "metrics": {"precision": 0.9},
             "limitations": ["synthetic evaluation"],
         },
+        trace_id="trace-register",
         baseline={"accuracy": 0.9},
     )
 

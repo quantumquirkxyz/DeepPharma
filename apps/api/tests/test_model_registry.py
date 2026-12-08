@@ -1,5 +1,5 @@
 import itertools
-from datetime import UTC, datetime
+from datetime import datetime
 
 import pytest
 from sqlalchemy import create_engine, text
@@ -52,6 +52,7 @@ def register(registry: ModelRegistryService, **overrides):
         "digest": digest_bytes(b"artifact"),
         "owner": "engineer",
         "model_card": model_card(),
+        "trace_id": "trace-register",
         "baseline": {"accuracy": 0.9},
     }
     payload.update(overrides)
@@ -59,24 +60,31 @@ def register(registry: ModelRegistryService, **overrides):
 
 
 def test_lifecycle_follows_adr_009_and_is_hash_linked(session):
-    registry = ModelRegistryService(
-        session, clock=lambda: datetime(2026, 1, 1, tzinfo=UTC)
-    )
+    registry = ModelRegistryService(session)
     model = register(registry)
     assert model.state == ModelState.TRAINED
 
     registry.transition(
-        model.id, ModelState.EVALUATED, actor="reviewer", reason="evaluation complete"
+        model.id,
+        ModelState.EVALUATED,
+        actor="reviewer",
+        reason="evaluation complete",
+        trace_id="trace-evaluate",
     )
     registry.transition(
         model.id,
         ModelState.APPROVED,
         actor="reviewer",
         reason="criteria met",
+        trace_id="trace-approve",
         approval_ref="approval-2026-001",
     )
     registry.transition(
-        model.id, ModelState.RETIRED, actor="admin", reason="replaced by v2"
+        model.id,
+        ModelState.RETIRED,
+        actor="admin",
+        reason="replaced by v2",
+        trace_id="trace-retire",
     )
 
     assert registry.get(model.id).state == ModelState.RETIRED
@@ -86,6 +94,9 @@ def test_lifecycle_follows_adr_009_and_is_hash_linked(session):
     for previous, current in itertools.pairwise(history):
         assert current.previous_hash == previous.event_hash
     assert registry.verify_history(model.id) is True
+    assert history[0].trace_id == "trace-register"
+    assert history[2].trace_id == "trace-approve"
+    assert isinstance(history[0].created_at, datetime)
     approval = history[2]
     assert approval.outcome == "applied"
     assert approval.scope["approval_ref"] == "approval-2026-001"
@@ -103,16 +114,28 @@ def test_approval_requires_evaluation_and_an_approval_reference(session):
     model = register(registry)
     with pytest.raises(ModelRegistryError) as error:
         registry.transition(
-            model.id, ModelState.APPROVED, actor="reviewer", reason="looks fine"
+            model.id,
+            ModelState.APPROVED,
+            actor="reviewer",
+            reason="looks fine",
+            trace_id="trace-approve",
         )
     assert error.value.code == "INVALID_TRANSITION"
 
     registry.transition(
-        model.id, ModelState.EVALUATED, actor="reviewer", reason="evaluated"
+        model.id,
+        ModelState.EVALUATED,
+        actor="reviewer",
+        reason="evaluated",
+        trace_id="trace-evaluate",
     )
     with pytest.raises(ModelRegistryError) as error:
         registry.transition(
-            model.id, ModelState.APPROVED, actor="reviewer", reason="looks fine"
+            model.id,
+            ModelState.APPROVED,
+            actor="reviewer",
+            reason="looks fine",
+            trace_id="trace-approve",
         )
     assert error.value.code == "APPROVAL_REQUIRED"
     assert registry.get(model.id).state == ModelState.EVALUATED
@@ -123,7 +146,13 @@ def test_registry_rejects_invalid_transition_duplicate_and_bad_digest(session):
     registry = ModelRegistryService(session)
     model = register(registry)
     with pytest.raises(ModelRegistryError) as error:
-        registry.transition(model.id, ModelState.RETIRED, actor="e", reason="skip")
+        registry.transition(
+            model.id,
+            ModelState.RETIRED,
+            actor="e",
+            reason="skip",
+            trace_id="trace-skip",
+        )
     assert error.value.code == "INVALID_TRANSITION"
     with pytest.raises(ModelRegistryError) as error:
         register(registry)
@@ -165,12 +194,19 @@ def test_registry_rejects_malformed_model_evidence(session, field, value):
 def test_kill_switch_blocks_operational_use_then_recovers(session):
     registry = ModelRegistryService(session)
     model = register(registry)
-    registry.transition(model.id, ModelState.EVALUATED, actor="r", reason="evaluated")
+    registry.transition(
+        model.id,
+        ModelState.EVALUATED,
+        actor="r",
+        reason="evaluated",
+        trace_id="trace-evaluate",
+    )
     registry.transition(
         model.id,
         ModelState.APPROVED,
         actor="r",
         reason="approved",
+        trace_id="trace-approve",
         approval_ref="approval-1",
     )
     assert registry.is_operational(model.id) is True
@@ -180,13 +216,38 @@ def test_kill_switch_blocks_operational_use_then_recovers(session):
         enabled=True,
         actor="admin",
         reason="incident",
+        trace_id="trace-kill",
         scope={"service": "inference"},
     )
     assert registry.is_operational(model.id) is False
     registry.set_kill_switch(
-        model.id, enabled=False, actor="admin", reason="incident resolved"
+        model.id,
+        enabled=False,
+        actor="admin",
+        reason="incident resolved",
+        trace_id="trace-recover",
     )
     assert registry.is_operational(model.id) is True
+
+
+def test_kill_switch_requires_actor_reason_and_trace_id(session):
+    registry = ModelRegistryService(session)
+    model = register(registry)
+    with pytest.raises(ModelRegistryError) as error:
+        registry.set_kill_switch(
+            model.id, enabled=True, actor="  ", reason="x", trace_id="t"
+        )
+    assert error.value.code == "ACTOR_REQUIRED"
+    with pytest.raises(ModelRegistryError) as error:
+        registry.set_kill_switch(
+            model.id, enabled=True, actor="a", reason=" ", trace_id="t"
+        )
+    assert error.value.code == "REASON_REQUIRED"
+    with pytest.raises(ModelRegistryError) as error:
+        registry.set_kill_switch(
+            model.id, enabled=True, actor="a", reason="x", trace_id=" "
+        )
+    assert error.value.code == "TRACE_ID_REQUIRED"
 
 
 def test_registry_events_are_append_only_and_tampering_is_detected(session):
@@ -210,10 +271,29 @@ def test_registry_events_are_append_only_and_tampering_is_detected(session):
     assert registry.verify_history(model.id) is False
 
 
-def test_serialize_model_keeps_identity_and_state(session):
+def test_deleting_the_newest_event_breaks_the_anchor(session):
+    registry = ModelRegistryService(session)
+    model = register(registry)
+    assert registry.verify_history(model.id) is True
+
+    session.execute(
+        text(
+            "DELETE FROM model_registry_events WHERE model_id = :model_id "
+            "AND id = (SELECT MAX(id) FROM model_registry_events "
+            "WHERE model_id = :model_id)"
+        ),
+        {"model_id": model.id},
+    )
+    session.commit()
+    assert registry.verify_history(model.id) is False
+
+
+def test_serialize_model_keeps_identity_state_and_anchor(session):
     registry = ModelRegistryService(session)
     model = register(registry)
     payload = serialize_model(registry.get(model.id))
     assert payload["id"] == model.id
     assert payload["state"] == ModelState.TRAINED
     assert payload["digest"] == digest_bytes(b"artifact")
+    assert payload["event_count"] == 1
+    assert payload["event_chain_head"] is not None

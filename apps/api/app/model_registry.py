@@ -139,6 +139,8 @@ class RegisteredModel(RegistryBase):
     model_card: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
     baseline: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
     kill_switch_enabled: Mapped[bool] = mapped_column(nullable=False, default=False)
+    event_chain_head: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    event_count: Mapped[int] = mapped_column(nullable=False, default=0)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )
@@ -160,7 +162,10 @@ class ModelRegistryEvent(RegistryBase):
     reason: Mapped[str] = mapped_column(String(500), nullable=False)
     scope: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
     outcome: Mapped[str] = mapped_column(String(40), nullable=False)
-    created_at: Mapped[str] = mapped_column(String(40), nullable=False)
+    trace_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
     previous_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
     event_hash: Mapped[str] = mapped_column(String(64), nullable=False)
 
@@ -183,6 +188,14 @@ def _event_hash(payload: dict[str, Any]) -> str:
     return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()
 
 
+def _canonical_timestamp(value: datetime) -> str:
+    """Hash timestamps identically across SQLite (naive) and PostgreSQL (aware)."""
+
+    if value.tzinfo is not None:
+        value = value.astimezone(UTC).replace(tzinfo=None)
+    return value.isoformat()
+
+
 def _model_payload(model: RegisteredModel) -> dict[str, Any]:
     return {
         "id": model.id,
@@ -194,6 +207,8 @@ def _model_payload(model: RegisteredModel) -> dict[str, Any]:
         "model_card": model.model_card,
         "baseline": model.baseline,
         "kill_switch_enabled": model.kill_switch_enabled,
+        "event_chain_head": model.event_chain_head,
+        "event_count": model.event_count,
         "created_at": model.created_at.isoformat(),
         "updated_at": model.updated_at.isoformat(),
     }
@@ -220,6 +235,7 @@ class ModelRegistryService:
         digest: str,
         owner: str,
         model_card: dict[str, Any],
+        trace_id: str,
         baseline: dict[str, Any] | None = None,
         reason: str = "candidate_registered",
     ) -> RegisteredModel:
@@ -234,6 +250,9 @@ class ModelRegistryService:
         name = _require(name, code="INVALID_MODEL", message="name is required")
         version = _require(version, code="INVALID_MODEL", message="version is required")
         owner = _require(owner, code="INVALID_MODEL", message="owner is required")
+        trace_id = _require(
+            trace_id, code="TRACE_ID_REQUIRED", message="traceId is required"
+        )
         if self.session.scalar(
             select(RegisteredModel).where(
                 RegisteredModel.name == name, RegisteredModel.version == version
@@ -258,7 +277,7 @@ class ModelRegistryService:
         )
         self.session.add(model)
         self.session.flush()
-        self._event(model, "register", owner, reason, {}, "recorded")
+        self._event(model, "register", owner, reason, {}, "recorded", trace_id)
         self.session.commit()
         self.session.refresh(model)
         return model
@@ -276,6 +295,7 @@ class ModelRegistryService:
         *,
         actor: str,
         reason: str,
+        trace_id: str,
         approval_ref: str | None = None,
     ) -> RegisteredModel:
         model = self.get(model_id)
@@ -288,6 +308,9 @@ class ModelRegistryService:
             )
         actor = _require(actor, code="ACTOR_REQUIRED", message="actor is required")
         reason = _require(reason, code="REASON_REQUIRED", message="reason is required")
+        trace_id = _require(
+            trace_id, code="TRACE_ID_REQUIRED", message="traceId is required"
+        )
         scope: dict[str, Any] = {"from": current.value, "to": target.value}
         if target is ModelState.APPROVED:
             approval_ref = _require(
@@ -298,7 +321,7 @@ class ModelRegistryService:
             scope["approval_ref"] = approval_ref
         model.state = target.value
         model.updated_at = self.clock()
-        self._event(model, "state_change", actor, reason, scope, "applied")
+        self._event(model, "state_change", actor, reason, scope, "applied", trace_id)
         self.session.commit()
         self.session.refresh(model)
         return model
@@ -310,8 +333,14 @@ class ModelRegistryService:
         enabled: bool,
         actor: str,
         reason: str,
+        trace_id: str,
         scope: dict[str, Any] | None = None,
     ) -> RegisteredModel:
+        actor = _require(actor, code="ACTOR_REQUIRED", message="actor is required")
+        reason = _require(reason, code="REASON_REQUIRED", message="reason is required")
+        trace_id = _require(
+            trace_id, code="TRACE_ID_REQUIRED", message="traceId is required"
+        )
         model = self.get(model_id)
         model.kill_switch_enabled = enabled
         model.updated_at = self.clock()
@@ -322,6 +351,7 @@ class ModelRegistryService:
             reason,
             scope or {},
             "disabled" if enabled else "recovered",
+            trace_id,
         )
         self.session.commit()
         self.session.refresh(model)
@@ -347,10 +377,16 @@ class ModelRegistryService:
         )
 
     def verify_history(self, model_id: str) -> bool:
-        """Return True only when every event links to its predecessor by hash."""
+        """Verify links, the persisted tail hash and the event count.
 
+        Anchoring the tail detects deletion of the newest event, which a
+        forward-only hash walk cannot see.
+        """
+
+        model = self.get(model_id)
+        events = self.history(model_id)
         previous = None
-        for entry in self.history(model_id):
+        for entry in events:
             payload = {
                 "model_id": entry.model_id,
                 "action": entry.action,
@@ -358,7 +394,8 @@ class ModelRegistryService:
                 "reason": entry.reason,
                 "scope": entry.scope,
                 "outcome": entry.outcome,
-                "created_at": entry.created_at,
+                "trace_id": entry.trace_id,
+                "created_at": _canonical_timestamp(entry.created_at),
                 "previous_hash": entry.previous_hash,
             }
             if entry.previous_hash != previous or entry.event_hash != _event_hash(
@@ -366,7 +403,7 @@ class ModelRegistryService:
             ):
                 return False
             previous = entry.event_hash
-        return True
+        return model.event_chain_head == previous and model.event_count == len(events)
 
     def _event(
         self,
@@ -376,6 +413,7 @@ class ModelRegistryService:
         reason: str,
         scope: dict[str, Any],
         outcome: str,
+        trace_id: str,
     ) -> ModelRegistryEvent:
         previous = self.session.scalar(
             select(ModelRegistryEvent.event_hash)
@@ -390,11 +428,25 @@ class ModelRegistryService:
             "reason": reason,
             "scope": scope,
             "outcome": outcome,
-            "created_at": now.isoformat(),
+            "trace_id": trace_id,
+            "created_at": _canonical_timestamp(now),
             "previous_hash": previous,
         }
-        event = ModelRegistryEvent(**payload, event_hash=_event_hash(payload))
+        event = ModelRegistryEvent(
+            model_id=model.id,
+            action=action,
+            actor=actor,
+            reason=reason,
+            scope=scope,
+            outcome=outcome,
+            trace_id=trace_id,
+            created_at=now,
+            previous_hash=previous,
+            event_hash=_event_hash(payload),
+        )
         self.session.add(event)
+        model.event_chain_head = event.event_hash
+        model.event_count = (model.event_count or 0) + 1
         return event
 
 

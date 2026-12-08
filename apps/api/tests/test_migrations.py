@@ -156,11 +156,14 @@ def assert_head_schema(database: Path) -> None:
         "event_hash",
         "scope",
         "outcome",
+        "trace_id",
     } <= columns["model_registry_events"]
     assert {
         "digest",
         "state",
         "kill_switch_enabled",
+        "event_chain_head",
+        "event_count",
     } <= columns["registered_models"]
     assert {
         "evidence_scope",

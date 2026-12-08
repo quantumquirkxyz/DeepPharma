@@ -27,6 +27,8 @@ def upgrade() -> None:
         sa.Column("model_card", sa.JSON(), nullable=False),
         sa.Column("baseline", sa.JSON(), nullable=False),
         sa.Column("kill_switch_enabled", sa.Boolean(), nullable=False),
+        sa.Column("event_chain_head", sa.String(length=64), nullable=True),
+        sa.Column("event_count", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False),
         sa.UniqueConstraint("name", "version", name="uq_registered_model_name_version"),
@@ -42,7 +44,8 @@ def upgrade() -> None:
         sa.Column("reason", sa.String(length=500), nullable=False),
         sa.Column("scope", sa.JSON(), nullable=False),
         sa.Column("outcome", sa.String(length=40), nullable=False),
-        sa.Column("created_at", sa.String(length=40), nullable=False),
+        sa.Column("trace_id", sa.String(length=64), nullable=False),
+        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("previous_hash", sa.String(length=64), nullable=True),
         sa.Column("event_hash", sa.String(length=64), nullable=False),
     )
@@ -54,9 +57,36 @@ def upgrade() -> None:
         "model_registry_events",
         ["model_id", "created_at"],
     )
+    _create_postgres_append_only_guard()
+
+
+def _create_postgres_append_only_guard() -> None:
+    if op.get_bind().dialect.name != "postgresql":
+        return
+    op.execute(
+        """
+        CREATE OR REPLACE FUNCTION dp_model_registry_events_append_only()
+        RETURNS trigger AS $$
+        BEGIN
+            RAISE EXCEPTION 'model_registry_events es append-only';
+        END;
+        $$ LANGUAGE plpgsql;
+        """
+    )
+    op.execute(
+        "CREATE TRIGGER dp_model_registry_events_guard "
+        "BEFORE UPDATE OR DELETE ON model_registry_events "
+        "FOR EACH ROW EXECUTE FUNCTION dp_model_registry_events_append_only()"
+    )
 
 
 def downgrade() -> None:
+    if op.get_bind().dialect.name == "postgresql":
+        op.execute(
+            "DROP TRIGGER IF EXISTS dp_model_registry_events_guard "
+            "ON model_registry_events"
+        )
+        op.execute("DROP FUNCTION IF EXISTS dp_model_registry_events_append_only()")
     op.drop_index(
         "ix_model_registry_events_model_time", table_name="model_registry_events"
     )
