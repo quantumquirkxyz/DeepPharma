@@ -58,6 +58,48 @@ def _refresh_inventory_hashes(bind) -> None:
         previous_hash = integrity_hash
 
 
+def _refresh_legacy_inventory_hashes(bind) -> None:
+    rows = list(
+        bind.execute(
+            sa.text(
+                "SELECT id, registrado_en, inventario_id, stock_anterior, "
+                "stock_nuevo, fuente, actor, trace_id FROM registro_inventario "
+                "ORDER BY id"
+            )
+        )
+    )
+    previous_hash = None
+    for row in rows:
+        values = (
+            row.id,
+            row.registrado_en.isoformat() if row.registrado_en is not None else None,
+            row.inventario_id,
+            row.stock_anterior,
+            row.stock_nuevo,
+            row.fuente,
+            row.actor,
+            row.trace_id,
+            previous_hash,
+        )
+        integrity_hash = hashlib.sha256(
+            "|".join(
+                str(value) if value is not None else "" for value in values
+            ).encode()
+        ).hexdigest()
+        bind.execute(
+            sa.text(
+                "UPDATE registro_inventario SET previous_hash=:previous_hash, "
+                "integrity_hash=:integrity_hash WHERE id=:id"
+            ),
+            {
+                "id": row.id,
+                "previous_hash": previous_hash,
+                "integrity_hash": integrity_hash,
+            },
+        )
+        previous_hash = integrity_hash
+
+
 def upgrade() -> None:
     op.add_column(
         "inventario_actual",
@@ -156,6 +198,10 @@ def downgrade() -> None:
     bind = op.get_bind()
     if bind.dialect.name == "postgresql":
         op.execute(
+            "DROP TRIGGER IF EXISTS dp_inventory_append_only_guard "
+            "ON registro_inventario"
+        )
+        op.execute(
             "DROP TRIGGER IF EXISTS dp_inventory_read_audit_append_only_guard "
             "ON auditoria_lectura_inventario"
         )
@@ -190,6 +236,16 @@ BEGIN
 END $$;
 """
         )
+        _refresh_legacy_inventory_hashes(bind)
+        op.execute(
+            """
+CREATE TRIGGER dp_inventory_append_only_guard
+BEFORE UPDATE OR DELETE ON registro_inventario FOR EACH ROW
+EXECUTE FUNCTION dp_inventory_append_only()
+"""
+        )
+    else:
+        _refresh_legacy_inventory_hashes(bind)
     op.drop_table("auditoria_lectura_inventario")
     for column in ("actualizado_en", "estado", "version", "periodo"):
         op.drop_column("registro_inventario", column)
