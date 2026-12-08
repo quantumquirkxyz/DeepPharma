@@ -17,6 +17,11 @@ from app.model_registry import (
     serialize_model,
 )
 
+APPROVAL_EVIDENCE = {
+    "baseline_comparison": "report://evaluation/baseline-vs-candidate",
+    "temporal_validation": "report://evaluation/temporal-holdout",
+}
+
 
 @pytest.fixture()
 def session():
@@ -78,6 +83,7 @@ def test_lifecycle_follows_adr_009_and_is_hash_linked(session):
         reason="criteria met",
         trace_id="trace-approve",
         approval_ref="approval-2026-001",
+        approval_evidence=APPROVAL_EVIDENCE,
     )
     registry.transition(
         model.id,
@@ -100,6 +106,14 @@ def test_lifecycle_follows_adr_009_and_is_hash_linked(session):
     approval = history[2]
     assert approval.outcome == "applied"
     assert approval.scope["approval_ref"] == "approval-2026-001"
+    assert (
+        approval.scope["baseline_comparison"]
+        == APPROVAL_EVIDENCE["baseline_comparison"]
+    )
+    assert (
+        approval.scope["temporal_validation"]
+        == APPROVAL_EVIDENCE["temporal_validation"]
+    )
 
 
 def test_lifecycle_vocabulary_matches_experiment_lifecycle():
@@ -138,6 +152,33 @@ def test_approval_requires_evaluation_and_an_approval_reference(session):
             trace_id="trace-approve",
         )
     assert error.value.code == "APPROVAL_REQUIRED"
+
+    with pytest.raises(ModelRegistryError) as error:
+        registry.transition(
+            model.id,
+            ModelState.APPROVED,
+            actor="reviewer",
+            reason="looks fine",
+            trace_id="trace-approve",
+            approval_ref="approval-1",
+        )
+    assert error.value.code == "APPROVAL_EVIDENCE_REQUIRED"
+
+    for field in ("baseline_comparison", "temporal_validation"):
+        for value in ("   ", None, 42):
+            with pytest.raises(ModelRegistryError) as error:
+                registry.transition(
+                    model.id,
+                    ModelState.APPROVED,
+                    actor="reviewer",
+                    reason="looks fine",
+                    trace_id="trace-approve",
+                    approval_ref="approval-1",
+                    approval_evidence={**APPROVAL_EVIDENCE, field: value},
+                )
+            assert error.value.code == "APPROVAL_EVIDENCE_REQUIRED"
+            assert field in error.value.message
+
     assert registry.get(model.id).state == ModelState.EVALUATED
     assert len(registry.history(model.id)) == 2
 
@@ -208,6 +249,7 @@ def test_kill_switch_blocks_operational_use_then_recovers(session):
         reason="approved",
         trace_id="trace-approve",
         approval_ref="approval-1",
+        approval_evidence=APPROVAL_EVIDENCE,
     )
     assert registry.is_operational(model.id) is True
 

@@ -295,6 +295,7 @@ class ModelRegistryService:
         reason: str,
         trace_id: str,
         approval_ref: str | None = None,
+        approval_evidence: dict[str, Any] | None = None,
     ) -> RegisteredModel:
         model = self.get(model_id)
         target = ModelState(target)
@@ -317,6 +318,23 @@ class ModelRegistryService:
                 message="approving a model requires an approval reference",
             )
             scope["approval_ref"] = approval_ref
+            if not isinstance(approval_evidence, dict):
+                raise ModelRegistryError(
+                    "APPROVAL_EVIDENCE_REQUIRED",
+                    "approving a model requires approval evidence",
+                )
+            for field in ("baseline_comparison", "temporal_validation"):
+                value = approval_evidence.get(field)
+                if not isinstance(value, str):
+                    raise ModelRegistryError(
+                        "APPROVAL_EVIDENCE_REQUIRED",
+                        f"approving a model requires {field} evidence",
+                    )
+                scope[field] = _require(
+                    value,
+                    code="APPROVAL_EVIDENCE_REQUIRED",
+                    message=f"approving a model requires {field} evidence",
+                )
         model.state = target.value
         model.updated_at = self.clock()
         self._event(model, "state_change", actor, reason, scope, "applied", trace_id)
