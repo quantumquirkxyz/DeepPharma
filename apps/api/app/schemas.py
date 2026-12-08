@@ -125,3 +125,4 @@ class AlertManagementRead(BaseModel):
     correlation_id: str | None = Field(
         default=None, serialization_alias="correlationId"
     )
+    integrity_hash: str | None = None
