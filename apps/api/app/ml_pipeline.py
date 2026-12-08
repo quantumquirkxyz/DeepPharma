@@ -7,6 +7,7 @@ immutable, content-addressed experiment result and never approves a model.
 from __future__ import annotations
 
 import platform
+import re
 import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -39,6 +40,7 @@ class MLPipelineError(ValueError):
 class ExperimentState(StrEnum):
     TRAINED = "ENTRENADO"
     EVALUATED = "EVALUADO"
+    FALLBACK_DEGRADED = "FALLBACK_DETERMINISTA"
     APPROVED = "APROBADO"
     RETIRED = "RETIRADO"
 
@@ -66,6 +68,7 @@ class ExperimentConfig:
     baseline_id: str = "baseline-rules-1"
     baseline_enabled: bool = False
     baseline_approved: bool = False
+    model_available: bool = True
     schema_version: str = "experiment-1"
     provenance: DatasetProvenance = DatasetProvenance.SYNTHETIC
 
@@ -96,6 +99,7 @@ class ExperimentConfig:
             "baseline_id": self.baseline_id,
             "baseline_enabled": self.baseline_enabled,
             "baseline_approved": self.baseline_approved,
+            "model_available": self.model_available,
             "schema_version": self.schema_version,
             "provenance": self.provenance.value,
         }
@@ -319,6 +323,9 @@ class ModelCard:
     fallback_origin: str | None
     limitations: tuple[str, ...]
     explanation_method: str = "centroid-distance-feature-contribution"
+    trace_id: str = ""
+    fallback_cause: str | None = None
+    fallback_version: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -337,11 +344,15 @@ class ModelCard:
             "fallback_origin": self.fallback_origin,
             "limitations": list(self.limitations),
             "explanation_method": self.explanation_method,
+            "traceId": self.trace_id,
+            "fallback_cause": self.fallback_cause,
+            "fallback_version": self.fallback_version,
         }
 
 
 @dataclass(frozen=True, slots=True)
 class ExperimentResult:
+    trace_id: str
     model_card: ModelCard
     partition: TemporalPartition
     config: ExperimentConfig
@@ -352,6 +363,7 @@ class ExperimentResult:
 
     def as_dict(self) -> dict[str, Any]:
         return {
+            "traceId": self.trace_id,
             "model_card": self.model_card.as_dict(),
             "partition": self.partition.as_dict(),
             "configuration": self.config.as_dict(),
@@ -408,6 +420,17 @@ def run_experiment(
     records: Sequence[Mapping[str, Any]], config: ExperimentConfig
 ) -> ExperimentResult:
     materialized = tuple(dict(row) for row in records)
+    leakage_fields = {
+        field
+        for field in config.feature_fields
+        if field == config.target_field
+        or re.search(r"(^|_)(future|target|outcome|label|leak)(_|$)", field)
+    }
+    if leakage_fields:
+        raise MLPipelineError(
+            "INFORMATION_LEAKAGE",
+            f"Los features contienen campos derivados del objetivo: {sorted(leakage_fields)}",
+        )
     required = set(config.feature_fields) | {
         config.target_field,
         config.timestamp_field,
@@ -439,65 +462,128 @@ def run_experiment(
             "El fallback determinista requiere habilitación y aprobación",
         )
     materialized = validation.records
+    trace_id = content_digest(
+        {
+            "dataset_hash": validation.dataset_hash,
+            "schema_digest": validation.schema_digest,
+            "configuration_hash": config.fingerprint(),
+        }
+    )
     partition = temporal_split(materialized, config)
     train = tuple(materialized[i] for i in partition.train_indices)
     test = tuple(materialized[i] for i in partition.test_indices)
     train_labels = tuple(row[config.target_field] for row in train)
     test_labels = tuple(row[config.target_field] for row in test)
-    model = CentroidClassifier(config.feature_fields, config.positive_label).fit(
-        train, train_labels
-    )
-    scores = model.scores(test)
-    predictions = tuple(score >= 0 for score in scores)
-    labels = tuple(label == config.positive_label for label in test_labels)
-    metrics = _metrics(labels, predictions, scores)
-    baseline_metrics = (
-        RulesBaseline(config.feature_fields, config.positive_label).score(
-            test, test_labels
-        )
-        if config.baseline_enabled
-        else None
-    )
     model_id = f"{config.experiment_id}:{config.version}"
-    explanations = tuple(
-        explain_prediction(
-            model,
-            row,
-            model_id=model_id,
-            horizon=partition.test_horizon[0],
-            source=config.provenance.value,
-            limitations=("Operacional, no causal ni clínico.",),
+    labels = tuple(label == config.positive_label for label in test_labels)
+    fallback = RulesBaseline(config.feature_fields, config.positive_label)
+    if not config.model_available:
+        if not config.baseline_enabled:
+            raise MLPipelineError(
+                "MODEL_UNAVAILABLE",
+                "El modelo no está disponible y no se habilitó un fallback",
+            )
+        predictions = fallback.predict(test)
+        metrics = fallback.score(test, test_labels)
+        baseline_metrics = None
+        model_origin = "MODEL_UNAVAILABLE"
+        fallback_origin = "DETERMINISTIC_FALLBACK"
+        state = ExperimentState.FALLBACK_DEGRADED
+        fallback_cause = "MODEL_UNAVAILABLE"
+        explanations = tuple(
+            {
+                "model_id": model_id,
+                "source": config.provenance.value,
+                "horizon": partition.test_horizon[0],
+                "influential_variables": [],
+                "limitations": [
+                    "Fallback determinista por indisponibilidad del modelo.",
+                    "Operacional, no causal ni clínico.",
+                ],
+                "interpretation_scope": "operational, non-causal, non-clinical",
+            }
+            for _ in test
         )
-        for row in test
-    )
+        model_artifact = {
+            "algorithm": config.baseline_id,
+            "feature_fields": list(config.feature_fields),
+            "origin": fallback_origin,
+        }
+    else:
+        model = CentroidClassifier(config.feature_fields, config.positive_label).fit(
+            train, train_labels
+        )
+        scores = model.scores(test)
+        predictions = tuple(score >= 0 for score in scores)
+        metrics = _metrics(labels, predictions, scores)
+        baseline_metrics = (
+            fallback.score(test, test_labels) if config.baseline_enabled else None
+        )
+        model_origin = "MODEL"
+        fallback_origin = "DETERMINISTIC_FALLBACK" if config.baseline_enabled else None
+        state = ExperimentState.EVALUATED
+        fallback_cause = None
+        explanations = tuple(
+            explain_prediction(
+                model,
+                row,
+                model_id=model_id,
+                horizon=partition.test_horizon[0],
+                source=config.provenance.value,
+                limitations=("Operacional, no causal ni clínico.",),
+            )
+            for row in test
+        )
+        model_artifact = model.artifact()
     artifact = {
-        "model": model.artifact(),
+        "model": model_artifact,
         "config": config.as_dict(),
         "dataset_hash": dataset_hash(materialized),
         "schema_digest": validation.schema_digest,
         "provenance": validation.provenance.value,
         "partition": partition.as_dict(),
         "explanations": list(explanations),
+        "traceId": trace_id,
+        "fallback": (
+            {
+                "cause": fallback_cause,
+                "version": config.baseline_id,
+                "origin": fallback_origin,
+                "state": state.value,
+            }
+            if fallback_cause
+            else None
+        ),
     }
     digest = content_digest(artifact)
     card = ModelCard(
-        model_id,
-        ExperimentState.EVALUATED,
-        dataset_hash(materialized),
-        config.fingerprint(),
-        config.seed,
-        metrics,
-        baseline_metrics,
-        "MODEL",
-        "DETERMINISTIC_FALLBACK" if config.baseline_enabled else None,
-        (
+        model_id=model_id,
+        state=state,
+        dataset_hash=dataset_hash(materialized),
+        configuration_hash=config.fingerprint(),
+        seed=config.seed,
+        metrics=metrics,
+        baseline_metrics=baseline_metrics,
+        model_origin=model_origin,
+        fallback_origin=fallback_origin,
+        limitations=(
             "Validación temporal única; no demuestra validez clínica.",
             "El baseline es fallback y no un modelo aprobado.",
             "La explicación es operacional, no causal.",
         ),
+        trace_id=trace_id,
+        fallback_cause=fallback_cause,
+        fallback_version=config.baseline_id if fallback_cause else None,
     )
     return ExperimentResult(
-        card, partition, config, artifact, digest, _environment(), explanations
+        trace_id,
+        card,
+        partition,
+        config,
+        artifact,
+        digest,
+        _environment(),
+        explanations,
     )
 
 

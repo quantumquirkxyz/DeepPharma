@@ -78,6 +78,8 @@ def test_identical_experiments_are_content_addressed_and_limited() -> None:
     second = run_experiment(records(), config())
     assert first.as_dict() == second.as_dict()
     assert first.artifact_digest == second.artifact_digest
+    assert first.trace_id == second.trace_id
+    assert first.as_dict()["traceId"] == first.trace_id
     assert first.model_card.state is ExperimentState.EVALUATED
     assert first.model_card.dataset_hash == dataset_hash(records())
     assert first.model_card.metrics.as_dict()["confusion_matrix"] == [[0, 0], [0, 2]]
@@ -117,6 +119,34 @@ def test_fallback_requires_explicit_approval() -> None:
             ),
         )
     assert error.value.code == "FALLBACK_NOT_APPROVED"
+
+
+def test_unavailable_model_returns_explicit_fallback_degradation() -> None:
+    result = run_experiment(
+        records(),
+        ExperimentConfig(
+            feature_fields=("signal",),
+            train_fraction=0.6,
+            baseline_enabled=True,
+            baseline_approved=True,
+            model_available=False,
+        ),
+    )
+    assert result.model_card.state is ExperimentState.FALLBACK_DEGRADED
+    assert result.model_card.model_origin == "MODEL_UNAVAILABLE"
+    assert result.model_card.fallback_origin == "DETERMINISTIC_FALLBACK"
+    assert result.model_card.fallback_cause == "MODEL_UNAVAILABLE"
+    assert result.model_card.fallback_version == "baseline-rules-1"
+
+
+@pytest.mark.parametrize("field", ("target", "future_stock", "outcome_label"))
+def test_target_and_future_derived_features_are_rejected(field: str) -> None:
+    with pytest.raises(MLPipelineError) as error:
+        run_experiment(
+            records(),
+            ExperimentConfig(feature_fields=(field,), train_fraction=0.6),
+        )
+    assert error.value.code == "INFORMATION_LEAKAGE"
 
 
 def test_precision_recall_area_is_not_rank_auc() -> None:
