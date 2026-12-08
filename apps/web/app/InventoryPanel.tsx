@@ -135,6 +135,7 @@ export function InventoryPanel() {
   const [filterDate, setFilterDate] = useState("");
   const [filterState, setFilterState] = useState("");
   const [filterLevel, setFilterLevel] = useState("");
+  const [filterAlertState, setFilterAlertState] = useState("");
   const [selectedInventoryId, setSelectedInventoryId] = useState<number | null>(null);
   const [selectedAlertId, setSelectedAlertId] = useState<number | null>(null);
   const [history, setHistory] = useState<InventoryHistoryItem[]>([]);
@@ -151,6 +152,14 @@ export function InventoryPanel() {
     () => new Set(items.map((item) => item.id)),
     [items],
   );
+  const inventoryById = useMemo(
+    () => new Map(items.map((item) => [item.id, item])),
+    [items],
+  );
+  const predictionById = useMemo(
+    () => new Map(predictions.map((prediction) => [prediction.id, prediction])),
+    [predictions],
+  );
   const visiblePredictions = useMemo(
     () =>
       predictions.filter(
@@ -160,22 +169,28 @@ export function InventoryPanel() {
       ),
     [filterLevel, predictions, visibleInventoryIds],
   );
-  const visibleAlerts = useMemo(
-    () =>
-      alerts.filter(
+  const visibleAlerts = useMemo(() => {
+    const priority = { CRITICO: 0, MEDIO: 1, OK: 2, INDETERMINADO: 3 };
+    return alerts
+      .filter(
         (alert) =>
           visibleInventoryIds.has(alert.inventario_id) &&
-          (!filterLevel || alert.nivel === filterLevel),
-      ),
-    [alerts, filterLevel, visibleInventoryIds],
-  );
+          (!filterLevel || alert.nivel === filterLevel) &&
+          (!filterAlertState || alert.estado === filterAlertState),
+      )
+      .sort(
+        (left, right) =>
+          (priority[left.nivel as keyof typeof priority] ?? 4) -
+          (priority[right.nivel as keyof typeof priority] ?? 4),
+      );
+  }, [alerts, filterAlertState, filterLevel, visibleInventoryIds]);
   const selectedAlert = visibleAlerts.find((alert) => alert.id === selectedAlertId);
-  const selectedPrediction = predictions.find(
-    (prediction) => prediction.id === selectedAlert?.prediccion_id,
-  );
-  const selectedInventory = items.find(
-    (item) => item.id === selectedAlert?.inventario_id,
-  );
+  const selectedPrediction = selectedAlert
+    ? predictionById.get(selectedAlert.prediccion_id)
+    : undefined;
+  const selectedInventory = selectedAlert
+    ? inventoryById.get(selectedAlert.inventario_id)
+    : undefined;
 
   const loadDashboard = useCallback(async () => {
     if (!token) return;
@@ -308,10 +323,8 @@ export function InventoryPanel() {
     const rows = [
       ["Alerta", "Nivel", "Estado", "Origen", "Cobertura", "Vigencia", "Limitaciones"],
       ...visibleAlerts.map((alert) => {
-        const prediction = predictions.find(
-          (item) => item.id === alert.prediccion_id,
-        );
-        const inventory = items.find((item) => item.id === alert.inventario_id);
+        const prediction = predictionById.get(alert.prediccion_id);
+        const inventory = inventoryById.get(alert.inventario_id);
         return [
           alert.id,
           alert.nivel,
@@ -325,18 +338,24 @@ export function InventoryPanel() {
         ];
       }),
     ];
-    const csv = rows.map((row) => row.map(csvCell).join(",")).join("\n");
-    const url = URL.createObjectURL(
-      new Blob([csv], { type: "text/csv;charset=utf-8" }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "deep-pharma-alertas-filtradas.csv";
-    link.click();
-    URL.revokeObjectURL(url);
-    setExportMessage(
-      `Exportación CSV generada con ${visibleAlerts.length} alerta(s) del ámbito autorizado.`,
-    );
+    try {
+      const csv = rows.map((row) => row.map(csvCell).join(",")).join("\n");
+      const url = URL.createObjectURL(
+        new Blob([csv], { type: "text/csv;charset=utf-8" }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "deep-pharma-alertas-filtradas.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+      setExportMessage(
+        `Exportación CSV generada con ${visibleAlerts.length} alerta(s) del ámbito autorizado.`,
+      );
+    } catch {
+      setExportMessage(
+        "No se pudo generar la exportación. No se presentó ningún archivo como completado.",
+      );
+    }
   }
 
   if (!token) {
@@ -383,6 +402,7 @@ export function InventoryPanel() {
           <label>Fecha de actualización<input type="date" value={filterDate} onChange={(event) => setFilterDate(event.target.value)} /></label>
           <label>Vigencia<select value={filterState} onChange={(event) => setFilterState(event.target.value)}><option value="">Todos</option><option value="ACTUAL">Vigente</option><option value="DESACTUALIZADO">Desactualizado</option></select></label>
           <label>Nivel de riesgo<select value={filterLevel} onChange={(event) => setFilterLevel(event.target.value)}><option value="">Todos</option><option value="CRITICO">Crítico</option><option value="MEDIO">Medio</option><option value="OK">OK</option><option value="INDETERMINADO">Indeterminado</option></select></label>
+          <label>Estado de alerta<select value={filterAlertState} onChange={(event) => setFilterAlertState(event.target.value)}><option value="">Todos</option><option value="NUEVA">Nueva</option><option value="RECONOCIDA">Reconocida</option><option value="EN_REVISION">En revisión</option><option value="RESUELTA">Resuelta</option><option value="DESCARTADA">Descartada</option></select></label>
         </fieldset>
       </form>
       <form className="inventory-form" onSubmit={submitUpdate}>
@@ -399,10 +419,10 @@ export function InventoryPanel() {
       {visibleAlerts.length === 0 ? <p className="state-panel empty-state">No hay alertas dentro del ámbito y filtros seleccionados. Esto es un estado vacío, no un error.</p> : (
         <section className="alert-panel" aria-labelledby="alerts-title">
           <h3 id="alerts-title">Alertas priorizadas para revisión</h3>
-          <p>Orden visible actual: nivel reportado por la API. Los umbrales siguen bajo validación.</p>
+          <p>Orden visible: Crítico → Medio → OK → Indeterminado. Es un criterio candidato bajo validación, no una regla clínica.</p>
           <ul className="inventory-list">{visibleAlerts.map((alert) => {
-            const prediction = predictions.find((item) => item.id === alert.prediccion_id);
-            const inventory = items.find((item) => item.id === alert.inventario_id);
+            const prediction = predictionById.get(alert.prediccion_id);
+            const inventory = inventoryById.get(alert.inventario_id);
             return <li key={alert.id}><strong>{label(alert.nivel)}</strong> · Estado: {label(alert.estado)} · {inventory?.estado === "DESACTUALIZADO" && <span className="badge warning">DESACTUALIZADO</span>}<br /><small>Origen: {label(prediction?.origen)} · Cobertura: {prediction?.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Creada: {alert.creada_en}</small><br /><button type="button" onClick={() => void loadAlertHistory(alert.id)}>Abrir detalle y registrar revisión</button></li>;
           })}</ul>
         </section>
@@ -410,7 +430,7 @@ export function InventoryPanel() {
       <section className="risk-panel" aria-labelledby="risk-title">
         <h3 id="risk-title">Riesgo operativo</h3>
         <p className="risk-disclaimer">Baseline operativa para apoyar la revisión de inventario. No es una predicción clínica ni representa una verdad institucional.</p>
-        {visiblePredictions.length === 0 ? <p className="state-panel empty-state">No hay resultados de riesgo disponibles.</p> : <ul className="inventory-list">{visiblePredictions.map((prediction) => <li key={prediction.id}><strong>{label(prediction.nivel)}</strong> · Origen: {label(prediction.origen)} · Modelo/versión: {prediction.modelo_version} · Cobertura: {prediction.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Generado: {prediction.generado_en}{prediction.nivel === "INDETERMINADO" && <p className="state-note">Resultado indeterminado: faltan datos suficientes para calcular un nivel.</p>}{prediction.limitaciones.length > 0 && <small>Limitaciones: {prediction.limitaciones.join("; ")}</small>}</li>)}</ul>}
+        {visiblePredictions.length === 0 ? <p className="state-panel empty-state">No hay resultados de riesgo disponibles.</p> : <ul className="inventory-list">{visiblePredictions.map((prediction) => { const inventory = inventoryById.get(prediction.inventario_id); return <li key={prediction.id}><strong>{label(prediction.nivel)}</strong> · Origen: {label(prediction.origen)} · Modelo/versión: {prediction.modelo_version} · Cobertura: {prediction.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Generado: {prediction.generado_en} · Vigencia: {inventory?.estado ? label(inventory.estado) : "No declarada"}{inventory?.estado === "DESACTUALIZADO" && <span className="badge warning"> DESACTUALIZADO</span>}{prediction.nivel === "INDETERMINADO" && <p className="state-note">Resultado indeterminado: faltan datos suficientes para calcular un nivel.</p>}{prediction.limitaciones.length > 0 && <small>Limitaciones: {prediction.limitaciones.join("; ")}</small>}</li>; })}</ul>}
       </section>
       <section aria-labelledby="inventory-list-title">
         <h3 id="inventory-list-title">Inventario dentro del ámbito</h3>
@@ -422,7 +442,7 @@ export function InventoryPanel() {
           <h3 id="review-title">Detalle y revisión de alerta {selectedAlertId}</h3>
           {alertHistoryState === "loading" && <p role="status">Cargando detalle…</p>}
           {alertHistoryState === "error" && <p role="alert">No se pudo cargar el detalle.</p>}
-          {selectedAlert && selectedPrediction && selectedInventory && (
+          {selectedAlert && selectedInventory && (
             <dl className="detail-grid">
               <dt>Medicamento</dt>
               <dd>{medicamentos.find((item) => item.id === selectedInventory.medicamento_id)?.nombre ?? selectedInventory.medicamento_id}</dd>
@@ -431,13 +451,19 @@ export function InventoryPanel() {
               <dt>Nivel / estado</dt>
               <dd>{label(selectedAlert.nivel)} / {label(selectedAlert.estado)}</dd>
               <dt>Origen y modelo</dt>
-              <dd>{label(selectedPrediction.origen)} / {selectedPrediction.modelo_version}</dd>
+              <dd>{selectedPrediction ? `${label(selectedPrediction.origen)} / ${selectedPrediction.modelo_version}` : "No disponible en la API"}</dd>
+              <dt>Resultado</dt>
+              <dd>{selectedPrediction?.nivel ? label(selectedPrediction.nivel) : "Estado de resultado no disponible en la API"}</dd>
               <dt>Cobertura</dt>
-              <dd>{selectedPrediction.dias_cobertura == null ? "Indeterminada" : `${selectedPrediction.dias_cobertura.toFixed(1)} días`}</dd>
+              <dd>{selectedPrediction?.dias_cobertura == null ? "Indeterminada" : `${selectedPrediction.dias_cobertura.toFixed(1)} días`}</dd>
+              <dt>Fecha de corte</dt>
+              <dd>No disponible en el contrato API</dd>
               <dt>Vigencia y edad</dt>
               <dd><span className={selectedInventory.estado === "DESACTUALIZADO" ? "badge warning" : "badge"}>{label(selectedInventory.estado)}</span> · {ageLabel(selectedInventory.actualizado_en)}</dd>
+              <dt>Explicación</dt>
+              <dd>No disponible en el contrato API; no se inventa una explicación.</dd>
               <dt>Limitaciones</dt>
-              <dd>{selectedPrediction.limitaciones.length > 0 ? selectedPrediction.limitaciones.join("; ") : "No declaradas por la API"}</dd>
+              <dd>{selectedPrediction?.limitaciones.length ? selectedPrediction.limitaciones.join("; ") : "No declaradas por la API"}</dd>
               <dt>Acción sugerida</dt>
               <dd>Revisar inventario y registrar una transición autorizada; no es una orden de compra.</dd>
             </dl>
