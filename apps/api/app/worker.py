@@ -16,7 +16,7 @@ from uuid import uuid4
 from .evidence import content_digest
 from .job_queue import (
     JobRecord,
-    JobStatus,
+    JobStateError,
     JobValidationError,
     SQLiteJobStore,
 )
@@ -39,8 +39,6 @@ RESTRICTED_FIELDS = frozenset(
 
 JOB_TYPE_REQUIRED_FIELDS: Mapping[str, frozenset[str]] = {
     "sample.echo": frozenset(),
-    "sample.flaky": frozenset({"fail_until_attempt"}),
-    "sample.invalid": frozenset(),
 }
 
 
@@ -59,6 +57,7 @@ class JobContext:
     run_id: str
     trace_id: str
     attempt: int
+    renew: Callable[[], None]
 
 
 JobHandler = Callable[[dict[str, Any], JobContext], dict[str, Any]]
@@ -127,27 +126,15 @@ def _echo(payload: dict[str, Any], context: JobContext) -> dict[str, Any]:
     }
 
 
-def _flaky(payload: dict[str, Any], context: JobContext) -> dict[str, Any]:
-    fail_until = payload.get("fail_until_attempt", 0)
-    if not isinstance(fail_until, int) or isinstance(fail_until, bool):
-        raise JobHandlerError("INVALID_FAILURE_CONFIG", transient=False)
-    if context.attempt <= fail_until:
-        raise JobHandlerError("TRANSIENT_FAILURE", transient=True)
-    return {"attempt": context.attempt}
-
-
-def _invalid(payload: dict[str, Any], context: JobContext) -> dict[str, Any]:
-    raise JobHandlerError("PERMANENT_FAILURE", transient=False)
-
-
 def build_job_handlers() -> dict[str, JobHandler]:
-    """Return the local handler registry, bounded to registered job types."""
+    """Return the production handler registry.
 
-    return {
-        "sample.echo": _echo,
-        "sample.flaky": _flaky,
-        "sample.invalid": _invalid,
-    }
+    Test doubles that force transient or permanent failures belong in test
+    support and are injected through ``LocalJobWorker(handlers=...)``; they must
+    not be reachable as public job types.
+    """
+
+    return {"sample.echo": _echo}
 
 
 class LocalJobWorker:
@@ -191,6 +178,7 @@ class LocalJobWorker:
             run_id=record.run_id,
             trace_id=record.trace_id,
             attempt=record.attempts,
+            renew=lambda: self.store.renew_lease(record.job_id, self.worker_id),
         )
         try:
             result = handler(payload, context)
@@ -208,7 +196,11 @@ class LocalJobWorker:
                 "HANDLER_ERROR",
                 transient=True,
             )
-        return self.store.complete(record.job_id, self.worker_id, result)
+        try:
+            return self.store.complete(record.job_id, self.worker_id, result)
+        except JobStateError:
+            # Another worker recovered the expired lease; it owns the effect now.
+            return None
 
     def drain(self, *, max_iterations: int = MAX_DRAIN_ITERATIONS) -> list[JobRecord]:
         """Process bounded batches until no claimable job remains."""
@@ -219,8 +211,6 @@ class LocalJobWorker:
             if result is None:
                 break
             processed.append(result)
-            if result.status is JobStatus.FAILED and result.last_error is None:
-                break
         return processed
 
 

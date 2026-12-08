@@ -15,10 +15,27 @@ from app.job_queue import (
     SQLiteJobStore,
 )
 from app.worker import (
+    JOB_TYPE_REQUIRED_FIELDS,
+    JobHandlerError,
     LocalJobWorker,
     build_job_handlers,
     validate_job_payload,
 )
+
+
+def flaky_handler(payload, context):
+    fail_until = payload.get("fail_until_attempt", 0)
+    if context.attempt <= fail_until:
+        raise JobHandlerError("TRANSIENT_FAILURE", transient=True)
+    return {"attempt": context.attempt}
+
+
+def invalid_handler(payload, context):
+    raise JobHandlerError("PERMANENT_FAILURE", transient=False)
+
+
+FLAKY_HANDLERS = {"sample.flaky": flaky_handler}
+INVALID_HANDLERS = {"sample.invalid": invalid_handler}
 
 
 class FakeClock:
@@ -113,7 +130,7 @@ def test_transient_failure_retries_within_bound_and_records_attempts(store) -> N
         payload={"fail_until_attempt": 99},
         max_attempts=2,
     )
-    worker = LocalJobWorker(store, worker_id="worker-a")
+    worker = LocalJobWorker(store, FLAKY_HANDLERS, worker_id="worker-a")
 
     first = worker.process_once()
     second = worker.process_once()
@@ -142,7 +159,7 @@ def test_transient_failure_succeeds_after_retry(store) -> None:
         max_attempts=3,
     )
 
-    processed = LocalJobWorker(store).drain()
+    processed = LocalJobWorker(store, FLAKY_HANDLERS).drain()
 
     assert [job.status for job in processed] == [
         JobStatus.RETRYING,
@@ -154,7 +171,7 @@ def test_transient_failure_succeeds_after_retry(store) -> None:
 def test_permanent_failure_is_terminal_after_one_attempt(store) -> None:
     submit(store, key="invalid-key", job_type="sample.invalid")
 
-    processed = LocalJobWorker(store).drain()
+    processed = LocalJobWorker(store, INVALID_HANDLERS).drain()
 
     assert len(processed) == 1
     assert (processed[0].status, processed[0].attempts, processed[0].last_error) == (
@@ -258,7 +275,7 @@ def test_cancel_rejects_completed_and_running_jobs(store) -> None:
             {"nested": [{"email": "nobody@example.test"}]},
             "RESTRICTED_FIELD",
         ),
-        ("sample.flaky", {}, "MISSING_FIELD"),
+        ("sample.flaky", {}, "UNKNOWN_JOB_TYPE"),
         ("sample.echo", {"blob": "x" * 70_000}, "PAYLOAD_TOO_LARGE"),
     ),
 )
@@ -280,6 +297,84 @@ def test_public_view_never_exposes_payload_values(store) -> None:
 
 
 def test_registered_handlers_cover_the_validation_registry() -> None:
-    from app.worker import JOB_TYPE_REQUIRED_FIELDS
+    assert set(build_job_handlers()) == set(JOB_TYPE_REQUIRED_FIELDS) == {"sample.echo"}
 
-    assert set(build_job_handlers()) == set(JOB_TYPE_REQUIRED_FIELDS)
+
+def test_failure_injection_job_types_are_not_public() -> None:
+    for job_type in ("sample.flaky", "sample.invalid"):
+        with pytest.raises(JobValidationError) as error:
+            validate_job_payload(job_type, {})
+        assert error.value.code == "UNKNOWN_JOB_TYPE"
+
+
+def test_renew_lease_keeps_a_live_worker_from_being_recovered(store, clock) -> None:
+    record, _ = submit(store, key="renew-key")
+    store.claim("worker-a")
+
+    clock.advance(20)
+    renewed = store.renew_lease(record.job_id, "worker-a", now=clock.now)
+    clock.advance(20)
+
+    assert renewed.status is JobStatus.RUNNING
+    assert store.recover_expired(now=clock.now) == 0
+    assert store.claim("worker-b") is None
+
+
+def test_lost_lease_completion_does_not_crash_the_worker(store) -> None:
+    submit(store, key="lost-lease-key")
+
+    class LostLeaseStore:
+        def __init__(self, inner):
+            self.inner = inner
+
+        def claim(self, *args, **kwargs):
+            return self.inner.claim(*args, **kwargs)
+
+        def effect_for(self, *args, **kwargs):
+            return None
+
+        def complete(self, *args, **kwargs):
+            raise JobStateError("LEASE_OWNER_MISMATCH", "lost lease")
+
+        def fail(self, *args, **kwargs):
+            raise AssertionError("unexpected fail")
+
+    worker = LocalJobWorker(
+        LostLeaseStore(store),
+        {"sample.echo": lambda payload, context: {"ok": True}},
+        worker_id="worker-a",
+    )
+
+    assert worker.process_once() is None
+
+
+def test_recovery_preserves_the_committed_effect_digest(store, clock) -> None:
+    record, _ = submit(store, key="digest-key")
+    store.claim("worker-a")
+    connection = sqlite3.connect(store.path)
+    connection.execute(
+        "INSERT INTO job_effects (effect_id, scope, job_type, idempotency_key, "
+        "payload_fingerprint, job_id, run_id, trace_id, result_digest, created_at) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            "fx_digest",
+            record.scope,
+            record.job_type,
+            record.idempotency_key,
+            record.payload_fingerprint,
+            record.job_id,
+            record.run_id,
+            record.trace_id,
+            "committed-effect-digest",
+            record.created_at,
+        ),
+    )
+    connection.commit()
+    connection.close()
+    clock.advance(31)
+
+    processed = LocalJobWorker(store, worker_id="worker-b").drain()
+
+    effect = store.effect_for("center:1", "sample.echo", "digest-key")
+    assert processed[0].result_digest == effect.result_digest
+    assert store.get(record.job_id).result_digest == "committed-effect-digest"

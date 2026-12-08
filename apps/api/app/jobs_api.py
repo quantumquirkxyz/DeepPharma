@@ -6,11 +6,20 @@ import os
 import threading
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response, Security
+from fastapi import (
+    APIRouter,
+    Depends,
+    Header,
+    HTTPException,
+    Request,
+    Response,
+    Security,
+)
 from pydantic import BaseModel, Field, field_validator
 
 from .auth import authorized_center_ids, get_current_user
 from .job_queue import (
+    MAX_ATTEMPTS,
     JobConflictError,
     JobError,
     JobNotFoundError,
@@ -51,7 +60,7 @@ class JobCreateRequest(BaseModel):
     scope: str = Field(min_length=1, max_length=120)
     job_type: str = Field(min_length=1, max_length=80)
     payload: dict[str, Any]
-    max_attempts: int | None = Field(default=None, ge=1, le=10)
+    max_attempts: int | None = Field(default=None, ge=1, le=MAX_ATTEMPTS)
 
     @field_validator("scope")
     @classmethod
@@ -117,6 +126,7 @@ def _require_job_scope(user: Usuario, record: JobRecord) -> None:
 def create_job(
     body: JobCreateRequest,
     response: Response,
+    request: Request,
     idempotency_key: Annotated[
         str, Header(min_length=1, max_length=160, alias="Idempotency-Key")
     ],
@@ -133,7 +143,7 @@ def create_job(
             idempotency_key=idempotency_key,
             payload=payload,
             max_attempts=body.max_attempts,
-            trace_id=trace_id,
+            trace_id=trace_id or getattr(request.state, "trace_id", None),
         )
     except JobError as error:
         _raise_for_job_error(error)

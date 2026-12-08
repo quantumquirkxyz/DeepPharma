@@ -37,6 +37,7 @@ TERMINAL_STATUSES = frozenset(
     {JobStatus.COMPLETED, JobStatus.FAILED, JobStatus.CANCELLED}
 )
 CLAIMABLE_STATUSES = frozenset({JobStatus.PENDING, JobStatus.RETRYING})
+MAX_ATTEMPTS = 10
 
 
 class JobError(ValueError):
@@ -206,7 +207,7 @@ class SQLiteJobStore:
             raise JobValidationError(
                 "INVALID_LEASE", "lease_seconds debe ser mayor que cero"
             )
-        if not 1 <= max_attempts <= 10:
+        if not 1 <= max_attempts <= MAX_ATTEMPTS:
             raise JobValidationError(
                 "INVALID_MAX_ATTEMPTS", "max_attempts debe estar entre 1 y 10"
             )
@@ -311,7 +312,7 @@ class SQLiteJobStore:
                 "scope, job_type e idempotency_key son obligatorios",
             )
         bound_attempts = max_attempts if max_attempts is not None else self.max_attempts
-        if not 1 <= bound_attempts <= 10:
+        if not 1 <= bound_attempts <= MAX_ATTEMPTS:
             raise JobValidationError(
                 "INVALID_MAX_ATTEMPTS", "max_attempts debe estar entre 1 y 10"
             )
@@ -463,6 +464,27 @@ class SQLiteJobStore:
             payload = json.loads(row["payload"])
         return claimed, payload
 
+    def renew_lease(
+        self, job_id: str, worker_id: str, *, now: datetime | None = None
+    ) -> JobRecord:
+        """Extend a live lease so a slow handler is not recovered mid-run."""
+
+        moment = now or self._now()
+        moment_iso = _iso(moment)
+        lease_iso = _iso(moment + timedelta(seconds=self.lease_seconds))
+        with self._lock, self._transaction() as connection:
+            record = self._row_to_record(self._load_row(connection, job_id))
+            if record.status is not JobStatus.RUNNING:
+                raise JobStateError(
+                    "JOB_NOT_RUNNING", "Solo un job en ejecución puede renovar su lease"
+                )
+            self._assert_lease_owner(connection, record, worker_id)
+            connection.execute(
+                "UPDATE jobs SET lease_expires_at = ?, updated_at = ? WHERE job_id = ?",
+                (lease_iso, moment_iso, job_id),
+            )
+            return self._row_to_record(self._load_row(connection, job_id))
+
     def complete(
         self, job_id: str, worker_id: str, result: dict[str, Any]
     ) -> JobRecord:
@@ -478,8 +500,8 @@ class SQLiteJobStore:
                 )
             self._assert_lease_owner(connection, record, worker_id)
             effect = connection.execute(
-                "SELECT effect_id FROM job_effects WHERE scope = ? AND job_type = ? "
-                "AND idempotency_key = ?",
+                "SELECT effect_id, result_digest FROM job_effects WHERE scope = ? "
+                "AND job_type = ? AND idempotency_key = ?",
                 (record.scope, record.job_type, record.idempotency_key),
             ).fetchone()
             if effect is None:
@@ -503,6 +525,9 @@ class SQLiteJobStore:
                 )
             else:
                 effect_id = effect["effect_id"]
+                # The committed effect is the audit record; adopt its digest so
+                # jobs.result_digest never disagrees with job_effects.result_digest.
+                result_digest = effect["result_digest"]
             connection.execute(
                 "UPDATE jobs SET status = ?, last_error = NULL, result_digest = ?, "
                 "effect_id = ?, lease_owner = NULL, lease_expires_at = NULL, "

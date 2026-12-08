@@ -141,6 +141,15 @@ def test_job_status_links_job_run_and_trace_without_payload(api) -> None:
     assert effect.job_id == job_id
 
 
+def test_job_trace_matches_the_request_trace_without_a_header(api) -> None:
+    client, _ = api
+
+    created = post_job(client, key="trace-default-key")
+
+    assert created.status_code == 202
+    assert created.json()["traceId"] == created.headers["X-Trace-Id"]
+
+
 def test_job_status_denies_another_center_and_unknown_id(api) -> None:
     client, store = api
     other, _ = store.create_job(
