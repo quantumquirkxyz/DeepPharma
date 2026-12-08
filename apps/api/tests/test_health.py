@@ -12,7 +12,13 @@ from sqlalchemy.pool import StaticPool
 from app.auth import create_access_token, password_hash
 from app.database import Base, get_db
 from app.main import app
-from app.models import AuditoriaLecturaInventario, CentroSalud, Medicamento, Usuario
+from app.models import (
+    AuditoriaLecturaInventario,
+    CentroSalud,
+    Medicamento,
+    Usuario,
+    calculate_inventory_read_audit_hash,
+)
 
 engine = create_engine(
     "sqlite://",
@@ -97,6 +103,9 @@ def test_inventory_starts_with_explicit_empty_state() -> None:
         [1],
     )
     assert audit.integrity_hash
+    original_hash = calculate_inventory_read_audit_hash(audit)
+    audit.leido_en = audit.leido_en.replace(year=2020)
+    assert calculate_inventory_read_audit_hash(audit) != original_hash
     db.close()
 
 
@@ -227,6 +236,26 @@ def test_inventory_list_excludes_other_centers() -> None:
 
     assert response.status_code == 200
     assert [item["centro_salud_id"] for item in response.json()] == [1]
+
+
+def test_inventory_marks_past_period_as_stale() -> None:
+    seed_reference_data()
+
+    response = client.post(
+        "/api/v1/inventory",
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 50,
+            "periodo": "2020-01",
+        },
+        headers=auth_headers(),
+    )
+
+    assert response.status_code == 201
+    current = client.get("/api/v1/inventory", headers=auth_headers())
+    assert current.status_code == 200
+    assert current.json()[0]["estado"] == "DESACTUALIZADO"
 
 
 def test_inventory_rejects_unknown_reference() -> None:

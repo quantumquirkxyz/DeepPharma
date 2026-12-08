@@ -1,6 +1,7 @@
 import hashlib
 import json
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Security, status
@@ -55,6 +56,14 @@ def _record_inventory_read(
             inventario_id=inventory_id,
             trace_id=trace_id,
         )
+    )
+
+
+def _inventory_state(periodo: str | None) -> str:
+    if periodo is None:
+        return "ACTUAL"
+    return (
+        "ACTUAL" if periodo == datetime.now(UTC).strftime("%Y-%m") else "DESACTUALIZADO"
     )
 
 
@@ -135,7 +144,7 @@ def _inventory_read_payload(
         "version": inventory.version,
         "periodo": inventory.periodo,
         "actualizado_en": inventory.actualizado_en,
-        "estado": "ACTUAL",
+        "estado": _inventory_state(inventory.periodo),
         "provenance": provenance,
     }
 
