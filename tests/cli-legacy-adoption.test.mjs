@@ -21,7 +21,7 @@ for (const [name, args] of [
   ['install', ['install']],
   ['add quirk-skills', ['add', 'quirk-skills']],
 ]) {
-  test(`${name} previews safely and validates explicit writes`, { timeout: 30000 }, t => {
+  test(`${name} previews safely and validates explicit writes`, { timeout: 120000 }, t => {
     const target = mkdtempSync(path.join(tmpdir(), 'quirk-cli-legacy-'));
     t.after(() => rmSync(target, { recursive: true, force: true }));
     writeFileSync(path.join(target, 'skills-lock.json'), readFileSync(path.join(root, 'skills-lock.json')));

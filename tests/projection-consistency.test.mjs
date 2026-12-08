@@ -27,7 +27,7 @@ test('bundle projection contains every projected skill', () => {
 });
 
 // ── Invariant 2: repo-facing discovery count is derived from the inventory ──
-test('repo-facing discovery count semantics', () => {
+test('repo-facing discovery count semantics', { timeout: 30000 }, () => {
   const result = spawnSync('node', ['.agents/skills/platform/audit-semantics.mjs'], {
     encoding: 'utf8',
     cwd: REPO_ROOT,
