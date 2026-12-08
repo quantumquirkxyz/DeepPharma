@@ -149,7 +149,12 @@ def test_inventory_creates_valid_update() -> None:
 
     response = client.post(
         "/api/v1/inventory",
-        json={"medicamento_id": 1, "centro_salud_id": 1, "stock_actual": 50},
+        json={
+            "medicamento_id": 1,
+            "centro_salud_id": 1,
+            "stock_actual": 50,
+            "periodo": "2026-12",
+        },
         headers=auth_headers(),
     )
 
@@ -194,7 +199,7 @@ def test_inventory_creates_valid_update() -> None:
     )
     assert detail.status_code == 200
     assert detail.json()["id"] == 1
-    assert detail.json()["periodo"] is None
+    assert detail.json()["periodo"] == "2026-12"
     db = TestingSession()
     audit = (
         db.query(AuditoriaLecturaInventario)

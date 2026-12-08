@@ -21,6 +21,7 @@ class InventoryCreate(BaseModel):
     medicamento_id: StrictInt = Field(gt=0)
     centro_salud_id: StrictInt = Field(gt=0)
     stock_actual: StrictInt = Field(ge=0)
+    periodo: str | None = Field(default=None, max_length=80)
     expected_version: StrictInt | None = Field(default=None, ge=1)
 
 
@@ -38,7 +39,6 @@ class InventoryRead(InventoryCreate):
 
     id: int
     version: int
-    periodo: str | None = None
     actualizado_en: datetime
     estado: str = "ACTUAL"
     provenance: InventoryProvenanceRead | None = None

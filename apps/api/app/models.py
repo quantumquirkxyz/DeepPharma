@@ -102,6 +102,7 @@ class InventarioActual(Base):
     medicamento_id: Mapped[int] = mapped_column(ForeignKey("medicamentos.id"))
     centro_salud_id: Mapped[int] = mapped_column(ForeignKey("centros_salud.id"))
     stock_actual: Mapped[int] = mapped_column(Integer)
+    periodo: Mapped[str | None] = mapped_column(String(80), nullable=True)
     version: Mapped[int] = mapped_column(
         Integer, nullable=False, default=1, server_default="1"
     )

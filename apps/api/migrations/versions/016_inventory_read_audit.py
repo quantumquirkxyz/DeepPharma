@@ -10,6 +10,10 @@ depends_on = None
 
 
 def upgrade() -> None:
+    op.add_column(
+        "inventario_actual",
+        sa.Column("periodo", sa.String(length=80), nullable=True),
+    )
     op.create_table(
         "auditoria_lectura_inventario",
         sa.Column("id", sa.Integer(), primary_key=True),
@@ -26,3 +30,4 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     op.drop_table("auditoria_lectura_inventario")
+    op.drop_column("inventario_actual", "periodo")

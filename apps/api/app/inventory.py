@@ -1,5 +1,6 @@
 import hashlib
 import json
+from dataclasses import dataclass
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Security, status
@@ -22,6 +23,18 @@ from .models import (
 from .schemas import InventoryCreate, InventoryHistoryRead, InventoryRead
 
 router = APIRouter(prefix="/api/v1/inventory", tags=["inventory"])
+
+
+@dataclass(frozen=True)
+class InventoryReadContext:
+    user: Usuario
+    centers: set[int]
+
+
+def inventory_read_context(
+    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+) -> InventoryReadContext:
+    return InventoryReadContext(user=user, centers=authorized_center_ids(user))
 
 
 def _record_inventory_read(
@@ -49,11 +62,12 @@ def _record_inventory_read(
 def list_inventory(
     limit: int = page_limit(),
     db: Session = Depends(get_db),
-    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+    context: InventoryReadContext = Depends(inventory_read_context),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
 ) -> list[dict[str, object]]:
     trace_id = trace_id or str(uuid4())
-    centers = authorized_center_ids(user)
+    user = context.user
+    centers = context.centers
     if not centers:
         _record_inventory_read(
             db,
@@ -119,7 +133,7 @@ def _inventory_read_payload(
         "centro_salud_id": inventory.centro_salud_id,
         "stock_actual": inventory.stock_actual,
         "version": inventory.version,
-        "periodo": None,
+        "periodo": inventory.periodo,
         "actualizado_en": inventory.actualizado_en,
         "estado": "ACTUAL",
         "provenance": provenance,
@@ -130,11 +144,12 @@ def _inventory_read_payload(
 def inventory_detail(
     inventory_id: int,
     db: Session = Depends(get_db),
-    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+    context: InventoryReadContext = Depends(inventory_read_context),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
 ) -> dict[str, object]:
     trace_id = trace_id or str(uuid4())
-    centers = authorized_center_ids(user)
+    user = context.user
+    centers = context.centers
     if not centers:
         _record_inventory_read(
             db,
@@ -231,6 +246,7 @@ def create_inventory(
                 medicamento_id=payload.medicamento_id,
                 centro_salud_id=payload.centro_salud_id,
                 stock_actual=payload.stock_actual,
+                periodo=payload.periodo,
             )
             db.add(inventory)
             db.flush()
@@ -242,17 +258,20 @@ def create_inventory(
                     detail="expected_version es obligatorio para actualizar inventario",
                 )
             expected_version = payload.expected_version
+            update_values = {
+                "stock_actual": payload.stock_actual,
+                "version": InventarioActual.version + 1,
+                "actualizado_en": func.now(),
+            }
+            if payload.periodo is not None:
+                update_values["periodo"] = payload.periodo
             result = db.execute(
                 update(InventarioActual)
                 .where(
                     InventarioActual.id == inventory.id,
                     InventarioActual.version == expected_version,
                 )
-                .values(
-                    stock_actual=payload.stock_actual,
-                    version=InventarioActual.version + 1,
-                    actualizado_en=func.now(),
-                )
+                .values(**update_values)
             )
             if result.rowcount != 1:
                 db.rollback()
@@ -301,11 +320,12 @@ def inventory_history(
     inventory_id: int,
     limit: int = page_limit(),
     db: Session = Depends(get_db),
-    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+    context: InventoryReadContext = Depends(inventory_read_context),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
 ) -> list[RegistroInventario]:
     trace_id = trace_id or str(uuid4())
-    centers = authorized_center_ids(user)
+    user = context.user
+    centers = context.centers
     inventory = db.get(InventarioActual, inventory_id)
     if inventory is None:
         _record_inventory_read(
