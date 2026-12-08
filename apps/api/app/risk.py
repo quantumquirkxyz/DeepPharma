@@ -104,6 +104,11 @@ def evaluate_inventory(
         horizonte_dias=ventana_dias,
         modelo_version="baseline-rules-1",
         dias_cobertura=coverage,
+        limitaciones=(
+            []
+            if coverage is not None
+            else ["Cobertura indeterminada: faltan unidades_consumidas o dias_validos"]
+        ),
         origen="BASELINE_DETERMINISTA",
         trace_id=trace_id,
         idempotency_key=idempotency_key,

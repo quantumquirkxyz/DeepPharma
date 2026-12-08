@@ -76,6 +76,7 @@ class PredictionRead(BaseModel):
     modelo_version: str
     generado_en: datetime
     dias_cobertura: float | None = None
+    limitaciones: list[str] = Field(default_factory=list)
     origen: str
     trace_id: str | None = Field(default=None, serialization_alias="traceId")
     adapter_outcome: AdapterOutcome | None = Field(

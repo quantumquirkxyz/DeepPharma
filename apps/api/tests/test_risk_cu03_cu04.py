@@ -20,12 +20,10 @@ from test_health import (
     TestingSession,
     auth_headers,
     client,
-    engine,
     seed_reference_data,
 )
 
 from app.auth import create_access_token, password_hash
-from app.database import Base
 from app.models import (
     AlertaDesabastecimiento,
     CentroSalud,
@@ -33,13 +31,6 @@ from app.models import (
     RevisionAlerta,
     Usuario,
 )
-
-
-@pytest.fixture(autouse=True)
-def reset_database() -> None:
-    with engine.begin() as connection:
-        for table in reversed(Base.metadata.sorted_tables):
-            connection.execute(table.delete())
 
 
 def run_risk_evaluation(
@@ -77,6 +68,7 @@ def test_low_stock_yields_durable_run_with_origin_version_coverage_traceid() -> 
     # dias_cobertura is the coverage limitation; present and > 0 when consumption data exists
     assert prediction["dias_cobertura"] is not None
     assert prediction["dias_cobertura"] > 0
+    assert prediction["limitaciones"] == []
 
     db = TestingSession()
     persisted = db.get(PrediccionRiesgo, prediction["id"])
@@ -102,6 +94,9 @@ def test_missing_consumption_records_indeterminate_limitation() -> None:
     # Without consumption data coverage is indeterminate: a declared limitation
     assert prediction["nivel"] == "INDETERMINADO"
     assert prediction["dias_cobertura"] is None
+    assert prediction["limitaciones"] == [
+        "Cobertura indeterminada: faltan unidades_consumidas o dias_validos"
+    ]
     assert prediction["origen"] == "BASELINE_DETERMINISTA"
     assert prediction["traceId"]
 

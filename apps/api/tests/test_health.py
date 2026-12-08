@@ -29,13 +29,6 @@ TestingSession = sessionmaker(bind=engine)
 Base.metadata.create_all(engine)
 
 
-@pytest.fixture(autouse=True)
-def reset_database() -> None:
-    with engine.begin() as connection:
-        for table in reversed(Base.metadata.sorted_tables):
-            connection.execute(table.delete())
-
-
 def override_get_db():
     db = TestingSession()
     try:
