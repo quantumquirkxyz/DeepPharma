@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import io
 import json
 from collections.abc import Mapping, Sequence
@@ -14,6 +13,8 @@ from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+
+from .evidence import DatasetProvenance, canonical_json, content_digest
 
 
 class DatasetError(ValueError):
@@ -31,14 +32,8 @@ class DatasetState(StrEnum):
     FAILED = "FAILED"
 
 
-def canonical_json(value: Any) -> str:
-    return json.dumps(
-        value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), default=str
-    )
-
-
 def dataset_hash(records: Sequence[Mapping[str, Any]]) -> str:
-    return hashlib.sha256(canonical_json(list(records)).encode()).hexdigest()
+    return content_digest(list(records))
 
 
 def load_dataset(
@@ -86,6 +81,21 @@ class DatasetSchema:
     ranges: Mapping[str, tuple[float | None, float | None]] = field(
         default_factory=dict
     )
+
+    def digest(self) -> str:
+        return content_digest(
+            {
+                "version": self.version,
+                "required_fields": sorted(self.required_fields),
+                "field_types": {
+                    name: expected.__name__
+                    for name, expected in sorted(self.field_types.items())
+                },
+                "unique_by": list(self.unique_by),
+                "non_null": sorted(self.non_null),
+                "ranges": self.ranges,
+            }
+        )
 
 
 class SchemaRegistry:
@@ -137,6 +147,8 @@ class ValidationResult:
     records: tuple[dict[str, Any], ...]
     issues: tuple[ValidationIssue, ...]
     trace_id: str
+    provenance: DatasetProvenance
+    schema_digest: str
 
     @property
     def valid(self) -> bool:
@@ -156,6 +168,7 @@ def validate_dataset(
     schema: DatasetSchema,
     *,
     trace_id: str | None = None,
+    provenance: DatasetProvenance = DatasetProvenance.SYNTHETIC,
 ) -> ValidationResult:
     trace = trace_id or str(uuid4())
     materialized = tuple(dict(record) for record in records)
@@ -223,6 +236,8 @@ def validate_dataset(
         materialized,
         tuple(issues),
         trace,
+        provenance,
+        schema.digest(),
     )
 
 
@@ -242,7 +257,7 @@ class PreprocessConfig:
             "leakage_fields": sorted(self.leakage_fields),
             "scope": self.scope,
         }
-        return hashlib.sha256(canonical_json(value).encode()).hexdigest()
+        return content_digest(value)
 
 
 @dataclass(frozen=True, slots=True)
@@ -254,6 +269,8 @@ class PreprocessResult:
     config_version: str
     config_hash: str
     trace_id: str
+    provenance: DatasetProvenance
+    schema_digest: str
     error: str | None = None
 
 
@@ -274,6 +291,8 @@ def preprocess_dataset(
             config.version,
             config_hash,
             trace,
+            validation.provenance,
+            validation.schema_digest,
             "DATASET_NOT_VALIDATED",
         )
     if validation.dataset_hash != dataset_hash(validation.records):
@@ -285,6 +304,8 @@ def preprocess_dataset(
             config.version,
             config_hash,
             trace,
+            validation.provenance,
+            validation.schema_digest,
             "SOURCE_HASH_MISMATCH",
         )
     if config.leakage_fields:
@@ -296,6 +317,8 @@ def preprocess_dataset(
             config.version,
             config_hash,
             trace,
+            validation.provenance,
+            validation.schema_digest,
             "INFORMATION_LEAKAGE",
         )
     result = [dict(row) for row in validation.records]
@@ -356,6 +379,8 @@ def preprocess_dataset(
             config.version,
             config_hash,
             trace,
+            validation.provenance,
+            validation.schema_digest,
             getattr(exc, "code", "TRANSFORMATION_ERROR"),
         )
     frozen = tuple(result)
@@ -367,6 +392,8 @@ def preprocess_dataset(
         config.version,
         config_hash,
         trace,
+        validation.provenance,
+        validation.schema_digest,
     )
 
 
@@ -390,6 +417,8 @@ class DatasetRepository:
             checked.records,
             checked.issues,
             checked.trace_id,
+            checked.provenance,
+            checked.schema_digest,
         )
         self._items[source] = pending
         return pending
@@ -408,6 +437,7 @@ class DatasetRequest(BaseModel):
     source: str = Field(min_length=1)
     format: str = Field(min_length=1)
     schema_version: str = Field(min_length=1)
+    provenance: DatasetProvenance = DatasetProvenance.SYNTHETIC
     content: str
 
 
@@ -428,11 +458,15 @@ def load_route(request: DatasetRequest) -> dict[str, Any]:
         "state": DatasetState.PENDING_VALIDATION,
         "records": len(records),
         "dataset_hash": dataset_hash(records),
+        "schema_version": request.schema_version,
+        "schema_digest": content_digest({"version": request.schema_version}),
+        "provenance": request.provenance,
     }
 
 
 __all__ = [
     "DatasetError",
+    "DatasetProvenance",
     "DatasetRepository",
     "DatasetSchema",
     "DatasetState",

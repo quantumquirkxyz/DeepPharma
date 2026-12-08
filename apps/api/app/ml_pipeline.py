@@ -6,8 +6,6 @@ immutable, content-addressed experiment result and never approves a model.
 
 from __future__ import annotations
 
-import hashlib
-import json
 import platform
 import sys
 from collections.abc import Mapping, Sequence
@@ -18,6 +16,15 @@ from importlib.metadata import version as package_version
 from typing import Any
 
 from fastapi import APIRouter
+
+from .data_pipeline import DatasetSchema, validate_dataset
+from .evidence import (
+    DatasetProvenance,
+    content_digest,
+)
+from .evidence import (
+    canonical_json as shared_canonical_json,
+)
 
 
 class MLPipelineError(ValueError):
@@ -37,17 +44,13 @@ class ExperimentState(StrEnum):
 
 
 def canonical_json(value: Any) -> str:
-    return json.dumps(
-        value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), default=str
-    )
+    return shared_canonical_json(value)
 
 
 def dataset_hash(records: Sequence[Mapping[str, Any]]) -> str:
     """Hash records in their supplied order using a stable JSON representation."""
 
-    return hashlib.sha256(
-        canonical_json([dict(row) for row in records]).encode("utf-8")
-    ).hexdigest()
+    return content_digest([dict(row) for row in records])
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,6 +64,10 @@ class ExperimentConfig:
     train_fraction: float = 0.8
     positive_label: Any = 1
     baseline_id: str = "baseline-rules-1"
+    baseline_enabled: bool = False
+    baseline_approved: bool = False
+    schema_version: str = "experiment-1"
+    provenance: DatasetProvenance = DatasetProvenance.SYNTHETIC
 
     def __post_init__(self) -> None:
         if not self.experiment_id.strip() or not self.version.strip():
@@ -87,10 +94,14 @@ class ExperimentConfig:
             "train_fraction": self.train_fraction,
             "positive_label": self.positive_label,
             "baseline_id": self.baseline_id,
+            "baseline_enabled": self.baseline_enabled,
+            "baseline_approved": self.baseline_approved,
+            "schema_version": self.schema_version,
+            "provenance": self.provenance.value,
         }
 
     def fingerprint(self) -> str:
-        return hashlib.sha256(canonical_json(self.as_dict()).encode()).hexdigest()
+        return content_digest(self.as_dict())
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,6 +139,11 @@ def temporal_split(
     train, test = ordered[:cut], ordered[cut:]
     train_times = [str(row[config.timestamp_field]) for _, row in train]
     test_times = [str(row[config.timestamp_field]) for _, row in test]
+    if train_times[-1] >= test_times[0]:
+        raise MLPipelineError(
+            "TEMPORAL_OVERLAP",
+            "Las particiones temporalmente separadas no pueden compartir timestamps",
+        )
     return TemporalPartition(
         tuple(i for i, _ in train),
         tuple(i for i, _ in test),
@@ -166,20 +182,25 @@ def _metrics(
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
-    positives = sum(labels)
     order = sorted(range(len(scores)), key=lambda i: (-scores[i], i))
-    seen_pos = seen_neg = area = 0.0
-    for index in order:
-        if labels[index]:
-            seen_pos += 1
-            area += seen_neg
-        else:
-            seen_neg += 1
-    pr_auc = (
-        area / (positives * (len(labels) - positives))
-        if positives and positives < len(labels)
-        else 0.0
-    )
+    positives = sum(labels)
+    if not positives or positives == len(labels):
+        pr_auc = 0.0
+    else:
+        previous_recall = 0.0
+        previous_precision = 1.0
+        true_positives = false_positives = 0
+        pr_auc = 0.0
+        for index in order:
+            if labels[index]:
+                true_positives += 1
+            else:
+                false_positives += 1
+            recall = true_positives / positives
+            precision = true_positives / (true_positives + false_positives)
+            pr_auc += (recall - previous_recall) * (precision + previous_precision) / 2
+            previous_recall = recall
+            previous_precision = precision
     return Metrics(
         precision,
         recall,
@@ -293,7 +314,9 @@ class ModelCard:
     configuration_hash: str
     seed: int
     metrics: Metrics
-    baseline_metrics: Metrics
+    baseline_metrics: Metrics | None
+    model_origin: str
+    fallback_origin: str | None
     limitations: tuple[str, ...]
     explanation_method: str = "centroid-distance-feature-contribution"
 
@@ -305,7 +328,13 @@ class ModelCard:
             "configuration_hash": self.configuration_hash,
             "seed": self.seed,
             "metrics": self.metrics.as_dict(),
-            "baseline_metrics": self.baseline_metrics.as_dict(),
+            "baseline_metrics": (
+                self.baseline_metrics.as_dict()
+                if self.baseline_metrics is not None
+                else None
+            ),
+            "model_origin": self.model_origin,
+            "fallback_origin": self.fallback_origin,
             "limitations": list(self.limitations),
             "explanation_method": self.explanation_method,
         }
@@ -319,6 +348,7 @@ class ExperimentResult:
     artifact: Mapping[str, Any]
     artifact_digest: str
     environment: Mapping[str, Any]
+    explanations: tuple[Mapping[str, Any], ...]
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -328,6 +358,7 @@ class ExperimentResult:
             "artifact": dict(self.artifact),
             "artifact_digest": self.artifact_digest,
             "environment": dict(self.environment),
+            "explanations": [dict(item) for item in self.explanations],
         }
 
 
@@ -385,6 +416,29 @@ def run_experiment(
         raise MLPipelineError(
             "MISSING_FIELD", "Cada fila debe contener timestamp, target y features"
         )
+    validation = validate_dataset(
+        materialized,
+        DatasetSchema(
+            version=config.schema_version,
+            required_fields=frozenset(required),
+            field_types={
+                config.timestamp_field: str,
+                **{field: float for field in config.feature_fields},
+            },
+            unique_by=(config.timestamp_field,),
+            non_null=frozenset(required),
+        ),
+        provenance=config.provenance,
+    )
+    if not validation.valid:
+        issue = validation.issues[0]
+        raise MLPipelineError(issue.code, issue.message)
+    if config.baseline_enabled and not config.baseline_approved:
+        raise MLPipelineError(
+            "FALLBACK_NOT_APPROVED",
+            "El fallback determinista requiere habilitación y aprobación",
+        )
+    materialized = validation.records
     partition = temporal_split(materialized, config)
     train = tuple(materialized[i] for i in partition.train_indices)
     test = tuple(materialized[i] for i in partition.test_indices)
@@ -397,31 +451,54 @@ def run_experiment(
     predictions = tuple(score >= 0 for score in scores)
     labels = tuple(label == config.positive_label for label in test_labels)
     metrics = _metrics(labels, predictions, scores)
-    baseline_metrics = RulesBaseline(
-        config.feature_fields, config.positive_label
-    ).score(test, test_labels)
+    baseline_metrics = (
+        RulesBaseline(config.feature_fields, config.positive_label).score(
+            test, test_labels
+        )
+        if config.baseline_enabled
+        else None
+    )
+    model_id = f"{config.experiment_id}:{config.version}"
+    explanations = tuple(
+        explain_prediction(
+            model,
+            row,
+            model_id=model_id,
+            horizon=partition.test_horizon[0],
+            source=config.provenance.value,
+            limitations=("Operacional, no causal ni clínico.",),
+        )
+        for row in test
+    )
     artifact = {
         "model": model.artifact(),
         "config": config.as_dict(),
         "dataset_hash": dataset_hash(materialized),
+        "schema_digest": validation.schema_digest,
+        "provenance": validation.provenance.value,
         "partition": partition.as_dict(),
+        "explanations": list(explanations),
     }
-    digest = hashlib.sha256(canonical_json(artifact).encode()).hexdigest()
+    digest = content_digest(artifact)
     card = ModelCard(
-        f"{config.experiment_id}:{config.version}",
+        model_id,
         ExperimentState.EVALUATED,
         dataset_hash(materialized),
         config.fingerprint(),
         config.seed,
         metrics,
         baseline_metrics,
+        "MODEL",
+        "DETERMINISTIC_FALLBACK" if config.baseline_enabled else None,
         (
             "Validación temporal única; no demuestra validez clínica.",
             "El baseline es fallback y no un modelo aprobado.",
             "La explicación es operacional, no causal.",
         ),
     )
-    return ExperimentResult(card, partition, config, artifact, digest, _environment())
+    return ExperimentResult(
+        card, partition, config, artifact, digest, _environment(), explanations
+    )
 
 
 ml_pipeline_router = APIRouter(prefix="/api/v1/ml", tags=["ml-pipeline"])
@@ -432,6 +509,7 @@ def pipeline_contract() -> dict[str, Any]:
     return {
         "lifecycle": [state.value for state in ExperimentState],
         "baseline": "baseline-rules-1",
+        "baseline_requires": ["enabled", "approved"],
         "algorithm": "nearest-centroid",
         "dependency_policy": "standard-library",
     }

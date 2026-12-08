@@ -1,4 +1,7 @@
+import pytest
+
 from app.data_pipeline import (
+    DatasetProvenance,
     DatasetSchema,
     DatasetState,
     PreprocessConfig,
@@ -6,7 +9,14 @@ from app.data_pipeline import (
     preprocess_dataset,
     validate_dataset,
 )
-from app.ml_pipeline import ExperimentConfig, ExperimentState, run_experiment
+from app.ml_pipeline import (
+    ExperimentConfig,
+    ExperimentState,
+    MLPipelineError,
+    _metrics,
+    run_experiment,
+    temporal_split,
+)
 
 SCHEMA = DatasetSchema(
     version="inventory-1",
@@ -28,12 +38,25 @@ def records() -> list[dict[str, object]]:
 
 
 def config() -> ExperimentConfig:
-    return ExperimentConfig(feature_fields=("signal",), train_fraction=0.6, seed=42)
+    return ExperimentConfig(
+        feature_fields=("signal",),
+        train_fraction=0.6,
+        seed=42,
+        baseline_enabled=True,
+        baseline_approved=True,
+    )
 
 
 def test_validation_and_preprocessing_preserve_provenance_and_digest() -> None:
-    checked = validate_dataset(records(), SCHEMA, trace_id="run-trace")
+    checked = validate_dataset(
+        records(),
+        SCHEMA,
+        trace_id="run-trace",
+        provenance=DatasetProvenance.PUBLIC,
+    )
     assert checked.state is DatasetState.VALIDATED
+    assert checked.provenance is DatasetProvenance.PUBLIC
+    assert len(checked.schema_digest) == 64
     prepared = preprocess_dataset(checked, PreprocessConfig(version="clean-1"))
     assert prepared.source_hash == dataset_hash(checked.records)
     assert prepared.output_hash == dataset_hash(prepared.records)
@@ -69,6 +92,36 @@ def test_experiment_retains_metrics_and_non_causal_explanation_contract() -> Non
     )
     assert card.baseline_metrics.as_dict()
     assert result.partition.as_dict()["strategy"] == "ordered-temporal"
+    assert result.explanations[0]["interpretation_scope"] == (
+        "operational, non-causal, non-clinical"
+    )
+    assert result.as_dict()["artifact"]["schema_digest"]
+
+
+def test_temporal_overlap_is_rejected_with_stable_code() -> None:
+    overlapping = records()
+    overlapping[3]["timestamp"] = overlapping[2]["timestamp"]
+    with pytest.raises(MLPipelineError) as error:
+        temporal_split(overlapping, config())
+    assert error.value.code == "TEMPORAL_OVERLAP"
+
+
+def test_fallback_requires_explicit_approval() -> None:
+    with pytest.raises(MLPipelineError) as error:
+        run_experiment(
+            records(),
+            ExperimentConfig(
+                feature_fields=("signal",),
+                train_fraction=0.6,
+                baseline_enabled=True,
+            ),
+        )
+    assert error.value.code == "FALLBACK_NOT_APPROVED"
+
+
+def test_precision_recall_area_is_not_rank_auc() -> None:
+    metrics = _metrics((True, False), (False, False), (0.1, 0.9))
+    assert metrics.pr_auc == pytest.approx(0.25)
 
 
 def test_pipeline_contracts_are_exposed_under_versioned_api() -> None:
