@@ -1,8 +1,9 @@
 """Persist scoped inventory read audit evidence."""
 
+import hashlib
+
 import sqlalchemy as sa
 from alembic import op
-import hashlib
 
 revision = "016_inventory_read_audit"
 down_revision = "015_api_idempotency"
