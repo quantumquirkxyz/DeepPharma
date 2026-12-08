@@ -90,11 +90,13 @@ def test_inventory_starts_with_explicit_empty_state() -> None:
     assert response.json() == []
     db = TestingSession()
     audit = db.query(AuditoriaLecturaInventario).one()
-    assert (audit.actor, audit.resultado, audit.centros_autorizados) == (
+    assert (audit.actor, audit.accion, audit.resultado, audit.centros_autorizados) == (
         "test.user",
+        "LISTAR_INVENTARIO",
         "VACIO",
         [1],
     )
+    assert audit.integrity_hash
     db.close()
 
 
@@ -122,8 +124,9 @@ def test_inventory_requires_an_explicit_center_scope() -> None:
     assert response.json()["traceId"] == "scope-denied"
     db = TestingSession()
     audit = db.query(AuditoriaLecturaInventario).one()
-    assert (audit.actor, audit.resultado, audit.trace_id) == (
+    assert (audit.actor, audit.accion, audit.resultado, audit.trace_id) == (
         "unscoped.user",
+        "LISTAR_INVENTARIO",
         "DENEGADO_SIN_AMBITO",
         "scope-denied",
     )
@@ -161,7 +164,7 @@ def test_inventory_creates_valid_update() -> None:
             "stock_actual": 40,
             "expected_version": 1,
         },
-        headers=auth_headers(),
+        headers={**auth_headers(), "X-Trace-Id": "latest-inventory-history"},
     )
     assert update.status_code == 201
 
@@ -184,7 +187,41 @@ def test_inventory_creates_valid_update() -> None:
     assert current.status_code == 200
     assert current.json()[0]["estado"] == "ACTUAL"
     assert current.json()[0]["provenance"]["fuente"] == "MANUAL"
-    assert current.json()[0]["provenance"]["traceId"]
+    assert current.json()[0]["provenance"]["traceId"] == "latest-inventory-history"
+    detail = client.get(
+        "/api/v1/inventory/1",
+        headers={**auth_headers(), "X-Trace-Id": "inventory-detail"},
+    )
+    assert detail.status_code == 200
+    assert detail.json()["id"] == 1
+    assert detail.json()["periodo"] is None
+    db = TestingSession()
+    audit = (
+        db.query(AuditoriaLecturaInventario)
+        .filter_by(accion="DETALLE_INVENTARIO", trace_id="inventory-detail")
+        .one()
+    )
+    assert audit.integrity_hash
+    db.close()
+
+
+def test_inventory_list_excludes_other_centers() -> None:
+    seed_reference_data()
+    db = TestingSession()
+    other_center = CentroSalud(id=2, nombre="Centro no autorizado")
+    db.add(other_center)
+    db.flush()
+    from app.models import InventarioActual
+
+    db.add(InventarioActual(medicamento_id=1, centro_salud_id=1, stock_actual=10))
+    db.add(InventarioActual(medicamento_id=1, centro_salud_id=2, stock_actual=99))
+    db.commit()
+    db.close()
+
+    response = client.get("/api/v1/inventory", headers=auth_headers())
+
+    assert response.status_code == 200
+    assert [item["centro_salud_id"] for item in response.json()] == [1]
 
 
 def test_inventory_rejects_unknown_reference() -> None:
@@ -1032,5 +1069,10 @@ def test_inventory_history_denies_other_center() -> None:
         .filter_by(resultado="DENEGADO_FUERA_DE_AMBITO")
         .one()
     )
-    assert audit.inventario_id is None
+    assert (audit.accion, audit.inventario_id, audit.integrity_hash) == (
+        "HISTORIAL_INVENTARIO",
+        None,
+        audit.integrity_hash,
+    )
+    assert audit.integrity_hash
     db.close()
