@@ -295,6 +295,10 @@ def _inventory_payload(record: RegistroInventario) -> str:
             record.fuente,
             record.actor,
             record.trace_id,
+            record.periodo,
+            record.version,
+            record.estado,
+            _timestamp(record.actualizado_en),
             record.previous_hash,
         )
     )
