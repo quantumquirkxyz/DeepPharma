@@ -250,6 +250,9 @@ export function InventoryPanel() {
     setSelectedAlertId(null);
     setSelectedAlertSnapshot(null);
     setReviewConfirmation(null);
+    setSelectedInventoryId(null);
+    setHistory([]);
+    setHistoryState("idle");
   }, [
     filterAlertState,
     filterCenterId,
