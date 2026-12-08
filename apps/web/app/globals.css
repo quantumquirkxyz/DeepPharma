@@ -273,6 +273,21 @@ button {
   margin: 0;
 }
 
+.confirmation-grid {
+  background: #102f38;
+  border: 1px solid #7dd7d7;
+  border-radius: 0.5rem;
+  display: grid;
+  gap: 0.35rem 1rem;
+  grid-template-columns: minmax(8rem, 0.4fr) 1fr;
+  margin: 1rem 0;
+  padding: 1rem;
+}
+
+.confirmation-grid dd {
+  margin: 0;
+}
+
 button {
   background: var(--accent);
   color: #062223;

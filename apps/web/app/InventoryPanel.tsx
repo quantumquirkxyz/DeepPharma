@@ -145,6 +145,7 @@ export function InventoryPanel() {
   const [reviewState, setReviewState] = useState<AlertState>("RECONOCIDA");
   const [reviewNote, setReviewNote] = useState("");
   const [reviewMessage, setReviewMessage] = useState("");
+  const [reviewConfirmation, setReviewConfirmation] = useState<Revision | null>(null);
   const [exportMessage, setExportMessage] = useState("");
 
   const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
@@ -305,10 +306,21 @@ export function InventoryPanel() {
         headers: { ...headers, "Content-Type": "application/json" },
         body: JSON.stringify({ estado: reviewState, observacion: reviewNote }),
       }));
-      setReviewMessage("Transición registrada y confirmada. No se creó un estado REVISADA.");
       setReviewNote("");
       await loadDashboard();
       await loadAlertHistory(selectedAlertId);
+      const historyResponse = await fetch(
+        `${apiUrl}/api/v1/alerts/${selectedAlertId}/history`,
+        { headers },
+      );
+      const persistedHistory = await readResponse<Revision[]>(historyResponse);
+      const persistedRevision = persistedHistory.at(-1) ?? null;
+      setReviewConfirmation(persistedRevision);
+      setReviewMessage(
+        persistedRevision
+          ? "Transición persistida y confirmada. No se creó un estado REVISADA."
+          : "La API aceptó la transición, pero no devolvió su auditoría persistida.",
+      );
     } catch (error) {
       setReviewMessage(`La transición no se registró: ${(error as RequestError).message}`);
     }
@@ -480,6 +492,16 @@ export function InventoryPanel() {
             </>
           )}
           {reviewMessage && <p role="status" aria-live="polite">{reviewMessage}</p>}
+          {reviewConfirmation && (
+            <dl className="confirmation-grid" aria-label="Confirmación persistida">
+              <dt>Actor</dt><dd>{reviewConfirmation.actor}</dd>
+              <dt>Fecha</dt><dd>{reviewConfirmation.fecha}</dd>
+              <dt>Estado anterior</dt><dd>{label(reviewConfirmation.estado_anterior)}</dd>
+              <dt>Estado nuevo</dt><dd>{label(reviewConfirmation.estado_nuevo)}</dd>
+              <dt>Observación</dt><dd>{reviewConfirmation.observacion ?? "Sin observación"}</dd>
+              <dt>Persistencia</dt><dd>Confirmada por la respuesta de historial</dd>
+            </dl>
+          )}
         </section>
       )}
     </>
