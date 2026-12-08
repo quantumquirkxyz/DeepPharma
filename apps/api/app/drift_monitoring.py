@@ -47,6 +47,8 @@ class DriftObservation(RegistryBase):
     performance_metrics: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
     comparison: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
     status: Mapped[str] = mapped_column(String(20), nullable=False)
+    alert_reference: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    alert_state: Mapped[str] = mapped_column(String(20), nullable=False)
     evidence_scope: Mapped[str] = mapped_column(String(60), nullable=False)
     claim_boundaries: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
 
@@ -118,6 +120,7 @@ class DriftMonitoringService:
         thresholds: dict[str, float] | None = None,
         observed_metrics: dict[str, Any] | None = None,
         observed_at: datetime | None = None,
+        alert_reference: str | None = None,
     ) -> DriftObservation:
         model = self.session.get(RegisteredModel, model_id)
         if model is None:
@@ -128,6 +131,14 @@ class DriftMonitoringService:
             model.baseline, observed_metrics or {}, thresholds
         )
         status = "drifted" if comparison["drift_detected"] else "stable"
+        # ADR-026 expects degradation alerts. Without a linked alert, record the
+        # handoff as pending instead of implying the alert lifecycle received it.
+        if status == "stable":
+            alert_state = "not_required"
+        elif alert_reference:
+            alert_state = "linked"
+        else:
+            alert_state = "pending_handoff"
         observation = DriftObservation(
             model_id=model_id,
             dataset_id=dataset_id,
@@ -139,6 +150,8 @@ class DriftMonitoringService:
             performance_metrics=performance_metrics or {},
             comparison=comparison,
             status=status,
+            alert_reference=alert_reference,
+            alert_state=alert_state,
             evidence_scope=EVIDENCE_SCOPE,
             claim_boundaries=dict(CLAIM_BOUNDARIES),
         )
@@ -171,6 +184,8 @@ def serialize_observation(observation: DriftObservation) -> dict[str, Any]:
         "performance_metrics": observation.performance_metrics,
         "comparison": observation.comparison,
         "status": observation.status,
+        "alert_reference": observation.alert_reference,
+        "alert_state": observation.alert_state,
         "evidence_scope": observation.evidence_scope,
         "claim_boundaries": claims,
         "claims_distinct": not any(claims.values()),

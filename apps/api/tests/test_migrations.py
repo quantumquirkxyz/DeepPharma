@@ -169,6 +169,8 @@ def assert_head_schema(database: Path) -> None:
         "evidence_scope",
         "claim_boundaries",
         "comparison",
+        "alert_reference",
+        "alert_state",
     } <= columns["drift_observations"]
     assert "ix_medicamentos_nombre" in indexes["medicamentos"]
     assert "ix_centros_salud_nombre" in indexes["centros_salud"]

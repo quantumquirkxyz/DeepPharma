@@ -29,6 +29,13 @@ def upgrade() -> None:
         sa.Column("performance_metrics", sa.JSON(), nullable=False),
         sa.Column("comparison", sa.JSON(), nullable=False),
         sa.Column("status", sa.String(length=20), nullable=False),
+        sa.Column("alert_reference", sa.String(length=64), nullable=True),
+        sa.Column(
+            "alert_state",
+            sa.String(length=20),
+            nullable=False,
+            server_default="not_required",
+        ),
         sa.Column("evidence_scope", sa.String(length=60), nullable=False),
         sa.Column("claim_boundaries", sa.JSON(), nullable=False),
     )

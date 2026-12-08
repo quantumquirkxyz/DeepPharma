@@ -76,6 +76,8 @@ def test_drift_comparison_is_deterministic_and_records_reference(session):
     )
     assert observation.status == "drifted"
     assert observation.reference_dataset_id == "reference-1"
+    assert observation.alert_state == "pending_handoff"
+    assert observation.alert_reference is None
     assert monitor.list_for_model(model.id)[0].id == observation.id
 
 
@@ -94,6 +96,7 @@ def test_drift_evidence_keeps_claims_distinct_from_availability_and_validity(ses
         thresholds={"accuracy": 0.1},
     )
     assert observation.status == "stable"
+    assert observation.alert_state == "not_required"
     assert observation.evidence_scope == "local-synthetic-academic"
     assert observation.claim_boundaries == CLAIM_BOUNDARIES
     assert observation.claim_boundaries["production_availability"] is False
@@ -101,6 +104,27 @@ def test_drift_evidence_keeps_claims_distinct_from_availability_and_validity(ses
 
     payload = serialize_observation(observation)
     assert payload["claims_distinct"] is True
+
+
+def test_drift_links_a_degradation_alert_when_supplied(session):
+    registry = ModelRegistryService(session)
+    model = register(registry)
+    monitor = DriftMonitoringService(session)
+    observation = monitor.record(
+        model_id=model.id,
+        dataset_id="runtime-1",
+        reference_dataset_id="reference-1",
+        input_quality={"completeness": 1.0},
+        feature_distributions={"stock": {"mean": 2}},
+        observed_metrics={"accuracy": 0.7},
+        thresholds={"accuracy": 0.1},
+        alert_reference="alert-123",
+    )
+    assert observation.status == "drifted"
+    assert observation.alert_state == "linked"
+    payload = serialize_observation(observation)
+    assert payload["alert_reference"] == "alert-123"
+    assert payload["alert_state"] == "linked"
 
 
 def test_drift_rejects_unknown_model_and_missing_reference(session):
