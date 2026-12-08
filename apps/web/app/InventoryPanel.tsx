@@ -16,6 +16,8 @@ type InventoryItem = {
     actor: string;
     registrado_en: string;
     traceId?: string;
+    previous_hash?: string | null;
+    integrity_hash?: string | null;
   } | null;
 };
 type InventoryHistoryItem = {
@@ -28,6 +30,8 @@ type InventoryHistoryItem = {
   version: number;
   estado: string;
   actualizado_en: string;
+  previous_hash: string | null;
+  integrity_hash: string | null;
 };
 
 type CatalogItem = { id: number; nombre: string };
@@ -364,7 +368,9 @@ export function InventoryPanel() {
                  <small>
                    Periodo: {item.periodo ?? "Sin periodo"} · v{item.version} ·{" "}
                    {item.provenance?.fuente ?? "Sin procedencia"} · {item.estado} ·{" "}
-                   Actualizado: {item.actualizado_en}
+                   Actualizado: {item.actualizado_en} · Integridad:{" "}
+                   {item.provenance?.integrity_hash ?? "Sin hash"} · Previo:{" "}
+                   {item.provenance?.previous_hash ?? "Sin hash"}
                  </small>
                  <button type="button" onClick={() => loadHistory(item.id)}>
                    Ver historial
@@ -389,7 +395,9 @@ export function InventoryPanel() {
                   {entry.registrado_en}: {entry.stock_anterior} →{" "}
                   {entry.stock_nuevo} · {entry.fuente} · {entry.estado} ·{" "}
                   Periodo: {entry.periodo ?? "Sin periodo"} · v{entry.version} ·{" "}
-                  Actualizado: {entry.actualizado_en}
+                  Actualizado: {entry.actualizado_en} · Integridad:{" "}
+                  {entry.integrity_hash ?? "Sin hash"} · Previo:{" "}
+                  {entry.previous_hash ?? "Sin hash"}
                 </li>
               ))}
             </ul>
