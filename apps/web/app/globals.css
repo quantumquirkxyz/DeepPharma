@@ -85,6 +85,23 @@ h1 {
   padding: 1rem;
 }
 
+.risk-panel {
+  background: #17343a;
+  border: 1px solid #4ffcff;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+}
+
+.risk-panel h3 {
+  margin-top: 0;
+}
+
+.risk-disclaimer {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .alert-panel h3 {
   color: #ffd4b8;
   margin-top: 0;
