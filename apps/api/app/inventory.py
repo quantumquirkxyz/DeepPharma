@@ -24,6 +24,27 @@ from .schemas import InventoryCreate, InventoryHistoryRead, InventoryRead
 router = APIRouter(prefix="/api/v1/inventory", tags=["inventory"])
 
 
+def _record_inventory_read(
+    db: Session,
+    user: Usuario,
+    centers: set[int],
+    action: str,
+    outcome: str,
+    trace_id: str,
+    inventory_id: int | None = None,
+) -> None:
+    db.add(
+        AuditoriaLecturaInventario(
+            actor=user.username,
+            centros_autorizados=sorted(centers),
+            accion=action,
+            resultado=outcome,
+            inventario_id=inventory_id,
+            trace_id=trace_id,
+        )
+    )
+
+
 @router.get("", response_model=list[InventoryRead])
 def list_inventory(
     limit: int = page_limit(),
@@ -34,13 +55,13 @@ def list_inventory(
     trace_id = trace_id or str(uuid4())
     centers = authorized_center_ids(user)
     if not centers:
-        db.add(
-            AuditoriaLecturaInventario(
-                actor=user.username,
-                centros_autorizados=[],
-                resultado="DENEGADO_SIN_AMBITO",
-                trace_id=trace_id,
-            )
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "LISTAR_INVENTARIO",
+            "DENEGADO_SIN_AMBITO",
+            trace_id,
         )
         db.commit()
         raise HTTPException(status_code=403, detail="Ámbito autorizado requerido")
@@ -53,24 +74,19 @@ def list_inventory(
             .limit(limit)
         )
     )
-    db.add_all(
-        AuditoriaLecturaInventario(
-            actor=user.username,
-            centros_autorizados=sorted(centers),
-            resultado="LEIDO",
-            inventario_id=record.id,
-            trace_id=trace_id,
+    for record in records:
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "LISTAR_INVENTARIO",
+            "LEIDO",
+            trace_id,
+            record.id,
         )
-        for record in records
-    )
     if not records:
-        db.add(
-            AuditoriaLecturaInventario(
-                actor=user.username,
-                centros_autorizados=sorted(centers),
-                resultado="VACIO",
-                trace_id=trace_id,
-            )
+        _record_inventory_read(
+            db, user, centers, "LISTAR_INVENTARIO", "VACIO", trace_id
         )
     db.commit()
     return [_inventory_read_payload(record, db) for record in records]
@@ -103,10 +119,66 @@ def _inventory_read_payload(
         "centro_salud_id": inventory.centro_salud_id,
         "stock_actual": inventory.stock_actual,
         "version": inventory.version,
+        "periodo": None,
         "actualizado_en": inventory.actualizado_en,
         "estado": "ACTUAL",
         "provenance": provenance,
     }
+
+
+@router.get("/{inventory_id}", response_model=InventoryRead)
+def inventory_detail(
+    inventory_id: int,
+    db: Session = Depends(get_db),
+    user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
+    trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
+) -> dict[str, object]:
+    trace_id = trace_id or str(uuid4())
+    centers = authorized_center_ids(user)
+    if not centers:
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "DETALLE_INVENTARIO",
+            "DENEGADO_SIN_AMBITO",
+            trace_id,
+        )
+        db.commit()
+        raise HTTPException(status_code=403, detail="Ámbito autorizado requerido")
+
+    inventory = db.get(InventarioActual, inventory_id)
+    if inventory is None:
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "DETALLE_INVENTARIO",
+            "NO_ENCONTRADO",
+            trace_id,
+            inventory_id,
+        )
+        db.commit()
+        raise HTTPException(status_code=404, detail="Inventario no encontrado")
+    if inventory.centro_salud_id not in centers:
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "DETALLE_INVENTARIO",
+            "DENEGADO_FUERA_DE_AMBITO",
+            trace_id,
+        )
+        db.commit()
+        raise HTTPException(
+            status_code=403, detail="Centro fuera del ámbito autorizado"
+        )
+
+    _record_inventory_read(
+        db, user, centers, "DETALLE_INVENTARIO", "LEIDO", trace_id, inventory_id
+    )
+    db.commit()
+    return _inventory_read_payload(inventory, db)
 
 
 @router.post("", response_model=InventoryRead, status_code=status.HTTP_201_CREATED)
@@ -233,28 +305,28 @@ def inventory_history(
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
 ) -> list[RegistroInventario]:
     trace_id = trace_id or str(uuid4())
+    centers = authorized_center_ids(user)
     inventory = db.get(InventarioActual, inventory_id)
     if inventory is None:
-        db.add(
-            AuditoriaLecturaInventario(
-                actor=user.username,
-                centros_autorizados=sorted(authorized_center_ids(user)),
-                resultado="NO_ENCONTRADO",
-                inventario_id=inventory_id,
-                trace_id=trace_id,
-            )
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "HISTORIAL_INVENTARIO",
+            "NO_ENCONTRADO",
+            trace_id,
+            inventory_id,
         )
         db.commit()
         raise HTTPException(status_code=404, detail="Inventario no encontrado")
-    if inventory.centro_salud_id not in authorized_center_ids(user):
-        db.add(
-            AuditoriaLecturaInventario(
-                actor=user.username,
-                centros_autorizados=sorted(authorized_center_ids(user)),
-                resultado="DENEGADO_FUERA_DE_AMBITO",
-                trace_id=trace_id,
-                inventario_id=None,
-            )
+    if inventory.centro_salud_id not in centers:
+        _record_inventory_read(
+            db,
+            user,
+            centers,
+            "HISTORIAL_INVENTARIO",
+            "DENEGADO_FUERA_DE_AMBITO",
+            trace_id,
         )
         db.commit()
         raise HTTPException(
@@ -268,14 +340,14 @@ def inventory_history(
             .limit(limit)
         )
     )
-    db.add(
-        AuditoriaLecturaInventario(
-            actor=user.username,
-            centros_autorizados=sorted(authorized_center_ids(user)),
-            resultado="LEIDO" if records else "VACIO",
-            inventario_id=inventory_id,
-            trace_id=trace_id,
-        )
+    _record_inventory_read(
+        db,
+        user,
+        centers,
+        "HISTORIAL_INVENTARIO",
+        "LEIDO" if records else "VACIO",
+        trace_id,
+        inventory_id,
     )
     db.commit()
     return records

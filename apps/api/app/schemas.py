@@ -38,6 +38,7 @@ class InventoryRead(InventoryCreate):
 
     id: int
     version: int
+    periodo: str | None = None
     actualizado_en: datetime
     estado: str = "ACTUAL"
     provenance: InventoryProvenanceRead | None = None
