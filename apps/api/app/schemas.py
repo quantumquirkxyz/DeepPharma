@@ -60,9 +60,9 @@ class InventoryHistoryRead(BaseModel):
     medicamento_id: int
     centro_salud_id: int
     periodo: str | None = None
-    version: int
-    estado: str
-    actualizado_en: datetime
+    version: int | None = None
+    estado: str | None = None
+    actualizado_en: datetime | None = None
 
 
 class PredictionRead(BaseModel):

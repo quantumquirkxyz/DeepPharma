@@ -297,6 +297,10 @@ def create_inventory(
                 fuente="MANUAL",
                 actor=user.username,
                 trace_id=trace_id,
+                periodo=inventory.periodo,
+                version=inventory.version,
+                estado=_inventory_state(inventory.periodo),
+                actualizado_en=inventory.actualizado_en or datetime.now(UTC),
             )
         )
         db.add(
@@ -379,7 +383,6 @@ def inventory_history(
         inventory_id,
     )
     db.commit()
-    current = _inventory_read_payload(inventory, db)
     return [
         {
             "id": record.id,
@@ -392,12 +395,12 @@ def inventory_history(
             "trace_id": record.trace_id,
             "previous_hash": record.previous_hash,
             "integrity_hash": record.integrity_hash,
-            "medicamento_id": current["medicamento_id"],
-            "centro_salud_id": current["centro_salud_id"],
-            "periodo": current["periodo"],
-            "version": current["version"],
-            "estado": current["estado"],
-            "actualizado_en": current["actualizado_en"],
+            "medicamento_id": inventory.medicamento_id,
+            "centro_salud_id": inventory.centro_salud_id,
+            "periodo": record.periodo,
+            "version": record.version,
+            "estado": record.estado,
+            "actualizado_en": record.actualizado_en,
         }
         for record in records
     ]

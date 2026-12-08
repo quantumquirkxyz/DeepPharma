@@ -143,6 +143,12 @@ class RegistroInventario(Base):
     integrity_hash: Mapped[str | None] = mapped_column(
         String(64), nullable=True, default=""
     )
+    periodo: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    estado: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    actualizado_en: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     inventario: Mapped[InventarioActual] = relationship(back_populates="historial")
 

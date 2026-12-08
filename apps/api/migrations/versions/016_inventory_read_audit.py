@@ -14,6 +14,13 @@ def upgrade() -> None:
         "inventario_actual",
         sa.Column("periodo", sa.String(length=80), nullable=True),
     )
+    for column in (
+        sa.Column("periodo", sa.String(length=80), nullable=True),
+        sa.Column("version", sa.Integer(), nullable=True),
+        sa.Column("estado", sa.String(length=30), nullable=True),
+        sa.Column("actualizado_en", sa.DateTime(timezone=True), nullable=True),
+    ):
+        op.add_column("registro_inventario", column)
     op.create_table(
         "auditoria_lectura_inventario",
         sa.Column("id", sa.Integer(), primary_key=True),
@@ -58,4 +65,6 @@ def downgrade() -> None:
         )
         op.execute("DROP FUNCTION IF EXISTS dp_inventory_read_audit_append_only()")
     op.drop_table("auditoria_lectura_inventario")
+    for column in ("actualizado_en", "estado", "version", "periodo"):
+        op.drop_column("registro_inventario", column)
     op.drop_column("inventario_actual", "periodo")
