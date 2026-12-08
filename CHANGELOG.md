@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Add reproducible DeepPharma data and ML evidence pipeline for issue #65.
 - Make risk idempotency claims observable only after adapter outcomes are committed for deterministic concurrent replays.
 - Harden retry claims and adapter outcome persistence for DeepPharma issue #53.
 - Add versioned API contract idempotency, explicit adapter recovery outcomes, and structured OpenAPI errors for DeepPharma issue #53.

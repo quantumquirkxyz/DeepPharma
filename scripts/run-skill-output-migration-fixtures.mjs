@@ -7,7 +7,9 @@ import {verifyMigrationEvidenceFiles} from './skill-output-migration-evidence.mj
 
 // Executes only digest-pinned .test.mjs fixtures, never arbitrary manifest commands.
 // This is a separate execution gate from evidence-file integrity checks.
-export async function runMigrationFixtures(manifest,{root='.',timeoutMs=30000,runner=process.execPath}={}) {
+const defaultRunner = process.versions.bun ? 'node' : process.execPath;
+
+export async function runMigrationFixtures(manifest,{root='.',timeoutMs=30000,runner=defaultRunner}={}) {
   if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>300000) throw new Error('Invalid fixture timeout');
   const inventory=await inventorySkills(root+'/.agents/skills',{base:root});
   const scopedInventory=manifest?.scope?.tranches
