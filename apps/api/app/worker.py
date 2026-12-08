@@ -182,6 +182,9 @@ class LocalJobWorker:
         )
         try:
             result = handler(payload, context)
+        except JobStateError:
+            # The handler tried to renew a lease another worker now owns.
+            return None
         except JobHandlerError as exc:
             return self.store.fail(
                 record.job_id,

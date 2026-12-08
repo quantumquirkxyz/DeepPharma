@@ -348,6 +348,39 @@ def test_lost_lease_completion_does_not_crash_the_worker(store) -> None:
     assert worker.process_once() is None
 
 
+def test_renew_after_lost_lease_stops_the_worker_without_crashing(store) -> None:
+    submit(store, key="renew-lost-key")
+
+    class StolenLeaseStore:
+        def __init__(self, inner):
+            self.inner = inner
+
+        def claim(self, *args, **kwargs):
+            return self.inner.claim(*args, **kwargs)
+
+        def effect_for(self, *args, **kwargs):
+            return None
+
+        def renew_lease(self, *args, **kwargs):
+            raise JobStateError("LEASE_OWNER_MISMATCH", "lease stolen")
+
+        def complete(self, *args, **kwargs):
+            raise AssertionError("unexpected complete")
+
+        def fail(self, *args, **kwargs):
+            raise AssertionError("unexpected fail")
+
+    def handler(payload, context):
+        context.renew()
+        return {}
+
+    worker = LocalJobWorker(
+        StolenLeaseStore(store), {"sample.echo": handler}, worker_id="worker-a"
+    )
+
+    assert worker.process_once() is None
+
+
 def test_recovery_preserves_the_committed_effect_digest(store, clock) -> None:
     record, _ = submit(store, key="digest-key")
     store.claim("worker-a")
