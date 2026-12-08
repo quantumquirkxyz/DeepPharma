@@ -184,7 +184,14 @@ class SecurityHardeningMiddleware:
 
         headers = _headers_dict(scope)
         path = scope.get("path", "/")
+        method = scope.get("method", "GET")
         trace_id = headers.get("x-trace-id")
+
+        # CORS preflight requests carry no credentials and are not data access;
+        # the actual request is authenticated separately.
+        if method == "OPTIONS":
+            await self.app(scope, receive, send)
+            return
 
         if self._is_public_path(path):
             await self.app(scope, receive, send)

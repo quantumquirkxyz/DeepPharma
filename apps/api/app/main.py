@@ -17,6 +17,7 @@ from .jobs_api import router as jobs_router
 from .ml_pipeline import ml_pipeline_router
 from .risk import router as risk_router
 from .schemas import ErrorResponse
+from .security_hardening import AccessDeniedRecorder, SecurityHardeningMiddleware
 
 app = FastAPI(
     title="DeepPharma API",
@@ -109,6 +110,9 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PATCH"],
     allow_headers=["*"],
 )
+
+_access_denied_recorder = AccessDeniedRecorder()
+app.add_middleware(SecurityHardeningMiddleware, recorder=_access_denied_recorder)
 
 app.include_router(inventory_router)
 app.include_router(catalog_router)
