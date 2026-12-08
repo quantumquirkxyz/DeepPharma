@@ -1,6 +1,6 @@
 import hashlib
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlalchemy import (
     JSON,
@@ -308,6 +308,7 @@ def _inventory_read_audit_payload(record: AuditoriaLecturaInventario) -> str:
             record.resultado,
             record.inventario_id,
             record.trace_id,
+            _timestamp(record.leido_en),
         )
     )
 
@@ -354,6 +355,7 @@ def _revision_payload(revision: RevisionAlerta) -> str:
 def _inventory_read_audit_before_insert(
     mapper, connection, target: AuditoriaLecturaInventario
 ) -> None:
+    target.leido_en = target.leido_en or datetime.now(UTC)
     target.integrity_hash = calculate_inventory_read_audit_hash(target)
 
 
