@@ -2,6 +2,8 @@ apps/api/.venv/
 apps/api/*.db
 apps/web/.next/
 apps/web/node_modules/
+apps/web/test-results/
+apps/web/playwright-report/
 *.tsbuildinfo
 
 # Runtime configuration and database backups
