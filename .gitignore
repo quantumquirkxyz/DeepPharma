@@ -37,3 +37,5 @@ htmlcov/
 # Local academic source material is referenced by the source register but is
 # not redistributed as part of the repository.
 docs/academic_docs/
+.neon
+node_modules/

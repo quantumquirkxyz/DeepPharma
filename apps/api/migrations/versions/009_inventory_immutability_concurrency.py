@@ -37,6 +37,14 @@ def _hash(row: sa.Row, previous_hash: str | None) -> str:
 
 def upgrade() -> None:
     bind = op.get_bind()
+    if bind.dialect.name == "postgresql":
+        op.alter_column(
+            "alembic_version",
+            "version_num",
+            existing_type=sa.String(length=32),
+            type_=sa.String(length=64),
+            existing_nullable=False,
+        )
     inspector = sa.inspect(bind)
     inventory_columns = {
         column["name"] for column in inspector.get_columns("inventario_actual")

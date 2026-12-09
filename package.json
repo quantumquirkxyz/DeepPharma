@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Quirk Skills — portable, validated skills bundle for AI coding agents",
   "scripts": {
+    "build": "npm --prefix apps/web run build",
     "test": "node --test .agents/skills/platform/tests/*.test.mjs tests/*.test.mjs",
     "test:qslp-autopilot": "node --test tests/qslp-autopilot.test.mjs",
     "test:lifecycle": "node --test tests/skill-lifecycle.test.mjs",
@@ -66,5 +67,9 @@
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21"
   }
 }
