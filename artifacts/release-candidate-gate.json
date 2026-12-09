@@ -1,19 +1,26 @@
 {
   "schemaVersion": "1.0",
   "artifactType": "release-candidate-gate",
+  "artifactId": "release-candidate-gate-20261209060714418",
+  "traceId": "release-gate-2026-12-09T06:07:14.418Z",
+  "operationId": "release-gate-2026-12-09T06:07:14.418Z",
   "status": "blocked",
-  "startedAt": "2026-12-09T05:45:17.810Z",
-  "completedAt": "2026-12-09T05:48:10.775Z",
-  "host": {
-    "platform": "linux",
-    "node": "v24.22.1",
-    "hostname": "kerubi"
+  "sourceArtifacts": [
+    "github:quantumquirkxyz/DeepPharma/issues/71",
+    "docs/requirements/requirements-traceability.json"
+  ],
+  "sourceDigests": {
+    "manifest": "sha256:8be88eb1c2032c656a799ec60070a21cd85ff53383ecd70200002e4ccbdabd0f",
+    "ledger": "sha256:d24d377d18cf0f7a53578b4b404d83865ec9cb7510c1b06cfd3fe66598dbf67e"
   },
-  "manifest": {
-    "path": "docs/quality/release-gate-manifest.json",
-    "digest": "sha256:8be88eb1c2032c656a799ec60070a21cd85ff53383ecd70200002e4ccbdabd0f"
+  "fixedPoint": {
+    "repository": "quantumquirkxyz/DeepPharma",
+    "branch": "unknown"
   },
-  "checks": [
+  "producer": "release-candidate-gate",
+  "owner": "release owner",
+  "nextConsumer": "release-management",
+  "evidence": [
     {
       "id": "root-tests",
       "command": [
@@ -25,8 +32,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:41bc5e0d408e51e6f8bf2aa7f188b3f8c0dff67f74378bcf916cdf8f9434b676",
-      "durationMs": 123380,
+      "outputDigest": "sha256:79c31ecb67e3c76e7f6d7ffe70b8447640d7f3d8a85d721e638f6d031518c906",
+      "durationMs": 164728,
       "error": null
     },
     {
@@ -40,8 +47,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:dfcf1566ac0a6382ee780ad9f5b126b35cec8439003993b0b5c1ff7ec4021240",
-      "durationMs": 907,
+      "outputDigest": "sha256:287ffc29848b94684846938ba7ea4f403ea5b93f30415b5eac317abeb8a2141d",
+      "durationMs": 1185,
       "error": null
     },
     {
@@ -55,8 +62,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:3fbf57b2db9abb58777911b61b9de302528c5b490603a04254b572b132ea43a6",
-      "durationMs": 2726,
+      "outputDigest": "sha256:d37f03891a756931cb004624a4f89deabdab2508639b3590aa3c297fd7b01ab7",
+      "durationMs": 3891,
       "error": null
     },
     {
@@ -70,8 +77,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:4095b8b8dcd4fe06afb88e2732c0dd8c16e08e7598022fe9796c7f2eb8f0833d",
-      "durationMs": 709,
+      "outputDigest": "sha256:451200a7ed8ac5048d3653ab6f38021838a650683304e37508053933d885644b",
+      "durationMs": 1049,
       "error": null
     },
     {
@@ -85,8 +92,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:98bd729149c29cf68df392d416a07dea44c218129887e6f1c64f9f21a3237048",
-      "durationMs": 226,
+      "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
+      "durationMs": 310,
       "error": null
     },
     {
@@ -100,8 +107,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:fff96bb316e1d18bc0aa7c786f061c660b6db6c1cbd4cefbf204eeae9e4c5c92",
-      "durationMs": 242,
+      "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
+      "durationMs": 347,
       "error": null
     },
     {
@@ -115,8 +122,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:7682300ef021649f555e1d9b57bf20137b56951ab267108a683aefd1ac32eea3",
-      "durationMs": 31018,
+      "outputDigest": "sha256:2dee36d301f03ff20256096735561a1686b91254b772d2d583e38d3014d488cd",
+      "durationMs": 36373,
       "error": null
     },
     {
@@ -133,7 +140,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 35,
+      "durationMs": 39,
       "error": null
     },
     {
@@ -166,7 +173,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 3239,
+      "durationMs": 3377,
       "error": null
     },
     {
@@ -180,8 +187,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:d32ac513f03f17c19eb3e71803c363db97ac17e5b3ad845fe350d759cd59639f",
-      "durationMs": 58,
+      "outputDigest": "sha256:da2c9cc76f33279452bd2c86a3c309c90e8b4674e082de14fc7c2a9d0d06892f",
+      "durationMs": 52,
       "error": null
     },
     {
@@ -196,7 +203,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 1880,
+      "durationMs": 1925,
       "error": null
     },
     {
@@ -210,8 +217,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:d42ae4d7d2a270899416163c999963364ded667645875c0e1551a60a37dc7819",
-      "durationMs": 4334,
+      "outputDigest": "sha256:1d2d2ebb93036a19ca9d01bf5d21168f1dcb8b4596b0a0e1446fb47a17c1ec6c",
+      "durationMs": 4774,
       "error": null
     },
     {
@@ -225,7 +232,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:58aed2e76ac422f6018ebb0144414ad31744096346fba072c8fa04f0665ea363",
-      "durationMs": 9,
+      "durationMs": 7,
       "error": null
     },
     {
@@ -241,7 +248,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:58aed2e76ac422f6018ebb0144414ad31744096346fba072c8fa04f0665ea363",
-      "durationMs": 6,
+      "durationMs": 9,
       "error": null
     },
     {
@@ -254,8 +261,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:309d0f4d45f685fd2ab6b74198234bc5e6d2696d2f430058ce5316b4918b8b78",
-      "durationMs": 4136,
+      "outputDigest": "sha256:327fb6089fd73107f78a6262b48621abfd357c10b787ca0f58431114f5216cb7",
+      "durationMs": 4156,
       "error": null
     },
     {
@@ -270,7 +277,372 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 20,
+      "durationMs": 15,
+      "error": null
+    }
+  ],
+  "approvals": [],
+  "blockers": [
+    "SC-01:pending-evidence",
+    "SC-02:pending-evidence",
+    "SC-03:pending-evidence",
+    "SC-04:pending-evidence",
+    "SC-05:pending-evidence",
+    "SC-06:pending-evidence",
+    "SC-07:pending-evidence",
+    "SC-08:pending-evidence",
+    "SC-09:pending-evidence",
+    "SC-10:pending-evidence",
+    "SC-11:pending-evidence",
+    "SC-12:pending-evidence",
+    "SC-13:pending-evidence",
+    "SC-14:pending-evidence",
+    "RF-01:pending-evidence",
+    "RF-02:pending-evidence",
+    "RF-03:pending-evidence",
+    "RF-04:pending-evidence",
+    "RF-05:pending-evidence",
+    "RF-06:pending-evidence",
+    "RF-07:pending-evidence",
+    "RF-08:pending-evidence",
+    "RF-09:pending-evidence",
+    "RF-10:pending-evidence",
+    "RF-11:pending-evidence",
+    "RF-12:pending-evidence",
+    "RF-13:pending-evidence",
+    "RF-14:pending-evidence",
+    "RF-15:pending-evidence",
+    "RF-16:pending-evidence",
+    "RF-17:pending-evidence",
+    "RF-18:pending-evidence",
+    "RNF-01:pending-evidence",
+    "RNF-02:pending-evidence",
+    "RNF-03:pending-evidence",
+    "RNF-04:pending-evidence",
+    "RNF-05:pending-evidence",
+    "RNF-06:pending-evidence",
+    "RNF-07:pending-evidence",
+    "RNF-08:pending-evidence",
+    "RNF-09:pending-evidence",
+    "RNF-10:pending-evidence",
+    "RNF-11:pending-evidence",
+    "RNF-12:pending-evidence",
+    "RNF-13:pending-evidence",
+    "RNF-14:pending-evidence",
+    "RNF-15:pending-evidence",
+    "RNF-16:pending-evidence",
+    "RNF-17:pending-evidence",
+    "RNF-18:pending-evidence",
+    "RNF-19:pending-evidence",
+    "RNF-20:pending-evidence",
+    "RNF-21:pending-evidence",
+    "RNF-22:pending-evidence",
+    "SC-01:missing-test-reference",
+    "SC-01:missing-test-catalog-reference",
+    "SC-02:missing-test-reference",
+    "SC-02:missing-test-catalog-reference",
+    "SC-03:missing-test-reference",
+    "SC-03:missing-test-catalog-reference",
+    "SC-04:missing-test-reference",
+    "SC-04:missing-test-catalog-reference",
+    "SC-05:missing-test-reference",
+    "SC-05:missing-test-catalog-reference",
+    "SC-06:missing-test-reference",
+    "SC-06:missing-test-catalog-reference",
+    "SC-07:missing-test-reference",
+    "SC-07:missing-test-catalog-reference",
+    "SC-08:missing-test-reference",
+    "SC-08:missing-test-catalog-reference",
+    "SC-09:missing-test-reference",
+    "SC-09:missing-test-catalog-reference",
+    "SC-10:missing-test-reference",
+    "SC-10:missing-test-catalog-reference",
+    "SC-11:missing-test-reference",
+    "SC-11:missing-test-catalog-reference",
+    "SC-12:missing-test-reference",
+    "SC-12:missing-test-catalog-reference",
+    "SC-13:missing-test-reference",
+    "SC-13:missing-test-catalog-reference",
+    "SC-14:missing-test-reference",
+    "SC-14:missing-test-catalog-reference"
+  ],
+  "risks": [
+    {
+      "code": "INSTITUTIONAL_APPROVAL",
+      "message": "Institutional production approval is not established."
+    }
+  ],
+  "createdAt": "2026-12-09T06:07:14.418Z",
+  "expiresAt": null,
+  "startedAt": "2026-12-09T06:07:14.418Z",
+  "completedAt": "2026-12-09T06:10:56.701Z",
+  "host": {
+    "platform": "linux",
+    "node": "v24.22.1",
+    "hostname": "kerubi"
+  },
+  "manifest": {
+    "path": "docs/quality/release-gate-manifest.json",
+    "digest": "sha256:8be88eb1c2032c656a799ec60070a21cd85ff53383ecd70200002e4ccbdabd0f"
+  },
+  "checks": [
+    {
+      "id": "root-tests",
+      "command": [
+        "npm",
+        "run",
+        "test"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:79c31ecb67e3c76e7f6d7ffe70b8447640d7f3d8a85d721e638f6d031518c906",
+      "durationMs": 164728,
+      "error": null
+    },
+    {
+      "id": "skill-validation",
+      "command": [
+        "npm",
+        "run",
+        "validate"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:287ffc29848b94684846938ba7ea4f403ea5b93f30415b5eac317abeb8a2141d",
+      "durationMs": 1185,
+      "error": null
+    },
+    {
+      "id": "semantic-audit",
+      "command": [
+        "npm",
+        "run",
+        "audit"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:d37f03891a756931cb004624a4f89deabdab2508639b3590aa3c297fd7b01ab7",
+      "durationMs": 3891,
+      "error": null
+    },
+    {
+      "id": "traceability",
+      "command": [
+        "npm",
+        "run",
+        "traceability"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:451200a7ed8ac5048d3653ab6f38021838a650683304e37508053933d885644b",
+      "durationMs": 1049,
+      "error": null
+    },
+    {
+      "id": "requirements-traceability",
+      "command": [
+        "npm",
+        "run",
+        "traceability:requirements"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
+      "durationMs": 310,
+      "error": null
+    },
+    {
+      "id": "security-scan",
+      "command": [
+        "npm",
+        "run",
+        "security"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
+      "durationMs": 347,
+      "error": null
+    },
+    {
+      "id": "api-tests",
+      "command": [
+        "uv",
+        "run",
+        "pytest"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+      "executable": "uv",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:2dee36d301f03ff20256096735561a1686b91254b772d2d583e38d3014d488cd",
+      "durationMs": 36373,
+      "error": null
+    },
+    {
+      "id": "api-ruff",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "."
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+      "executable": "uv",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "durationMs": 39,
+      "error": null
+    },
+    {
+      "id": "api-format",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+      "executable": "uv",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
+      "durationMs": 39,
+      "error": null
+    },
+    {
+      "id": "web-lint",
+      "command": [
+        "bun",
+        "run",
+        "lint"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+      "executable": "bun",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
+      "durationMs": 3377,
+      "error": null
+    },
+    {
+      "id": "web-test",
+      "command": [
+        "bun",
+        "run",
+        "test"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+      "executable": "bun",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:da2c9cc76f33279452bd2c86a3c309c90e8b4674e082de14fc7c2a9d0d06892f",
+      "durationMs": 52,
+      "error": null
+    },
+    {
+      "id": "web-typecheck",
+      "command": [
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+      "executable": "bun",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
+      "durationMs": 1925,
+      "error": null
+    },
+    {
+      "id": "web-build",
+      "command": [
+        "bun",
+        "run",
+        "build"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+      "executable": "bun",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:1d2d2ebb93036a19ca9d01bf5d21168f1dcb8b4596b0a0e1446fb47a17c1ec6c",
+      "durationMs": 4774,
+      "error": null
+    },
+    {
+      "id": "web-e2e",
+      "command": [
+        "bash",
+        "scripts/release-e2e-check.sh"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "bash",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:58aed2e76ac422f6018ebb0144414ad31744096346fba072c8fa04f0665ea363",
+      "durationMs": 7,
+      "error": null
+    },
+    {
+      "id": "web-accessibility",
+      "command": [
+        "bash",
+        "scripts/release-e2e-check.sh",
+        "--grep",
+        "keyboard"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "bash",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:58aed2e76ac422f6018ebb0144414ad31744096346fba072c8fa04f0665ea363",
+      "durationMs": 9,
+      "error": null
+    },
+    {
+      "id": "backup-restore",
+      "command": [
+        "bash",
+        "scripts/release-backup-check.sh"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "bash",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:327fb6089fd73107f78a6262b48621abfd357c10b787ca0f58431114f5216cb7",
+      "durationMs": 4156,
+      "error": null
+    },
+    {
+      "id": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "git",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "durationMs": 15,
       "error": null
     }
   ],
@@ -290,7 +662,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-02",
@@ -307,7 +685,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-03",
@@ -324,7 +708,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-04",
@@ -341,7 +731,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-05",
@@ -358,7 +754,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-06",
@@ -375,7 +777,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-07",
@@ -392,7 +800,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-08",
@@ -409,7 +823,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-09",
@@ -426,7 +846,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-10",
@@ -443,7 +869,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-11",
@@ -460,7 +892,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-12",
@@ -477,7 +915,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-13",
@@ -494,7 +938,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "SC-14",
@@ -511,7 +961,13 @@
       "residualRisk": "Institutional approval and production evidence remain separate.",
       "status": "pending",
       "sourceExists": true,
-      "evidenceExists": true
+      "evidenceExists": true,
+      "testReferences": [],
+      "ledgerEvidenceStatus": "pending",
+      "errors": [
+        "missing-test-reference",
+        "missing-test-catalog-reference"
+      ]
     },
     {
       "id": "RF-01",
@@ -530,8 +986,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU01-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU01-01",
+        "CP-CU01-02",
+        "CP-CU01-03",
+        "CP-CU01-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-02",
@@ -550,8 +1014,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU02-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU02-01",
+        "CP-CU02-02",
+        "CP-CU02-03",
+        "CP-CU02-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-03",
@@ -571,8 +1043,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-04",
@@ -593,8 +1074,18 @@
       "testResult": "pending",
       "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-05",
@@ -614,8 +1105,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU05-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU05-01",
+        "CP-CU05-02",
+        "CP-CU05-03",
+        "CP-CU05-04",
+        "CP-CU05-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-06",
@@ -634,8 +1134,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-07",
@@ -654,8 +1162,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU07-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU07-01",
+        "CP-CU07-02",
+        "CP-CU07-03",
+        "CP-CU07-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-08",
@@ -674,8 +1190,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU08-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU08-01",
+        "CP-CU08-02",
+        "CP-CU08-03",
+        "CP-CU08-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-09",
@@ -695,8 +1219,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-10",
@@ -716,8 +1249,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU10-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU10-01",
+        "CP-CU10-02",
+        "CP-CU10-03",
+        "CP-CU10-04",
+        "CP-CU10-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-11",
@@ -736,8 +1278,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU11-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU11-01",
+        "CP-CU11-02",
+        "CP-CU11-03",
+        "CP-CU11-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-12",
@@ -756,8 +1306,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU12-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU12-01",
+        "CP-CU12-02",
+        "CP-CU12-03",
+        "CP-CU12-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-13",
@@ -776,8 +1334,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU14-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU14-01",
+        "CP-CU14-02",
+        "CP-CU14-03",
+        "CP-CU14-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-14",
@@ -797,8 +1363,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU15-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU15-01",
+        "CP-CU15-02",
+        "CP-CU15-03",
+        "CP-CU15-04",
+        "CP-CU15-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-15",
@@ -818,8 +1393,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU16-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU16-01",
+        "CP-CU16-02",
+        "CP-CU16-03",
+        "CP-CU16-04",
+        "CP-CU16-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-16",
@@ -839,8 +1423,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU17-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU17-01",
+        "CP-CU17-02",
+        "CP-CU17-03",
+        "CP-CU17-04",
+        "CP-CU17-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-17",
@@ -859,8 +1452,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RF-18",
@@ -880,8 +1481,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU19-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU19-01",
+        "CP-CU19-02",
+        "CP-CU19-03",
+        "CP-CU19-04",
+        "CP-CU19-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-01",
@@ -900,8 +1510,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU01-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU01-01",
+        "CP-CU01-02",
+        "CP-CU01-03",
+        "CP-CU01-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-02",
@@ -920,8 +1538,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU02-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU02-01",
+        "CP-CU02-02",
+        "CP-CU02-03",
+        "CP-CU02-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-03",
@@ -941,8 +1567,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-04",
@@ -963,8 +1598,18 @@
       "testResult": "pending",
       "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-05",
@@ -984,8 +1629,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU05-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU05-01",
+        "CP-CU05-02",
+        "CP-CU05-03",
+        "CP-CU05-04",
+        "CP-CU05-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-06",
@@ -1004,8 +1658,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-07",
@@ -1024,8 +1686,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU07-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU07-01",
+        "CP-CU07-02",
+        "CP-CU07-03",
+        "CP-CU07-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-08",
@@ -1044,8 +1714,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU08-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU08-01",
+        "CP-CU08-02",
+        "CP-CU08-03",
+        "CP-CU08-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-09",
@@ -1065,8 +1743,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-10",
@@ -1086,8 +1773,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU10-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU10-01",
+        "CP-CU10-02",
+        "CP-CU10-03",
+        "CP-CU10-04",
+        "CP-CU10-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-11",
@@ -1106,8 +1802,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU11-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU11-01",
+        "CP-CU11-02",
+        "CP-CU11-03",
+        "CP-CU11-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-12",
@@ -1128,8 +1832,18 @@
       "testResult": "pending",
       "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-13",
@@ -1149,8 +1863,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU13-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU13-01",
+        "CP-CU13-02",
+        "CP-CU13-03",
+        "CP-CU13-04",
+        "CP-CU13-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-14",
@@ -1170,8 +1893,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-15",
@@ -1191,8 +1923,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU15-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU15-01",
+        "CP-CU15-02",
+        "CP-CU15-03",
+        "CP-CU15-04",
+        "CP-CU15-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-16",
@@ -1212,8 +1953,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU16-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU16-01",
+        "CP-CU16-02",
+        "CP-CU16-03",
+        "CP-CU16-04",
+        "CP-CU16-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-17",
@@ -1233,8 +1983,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU17-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU17-01",
+        "CP-CU17-02",
+        "CP-CU17-03",
+        "CP-CU17-04",
+        "CP-CU17-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-18",
@@ -1253,8 +2012,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-19",
@@ -1273,8 +2040,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-20",
@@ -1294,8 +2069,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU19-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU19-01",
+        "CP-CU19-02",
+        "CP-CU19-03",
+        "CP-CU19-04",
+        "CP-CU19-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-21",
@@ -1315,8 +2099,17 @@
       "testResult": "pending",
       "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     },
     {
       "id": "RNF-22",
@@ -1335,8 +2128,16 @@
       "testResult": "pending",
       "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
-      "sourceExists": false,
-      "evidenceExists": true
+      "sourceExists": true,
+      "evidenceExists": true,
+      "testReferences": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "ledgerEvidenceStatus": "pending",
+      "errors": []
     }
   ],
   "decision": {
@@ -1396,9 +2197,315 @@
       "RNF-19:pending-evidence",
       "RNF-20:pending-evidence",
       "RNF-21:pending-evidence",
-      "RNF-22:pending-evidence"
+      "RNF-22:pending-evidence",
+      "SC-01:missing-test-reference",
+      "SC-01:missing-test-catalog-reference",
+      "SC-02:missing-test-reference",
+      "SC-02:missing-test-catalog-reference",
+      "SC-03:missing-test-reference",
+      "SC-03:missing-test-catalog-reference",
+      "SC-04:missing-test-reference",
+      "SC-04:missing-test-catalog-reference",
+      "SC-05:missing-test-reference",
+      "SC-05:missing-test-catalog-reference",
+      "SC-06:missing-test-reference",
+      "SC-06:missing-test-catalog-reference",
+      "SC-07:missing-test-reference",
+      "SC-07:missing-test-catalog-reference",
+      "SC-08:missing-test-reference",
+      "SC-08:missing-test-catalog-reference",
+      "SC-09:missing-test-reference",
+      "SC-09:missing-test-catalog-reference",
+      "SC-10:missing-test-reference",
+      "SC-10:missing-test-catalog-reference",
+      "SC-11:missing-test-reference",
+      "SC-11:missing-test-catalog-reference",
+      "SC-12:missing-test-reference",
+      "SC-12:missing-test-catalog-reference",
+      "SC-13:missing-test-reference",
+      "SC-13:missing-test-catalog-reference",
+      "SC-14:missing-test-reference",
+      "SC-14:missing-test-catalog-reference"
     ],
     "automaticProductionEffect": false,
     "institutionalApproval": "not established"
+  },
+  "payload": {
+    "owner": "release owner",
+    "rollback": {
+      "authority": "release owner",
+      "verified": false
+    },
+    "canary": {
+      "evidence": "local checks only",
+      "passed": false
+    },
+    "ciGates": [
+      {
+        "id": "root-tests",
+        "command": [
+          "npm",
+          "run",
+          "test"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "npm",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:79c31ecb67e3c76e7f6d7ffe70b8447640d7f3d8a85d721e638f6d031518c906",
+        "durationMs": 164728,
+        "error": null
+      },
+      {
+        "id": "skill-validation",
+        "command": [
+          "npm",
+          "run",
+          "validate"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "npm",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:287ffc29848b94684846938ba7ea4f403ea5b93f30415b5eac317abeb8a2141d",
+        "durationMs": 1185,
+        "error": null
+      },
+      {
+        "id": "semantic-audit",
+        "command": [
+          "npm",
+          "run",
+          "audit"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "npm",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:d37f03891a756931cb004624a4f89deabdab2508639b3590aa3c297fd7b01ab7",
+        "durationMs": 3891,
+        "error": null
+      },
+      {
+        "id": "traceability",
+        "command": [
+          "npm",
+          "run",
+          "traceability"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "npm",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:451200a7ed8ac5048d3653ab6f38021838a650683304e37508053933d885644b",
+        "durationMs": 1049,
+        "error": null
+      },
+      {
+        "id": "requirements-traceability",
+        "command": [
+          "npm",
+          "run",
+          "traceability:requirements"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "npm",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
+        "durationMs": 310,
+        "error": null
+      },
+      {
+        "id": "security-scan",
+        "command": [
+          "npm",
+          "run",
+          "security"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "npm",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
+        "durationMs": 347,
+        "error": null
+      },
+      {
+        "id": "api-tests",
+        "command": [
+          "uv",
+          "run",
+          "pytest"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "executable": "uv",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:2dee36d301f03ff20256096735561a1686b91254b772d2d583e38d3014d488cd",
+        "durationMs": 36373,
+        "error": null
+      },
+      {
+        "id": "api-ruff",
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "."
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "executable": "uv",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "durationMs": 39,
+        "error": null
+      },
+      {
+        "id": "api-format",
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "format",
+          "--check",
+          "."
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "executable": "uv",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
+        "durationMs": 39,
+        "error": null
+      },
+      {
+        "id": "web-lint",
+        "command": [
+          "bun",
+          "run",
+          "lint"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+        "executable": "bun",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
+        "durationMs": 3377,
+        "error": null
+      },
+      {
+        "id": "web-test",
+        "command": [
+          "bun",
+          "run",
+          "test"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+        "executable": "bun",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:da2c9cc76f33279452bd2c86a3c309c90e8b4674e082de14fc7c2a9d0d06892f",
+        "durationMs": 52,
+        "error": null
+      },
+      {
+        "id": "web-typecheck",
+        "command": [
+          "bun",
+          "run",
+          "typecheck"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+        "executable": "bun",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
+        "durationMs": 1925,
+        "error": null
+      },
+      {
+        "id": "web-build",
+        "command": [
+          "bun",
+          "run",
+          "build"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+        "executable": "bun",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:1d2d2ebb93036a19ca9d01bf5d21168f1dcb8b4596b0a0e1446fb47a17c1ec6c",
+        "durationMs": 4774,
+        "error": null
+      },
+      {
+        "id": "web-e2e",
+        "command": [
+          "bash",
+          "scripts/release-e2e-check.sh"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "bash",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:58aed2e76ac422f6018ebb0144414ad31744096346fba072c8fa04f0665ea363",
+        "durationMs": 7,
+        "error": null
+      },
+      {
+        "id": "web-accessibility",
+        "command": [
+          "bash",
+          "scripts/release-e2e-check.sh",
+          "--grep",
+          "keyboard"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "bash",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:58aed2e76ac422f6018ebb0144414ad31744096346fba072c8fa04f0665ea363",
+        "durationMs": 9,
+        "error": null
+      },
+      {
+        "id": "backup-restore",
+        "command": [
+          "bash",
+          "scripts/release-backup-check.sh"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "bash",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:327fb6089fd73107f78a6262b48621abfd357c10b787ca0f58431114f5216cb7",
+        "durationMs": 4156,
+        "error": null
+      },
+      {
+        "id": "whitespace",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "executable": "git",
+        "exitCode": 0,
+        "status": "passed",
+        "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "durationMs": 15,
+        "error": null
+      }
+    ],
+    "approval": {
+      "approved": false,
+      "approver": null,
+      "approvedAt": null
+    },
+    "nextConsumer": "release-management"
   }
 }
