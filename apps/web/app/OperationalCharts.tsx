@@ -45,7 +45,7 @@ export function SimpleOperationalChart({ title, eyebrow, kind, items }: SimpleCh
         markLine: kind === "prediction" ? {
           silent: true,
           symbol: "none",
-          data: [{ yAxis: 50, label: { formatter: "50% threshold" } }],
+          data: [{ yAxis: 50, label: { formatter: "Umbral del 50%" } }],
           lineStyle: { color: "#d48420", type: "dashed" },
         } : undefined,
         data: items.map((item) => item.value),
@@ -59,7 +59,7 @@ export function SimpleOperationalChart({ title, eyebrow, kind, items }: SimpleCh
     <article className="chart-card">
       <div className="chart-card__heading">
         <div><p className="eyebrow">{eyebrow}</p><h3>{title}</h3></div>
-        <span>{items.length} points</span>
+        <span>{items.length} puntos</span>
       </div>
       <div className="chart chart--simple" ref={chartRef} role="img" aria-label={title} />
     </article>
@@ -76,7 +76,7 @@ export function OperationalCharts({ alerts, inventory, predictions }: ChartProps
     const riskChart = echarts.init(riskRef.current, undefined, { renderer: "svg" });
     const colors = { CRITICA: "#bd302b", MEDIA: "#d48420", BAJA: "#2d7a50", INDETERMINADO: "#69727d" };
     const counts = ["CRITICA", "MEDIA", "BAJA", "INDETERMINADO"].map((level) => ({
-      name: { CRITICA: "Critical", MEDIA: "Medium", BAJA: "Low", INDETERMINADO: "Undetermined" }[level],
+      name: { CRITICA: "Crítico", MEDIA: "Medio", BAJA: "Bajo", INDETERMINADO: "Indeterminado" }[level],
       value: alerts.filter((alert) => alert.nivel === level).length,
       itemStyle: { color: colors[level as keyof typeof colors] },
     }));
@@ -96,9 +96,9 @@ export function OperationalCharts({ alerts, inventory, predictions }: ChartProps
       aria: { enabled: true },
       grid: { left: 44, right: 18, top: 18, bottom: 34 },
       tooltip: { trigger: "axis", valueFormatter: (value: number) => `${value}%` },
-      xAxis: { type: "category", data: ["Critical", "Medium", "Low", "Undetermined"], axisLabel: { interval: 0 } },
+      xAxis: { type: "category", data: ["Crítico", "Medio", "Bajo", "Indeterminado"], axisLabel: { interval: 0 } },
       yAxis: { type: "value", max: 100, axisLabel: { formatter: "{value}%" } },
-      series: [{ name: "Average probability", type: "bar", barWidth: "48%", data: probabilities.map((value, index) => ({ value, itemStyle: { color: Object.values(colors)[index] } })) }],
+      series: [{ name: "Probabilidad media", type: "bar", barWidth: "48%", data: probabilities.map((value, index) => ({ value, itemStyle: { color: Object.values(colors)[index] } })) }],
     });
 
     const resize = () => {
@@ -117,14 +117,14 @@ export function OperationalCharts({ alerts, inventory, predictions }: ChartProps
     <div className="charts-grid" aria-label="Visualizaciones operativas">
       <article className="chart-card">
         <div className="chart-card__heading">
-          <div><p className="eyebrow">Current distribution</p><h3>Alerts by level</h3></div>
+          <div><p className="eyebrow">Distribución actual</p><h3>Alertas por nivel</h3></div>
           <span>{alerts.length} activas</span>
         </div>
         <div className="chart" ref={alertsRef} role="img" aria-label="Active alerts by risk level" />
       </article>
       <article className="chart-card">
         <div className="chart-card__heading">
-          <div><p className="eyebrow">Available signal</p><h3>Average probability by level</h3></div>
+          <div><p className="eyebrow">Señal disponible</p><h3>Probabilidad media por nivel</h3></div>
           <span>{inventory.length} registros</span>
         </div>
         <div className="chart" ref={riskRef} role="img" aria-label="Average risk probability by level" />
