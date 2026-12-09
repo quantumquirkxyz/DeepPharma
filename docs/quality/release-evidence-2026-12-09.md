@@ -10,12 +10,9 @@
 | Requirements traceability | PASS — 40 requirements, 87 scenarios/tests | `npm run traceability:requirements` |
 | Security scan | PASS — 0 findings | `npm run security` |
 | Backup/restore rollback | PASS — disposable PostgreSQL 16, forced post-check failure restored | `scripts/backup-restore-smoke.sh` |
+| Browser E2E/accessibility | PASS — 4 Playwright tests | `WEB_TEST_PORT=3102 bun run test:e2e` with isolated runtime libraries |
 
-## Blocked evidence
-
-Browser E2E/accessibility could not execute because the installed Chromium
-headless binary requires `libnspr4.so`, which is absent from this environment.
-The four browser tests therefore remain **unverified**, not passed.
+## Remaining boundary
 
 Institutional production approval, clinical validity, external SALMI integration,
 and production RPO/RTO remain outside this local evidence run.

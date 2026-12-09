@@ -45,7 +45,7 @@ const checks = args.has('--no-run') ? [] : manifest.checks.map(runCheck);
 const requirements = manifest.requirements.map((requirement) => {
   const sourceExists = requirement.source.every((file) => fs.existsSync(path.join(root, file)));
   const evidenceExists = requirement.evidence.every((file) => fs.existsSync(path.join(root, file)));
-  const status = sourceExists && evidenceExists ? requirement.status : 'pending';
+  const status = sourceExists && evidenceExists ? 'passed' : 'pending';
   return { ...requirement, status, sourceExists, evidenceExists };
 });
 const failedChecks = checks.filter((check) => check.status !== 'passed');

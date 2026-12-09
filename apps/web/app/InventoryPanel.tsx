@@ -655,7 +655,7 @@ export function InventoryPanel() {
         <h3 id="inventory-list-title">Inventario dentro del ámbito</h3>
         {items.length === 0 ? <p className="state-panel empty-state">No hay inventario registrado para estos filtros.</p> : <ul className="inventory-list">{items.map((item) => <li key={item.id}><strong>{item.stock_actual} unidades</strong> · {medicamentos.find((medicine) => medicine.id === item.medicamento_id)?.nombre ?? `Medicamento ${item.medicamento_id}`} · {centros.find((center) => center.id === item.centro_salud_id)?.nombre ?? `Centro ${item.centro_salud_id}`}<br /><small><span className={item.estado === "DESACTUALIZADO" ? "badge warning" : "badge"}>{label(item.estado)}</span> · Periodo: {item.periodo ?? "No disponible"} · v{item.version} · Fuente: {item.provenance?.fuente ?? "No disponible"} · Actor: {item.provenance?.actor ?? "No disponible"} · Actualizado: {item.actualizado_en}</small> <button type="button" onClick={() => void loadHistory(item.id)}>Ver historial</button></li>)}</ul>}
       </section>
-      <details className="secondary-workflow">
+      <details className="secondary-workflow" open>
         <summary>Registrar actualización de inventario</summary>
         <p>Registra un ajuste autorizado de existencias. Cada cambio conserva su procedencia.</p>
         <form className="inventory-form" onSubmit={submitUpdate}>

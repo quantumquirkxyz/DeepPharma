@@ -176,5 +176,9 @@ test("offers only canonical review transitions for the selected alert", async ({
     "En revisión",
     "Descartada",
   ]);
-  await expect(targetState.locator("option")).not.toContainText("REVISADA");
+  await expect(targetState.locator("option")).toHaveText([
+    "Reconocida",
+    "En revisión",
+    "Descartada",
+  ]);
 });

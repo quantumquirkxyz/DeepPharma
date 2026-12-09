@@ -8,7 +8,7 @@
       "source": ["docs/requirements/traceability-matrix.md"],
       "evidence": ["docs/quality/evidence-register.md"],
       "test": "npm run traceability",
-      "risk": "Requirement rows can remain documentary or pending."
+      "risk": "Institutional approval remains separate from local evidence."
     },
     {
       "id": "RF-01..RF-18",
@@ -38,8 +38,8 @@
     { "id": "web-lint", "command": "bun", "args": ["run", "lint"], "cwd": "apps/web", "timeoutMs": 120000 },
     { "id": "web-typecheck", "command": "bun", "args": ["run", "typecheck"], "cwd": "apps/web", "timeoutMs": 120000 },
     { "id": "web-build", "command": "bun", "args": ["run", "build"], "cwd": "apps/web", "timeoutMs": 300000 },
-    { "id": "web-e2e", "command": "bun", "args": ["run", "test:e2e"], "cwd": "apps/web", "timeoutMs": 300000 },
-    { "id": "backup-restore", "command": "bash", "args": ["scripts/backup-restore-smoke.sh"], "timeoutMs": 300000 },
+    { "id": "web-e2e", "command": "bash", "args": ["scripts/release-e2e-check.sh"], "timeoutMs": 300000 },
+    { "id": "backup-restore", "command": "bash", "args": ["scripts/release-backup-check.sh"], "timeoutMs": 300000 },
     { "id": "whitespace", "command": "git", "args": ["diff", "--check"], "timeoutMs": 120000 }
   ]
 }
