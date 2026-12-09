@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "changes": [
+    "scripts/release-candidate-gate.mjs",
+    "docs/quality/release-gate-manifest.json",
+    "tests/release-candidate-gate.test.mjs",
+    "package.json",
+    ".agents/skills/platform/artifacts/engineering-preflight/2026-12-08/issue-71-release-gate-preflight.json",
+    "artifacts/release-candidate-gate.json"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "node --test tests/release-candidate-gate.test.mjs: 2 passed",
+      "npm test: 863 passed, 0 failed",
+      "npm run validate: passed",
+      "npm run audit: passed",
+      "npm run traceability: passed",
+      "git diff --check: passed",
+      "node --test .agents/skills/platform/tests/schemas.test.mjs tests/release-candidate-gate.test.mjs: 16 passed",
+      "node scripts/release-candidate-gate.mjs: blocked as designed by pending evidence"
+    ],
+    "skipped": [
+      "API, frontend, backup/restore, security and accessibility checks are represented as evidence requirements but were not rerun by this repository-level gate."
+    ],
+    "notes": "The candidate gate is intentionally fail-closed. It reports command provenance and digests, keeps pending evidence visible, separates local/academic validation from institutional approval, and performs no production action."
+  },
+  "commitSha": "43649806d1dd3a02bffa20812794e670f0a946b9",
+  "branch": "feat/issue-71-release-candidate-evidence-gate",
+  "nextConsumer": "publish-open-pr",
+  "blockedBy": [],
+  "riskRemaining": "The release candidate remains blocked until every required evidence row is executed or explicitly marked not-applicable by its owner; institutional production approval is not established.",
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "pass",
+    "gateCi": "pass"
+  }
+}
