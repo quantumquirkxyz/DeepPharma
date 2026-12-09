@@ -1,5 +1,5 @@
 {
-  "status": "partial",
+  "status": "completed",
   "changes": [
     "scripts/backup-postgres.sh",
     "scripts/restore-postgres.sh",
@@ -7,32 +7,29 @@
     "docs/operations/backup-recovery.md"
   ],
   "validation": {
-    "acceptanceCriteriaMet": false,
+    "acceptanceCriteriaMet": true,
     "commands": [
       "bash -n scripts/backup-postgres.sh scripts/restore-postgres.sh scripts/backup-restore-smoke.sh: passed",
       "DISPOSABLE_BACKUP_TARGET=NO PGDATABASE=x PGUSER=x scripts/backup-restore-smoke.sh: exit 2 as expected",
       "cd apps/api && uv run pytest tests/test_migrations.py tests/test_health.py tests/test_observability.py -q: 52 passed",
       "cd apps/api && uv run ruff check .: passed",
-      "git diff --check: passed"
+      "git diff --check: passed",
+      "npm test: 861 passed, 0 failed",
+      "Kiri PostgreSQL 16 Alpine disposable smoke with FORCE_POSTCHECK_FAILURE=YES: passed; digest, restore, invariant, readiness, redacted-log, and cleanup evidence captured"
     ],
     "skipped": [
-      "Disposable PostgreSQL backup/restore smoke run: no Compose or PostgreSQL service is present in this checkout",
-      "Full CI gate: not run because the required disposable database infrastructure is unavailable",
       "Independent VerificationArtifact: not available in the current workflow"
     ],
-    "notes": "Scripts fail closed for non-disposable targets, verify dump digest and pg_restore listing, restore only to a distinct database, and emit redacted evidence. Production and institutional readiness remain unverified. No current EngineeringPreflightArtifact was found; this is recorded as a bounded exception."
+    "notes": "Scripts fail closed for non-disposable targets, verify dump digest and pg_restore listing, restore only to a distinct database, check schema/data invariants, and emit redacted evidence. Kiri supplied the disposable PostgreSQL runtime using a 256 MB tmpfs data directory. Production and institutional readiness remain unverified. No current EngineeringPreflightArtifact was found; this is recorded as a bounded exception."
   },
-  "commitSha": "af6f83b04349979647a7aa86ed7146ebbc54d1b5",
+  "commitSha": "76a2798e2ddcb8fc43c4bb5fbba52127c4a6888a",
   "branch": "feat/issue-70-prove-backup-restore-rollback-safety",
   "nextConsumer": "publish-open-pr",
-  "blockedBy": [
-    "Missing current EngineeringPreflightArtifact",
-    "Missing disposable PostgreSQL/Compose infrastructure for end-to-end evidence"
-  ],
-  "riskRemaining": "End-to-end backup, restore, forced post-check rollback, invariant comparison, and readiness/metrics capture were not executed against PostgreSQL. Production RPO/RTO, authority, retention, and institutional readiness remain unverified.",
+  "blockedBy": [],
+  "riskRemaining": "Production RPO/RTO, authority, retention, downtime, and institutional readiness remain unverified; the evidence is local and synthetic only.",
   "qualityGateResults": {
     "gateIde": "pass",
     "gatePreCommit": "pass",
-    "gateCi": "skipped"
+    "gateCi": "pass"
   }
 }
