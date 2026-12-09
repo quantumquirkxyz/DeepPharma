@@ -21,10 +21,16 @@ test('release gate is fail-closed when evidence is pending', () => {
 });
 
 test('release gate records executable and output provenance', () => {
+  // The embedded full-gate run must not inherit the browser runtime library path
+  // of an outer gate run: the nested E2E checks would otherwise execute in full
+  // and blow this spawn's timeout, failing root-tests for an environmental reason.
+  const env = { ...process.env };
+  delete env.PLAYWRIGHT_RUNTIME_LIBS;
   const result = spawnSync(process.execPath, [script, '--no-write'], {
     cwd: root,
     encoding: 'utf8',
     timeout: 300000,
+    env,
   });
   const artifact = JSON.parse(result.stdout);
   assert.ok(artifact.checks.length > 0);
