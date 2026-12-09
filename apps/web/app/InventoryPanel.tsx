@@ -606,7 +606,10 @@ export function InventoryPanel() {
         Consulta aplicada: {appliedFilters.centerId ? centros.find((center) => String(center.id) === appliedFilters.centerId)?.nombre : "Todos los centros"}
         {" · "}{appliedFilters.level ? label(appliedFilters.level) : "Todos los niveles"}
       </p>
-      <RiskSummaryChart counts={riskCounts} />
+      <RiskSummaryChart
+        counts={riskCounts}
+        status={items.some((item) => item.estado === "DESACTUALIZADO") ? "stale" : "ready"}
+      />
       {visibleAlerts.length === 0 ? <div className="state-panel empty-state"><p>{appliedFilters.level === "CRITICA" ? "No hay alertas críticas para los filtros seleccionados." : "No hay alertas dentro del ámbito y filtros seleccionados."} Esto es un estado vacío, no un error.</p>{appliedFilters.level === "CRITICA" && hasMediumAlerts && <button type="button" onClick={queryMediumAlerts}>Consultar alertas MEDIA</button>}</div> : (
         <section className="alert-panel" aria-labelledby="alerts-title">
           <div className="section-heading">

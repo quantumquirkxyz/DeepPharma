@@ -13,9 +13,15 @@ const colors: Record<(typeof categories)[number], string> = {
 
 type Props = {
   counts: Record<(typeof categories)[number], number>;
+  status?: "ready" | "loading" | "error" | "stale" | "indeterminate";
+  sourceStatus?: "ready" | "degraded";
 };
 
-export default function RiskSummaryChart({ counts }: Props) {
+export default function RiskSummaryChart({
+  counts,
+  status = "ready",
+  sourceStatus = "ready",
+}: Props) {
   const total = useMemo(
     () => categories.reduce((sum, category) => sum + counts[category], 0),
     [counts],
@@ -24,7 +30,15 @@ export default function RiskSummaryChart({ counts }: Props) {
   return (
     <section className={styles.container} aria-labelledby="risk-summary-heading">
       <h2 id="risk-summary-heading">Alertas por nivel</h2>
-      {total === 0 ? (
+      {status === "loading" ? (
+        <p role="status">Cargando resumen de riesgos…</p>
+      ) : status === "error" ? (
+        <p role="alert">No se pudo cargar el resumen de riesgos.</p>
+      ) : status === "stale" ? (
+        <p role="status">Resumen desactualizado; revise la fuente antes de usarlo.</p>
+      ) : status === "indeterminate" ? (
+        <p role="status">Resumen indeterminado; no hay datos suficientes para interpretarlo.</p>
+      ) : total === 0 ? (
         <p>No hay categorías de riesgo para mostrar.</p>
       ) : (
         <div
@@ -49,6 +63,9 @@ export default function RiskSummaryChart({ counts }: Props) {
             </div>
           ))}
         </div>
+      )}
+      {sourceStatus === "degraded" && (
+        <p role="status">La fuente externa está degradada; estos conteos pueden estar incompletos.</p>
       )}
       <ul className={styles.list} aria-label="Conteo por categoría de riesgo">
         {categories.map((category) => (
