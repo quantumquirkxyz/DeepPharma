@@ -18,7 +18,7 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      `mkdir -p .next/standalone/apps/web/.next/static && cp -R .next/static/. .next/standalone/apps/web/.next/static/ && PORT=${testPort} node .next/standalone/apps/web/server.js`,
+      `rm -rf .next/standalone/apps/web/.next/static && mkdir -p .next/standalone/apps/web/.next/static && cp -R .next/static/. .next/standalone/apps/web/.next/static/ && PORT=${testPort} node .next/standalone/apps/web/server.js`,
     url: `http://127.0.0.1:${testPort}`,
     reuseExistingServer: false,
   },
