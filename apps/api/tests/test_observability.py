@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from app.observability import (
-    REDACTED,
     SecurityEvent,
     SecurityObserver,
     redact_event_details,
 )
+from app.security_hardening import REDACTED
 
 
 def test_security_event_records_required_fields():

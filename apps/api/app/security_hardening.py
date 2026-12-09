@@ -7,7 +7,11 @@ import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
+import jwt
 from fastapi.responses import JSONResponse
+from jwt.exceptions import InvalidTokenError
+
+from .auth import ALGORITHM, SECRET_KEY
 
 # Canonical redacted placeholder used in every security-facing output.
 REDACTED = "[REDACTED]"
@@ -77,7 +81,7 @@ def redact_secrets(value: object) -> object:
     return value
 
 
-@dataclass
+@dataclass(frozen=True, slots=True)
 class AccessDeniedEvent:
     actor: str | None
     path: str
@@ -122,9 +126,6 @@ class AccessDeniedRecorder:
     def __len__(self) -> int:
         return len(self._events)
 
-    def clear(self) -> None:
-        self._events.clear()
-
 
 def _headers_dict(scope) -> dict[str, str]:
     return {
@@ -147,10 +148,12 @@ class SecurityHardeningMiddleware:
         app,
         *,
         recorder: AccessDeniedRecorder | None = None,
+        observer=None,
         public_paths: frozenset[str] | None = None,
     ) -> None:
         self.app = app
         self.recorder = recorder if recorder is not None else AccessDeniedRecorder()
+        self.observer = observer
         self.public_paths = public_paths or PUBLIC_PATH_PREFIXES
 
     @property
@@ -164,7 +167,15 @@ class SecurityHardeningMiddleware:
         auth = headers.get("authorization")
         if not auth or not auth.lower().startswith("bearer "):
             return None
-        return auth.split(" ", 1)[1]
+        token = auth.split(" ", 1)[1].strip()
+        if not token:
+            return None
+        try:
+            payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        except InvalidTokenError:
+            return None
+        username = payload.get("sub")
+        return username if isinstance(username, str) and username else None
 
     def _denied_response(self, trace_id: str | None) -> JSONResponse:
         return JSONResponse(
@@ -206,6 +217,15 @@ class SecurityHardeningMiddleware:
                 reason="missing_or_invalid_token",
                 trace_id=trace_id,
             )
+            if self.observer is not None:
+                self.observer.record(
+                    event_type="auth.denied",
+                    actor=None,
+                    path=path,
+                    outcome="denied",
+                    trace_id=trace_id,
+                    details={"reason": "missing_or_invalid_token"},
+                )
             response = self._denied_response(trace_id)
             await response(scope, receive, send)
             return

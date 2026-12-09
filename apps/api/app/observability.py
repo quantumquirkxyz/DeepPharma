@@ -12,40 +12,13 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
 
-from .security_hardening import REDACTED
+from .security_hardening import redact_secrets
+
 
 # Field names whose values must be redacted in observed event details.
-OBSERVABLE_SECRET_FIELDS = frozenset(
-    {
-        "password",
-        "hashed_password",
-        "secret",
-        "api_key",
-        "apikey",
-        "access_key",
-        "secret_key",
-        "signing_key",
-        "private_key",
-        "token",
-        "authorization",
-        "session_token",
-        "refresh_token",
-        "credential",
-    }
-)
-
-
-def _is_observable_secret(name: str) -> bool:
-    return str(name).lower() in OBSERVABLE_SECRET_FIELDS
-
-
 def redact_event_details(details: dict[str, Any]) -> dict[str, Any]:
     """Return a copy of ``details`` with secret-bearing values redacted."""
-
-    return {
-        str(key): REDACTED if _is_observable_secret(key) else value
-        for key, value in details.items()
-    }
+    return redact_secrets(details)  # type: ignore[return-value]
 
 
 @dataclass(frozen=True, slots=True)

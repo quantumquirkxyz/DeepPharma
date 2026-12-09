@@ -6,9 +6,12 @@ import os
 
 os.environ.setdefault("SECRET_KEY", "test-only-key-with-at-least-32-bytes")
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from app.auth import create_access_token
+from app.observability import SecurityObserver
 from app.security_hardening import (
     REDACTED,
     AccessDeniedRecorder,
@@ -92,6 +95,8 @@ def test_access_denied_recorder_is_append_only():
     copy.clear()
     assert len(recorder) == 2
     assert len(recorder.events) == 2
+    with pytest.raises(AttributeError):
+        recorder.events[0].reason = "changed"
 
 
 def test_security_middleware_denies_missing_token():
@@ -120,10 +125,36 @@ def test_security_middleware_allows_bearer_token():
     client = TestClient(_app_with_middleware(recorder))
     response = client.get(
         "/protected/inventory",
-        headers={"Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"},
+        headers={"Authorization": "Bearer " + create_access_token("user", [])},
     )
     assert response.status_code == 200
     assert len(recorder) == 0
+
+
+def test_security_middleware_rejects_invalid_bearer_token():
+    recorder = AccessDeniedRecorder()
+    client = TestClient(_app_with_middleware(recorder))
+    response = client.get(
+        "/protected/inventory",
+        headers={"Authorization": "Bearer not-a-jwt"},
+    )
+    assert response.status_code == 401
+    assert len(recorder) == 1
+
+
+def test_security_middleware_records_observability_event():
+    recorder = AccessDeniedRecorder()
+    observer = SecurityObserver()
+    test_app = _app_with_middleware(recorder)
+    test_app.user_middleware.clear()
+    test_app.add_middleware(
+        SecurityHardeningMiddleware, recorder=recorder, observer=observer
+    )
+    response = TestClient(test_app).get(
+        "/protected/inventory", headers={"X-Trace-Id": "trace-denied"}
+    )
+    assert response.status_code == 401
+    assert len(observer.by_trace_id("trace-denied")) == 1
 
 
 def test_error_response_is_redacted():

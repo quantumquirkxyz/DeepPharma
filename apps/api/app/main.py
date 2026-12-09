@@ -15,6 +15,7 @@ from .datasets import router as datasets_router
 from .inventory import router as inventory_router
 from .jobs_api import router as jobs_router
 from .ml_pipeline import ml_pipeline_router
+from .observability import SecurityObserver
 from .risk import router as risk_router
 from .schemas import ErrorResponse
 from .security_hardening import AccessDeniedRecorder, SecurityHardeningMiddleware
@@ -112,7 +113,12 @@ app.add_middleware(
 )
 
 _access_denied_recorder = AccessDeniedRecorder()
-app.add_middleware(SecurityHardeningMiddleware, recorder=_access_denied_recorder)
+security_observer = SecurityObserver()
+app.add_middleware(
+    SecurityHardeningMiddleware,
+    recorder=_access_denied_recorder,
+    observer=security_observer,
+)
 
 app.include_router(inventory_router)
 app.include_router(catalog_router)
