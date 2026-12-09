@@ -118,6 +118,14 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     bind = op.get_bind()
+    if bind.dialect.name == "postgresql":
+        op.alter_column(
+            "alembic_version",
+            "version_num",
+            existing_type=sa.String(length=64),
+            type_=sa.String(length=32),
+            existing_nullable=False,
+        )
     inspector = sa.inspect(bind)
     indexes = {index["name"] for index in inspector.get_indexes("conjuntos_datos")}
     if "uq_conjuntos_datos_idempotency_key" in indexes:
