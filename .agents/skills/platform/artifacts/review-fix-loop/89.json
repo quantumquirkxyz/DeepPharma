@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "loopId": "review-fix-loop-pr-89-20261209",
+  "ledgerRef": "github:quantumquirkxyz/DeepPharma/pull/89",
+  "operationId": "review-fix-loop-pr-89-20261209",
+  "fixedPoint": "00d06a586ad0fdbc0fc87dc69bf0fab04fba9b94",
+  "revisionFence": "78c339a250c9e93634045ab1b9f3be345e43c63b",
+  "budget": {"passes": 2, "maxPasses": 3, "effects": 5},
+  "progressEvidence": [
+    "Review pass 1 found 2 Standards and 2 Spec findings.",
+    "Posted one Review Fix Plan comment: 7536618040.",
+    "Removed unrelated frontend scope in revert commit 1dfcbf3.",
+    "Fixed token validation, immutable denial evidence, and runtime observability in commit f624da3.",
+    "Refreshed implementation evidence in commit 78c339a.",
+    "Review pass 2 submitted with zero Standards and zero Spec findings."
+  ],
+  "validation": {
+    "focused": "uv run pytest tests/test_security_hardening.py tests/test_health.py tests/test_promotion.py tests/test_jobs_api.py -q: 73 passed",
+    "full": "uv run pytest -q: 161 passed",
+    "lint": "uv run ruff check .: passed"
+  },
+  "recoveryPolicy": "No repeated blocker; no unknown external effect; exact head verified before final review.",
+  "nextConsumer": "ship-subissue"
+}

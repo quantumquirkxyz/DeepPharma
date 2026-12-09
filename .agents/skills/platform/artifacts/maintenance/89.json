@@ -1,0 +1,13 @@
+{
+  "status": "resolved-with-evidence",
+  "sourceIncident": "PR #89 review findings at revision 7bcd01155c73dbaef15452da206134318a3fd86e",
+  "owner": "quantumquirkxyz",
+  "prFixedPoint": "00d06a586ad0fdbc0fc87dc69bf0fab04fba9b94",
+  "revisionFence": "78c339a250c9e93634045ab1b9f3be345e43c63b",
+  "impact": "Invalid bearer tokens could reach protected handlers; denial evidence could be deleted; runtime security observability was not wired; unrelated frontend scope obscured the security change.",
+  "mitigation": "JWT validation, immutable denial events, runtime observer wiring, and frontend scope removal were applied.",
+  "verification": "73 focused tests passed, 161 full API tests passed, Ruff passed, and review pass 2 reported zero findings.",
+  "nextCorrectiveConsumer": "ship-subissue",
+  "documentationRefresh": "Implementation evidence artifact updated to revision 78c339a.",
+  "closureState": "resolved-with-evidence"
+}
