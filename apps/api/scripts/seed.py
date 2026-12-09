@@ -12,7 +12,6 @@ from app.models import (
     InventarioActual,
     Medicamento,
     PrediccionRiesgo,
-    RegistroInventario,
     Usuario,
 )
 
