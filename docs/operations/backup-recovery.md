@@ -40,4 +40,26 @@ local persistence, leases, retries, idempotency and cancellation are covered by
 module tests, not by a claim of production backup policy. Production recovery
 must define whether and how that store is backed up.
 
+## Controlled rollback rehearsal
+
+The scripts fail closed unless the target is explicitly marked disposable:
+
+```bash
+DISPOSABLE_BACKUP_TARGET=YES PGDATABASE=deepharma PGUSER=deepharma \
+  scripts/backup-restore-smoke.sh
+```
+
+The smoke path creates a custom-format dump, verifies its SHA-256 digest and
+`pg_restore --list` output, restores to a different database, and records
+redacted readiness, metrics, post-check, and cleanup lines. Set
+`FORCE_POSTCHECK_FAILURE=YES` to exercise the deterministic failed-post-check
+branch; it restores the verified dump again. A restore additionally requires
+`CONFIRM_RESTORE=YES` and `DISPOSABLE_RESTORE_TARGET=YES`, and refuses to
+restore into the source database. Passwords are supplied through the standard
+PostgreSQL environment mechanism and are never written to evidence.
+
+This is local rehearsal evidence only. It does not establish production
+authority, retention, RPO, RTO, downtime, institutional readiness, or a live
+registry/model rollback.
+
 Initial targets and the secret/TLS boundary are documented in `docs/operations/secrets-tls-rpo-rto.md`; production owners must approve any target before adoption.
