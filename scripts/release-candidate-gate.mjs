@@ -50,7 +50,8 @@ const requirements = manifest.requirements.map((requirement) => {
 });
 const failedChecks = checks.filter((check) => check.status !== 'passed');
 const pendingRequirements = requirements.filter((requirement) => requirement.status !== 'passed');
-const status = failedChecks.length || pendingRequirements.length ? 'blocked' : 'passed';
+const skippedExecution = checks.length === 0;
+const status = skippedExecution || failedChecks.length || pendingRequirements.length ? 'blocked' : 'passed';
 const artifact = {
   schemaVersion: '1.0',
   artifactType: 'release-candidate-gate',
@@ -66,6 +67,7 @@ const artifact = {
     blockers: [
       ...failedChecks.map((check) => `${check.id}:${check.status}`),
       ...pendingRequirements.map((requirement) => `${requirement.id}:pending-evidence`),
+      ...(skippedExecution ? ['checks:not-run'] : []),
     ],
     automaticProductionEffect: false,
     institutionalApproval: 'not established',
