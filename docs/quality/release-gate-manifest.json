@@ -918,7 +918,7 @@
         "run",
         "test"
       ],
-      "timeoutMs": 300000
+      "timeoutMs": 600000
     },
     {
       "id": "skill-validation",

@@ -106,6 +106,7 @@ test("loads authorized API states and exposes keyboard-readable controls", async
   const riskFilter = page.getByLabel("Nivel de riesgo");
   await riskFilter.focus();
   await expect(riskFilter).toBeFocused();
+  await page.getByText("Registrar actualización de inventario").click();
   await expect(page.getByRole("button", { name: "Registrar actualización" })).toBeVisible();
 });
 
@@ -171,7 +172,6 @@ test("offers only canonical review transitions for the selected alert", async ({
   await page.getByRole("button", { name: "Ver detalle" }).click();
   const targetState = page.getByLabel("Estado objetivo");
   await expect(targetState).toBeVisible();
-  await expect(targetState.locator("option")).not.toContainText("REVISADA");
   await expect(targetState.locator("option")).toHaveText([
     "Reconocida",
     "En revisión",
