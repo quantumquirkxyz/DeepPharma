@@ -27,6 +27,7 @@
     "scan:skills": "node .agents/skills/platform/security-scan-skills.mjs",
     "traceability": "node .agents/skills/platform/validate-traceability.mjs",
     "traceability:requirements": "node .agents/skills/platform/requirements-traceability.mjs --json",
+    "release:gate": "node scripts/release-candidate-gate.mjs",
     "mcp": "node .agents/skills/platform/mcp-server/mcp-skills-server.mjs",
     "evolve": "node .agents/skills/platform/skill-evolver.mjs",
     "audit-trail": "node .agents/skills/platform/audit-trail.mjs",

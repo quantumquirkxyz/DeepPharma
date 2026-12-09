@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "EngineeringPreflightArtifact",
+  "artifactId": "engineering-preflight-issue-71-release-gate-2026-12-08",
+  "status": "approved",
+  "scope": "Implement issue #71 as a local, fail-closed release-candidate evidence gate. This approval covers repository evidence orchestration only; it does not approve deployment, institutional production, or clinical claims.",
+  "traceability": [
+    {
+      "stage": "requirement",
+      "evidence": ["github:quantumquirkxyz/DeepPharma/issues/71", "docs/requirements/traceability-matrix.md"],
+      "owner": "Product and requirements owner",
+      "status": "ready"
+    },
+    {
+      "stage": "architecture-design",
+      "evidence": ["docs/architecture/architecture-document.md", "docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md"],
+      "owner": "Architecture owner",
+      "status": "ready"
+    },
+    {
+      "stage": "qa-security-operations",
+      "evidence": ["docs/quality/evidence-register.md", "docs/operations/backup-recovery.md"],
+      "owner": "QA, security and operations owners",
+      "status": "ready"
+    },
+    {
+      "stage": "implementation",
+      "evidence": ["scripts/release-candidate-gate.mjs", "docs/quality/release-gate-manifest.json", "tests/release-candidate-gate.test.mjs"],
+      "owner": "Implementation owner",
+      "status": "ready"
+    },
+    {
+      "stage": "gates",
+      "evidence": ["npm test", "npm run validate", "npm run audit", "npm run traceability"],
+      "owner": "Quality-gate owner",
+      "status": "ready"
+    },
+    {
+      "stage": "review",
+      "evidence": ["Issue #71 acceptance criteria and local gate artifact"],
+      "owner": "Independent reviewer",
+      "status": "ready"
+    },
+    {
+      "stage": "release",
+      "evidence": ["artifacts/release-candidate-gate.json"],
+      "owner": "Release owner",
+      "status": "ready"
+    }
+  ],
+  "verificationAfter": "Re-run the release gate at the final commit, validate its JSON artifact, and independently verify that failed or pending evidence remains blocking and that no production side effect occurs.",
+  "exception": null,
+  "sourceDigests": {
+    "issue": "github:quantumquirkxyz/DeepPharma/issues/71",
+    "baseCommit": "sha256:893177842035b065c29c9a96faae0dfc9f404bd6"
+  },
+  "fixedPoint": {
+    "repository": "quantumquirkxyz/DeepPharma",
+    "baseCommit": "893177842035b065c29c9a96faae0dfc9f404bd6",
+    "branch": "feat/issue-71-release-candidate-evidence-gate",
+    "workingTreeState": "preserved pre-existing untracked artifacts; issue-scoped files are isolated",
+    "approvedException": "User explicitly authorized creation of the bounded local gate and repair of the blocked preflight in this session."
+  }
+}

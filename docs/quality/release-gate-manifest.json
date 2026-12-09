@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "owner": "release owner",
+  "scope": "Local and academic release-candidate evidence only; no deployment or institutional approval",
+  "requirements": [
+    {
+      "id": "SC-01..SC-14",
+      "source": ["docs/requirements/traceability-matrix.md"],
+      "evidence": ["docs/quality/evidence-register.md"],
+      "test": "npm run traceability",
+      "risk": "Requirement rows can remain documentary or pending."
+    },
+    {
+      "id": "RF-01..RF-18",
+      "source": ["docs/requirements/requirements-traceability.json"],
+      "evidence": ["docs/quality/evidence-register.md"],
+      "test": "npm run traceability:requirements",
+      "risk": "Missing execution evidence blocks the release claim."
+    },
+    {
+      "id": "RNF-01..RNF-22",
+      "source": ["docs/requirements/requirements-traceability.json"],
+      "evidence": ["docs/quality/evidence-register.md"],
+      "test": "npm run traceability:requirements",
+      "risk": "Non-functional evidence is not inferred from green unit tests."
+    }
+  ],
+  "checks": [
+    { "id": "root-tests", "command": "npm", "args": ["test"], "timeoutMs": 300000 },
+    { "id": "skill-validation", "command": "npm", "args": ["run", "validate"], "timeoutMs": 120000 },
+    { "id": "semantic-audit", "command": "npm", "args": ["run", "audit"], "timeoutMs": 120000 },
+    { "id": "traceability", "command": "npm", "args": ["run", "traceability"], "timeoutMs": 120000 },
+    { "id": "whitespace", "command": "git", "args": ["diff", "--check"], "timeoutMs": 120000 }
+  ]
+}

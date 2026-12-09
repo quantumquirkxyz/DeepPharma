@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "release-candidate-gate",
+  "status": "blocked",
+  "startedAt": "2026-12-09T04:26:23.535Z",
+  "completedAt": "2026-12-09T04:29:14.683Z",
+  "host": {
+    "platform": "linux",
+    "node": "v24.22.1",
+    "hostname": "kerubi"
+  },
+  "manifest": {
+    "path": "docs/quality/release-gate-manifest.json",
+    "digest": "sha256:8696a1cdd9610b64797fe232b4000bfe3a2e5b9198552714c816ce88326789e4"
+  },
+  "checks": [
+    {
+      "id": "root-tests",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:5fc832fd22fcd91384dda372db4c98488d26a8a81beac17331331396272c77eb",
+      "durationMs": 165368,
+      "error": null
+    },
+    {
+      "id": "skill-validation",
+      "command": [
+        "npm",
+        "run",
+        "validate"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:43c637f2bfe81caf70444f8831d4adbd7e1f3e4b0853b3e78ac6256eed751488",
+      "durationMs": 1128,
+      "error": null
+    },
+    {
+      "id": "semantic-audit",
+      "command": [
+        "npm",
+        "run",
+        "audit"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:966b6ca153f00c4f4b8d4d66417f50e911fd258f9f526990659b3bcd419fe4d7",
+      "durationMs": 3812,
+      "error": null
+    },
+    {
+      "id": "traceability",
+      "command": [
+        "npm",
+        "run",
+        "traceability"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "npm",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:0c9252490bc94f92453347641b2fc8b8a49c7c04b7074105cf0b4907bbf1e5fc",
+      "durationMs": 825,
+      "error": null
+    },
+    {
+      "id": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "git",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "durationMs": 14,
+      "error": null
+    }
+  ],
+  "requirements": [
+    {
+      "id": "SC-01..SC-14",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": "npm run traceability",
+      "risk": "Requirement rows can remain documentary or pending.",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-01..RF-18",
+      "source": [
+        "docs/requirements/requirements-traceability.json"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": "npm run traceability:requirements",
+      "risk": "Missing execution evidence blocks the release claim.",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-01..RNF-22",
+      "source": [
+        "docs/requirements/requirements-traceability.json"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": "npm run traceability:requirements",
+      "risk": "Non-functional evidence is not inferred from green unit tests.",
+      "sourceExists": true,
+      "evidenceExists": true
+    }
+  ],
+  "decision": {
+    "owner": "release owner",
+    "blockers": [
+      "SC-01..SC-14:pending-evidence",
+      "RF-01..RF-18:pending-evidence",
+      "RNF-01..RNF-22:pending-evidence"
+    ],
+    "automaticProductionEffect": false,
+    "institutionalApproval": "not established"
+  }
+}
