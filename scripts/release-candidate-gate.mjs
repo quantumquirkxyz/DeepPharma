@@ -11,12 +11,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Set(process.argv.slice(2));
 const manifestPath = path.join(root, 'docs/quality/release-gate-manifest.json');
 const outputPath = path.join(root, 'artifacts/release-candidate-gate.json');
+const ledgerPath = path.join(root, 'docs/requirements/requirements-traceability.json');
+const testCatalogPath = path.join(root, 'docs/quality/test-catalog.md');
 
 const sha256 = (value) =>
   `sha256:${crypto.createHash('sha256').update(value).digest('hex')}`;
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const manifest = readJson(manifestPath);
+const ledger = readJson(ledgerPath);
+const testCatalog = fs.readFileSync(testCatalogPath, 'utf8');
 const startedAt = new Date().toISOString();
 
 function runCheck(check) {
@@ -57,11 +61,21 @@ const checks = args.has('--no-run')
 const requirements = manifest.requirements.map((requirement) => {
   const sourceExists = requirement.source.every((file) => fs.existsSync(path.join(root, file)));
   const evidenceExists = requirement.evidence.every((file) => fs.existsSync(path.join(root, file)));
-  const status = sourceExists && evidenceExists && requirement.testResult === 'passed' ? 'passed' : 'pending';
-  return { ...requirement, status, sourceExists, evidenceExists };
+  const ledgerRow = ledger.requirements.find((row) => row.id === requirement.id);
+  const testReferences = Array.isArray(ledgerRow?.tests) ? ledgerRow.tests : [];
+  const testsExist = testReferences.every((testId) => testCatalog.includes(testId));
+  const ledgerEvidenceStatus = ledgerRow?.evidenceStatus ?? 'pending';
+  const status = sourceExists && evidenceExists && testsExist && ledgerEvidenceStatus === 'passed' ? 'passed' : 'pending';
+  const errors = [
+    ...(!ledgerRow && !requirement.id.startsWith('SC-') ? ['missing-ledger-row'] : []),
+    ...(!testsExist ? ['missing-test-catalog-reference'] : []),
+    ...(requirement.testResult && requirement.testResult !== ledgerEvidenceStatus ? ['manifest-ledger-status-mismatch'] : []),
+  ];
+  return { ...requirement, status, sourceExists, evidenceExists, testReferences, ledgerEvidenceStatus, errors };
 });
 const failedChecks = checks.filter((check) => check.status !== 'passed');
 const pendingRequirements = requirements.filter((requirement) => requirement.status !== 'passed');
+const invalidRequirements = requirements.filter((requirement) => requirement.errors.length > 0);
 const skippedExecution = args.has('--no-run');
 const status = skippedExecution || failedChecks.length || pendingRequirements.length ? 'blocked' : 'passed';
 const artifact = {
@@ -80,6 +94,7 @@ const artifact = {
     blockers: [
       ...failedChecks.map((check) => `${check.id}:${check.status}`),
       ...pendingRequirements.map((requirement) => `${requirement.id}:pending-evidence`),
+      ...invalidRequirements.flatMap((requirement) => requirement.errors.map((error) => `${requirement.id}:${error}`)),
       ...(skippedExecution ? ['checks:not-run'] : []),
     ],
     automaticProductionEffect: false,
