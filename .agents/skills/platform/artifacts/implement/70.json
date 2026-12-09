@@ -4,7 +4,8 @@
     "scripts/backup-postgres.sh",
     "scripts/restore-postgres.sh",
     "scripts/backup-restore-smoke.sh",
-    "docs/operations/backup-recovery.md"
+    "docs/operations/backup-recovery.md",
+    "release metadata surfaces"
   ],
   "validation": {
     "acceptanceCriteriaMet": true,
@@ -20,9 +21,9 @@
     "skipped": [
       "Independent VerificationArtifact: not available in the current workflow"
     ],
-    "notes": "Scripts fail closed for non-disposable targets, verify dump digest and pg_restore listing, restore only to a distinct database, check schema/data invariants, and emit redacted evidence. Kiri supplied the disposable PostgreSQL runtime using a 256 MB tmpfs data directory. Production and institutional readiness remain unverified. No current EngineeringPreflightArtifact was found; this is recorded as a bounded exception."
+    "notes": "Scripts fail closed for non-disposable targets, default connection settings, verify dump digest and pg_restore listing, restore only to a distinct database, exercise a real deterministic corruption failure, check schema/data invariants, and emit redacted evidence identifiers. Kiri supplied disposable PostgreSQL runtime using a 128 MB tmpfs data directory. Production and institutional readiness remain unverified. Release metadata was updated to 4.7.1."
   },
-  "commitSha": "76a2798e2ddcb8fc43c4bb5fbba52127c4a6888a",
+  "commitSha": "a70b10ffc39bbfcd707a6d65228174105123b7be",
   "branch": "feat/issue-70-prove-backup-restore-rollback-safety",
   "nextConsumer": "publish-open-pr",
   "blockedBy": [],
