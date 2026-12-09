@@ -17,12 +17,20 @@ fi
   echo "refusing restore: RESTORE_DATABASE must differ from PGDATABASE" >&2
   exit 2
 }
+[[ "$RESTORE_DATABASE" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]] || {
+  echo "refusing restore: RESTORE_DATABASE must be a simple identifier" >&2
+  exit 2
+}
 [[ -f "$BACKUP_FILE" ]] || { echo "backup does not exist" >&2; exit 2; }
 [[ -f "$BACKUP_FILE.sha256" ]] || { echo "backup digest does not exist" >&2; exit 2; }
 sha256sum --check "$BACKUP_FILE.sha256" >/dev/null
 pg_restore --list "$BACKUP_FILE" >/dev/null
 
-createdb --if-not-exists --host="$PGHOST" --port="$PGPORT" --username="$PGUSER" "$RESTORE_DATABASE"
+if ! psql --host="$PGHOST" --port="$PGPORT" --username="$PGUSER" \
+  --dbname="$PGDATABASE" --tuples-only --no-align \
+  -c "SELECT 1 FROM pg_database WHERE datname = '$RESTORE_DATABASE'" | grep -q '^1$'; then
+  createdb --host="$PGHOST" --port="$PGPORT" --username="$PGUSER" "$RESTORE_DATABASE"
+fi
 pg_restore --clean --if-exists --no-owner --dbname="$RESTORE_DATABASE" \
   --host="$PGHOST" --port="$PGPORT" --username="$PGUSER" "$BACKUP_FILE"
 

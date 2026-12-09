@@ -20,7 +20,7 @@ manifest="$dump.manifest"
 pg_dump --format=custom --file="$dump" --host="$PGHOST" --port="$PGPORT" \
   --username="$PGUSER" "$PGDATABASE"
 pg_restore --list "$dump" >/dev/null
-sha256sum "$dump" | awk '{print $1}' > "$dump.sha256"
+sha256sum "$dump" > "$dump.sha256"
 
 cat > "$manifest" <<EOF
 {"database":"$PGDATABASE","host":"$PGHOST","port":"$PGPORT","format":"custom","dump":"$dump","sha256":"$(cat "$dump.sha256")","createdAt":"$stamp"}
