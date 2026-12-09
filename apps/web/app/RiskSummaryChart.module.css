@@ -1,0 +1,72 @@
+.container {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.chart {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  height: 12rem;
+  padding: 1rem 1rem 0;
+  border-bottom: 1px solid #98a2b3;
+}
+
+.barGroup {
+  display: flex;
+  flex: 1;
+  min-width: 4rem;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 0.25rem;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.bar {
+  width: min(3rem, 70%);
+  min-height: 0;
+  border-radius: 0.35rem 0.35rem 0 0;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.list strong {
+  margin-left: auto;
+}
+
+.swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.note {
+  color: #475467;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

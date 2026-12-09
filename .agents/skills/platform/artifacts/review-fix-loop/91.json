@@ -1,0 +1,35 @@
+{
+  "loopId": "review-fix-loop-pr-91-main",
+  "operationId": "review-fix-loop-pr-91-e2944e9",
+  "fixedPoint": "main",
+  "revisionFence": "80b5dc0",
+  "status": "completed",
+  "reviewPasses": 3,
+  "progressEvidence": [
+    "Review plan published on PR #91.",
+    "Migration downgrade symmetry fixed in commit bed7e70.",
+    "Artifact whitespace fixed in commit e2944e9.",
+    "Scoped migration tests and Ruff passed.",
+    "Web build and lint passed.",
+    "API suite and Ruff passed.",
+    "Release metadata checks passed.",
+    "Removed the unauthenticated sample Function and exposed chart degradation states."
+  ],
+  "remainingFindings": {
+    "standards": [
+      "P2 divergent independently reviewable concerns remain combined in historical commit 0f35081."
+    ],
+    "spec": []
+  },
+  "validation": [
+    "cd apps/api && uv run pytest tests/test_migrations.py -q: 5 passed",
+    "cd apps/api && uv run ruff check .: passed",
+    "git diff main...HEAD --check: passed",
+    "node scripts/check-release-metadata.mjs: passed",
+    "node --test tests/version-consistency.test.mjs tests/release-metadata-update.test.mjs: 4 passed"
+  ],
+  "nextConsumer": "ship-subissue",
+  "blockers": [
+    "Historical commit cohesion finding remains non-rewritable without changing published history."
+  ]
+}

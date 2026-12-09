@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Close the M8 Neon integration review blockers with explicit UI degradation states, bounded service configuration, and recorded recovery evidence.
+
 ### Added
 
 - Add disposable PostgreSQL backup, restore and rollback rehearsal evidence for DeepPharma issue #70.
