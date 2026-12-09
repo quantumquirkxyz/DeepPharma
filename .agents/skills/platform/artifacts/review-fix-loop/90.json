@@ -1,0 +1,45 @@
+{
+  "loopId": "review-fix-loop-pr-90-main",
+  "operationId": "review-fix-loop-90-20261209",
+  "ledgerRef": "pr-90-review-fix-plan-7537480275",
+  "status": "completed",
+  "fixedPoint": "main",
+  "revisionFence": "5fc7596d59af9b27d56da7da1ffd4ddcb6c09ea2",
+  "budget": {
+    "reviewPasses": 2,
+    "implementationPasses": 1,
+    "planComments": 1,
+    "pushes": 1
+  },
+  "progressEvidence": [
+    "Initial review published with 2 Standards and 3 Spec findings",
+    "Review Fix Plan published once",
+    "Scoped implementation committed and pushed",
+    "Re-review published with zero Standards and zero Spec findings"
+  ],
+  "changes": [
+    "Default PGHOST/PGPORT before psql use",
+    "Exercise deterministic corruption and rollback",
+    "Validate schema columns and data invariants",
+    "Emit run, backup, rollback, degradation, readiness and metric identifiers",
+    "Synchronize release metadata to 4.7.1",
+    "Bind implementation evidence to repaired commit a70b10ffc39bbfcd707a6d65228174105123b7be"
+  ],
+  "validation": {
+    "commands": [
+      "Kiri PostgreSQL 16 Alpine with 128 MB tmpfs and FORCE_POSTCHECK_FAILURE=YES: passed",
+      "cd apps/api && uv run pytest tests/test_migrations.py tests/test_health.py tests/test_observability.py -q: 52 passed",
+      "cd apps/api && uv run ruff check .: passed",
+      "node --test tests/version-consistency.test.mjs tests/release-metadata-update.test.mjs: 4 passed",
+      "RELEASE_METADATA_BASE=main node scripts/check-release-metadata.mjs: passed",
+      "npm test: 861 passed"
+    ],
+    "skipped": [
+      "Independent VerificationArtifact was not available"
+    ]
+  },
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "nextConsumer": "ship-subissue",
+  "rollbackEvidence": "No rollback of the repair loop was required; the disposable PostgreSQL restore rollback itself passed."
+}
