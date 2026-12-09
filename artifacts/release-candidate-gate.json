@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "artifactType": "release-candidate-gate",
-  "status": "passed",
-  "startedAt": "2026-12-09T05:24:33.620Z",
-  "completedAt": "2026-12-09T05:27:34.380Z",
+  "status": "blocked",
+  "startedAt": "2026-12-09T05:45:17.810Z",
+  "completedAt": "2026-12-09T05:48:10.775Z",
   "host": {
     "platform": "linux",
     "node": "v24.22.1",
@@ -11,21 +11,22 @@
   },
   "manifest": {
     "path": "docs/quality/release-gate-manifest.json",
-    "digest": "sha256:4870b6c5715748cfd9ba6cac73220d5b3411ae06d9ba45567c3f3020adff223a"
+    "digest": "sha256:8be88eb1c2032c656a799ec60070a21cd85ff53383ecd70200002e4ccbdabd0f"
   },
   "checks": [
     {
       "id": "root-tests",
       "command": [
         "npm",
+        "run",
         "test"
       ],
       "cwd": "/home/quantumquirkxyz/DeepPharma",
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:190ada3ab9ad8d2c98f1c62cff2be42621b0bc15152f9f5b1c5e7206e78335ea",
-      "durationMs": 130721,
+      "outputDigest": "sha256:41bc5e0d408e51e6f8bf2aa7f188b3f8c0dff67f74378bcf916cdf8f9434b676",
+      "durationMs": 123380,
       "error": null
     },
     {
@@ -39,8 +40,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:43c637f2bfe81caf70444f8831d4adbd7e1f3e4b0853b3e78ac6256eed751488",
-      "durationMs": 879,
+      "outputDigest": "sha256:dfcf1566ac0a6382ee780ad9f5b126b35cec8439003993b0b5c1ff7ec4021240",
+      "durationMs": 907,
       "error": null
     },
     {
@@ -54,8 +55,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:639ff60c262b5465bd629b8a767c5c0d32953d8075b47d2015c7381e6a3edbd6",
-      "durationMs": 2829,
+      "outputDigest": "sha256:3fbf57b2db9abb58777911b61b9de302528c5b490603a04254b572b132ea43a6",
+      "durationMs": 2726,
       "error": null
     },
     {
@@ -69,8 +70,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:0c9252490bc94f92453347641b2fc8b8a49c7c04b7074105cf0b4907bbf1e5fc",
-      "durationMs": 780,
+      "outputDigest": "sha256:4095b8b8dcd4fe06afb88e2732c0dd8c16e08e7598022fe9796c7f2eb8f0833d",
+      "durationMs": 709,
       "error": null
     },
     {
@@ -84,8 +85,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:7d3ec7084ac92003ae887bbbd7b50f8a81dbc66b7f1c21d6aabb4619bb9b3f7e",
-      "durationMs": 244,
+      "outputDigest": "sha256:98bd729149c29cf68df392d416a07dea44c218129887e6f1c64f9f21a3237048",
+      "durationMs": 226,
       "error": null
     },
     {
@@ -99,8 +100,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:27b9f888dd70b9954bd8161cb0dd539a4cae40a0e102191258bf5b951559fc07",
-      "durationMs": 266,
+      "outputDigest": "sha256:fff96bb316e1d18bc0aa7c786f061c660b6db6c1cbd4cefbf204eeae9e4c5c92",
+      "durationMs": 242,
       "error": null
     },
     {
@@ -114,8 +115,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:8f87ffcd63a8d05c3f4c6528e8cae346112e0e3b479298be7465f694c09bd3e5",
-      "durationMs": 30573,
+      "outputDigest": "sha256:7682300ef021649f555e1d9b57bf20137b56951ab267108a683aefd1ac32eea3",
+      "durationMs": 31018,
       "error": null
     },
     {
@@ -132,7 +133,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 42,
+      "durationMs": 35,
       "error": null
     },
     {
@@ -150,7 +151,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-      "durationMs": 40,
+      "durationMs": 39,
       "error": null
     },
     {
@@ -165,7 +166,22 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 3226,
+      "durationMs": 3239,
+      "error": null
+    },
+    {
+      "id": "web-test",
+      "command": [
+        "bun",
+        "run",
+        "test"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma/apps/web",
+      "executable": "bun",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:d32ac513f03f17c19eb3e71803c363db97ac17e5b3ad845fe350d759cd59639f",
+      "durationMs": 58,
       "error": null
     },
     {
@@ -180,7 +196,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 1919,
+      "durationMs": 1880,
       "error": null
     },
     {
@@ -194,8 +210,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:31ebabd5413940a39930f7f27d17eb4c07687166738fbc0bc85749d8ed565caa",
-      "durationMs": 4434,
+      "outputDigest": "sha256:d42ae4d7d2a270899416163c999963364ded667645875c0e1551a60a37dc7819",
+      "durationMs": 4334,
       "error": null
     },
     {
@@ -208,8 +224,24 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:f2475210f39545138205b454d4bf052f835c059e0179595e9ada0caf207d339a",
-      "durationMs": 12,
+      "outputDigest": "sha256:58aed2e76ac422f6018ebb0144414ad31744096346fba072c8fa04f0665ea363",
+      "durationMs": 9,
+      "error": null
+    },
+    {
+      "id": "web-accessibility",
+      "command": [
+        "bash",
+        "scripts/release-e2e-check.sh",
+        "--grep",
+        "keyboard"
+      ],
+      "cwd": "/home/quantumquirkxyz/DeepPharma",
+      "executable": "bash",
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:58aed2e76ac422f6018ebb0144414ad31744096346fba072c8fa04f0665ea363",
+      "durationMs": 6,
       "error": null
     },
     {
@@ -222,8 +254,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:3cc7b51f22ad40c195f69d65299c41a29c56cc7d28b126207d71feab6d6f1f4e",
-      "durationMs": 4781,
+      "outputDigest": "sha256:309d0f4d45f685fd2ab6b74198234bc5e6d2696d2f430058ce5316b4918b8b78",
+      "durationMs": 4136,
       "error": null
     },
     {
@@ -238,57 +270,1134 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 12,
+      "durationMs": 20,
       "error": null
     }
   ],
   "requirements": [
     {
-      "id": "SC-01..SC-14",
+      "id": "SC-01",
       "source": [
         "docs/requirements/traceability-matrix.md"
       ],
       "evidence": [
         "docs/quality/evidence-register.md"
       ],
-      "test": "npm run traceability",
-      "risk": "Institutional approval remains separate from local evidence.",
-      "status": "passed",
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
       "sourceExists": true,
       "evidenceExists": true
     },
     {
-      "id": "RF-01..RF-18",
+      "id": "SC-02",
       "source": [
-        "docs/requirements/requirements-traceability.json"
+        "docs/requirements/traceability-matrix.md"
       ],
       "evidence": [
         "docs/quality/evidence-register.md"
       ],
-      "test": "npm run traceability:requirements",
-      "risk": "Missing execution evidence blocks the release claim.",
-      "status": "passed",
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
       "sourceExists": true,
       "evidenceExists": true
     },
     {
-      "id": "RNF-01..RNF-22",
+      "id": "SC-03",
       "source": [
-        "docs/requirements/requirements-traceability.json"
+        "docs/requirements/traceability-matrix.md"
       ],
       "evidence": [
         "docs/quality/evidence-register.md"
       ],
-      "test": "npm run traceability:requirements",
-      "risk": "Non-functional evidence is not inferred from green unit tests.",
-      "status": "passed",
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
       "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-04",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-05",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-06",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-07",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-08",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-09",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-10",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-11",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-12",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-13",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "SC-14",
+      "source": [
+        "docs/requirements/traceability-matrix.md"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "npm run traceability"
+      ],
+      "testResult": "pending",
+      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "status": "pending",
+      "sourceExists": true,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-01",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-01"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU01-01",
+        "CP-CU01-02",
+        "CP-CU01-03",
+        "CP-CU01-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU01-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-02",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-02"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU02-01",
+        "CP-CU02-02",
+        "CP-CU02-03",
+        "CP-CU02-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU02-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-03",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-03"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-04",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-04"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-05",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-05"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU05-01",
+        "CP-CU05-02",
+        "CP-CU05-03",
+        "CP-CU05-04",
+        "CP-CU05-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU05-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-06",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-06"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-07",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-07"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU07-01",
+        "CP-CU07-02",
+        "CP-CU07-03",
+        "CP-CU07-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU07-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-08",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-08"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU08-01",
+        "CP-CU08-02",
+        "CP-CU08-03",
+        "CP-CU08-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU08-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-09",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-09"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-10",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-10"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU10-01",
+        "CP-CU10-02",
+        "CP-CU10-03",
+        "CP-CU10-04",
+        "CP-CU10-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU10-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-11",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-11"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU11-01",
+        "CP-CU11-02",
+        "CP-CU11-03",
+        "CP-CU11-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU11-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-12",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-12"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU12-01",
+        "CP-CU12-02",
+        "CP-CU12-03",
+        "CP-CU12-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU12-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-13",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-13"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU14-01",
+        "CP-CU14-02",
+        "CP-CU14-03",
+        "CP-CU14-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU14-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-14",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-14"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU15-01",
+        "CP-CU15-02",
+        "CP-CU15-03",
+        "CP-CU15-04",
+        "CP-CU15-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU15-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-15",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-15"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU16-01",
+        "CP-CU16-02",
+        "CP-CU16-03",
+        "CP-CU16-04",
+        "CP-CU16-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU16-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-16",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-16"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU17-01",
+        "CP-CU17-02",
+        "CP-CU17-03",
+        "CP-CU17-04",
+        "CP-CU17-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU17-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-17",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-17"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RF-18",
+      "source": [
+        "docs/requirements/functional-requirements.md#RF-18"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU19-01",
+        "CP-CU19-02",
+        "CP-CU19-03",
+        "CP-CU19-04",
+        "CP-CU19-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU19-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-01",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-01"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU01-01",
+        "CP-CU01-02",
+        "CP-CU01-03",
+        "CP-CU01-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU01-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-02",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-02"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU02-01",
+        "CP-CU02-02",
+        "CP-CU02-03",
+        "CP-CU02-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU02-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-03",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-03"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-04",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-04"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-05",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-05"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU05-01",
+        "CP-CU05-02",
+        "CP-CU05-03",
+        "CP-CU05-04",
+        "CP-CU05-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU05-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-06",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-06"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-07",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-07"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU07-01",
+        "CP-CU07-02",
+        "CP-CU07-03",
+        "CP-CU07-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU07-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-08",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-08"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU08-01",
+        "CP-CU08-02",
+        "CP-CU08-03",
+        "CP-CU08-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU08-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-09",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-09"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-10",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-10"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU10-01",
+        "CP-CU10-02",
+        "CP-CU10-03",
+        "CP-CU10-04",
+        "CP-CU10-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU10-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-11",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-11"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU11-01",
+        "CP-CU11-02",
+        "CP-CU11-03",
+        "CP-CU11-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU11-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-12",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-12"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU04-01",
+        "CP-CU04-02",
+        "CP-CU04-03",
+        "CP-CU04-04",
+        "CP-CU04-05",
+        "CP-CU04-06"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-13",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-13"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU13-01",
+        "CP-CU13-02",
+        "CP-CU13-03",
+        "CP-CU13-04",
+        "CP-CU13-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU13-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-14",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-14"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU03-01",
+        "CP-CU03-02",
+        "CP-CU03-03",
+        "CP-CU03-04",
+        "CP-CU03-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-15",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-15"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU15-01",
+        "CP-CU15-02",
+        "CP-CU15-03",
+        "CP-CU15-04",
+        "CP-CU15-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU15-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-16",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-16"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU16-01",
+        "CP-CU16-02",
+        "CP-CU16-03",
+        "CP-CU16-04",
+        "CP-CU16-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU16-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-17",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-17"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU17-01",
+        "CP-CU17-02",
+        "CP-CU17-03",
+        "CP-CU17-04",
+        "CP-CU17-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU17-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-18",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-18"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-19",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-19"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU18-01",
+        "CP-CU18-02",
+        "CP-CU18-03",
+        "CP-CU18-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-20",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-20"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU19-01",
+        "CP-CU19-02",
+        "CP-CU19-03",
+        "CP-CU19-04",
+        "CP-CU19-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU19-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-21",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-21"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU09-01",
+        "CP-CU09-02",
+        "CP-CU09-03",
+        "CP-CU09-04",
+        "CP-CU09-05"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
+      "evidenceExists": true
+    },
+    {
+      "id": "RNF-22",
+      "source": [
+        "docs/requirements/non-functional-requirements.md#RNF-22"
+      ],
+      "evidence": [
+        "docs/quality/evidence-register.md"
+      ],
+      "test": [
+        "CP-CU06-01",
+        "CP-CU06-02",
+        "CP-CU06-03",
+        "CP-CU06-04"
+      ],
+      "testResult": "pending",
+      "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
+      "status": "pending",
+      "sourceExists": false,
       "evidenceExists": true
     }
   ],
   "decision": {
     "owner": "release owner",
-    "blockers": [],
+    "rollbackAuthority": "release owner",
+    "blockers": [
+      "SC-01:pending-evidence",
+      "SC-02:pending-evidence",
+      "SC-03:pending-evidence",
+      "SC-04:pending-evidence",
+      "SC-05:pending-evidence",
+      "SC-06:pending-evidence",
+      "SC-07:pending-evidence",
+      "SC-08:pending-evidence",
+      "SC-09:pending-evidence",
+      "SC-10:pending-evidence",
+      "SC-11:pending-evidence",
+      "SC-12:pending-evidence",
+      "SC-13:pending-evidence",
+      "SC-14:pending-evidence",
+      "RF-01:pending-evidence",
+      "RF-02:pending-evidence",
+      "RF-03:pending-evidence",
+      "RF-04:pending-evidence",
+      "RF-05:pending-evidence",
+      "RF-06:pending-evidence",
+      "RF-07:pending-evidence",
+      "RF-08:pending-evidence",
+      "RF-09:pending-evidence",
+      "RF-10:pending-evidence",
+      "RF-11:pending-evidence",
+      "RF-12:pending-evidence",
+      "RF-13:pending-evidence",
+      "RF-14:pending-evidence",
+      "RF-15:pending-evidence",
+      "RF-16:pending-evidence",
+      "RF-17:pending-evidence",
+      "RF-18:pending-evidence",
+      "RNF-01:pending-evidence",
+      "RNF-02:pending-evidence",
+      "RNF-03:pending-evidence",
+      "RNF-04:pending-evidence",
+      "RNF-05:pending-evidence",
+      "RNF-06:pending-evidence",
+      "RNF-07:pending-evidence",
+      "RNF-08:pending-evidence",
+      "RNF-09:pending-evidence",
+      "RNF-10:pending-evidence",
+      "RNF-11:pending-evidence",
+      "RNF-12:pending-evidence",
+      "RNF-13:pending-evidence",
+      "RNF-14:pending-evidence",
+      "RNF-15:pending-evidence",
+      "RNF-16:pending-evidence",
+      "RNF-17:pending-evidence",
+      "RNF-18:pending-evidence",
+      "RNF-19:pending-evidence",
+      "RNF-20:pending-evidence",
+      "RNF-21:pending-evidence",
+      "RNF-22:pending-evidence"
+    ],
     "automaticProductionEffect": false,
     "institutionalApproval": "not established"
   }

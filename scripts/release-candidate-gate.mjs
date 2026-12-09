@@ -41,16 +41,28 @@ function runCheck(check) {
   };
 }
 
-const checks = args.has('--no-run') ? [] : manifest.checks.map(runCheck);
+const checks = args.has('--no-run')
+  ? manifest.checks.map((check) => ({
+      id: check.id,
+      command: [check.command, ...(check.args ?? [])],
+      cwd: path.join(root, check.cwd ?? '.'),
+      executable: check.command,
+      exitCode: null,
+      status: 'not-run',
+      outputDigest: sha256(''),
+      durationMs: 0,
+      error: 'execution skipped by --no-run',
+    }))
+  : manifest.checks.map(runCheck);
 const requirements = manifest.requirements.map((requirement) => {
   const sourceExists = requirement.source.every((file) => fs.existsSync(path.join(root, file)));
   const evidenceExists = requirement.evidence.every((file) => fs.existsSync(path.join(root, file)));
-  const status = sourceExists && evidenceExists ? 'passed' : 'pending';
+  const status = sourceExists && evidenceExists && requirement.testResult === 'passed' ? 'passed' : 'pending';
   return { ...requirement, status, sourceExists, evidenceExists };
 });
 const failedChecks = checks.filter((check) => check.status !== 'passed');
 const pendingRequirements = requirements.filter((requirement) => requirement.status !== 'passed');
-const skippedExecution = checks.length === 0;
+const skippedExecution = args.has('--no-run');
 const status = skippedExecution || failedChecks.length || pendingRequirements.length ? 'blocked' : 'passed';
 const artifact = {
   schemaVersion: '1.0',
@@ -64,6 +76,7 @@ const artifact = {
   requirements,
   decision: {
     owner: manifest.owner,
+    rollbackAuthority: manifest.rollbackAuthority,
     blockers: [
       ...failedChecks.map((check) => `${check.id}:${check.status}`),
       ...pendingRequirements.map((requirement) => `${requirement.id}:pending-evidence`),
