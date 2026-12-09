@@ -1,6 +1,6 @@
 # Quality Evidence Register
 
-**Status:** Final local validation reconciled 2026-12-05; execution evidence is recorded below. Rows marked pre-existing describe repository evidence, not functionality delivered by issue #59. No production or institutional assurance is claimed.
+**Status:** Final local validation reconciled 2026-12-09; execution evidence is recorded below. Rows marked pre-existing describe repository evidence, not functionality delivered by issue #59. No production or institutional assurance is claimed.
 
 | Evidence | Scope | Status | Source |
 |---|---|---|---|
@@ -53,6 +53,36 @@
 | Restricted-data protection | encryption, access, auditing, and rotation without secrets in Git | Not executed | `docs/adr/ADR-033-proteccion-de-datasets-restringidos.md` |
 | Data incident | containment, evidence, assessment, communication, and recovery | Not executed | `docs/adr/ADR-034-incidentes-de-datos.md` |
 | Kill switch and rollback | permissions, deactivation, fallback, recovery, and auditing | Not executed | `docs/adr/ADR-035-kill-switch-y-rollback.md` |
+
+## Local release-candidate evidence — 2026-12-09 (issue #71)
+
+Executed locally on the release-candidate branch. These rows record real runs only;
+they are local/academic evidence and do not establish institutional production approval.
+The release-candidate gate verdict in
+[`artifacts/release-candidate-gate.json`](../../artifacts/release-candidate-gate.json)
+remains **blocked** until every RF/RNF/SC ledger row in
+[`../requirements/requirements-traceability.json`](../requirements/requirements-traceability.json)
+carries executed evidence.
+
+| Evidence | Scope | Status | Source |
+|---|---|---|---|
+| Root npm test suite | repository skills and shared test contracts | Executed 2026-12-09; **PASS (863 passed, 0 failed)** | command: `npm test` |
+| API tests | repository API validation scope | Executed 2026-12-09; **PASS (161 passed)** | command: `cd apps/api && uv run pytest` |
+| API lint/format | Python style gates | Executed 2026-12-09; **PASS** | `uv run ruff check .`; `uv run ruff format --check .` |
+| Frontend lint/typecheck/build/contract tests | web application | Executed 2026-12-09; **PASS** | `bun run lint`; `bun run typecheck`; `bun run build`; `bun run test` |
+| Browser E2E | inventory panel flows | Executed 2026-12-09; **PASS (4/4 Playwright tests)** | command: `bash scripts/release-e2e-check.sh` |
+| Accessibility E2E | keyboard-readable controls | Executed 2026-12-09; **PASS (1/1)** | command: `bash scripts/release-e2e-check.sh --grep keyboard` |
+| Security scans | implementation and skill supply chain | Executed 2026-12-09; **PASS (0 findings; 1 suppressed finding via documented policy exception)** | `npm run security`; `npm run scan:skills` |
+| Backup/restore rollback rehearsal | disposable PostgreSQL, forced post-check failure | Executed 2026-12-09; **PASS — rollback rehearsed, readiness=verified, production-readiness=unverified** | command: `bash scripts/release-backup-check.sh` |
+| Local skill benchmark harness | 3 tasks, 9 runs | Executed 2026-12-09; **PASS (pass rate 1)**; local harness only — not the approved performance environment of ADR-022 | command: `npm run benchmark` |
+| Skill metrics collection | skill runtime metrics | Executed 2026-12-09; **PARTIAL — 0 samples, duration not available**; no performance claim | command: `npm run metrics` |
+| Release-candidate gate | full manifest check suite | Executed 2026-12-09; **BLOCKED** — all RF/RNF/SC rows `pending-evidence`; no institutional approval | command: `node scripts/release-candidate-gate.mjs` |
+
+The PASS rows above establish local/academic validation only. SUS, load/concurrency,
+external security, ML model approval, the approved performance benchmark of ADR-022 and
+human review remain **Not executed** (see the table above), and no institutional approval
+exists. Detailed commands and the local/institutional boundary are recorded in
+[`release-evidence-2026-12-09.md`](release-evidence-2026-12-09.md).
 
 ## Promotion-slice boundary
 
