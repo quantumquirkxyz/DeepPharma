@@ -18,6 +18,9 @@ const sha256 = (value) =>
   `sha256:${crypto.createHash('sha256').update(value).digest('hex')}`;
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const resolvePath = (reference) => reference.split('#', 1)[0];
+const existsReference = (reference) => fs.existsSync(path.join(root, resolvePath(reference)));
+const exactCatalogMatch = (testId) => new RegExp(`(^|[^A-Za-z0-9_-])${testId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^A-Za-z0-9_-])`).test(testCatalog);
 const manifest = readJson(manifestPath);
 const ledger = readJson(ledgerPath);
 const testCatalog = fs.readFileSync(testCatalogPath, 'utf8');
@@ -59,15 +62,20 @@ const checks = args.has('--no-run')
     }))
   : manifest.checks.map(runCheck);
 const requirements = manifest.requirements.map((requirement) => {
-  const sourceExists = requirement.source.every((file) => fs.existsSync(path.join(root, file)));
-  const evidenceExists = requirement.evidence.every((file) => fs.existsSync(path.join(root, file)));
+  const sourceExists = requirement.source.length > 0 && requirement.source.every(existsReference);
+  const evidenceExists = requirement.evidence.length > 0 && requirement.evidence.every(existsReference);
   const ledgerRow = ledger.requirements.find((row) => row.id === requirement.id);
   const testReferences = Array.isArray(ledgerRow?.tests) ? ledgerRow.tests : [];
-  const testsExist = testReferences.every((testId) => testCatalog.includes(testId));
+  const testsExist = testReferences.length > 0 && testReferences.every(exactCatalogMatch);
   const ledgerEvidenceStatus = ledgerRow?.evidenceStatus ?? 'pending';
+  const sourceMatchesLedger = !ledgerRow || JSON.stringify(requirement.source) === JSON.stringify(ledgerRow.source);
   const status = sourceExists && evidenceExists && testsExist && ledgerEvidenceStatus === 'passed' ? 'passed' : 'pending';
   const errors = [
     ...(!ledgerRow && !requirement.id.startsWith('SC-') ? ['missing-ledger-row'] : []),
+    ...(!sourceMatchesLedger ? ['manifest-ledger-source-mismatch'] : []),
+    ...(!requirement.source.length ? ['missing-source-reference'] : []),
+    ...(!requirement.evidence.length ? ['missing-evidence-reference'] : []),
+    ...(!testReferences.length ? ['missing-test-reference'] : []),
     ...(!testsExist ? ['missing-test-catalog-reference'] : []),
     ...(requirement.testResult && requirement.testResult !== ledgerEvidenceStatus ? ['manifest-ledger-status-mismatch'] : []),
   ];
@@ -76,12 +84,37 @@ const requirements = manifest.requirements.map((requirement) => {
 const failedChecks = checks.filter((check) => check.status !== 'passed');
 const pendingRequirements = requirements.filter((requirement) => requirement.status !== 'passed');
 const invalidRequirements = requirements.filter((requirement) => requirement.errors.length > 0);
+const duplicateRequirementIds = requirements
+  .map((requirement) => requirement.id)
+  .filter((id, index, ids) => ids.indexOf(id) !== index);
 const skippedExecution = args.has('--no-run');
-const status = skippedExecution || failedChecks.length || pendingRequirements.length ? 'blocked' : 'passed';
+const blockers = [
+  ...failedChecks.map((check) => `${check.id}:${check.status}`),
+  ...pendingRequirements.map((requirement) => `${requirement.id}:pending-evidence`),
+  ...invalidRequirements.flatMap((requirement) => requirement.errors.map((error) => `${requirement.id}:${error}`)),
+  ...(duplicateRequirementIds.length ? [`requirements:duplicate-ids:${[...new Set(duplicateRequirementIds)].join(',')}`] : []),
+  ...(skippedExecution ? ['checks:not-run'] : []),
+];
+const status = skippedExecution || failedChecks.length || pendingRequirements.length ? 'blocked' : 'completed';
 const artifact = {
   schemaVersion: '1.0',
   artifactType: 'release-candidate-gate',
+  artifactId: `release-candidate-gate-${startedAt.replace(/[^0-9]/g, '')}`,
+  traceId: `release-gate-${startedAt}`,
+  operationId: `release-gate-${startedAt}`,
   status,
+  sourceArtifacts: ['github:quantumquirkxyz/DeepPharma/issues/71', 'docs/requirements/requirements-traceability.json'],
+  sourceDigests: { manifest: sha256(JSON.stringify(manifest)), ledger: sha256(JSON.stringify(ledger)) },
+  fixedPoint: { repository: 'quantumquirkxyz/DeepPharma', branch: process.env.GIT_BRANCH ?? 'unknown' },
+  producer: 'release-candidate-gate',
+  owner: manifest.owner,
+  nextConsumer: 'release-management',
+  evidence: checks,
+  approvals: [],
+  blockers,
+  risks: [{ code: 'INSTITUTIONAL_APPROVAL', message: 'Institutional production approval is not established.' }],
+  createdAt: startedAt,
+  expiresAt: null,
   startedAt,
   completedAt: new Date().toISOString(),
   host: { platform: process.platform, node: process.version, hostname: os.hostname() },
@@ -91,14 +124,17 @@ const artifact = {
   decision: {
     owner: manifest.owner,
     rollbackAuthority: manifest.rollbackAuthority,
-    blockers: [
-      ...failedChecks.map((check) => `${check.id}:${check.status}`),
-      ...pendingRequirements.map((requirement) => `${requirement.id}:pending-evidence`),
-      ...invalidRequirements.flatMap((requirement) => requirement.errors.map((error) => `${requirement.id}:${error}`)),
-      ...(skippedExecution ? ['checks:not-run'] : []),
-    ],
+    blockers,
     automaticProductionEffect: false,
     institutionalApproval: 'not established',
+  },
+  payload: {
+    owner: manifest.owner,
+    rollback: { authority: manifest.rollbackAuthority, verified: false },
+    canary: { evidence: 'local checks only', passed: false },
+    ciGates: checks,
+    approval: { approved: false, approver: null, approvedAt: null },
+    nextConsumer: 'release-management',
   },
 };
 
