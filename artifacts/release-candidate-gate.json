@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "artifactType": "release-candidate-gate",
-  "status": "blocked",
-  "startedAt": "2026-12-09T05:13:06.255Z",
-  "completedAt": "2026-12-09T05:17:21.681Z",
+  "status": "passed",
+  "startedAt": "2026-12-09T05:24:33.620Z",
+  "completedAt": "2026-12-09T05:27:34.380Z",
   "host": {
     "platform": "linux",
     "node": "v24.22.1",
@@ -22,10 +22,10 @@
       ],
       "cwd": "/home/quantumquirkxyz/DeepPharma",
       "executable": "npm",
-      "exitCode": 1,
-      "status": "failed",
-      "outputDigest": "sha256:c17854cdc5a269a740cb2d38542637ad566538c1205561bf30c164bf032d82f4",
-      "durationMs": 191927,
+      "exitCode": 0,
+      "status": "passed",
+      "outputDigest": "sha256:190ada3ab9ad8d2c98f1c62cff2be42621b0bc15152f9f5b1c5e7206e78335ea",
+      "durationMs": 130721,
       "error": null
     },
     {
@@ -40,7 +40,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:43c637f2bfe81caf70444f8831d4adbd7e1f3e4b0853b3e78ac6256eed751488",
-      "durationMs": 1087,
+      "durationMs": 879,
       "error": null
     },
     {
@@ -55,7 +55,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:639ff60c262b5465bd629b8a767c5c0d32953d8075b47d2015c7381e6a3edbd6",
-      "durationMs": 2988,
+      "durationMs": 2829,
       "error": null
     },
     {
@@ -70,7 +70,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:0c9252490bc94f92453347641b2fc8b8a49c7c04b7074105cf0b4907bbf1e5fc",
-      "durationMs": 857,
+      "durationMs": 780,
       "error": null
     },
     {
@@ -85,7 +85,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:7d3ec7084ac92003ae887bbbd7b50f8a81dbc66b7f1c21d6aabb4619bb9b3f7e",
-      "durationMs": 269,
+      "durationMs": 244,
       "error": null
     },
     {
@@ -100,7 +100,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:27b9f888dd70b9954bd8161cb0dd539a4cae40a0e102191258bf5b951559fc07",
-      "durationMs": 285,
+      "durationMs": 266,
       "error": null
     },
     {
@@ -114,8 +114,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:21109644280e52c940059a8112fb36489af7b7dfab366fcc49d213e99e04db86",
-      "durationMs": 42264,
+      "outputDigest": "sha256:8f87ffcd63a8d05c3f4c6528e8cae346112e0e3b479298be7465f694c09bd3e5",
+      "durationMs": 30573,
       "error": null
     },
     {
@@ -132,7 +132,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 38,
+      "durationMs": 42,
       "error": null
     },
     {
@@ -150,7 +150,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-      "durationMs": 39,
+      "durationMs": 40,
       "error": null
     },
     {
@@ -165,7 +165,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 4151,
+      "durationMs": 3226,
       "error": null
     },
     {
@@ -180,7 +180,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 2298,
+      "durationMs": 1919,
       "error": null
     },
     {
@@ -194,8 +194,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:88b8aa002004cc534225efebff30635bdd9f748feea01df505865e3d25b4896f",
-      "durationMs": 4773,
+      "outputDigest": "sha256:31ebabd5413940a39930f7f27d17eb4c07687166738fbc0bc85749d8ed565caa",
+      "durationMs": 4434,
       "error": null
     },
     {
@@ -209,7 +209,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:f2475210f39545138205b454d4bf052f835c059e0179595e9ada0caf207d339a",
-      "durationMs": 9,
+      "durationMs": 12,
       "error": null
     },
     {
@@ -222,8 +222,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:680c9cd6f79d54167303777d8ef19b422246e84cccb811c8a2a51996cc3440b7",
-      "durationMs": 4425,
+      "outputDigest": "sha256:3cc7b51f22ad40c195f69d65299c41a29c56cc7d28b126207d71feab6d6f1f4e",
+      "durationMs": 4781,
       "error": null
     },
     {
@@ -238,7 +238,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 16,
+      "durationMs": 12,
       "error": null
     }
   ],
@@ -288,9 +288,7 @@
   ],
   "decision": {
     "owner": "release owner",
-    "blockers": [
-      "root-tests:failed"
-    ],
+    "blockers": [],
     "automaticProductionEffect": false,
     "institutionalApproval": "not established"
   }
