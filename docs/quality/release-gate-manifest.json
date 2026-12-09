@@ -30,6 +30,16 @@
     { "id": "skill-validation", "command": "npm", "args": ["run", "validate"], "timeoutMs": 120000 },
     { "id": "semantic-audit", "command": "npm", "args": ["run", "audit"], "timeoutMs": 120000 },
     { "id": "traceability", "command": "npm", "args": ["run", "traceability"], "timeoutMs": 120000 },
+    { "id": "requirements-traceability", "command": "npm", "args": ["run", "traceability:requirements"], "timeoutMs": 120000 },
+    { "id": "security-scan", "command": "npm", "args": ["run", "security"], "timeoutMs": 120000 },
+    { "id": "api-tests", "command": "uv", "args": ["run", "pytest"], "cwd": "apps/api", "timeoutMs": 300000 },
+    { "id": "api-ruff", "command": "uv", "args": ["run", "ruff", "check", "."], "cwd": "apps/api", "timeoutMs": 120000 },
+    { "id": "api-format", "command": "uv", "args": ["run", "ruff", "format", "--check", "."], "cwd": "apps/api", "timeoutMs": 120000 },
+    { "id": "web-lint", "command": "bun", "args": ["run", "lint"], "cwd": "apps/web", "timeoutMs": 120000 },
+    { "id": "web-typecheck", "command": "bun", "args": ["run", "typecheck"], "cwd": "apps/web", "timeoutMs": 120000 },
+    { "id": "web-build", "command": "bun", "args": ["run", "build"], "cwd": "apps/web", "timeoutMs": 300000 },
+    { "id": "web-e2e", "command": "bun", "args": ["run", "test:e2e"], "cwd": "apps/web", "timeoutMs": 300000 },
+    { "id": "backup-restore", "command": "bash", "args": ["scripts/backup-restore-smoke.sh"], "timeoutMs": 300000 },
     { "id": "whitespace", "command": "git", "args": ["diff", "--check"], "timeoutMs": 120000 }
   ]
 }

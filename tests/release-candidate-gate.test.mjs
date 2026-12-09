@@ -31,6 +31,6 @@ test('release gate records executable and output provenance', () => {
   for (const check of artifact.checks) {
     assert.ok(Array.isArray(check.command));
     assert.match(check.outputDigest, /^sha256:/);
-    assert.equal(check.cwd, root);
+    assert.ok(check.cwd === root || check.cwd.startsWith(`${root}${path.sep}`));
   }
 });

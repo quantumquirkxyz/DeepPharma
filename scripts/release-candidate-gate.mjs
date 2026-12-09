@@ -22,7 +22,7 @@ const startedAt = new Date().toISOString();
 function runCheck(check) {
   const started = Date.now();
   const result = spawnSync(check.command, check.args ?? [], {
-    cwd: root,
+    cwd: path.join(root, check.cwd ?? '.'),
     encoding: 'utf8',
     env: { ...process.env, ...(check.env ?? {}) },
     timeout: check.timeoutMs ?? 120_000,
@@ -31,7 +31,7 @@ function runCheck(check) {
   return {
     id: check.id,
     command: [check.command, ...(check.args ?? [])],
-    cwd: root,
+    cwd: path.join(root, check.cwd ?? '.'),
     executable: check.command,
     exitCode: result.error ? null : result.status,
     status: result.error ? 'unavailable' : result.status === 0 ? 'passed' : 'failed',
