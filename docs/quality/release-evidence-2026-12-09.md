@@ -10,8 +10,8 @@
 | Frontend contract tests | PASS — 1 test | `bun run test` |
 | Requirements traceability | PASS — 40 requirements, 87 scenarios/tests | `npm run traceability:requirements` |
 | Security scan | PASS — 0 findings | `npm run security` |
-| Backup/restore rollback | PASS — disposable PostgreSQL 16, forced post-check failure restored | `scripts/backup-restore-smoke.sh` |
-| Browser E2E/accessibility | PASS — 4 Playwright tests | `WEB_TEST_PORT=3102 bun run test:e2e` with isolated runtime libraries |
+| Backup/restore rollback | PASS — disposable PostgreSQL 16, forced post-check failure restored | `bash scripts/release-backup-check.sh` (sets `DISPOSABLE_BACKUP_TARGET=YES`, `PGUSER`, `PGDATABASE`, and starts PostgreSQL 16) |
+| Browser E2E/accessibility | PASS — 4 Playwright tests | `bash scripts/release-e2e-check.sh` (sets `PLAYWRIGHT_RUNTIME_LIBS`/`LD_LIBRARY_PATH` and runs the web E2E server) |
 
 ## Remaining boundary
 
