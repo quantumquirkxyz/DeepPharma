@@ -179,8 +179,8 @@ test('requirements traceability rejects duplicate continuity-state rows', () => 
   const testCatalogPath = path.join(fixture, 'docs', 'quality', 'test-catalog.md');
   const testCatalog = fs.readFileSync(testCatalogPath, 'utf8')
     .replace(
-      '| `VACIO` | `ESC-CU04-02` | Focused empty-state coverage exists; academic acceptance remains pending |',
-      '| `VACIO` | `ESC-CU04-02` | Focused empty-state coverage exists; academic acceptance remains pending |\n| `VACIO` | `ESC-CU04-02` | Duplicate state fixture |',
+      '| `VACIO` | `ESC-CU04-02` | Focused empty-state coverage exists; acceptance remains pending |',
+      '| `VACIO` | `ESC-CU04-02` | Focused empty-state coverage exists; acceptance remains pending |\n| `VACIO` | `ESC-CU04-02` | Duplicate state fixture |',
     );
   fs.writeFileSync(testCatalogPath, testCatalog);
   const result = validate(fixture);

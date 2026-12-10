@@ -38,7 +38,9 @@ const CREDENTIAL_PATTERNS = [
 ];
 
 const COMMAND_INJECTION_PATTERNS = [
-  { pattern: /`[^`]*\$[^`]*`/, label: 'backtick command interpolation' },
+  // JavaScript template literals use `${...}` and are not shell execution.
+  // Restrict this heuristic to nested shell substitution inside backticks.
+  { pattern: /`[^`]*\$\([^`]*\)[^`]*`/, label: 'backtick command interpolation' },
   { pattern: /\$\([^)]*\$\([^)]*\)[^)]*\)/, label: '$() nested command substitution' },
   { pattern: /eval\s*\([^)]*\$[^)]*\)/, label: 'eval with variable' },
   { pattern: /exec\s*\([^)]*\$[^)]*\)/, label: 'exec with variable' },

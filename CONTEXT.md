@@ -2,7 +2,7 @@
 
 ## Product context
 
-DeepPharma is an academic and experimental software project whose purpose is to
+DeepPharma is an open-source experimental software project whose purpose is to
 manage medicine inventory and support anticipation of operational stockout risk
 using data, a reproducible ML pipeline and an explicit deterministic fallback. The
 MVP calls this result a **baseline determinista de riesgo operativo**, not a
@@ -31,14 +31,13 @@ decisions are outside the MVP.
 
 ### Evidence posture
 
-The current business process is hypothetical until real institutional evidence
-is supplied. Synthetic fixtures are acceptable for development and prototypes;
-they must remain labelled as synthetic.
+The current business process is a demo boundary, not a production claim. Synthetic
+fixtures are acceptable for this open-source MVP and must remain labelled as synthetic.
 
 ## Repository identity
 
 - **Repository:** DeepPharma
-- **Purpose:** Academic and experimental medicine-inventory and stockout-risk
+- **Purpose:** Open-source experimental medicine-inventory and stockout-risk
   software project.
 - **Canonical skills:** `.agents/skills/`
 - **Compatibility view:** `.claude/skills/` (generated symlinks; do not edit by hand)
@@ -46,7 +45,6 @@ they must remain labelled as synthetic.
 
 ## Project engineering baseline
 
-- **Academic method:** RUP with UML 2.5.1.
 - **Planning method:** SDD with constitution, spec, plan, tasks and verification.
 - **Tracker:** GitHub Issues; spec issues precede implementation tickets.
 - **Executable MVP:** inventory, dataset validation/import, deterministic risk
@@ -54,7 +52,7 @@ they must remain labelled as synthetic.
 - **ML boundary:** the MVP includes reproducible ML training/evaluation using
   synthetic or authorised public data, with real experiment metrics and
   explicit limitations. Institutional validity is not claimed.
-- **Explicitly outside MVP:** using unauthorised institutional data and
+- **Explicitly outside MVP:** using unauthorised private or restricted data and
   connecting to an authorised SALMI contract.
 - **Data posture:** synthetic, public or authorised data only; no invented
   metrics or institutional evidence.
@@ -68,7 +66,7 @@ they must remain labelled as synthetic.
   ADRs are the source of truth; PDFs are design evidence only. Incompatible
   contracts use one cutover, and migration requires a controlled window,
   verified backup, explicit downtime, and rollback by restoration. Technical and
-  academic gates require evidence; institutional production remains separate.
+  release gates require evidence; external production deployment remains separate; this release is open source only.
 
 ## Local vocabulary
 

@@ -1,13 +1,13 @@
 # DeepPharma
 
-<img alt="Version" src="https://img.shields.io/badge/version-4.7.2-facc15?style=flat-square&labelColor=0f172a" />
+<img alt="Version" src="https://img.shields.io/badge/version-4.8.0-facc15?style=flat-square&labelColor=0f172a" />
 
 Academic and experimental software for medicine inventory management and
 operational stockout-risk exploration. DeepPharma is **not** a clinical
 decision system, does not claim institutional truth, and does not provide a
 production SALMI integration.
 
-**Versioning:** Quirk Skills bundle version: `4.7.2`.
+**Versioning:** Quirk Skills bundle version: `4.8.0`.
 
 > **Current status:** the latest local implementation wave is present and
 > verified. This is not a production, clinical or institutional release.
