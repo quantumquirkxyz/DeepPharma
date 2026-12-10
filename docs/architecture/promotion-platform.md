@@ -1,14 +1,17 @@
-# Promotion platform design record
+# Model promotion boundary
 
-**Date:** 2026-12-03
-**Status:** designed, not executed in issue #59
+- Status: Current informative architecture
+- Date: 2026-12-10
+- Owner: Project maintainer
+- Scope: Model metadata and promotion-related evidence
+- Verification: API model-registry tests and documentation checks
 
-This document records a proposed local promotion-platform shape for future work.
-It is design evidence only: issue #59 explicitly excludes feature implementation,
-so no promotion API, migration, worker, or dashboard is included in this branch.
+The current repository stores model metadata and drift observations as local
+records. Risk evaluation uses the deterministic `baseline-rules-1` rule; no
+external model registry or promotion service is part of the current runtime.
 
-The proposed contract includes validation, evaluation, human review, publication,
-and rollback states. Any future implementation must receive its own approved
-work item, evidence register entries, security review, and rollback plan.
-
-No production, clinical, institutional, or SALMI claim is made.
+Any future model promotion workflow must preserve dataset provenance, evaluation
+evidence, explicit approval, version identity, and rollback information. It must
+also remain within the product boundary in `CONTEXT.md` and the data policy in
+[DEC-003](../decisions/DEC-003-data-policy.md). This page is an architecture
+boundary, not a claim that a promotion dashboard or external registry exists.

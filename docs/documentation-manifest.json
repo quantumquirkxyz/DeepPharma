@@ -7,19 +7,19 @@
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the Open Source product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 202,
+    "files": 181,
     "by_format": {
-      "html": 1,
+      "md": 141,
+      "puml": 17,
+      "svg": 14,
       "json": 7,
-      "md": 147,
-      "mjs": 1,
-      "puml": 23,
-      "svg": 23
+      "html": 1,
+      "mjs": 1
     },
     "by_area": {
       "README.md": 1,
       "analysis": 7,
-      "architecture": 32,
+      "architecture": 11,
       "decisions": 9,
       "design": 26,
       "documentation-manifest.json": 1,
@@ -32,8 +32,11 @@
       "implementation": 2,
       "operations": 5,
       "quality": 9,
-      "reference": 38,
+      "reference": 39,
+      "reference/api": 1,
+      "reference/software-engineering": 1,
       "requirements": 35,
+      "requirements/use-cases": 1,
       "security": 1,
       "spec": 4
     }
@@ -94,31 +97,13 @@
       "kind": "document"
     },
     {
-      "path": "docs/architecture/api-data-security-consistency.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/architecture-baseline-review.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/architecture-document.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/architecture-risks.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
       "path": "docs/architecture/data-model.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/execution.md",
       "area": "architecture",
       "format": "md",
       "kind": "document"
@@ -127,36 +112,6 @@
       "path": "docs/architecture/fixtures/layered-execution-plane.json",
       "area": "architecture",
       "format": "json",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/layered-execution-plane.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/m3-specification-and-architecture.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/notes/alerta-revision-migracion.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/notes/diagram-validation-2026-12-02.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/physical-data-model.md",
-      "area": "architecture",
-      "format": "md",
       "kind": "document"
     },
     {
@@ -172,111 +127,33 @@
       "kind": "document"
     },
     {
+      "path": "docs/architecture/system-overview.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/views/README.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/architecture/views/data-model.puml",
       "area": "architecture",
       "format": "puml",
       "kind": "document"
     },
     {
-      "path": "docs/architecture/views/data-model.svg",
-      "area": "architecture",
-      "format": "svg",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/data-view.puml",
+      "path": "docs/architecture/views/execution.puml",
       "area": "architecture",
       "format": "puml",
       "kind": "document"
     },
     {
-      "path": "docs/architecture/views/data-view.svg",
-      "area": "architecture",
-      "format": "svg",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/deployment-view.puml",
+      "path": "docs/architecture/views/system-overview.puml",
       "area": "architecture",
       "format": "puml",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/deployment-view.svg",
-      "area": "architecture",
-      "format": "svg",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/implementation-view.puml",
-      "area": "architecture",
-      "format": "puml",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/implementation-view.svg",
-      "area": "architecture",
-      "format": "svg",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/logical-view.puml",
-      "area": "architecture",
-      "format": "puml",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/logical-view.svg",
-      "area": "architecture",
-      "format": "svg",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/process-cu03-01.puml",
-      "area": "architecture",
-      "format": "puml",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/process-cu03-01.svg",
-      "area": "architecture",
-      "format": "svg",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/process-cu04-01.puml",
-      "area": "architecture",
-      "format": "puml",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/process-cu04-01.svg",
-      "area": "architecture",
-      "format": "svg",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/process-cu04-02.puml",
-      "area": "architecture",
-      "format": "puml",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/process-cu04-02.svg",
-      "area": "architecture",
-      "format": "svg",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/process-view.puml",
-      "area": "architecture",
-      "format": "puml",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/process-view.svg",
-      "area": "architecture",
-      "format": "svg",
       "kind": "document"
     },
     {
@@ -760,6 +637,12 @@
       "kind": "document"
     },
     {
+      "path": "docs/reference/README.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/reference/adr/README.md",
       "area": "reference",
       "format": "md",
@@ -928,8 +811,20 @@
       "kind": "document"
     },
     {
+      "path": "docs/reference/api/README.md",
+      "area": "reference/api",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/reference/documentation-validation.md",
       "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/README.md",
+      "area": "reference/software-engineering",
       "format": "md",
       "kind": "document"
     },
@@ -1198,6 +1093,12 @@
       "kind": "document"
     },
     {
+      "path": "docs/requirements/use-cases/README.md",
+      "area": "requirements/use-cases",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/security/security-model.md",
       "area": "security",
       "format": "md",
@@ -1224,30 +1125,6 @@
     {
       "path": "docs/spec/tasks-mvp-inventory-risk.md",
       "area": "spec",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/reference/api/README.md",
-      "area": "reference/api",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/reference/README.md",
-      "area": "reference",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/reference/software-engineering/README.md",
-      "area": "reference/software-engineering",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/requirements/use-cases/README.md",
-      "area": "requirements/use-cases",
       "format": "md",
       "kind": "document"
     }

@@ -63,9 +63,8 @@ candidate compatibility alias and is not a current route or implementation claim
 | `/alerts` | `AlertaDesabastecimiento`, `RevisionAlerta` | read/manage + explicit center assignment | Implemented |
 | `/integrations` | external sources | administration | Not implemented |
 
-`RevisionAlerta` is the only current API and data-model name; historical naming is
-isolated in the [migration note](../architecture/notes/alerta-revision-migracion.md).
-This document does not claim production approval.
+`RevisionAlerta` is the current API and data-model name. This document describes
+the local contract and does not claim production approval.
 
 ## Runtime Notes
 

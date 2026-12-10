@@ -1,21 +1,44 @@
-# Architecture
+# Technical architecture
 
-This directory documents the **conceptual proposal used for planning** together
-with its **implemented local baseline**. Neither is an approved institutional or
-production architecture. The candidate and local implementation are a layered
-modular monolith with ports and adapters, including a model-storage port.
+- Status: Current informative architecture
+- Date: 2026-12-10
+- Owner: Project maintainer
+- Scope: Open Source application design at the current repository fixed point
+- Verification: `npm run docs:check`; API tests and the architecture fixture validator
 
-The RUP/4+1 partial delivery contains logic, process, deployment and quality
-scenarios. Implementation, development and physical data decisions remain out of
-scope or are referenced as pending work. Current diagrams and data contracts use
-`RevisionAlerta` only; historical naming is isolated in the [migration note](notes/alerta-revision-migracion.md).
+DeepPharma is a modular monolith for medicine inventory and operational
+stockout-risk signals. The current implementation keeps the API, persistence,
+validation, deterministic risk evaluation, alert lifecycle, local job execution,
+and web client in one repository. It does not claim clinical decision support,
+real external-source delivery, or production deployment.
 
-- [Architecture document](architecture-document.md)
-- [M3 specification and architecture handoff](m3-specification-and-architecture.md)
-- [Promotion platform design record](promotion-platform.md)
-- Las vistas históricas de entregables purgados no son fuentes vigentes; las
-  vistas actuales se mantienen en `views/` y en los documentos de esta carpeta.
-- [Editable views](views/)
-- [Logical data model](data-model.md)
-- [Quality scenarios](quality-scenarios.md)
-- [Architectural risks](architecture-risks.md)
+## Architecture map
+
+| Topic | Document | Evidence |
+|---|---|---|
+| System shape and boundaries | [System overview](system-overview.md) | [`system-overview.puml`](views/system-overview.puml) |
+| Stored entities and invariants | [Data model](data-model.md) | [`data-model.puml`](views/data-model.puml); SQLAlchemy models and Alembic migrations |
+| Jobs and local execution | [Execution plane](execution.md) | [`execution.puml`](views/execution.puml); `layered-execution-plane.json` |
+
+## Accepted decisions applied here
+
+- [DEC-002](../decisions/DEC-002-product-boundary.md) limits the product to
+  operational inventory and risk signals.
+- [DEC-003](../decisions/DEC-003-data-policy.md) requires synthetic, public, or
+  explicitly authorized data with declared provenance.
+- [DEC-004](../decisions/DEC-004-modular-architecture.md) selects a modular
+  monolith with explicit domain, application, persistence, adapter, API, and web
+  boundaries.
+- [DEC-005](../decisions/DEC-005-api-versioning.md) makes `/api/v1` the public
+  HTTP compatibility boundary.
+- [DEC-006](../decisions/DEC-006-authorization.md) requires deny-by-default,
+  role-and-scope authorization and auditability.
+- [DEC-007](../decisions/DEC-007-testing.md) defines unit, integration, negative,
+  contract, and documentation evidence at the relevant seams.
+- [DEC-008](../decisions/DEC-008-operations.md) limits operational claims to the
+  documented local setup and simulated seams.
+
+The architecture is informative; accepted decisions and contracts remain
+normative. When this page conflicts with implementation or accepted decisions,
+update the architecture description or treat the implementation as defective
+according to [DEC-001](../decisions/DEC-001-documentation-authority.md).

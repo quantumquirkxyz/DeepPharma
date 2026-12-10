@@ -1,0 +1,31 @@
+@startuml system-overview
+!theme plain
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+actor Contributor
+component "Next.js web client" as web
+component "FastAPI /api/v1" as api
+package "Modular monolith" {
+  component "Application workflows" as workflows
+  component "Domain rules + authorization" as domain
+  component "Data / ML modules" as dataml
+  component "Local jobs + worker" as jobs
+  component "Simulated adapters" as adapters
+  component "SQLAlchemy + Alembic" as persistence
+}
+database "SQLite local\nPostgreSQL-compatible" as db
+
+Contributor --> web
+web --> api : versioned HTTP
+api --> workflows
+workflows --> domain
+workflows --> dataml
+workflows --> jobs
+workflows --> adapters
+workflows --> persistence
+jobs --> persistence
+adapters --> persistence
+persistence --> db
+@enduml

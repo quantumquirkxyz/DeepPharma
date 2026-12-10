@@ -1,56 +1,56 @@
-# Logical Data Model
+# Data model
 
-**Version:** 0.2
-**Status:** Propuesta conceptual para planificación; no baseline aprobada ni producción
-**Source:** glossary, use cases, data view, and traceability
+- Status: Current informative architecture
+- Date: 2026-12-10
+- Owner: Project maintainer
+- Scope: Logical entities and integrity boundaries represented by the API
+- Verification: SQLAlchemy model tests, Alembic migration tests, and API contract tests
 
-## Main entities
+## Core entities
 
-| Entity | Purpose |
-|---|---|
-| `Usuario` | Identity and access |
-| `Rol` | Authorized capabilities |
-| `CentroSalud` | Operational scope |
-| `Medicamento` | Medicine catalog |
-| `InventarioActual` | Current state by medicine and center |
-| `RegistroInventario` | Append-only update history |
-| `ConjuntoDatos` | Received and versioned dataset |
-| `Experimento` | Training/evaluation run |
-| `Modelo` | Versioned predictive artifact |
-| `PrediccionRiesgo` | Inference result with provenance |
-| `AlertaDesabastecimiento` | Operational condition and alert state |
-| `RevisionAlerta` | Human transition record; canonical name |
-| `FuenteIntegracion` | External configuration and provenance |
+| Entity | Responsibility | Key integrity boundary |
+|---|---|---|
+| `Usuario` | Identity, role, active state, and assigned centers | Access is deny-by-default and scoped by assigned center. |
+| `CentroSalud` | Operational scope | User assignments define the readable and mutable scope. |
+| `Medicamento` | Medicine catalog | Inventory identifies a medicine and center pair. |
+| `InventarioActual` | Current stock | One row per medicine/center; updates use an expected version. |
+| `RegistroInventario` | Append-only stock history | Records actor, source, trace, version, and integrity hash. |
+| `ConjuntoDatos` | Imported dataset version | Stores source, version, validation state, errors, limits, and trace. |
+| `PrediccionRiesgo` | Operational risk result | Stores level, horizon, model version, origin, limitations, and trace. |
+| `AlertaDesabastecimiento` | Alert condition and lifecycle | Links inventory and prediction; state changes are audited. |
+| `RevisionAlerta` | Alert transition record | Stores actor, prior/new state, comment, timestamp, and chain integrity. |
+| `ApiIdempotency` | HTTP mutation replay boundary | Binds a key to payload identity, user, operation, and resources. |
+| `jobs` / `job_effects` | Local execution and effect identity | A scoped job key commits at most one durable effect. |
 
-## State separation
+## Data flow
 
-The model keeps independent fields: `run_state`, `risk_level`, `risk_origin`,
-`risk_result_state`, `alert_state`, `inventory_state`, and
-`publication/vigencia`. The MVP synchronous contract observes
-`PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, and `FALLIDO` when applicable. The
-proposed extension adds `COMPLETADA_CON_LIMITACIONES`, `BLOQUEADO`, and deferred
-worker/queue/scheduler semantics; this does not claim implementation and follows
-DEC-008.
+1. An authorized caller imports or updates inventory data.
+2. Validation preserves source, version, and validation outcome before any
+   inventory mutation.
+3. The risk workflow reads authorized inventory and applies the deterministic
+   baseline rule, recording provenance and limitations.
+4. A risk result may create or update an alert. Alert transitions append a
+   `RevisionAlerta` record and do not erase history.
+5. Local job execution stores identity and digests rather than exposing payload
+   values in its public view. Simulated notifications are idempotent and do not
+   deliver to an external provider.
 
-## Integrity rules
+## Invariants
 
-- `InventarioActual` identifies one medicine and one center; invalid imports do not mutate it.
-- `RegistroInventario` does not delete history.
-- `PrediccionRiesgo` references model, version, source, date, horizon and origin.
-- `AlertaDesabastecimiento` references a prediction or operational condition and publication/vigencia.
-- `RevisionAlerta` retains `estadoAnterior`, `estadoNuevo`, `actor`, `fecha`, and `observacion`.
-- Invalid DEC-006 transitions are rejected without mutation; terminal alerts cannot be modified.
-- `ConjuntoDatos`, `Experimento`, and `Modelo` retain versions and provenance.
-- A `Modelo` requires evaluation and explicit approval before inference.
-- `FuenteIntegracion` does not store secrets in plain text.
-- If source/model is unavailable, the last valid result is retained and marked `DESACTUALIZADO`; inventory is not silently changed.
+- Only synthetic, public, or explicitly authorized data is accepted for local
+  workflows; fixtures declare their source.
+- Out-of-scope rows are not returned to an authorized user, and unauthorized
+  access does not reveal data.
+- Invalid input and stale inventory versions fail without silently mutating the
+  current inventory.
+- Append-only histories are ordered and hash-linked. PostgreSQL trigger
+  definitions exist as a migration; PostgreSQL execution evidence is not implied
+  by local SQLite tests.
+- Idempotency keys reject a different payload, user, scope, or operation rather
+  than replaying a different effect.
+- A failed or unavailable source/model does not silently replace inventory with
+  an unverified result.
 
-The historical naming correspondence is documented in the [alert-transition
-migration note](notes/alerta-revision-migracion.md); current diagrams, API
-contracts, and the canonical model use `RevisionAlerta` only.
-
-## Open items
-
-- Define physical keys, types, normalization, indexes and retention.
-- Define migration and audit implementation.
-- Confirm source contract and approved model registry.
+The physical schema is implementation-owned by `apps/api/app/models.py` and
+Alembic migrations. This document does not introduce a separate physical-schema
+proposal.
