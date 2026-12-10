@@ -68,7 +68,7 @@ they must remain labelled as synthetic.
   ADRs are the source of truth; PDFs are design evidence only. Incompatible
   contracts use one cutover, and migration requires a controlled window,
   verified backup, explicit downtime, and rollback by restoration. Technical and
-  academic gates require evidence; institutional production remains separate.
+  release gates require evidence; external production deployment remains separate.
 
 ## Local vocabulary
 

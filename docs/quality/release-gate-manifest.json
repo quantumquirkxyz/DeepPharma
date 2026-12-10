@@ -6,7 +6,7 @@
     "github:quantumquirkxyz/DeepPharma/issues/70",
     "docs/operations/backup-recovery.md"
   ],
-  "scope": "Local and academic release-candidate evidence only; no deployment or institutional approval",
+  "scope": "Open-source release-candidate evidence only; no automatic deployment",
   "requirements": [
     {
       "id": "SC-01",
@@ -20,7 +20,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-02",
@@ -34,7 +34,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-03",
@@ -48,7 +48,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-04",
@@ -62,7 +62,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-05",
@@ -76,7 +76,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-06",
@@ -90,7 +90,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-07",
@@ -104,7 +104,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-08",
@@ -118,7 +118,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-09",
@@ -132,7 +132,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-10",
@@ -146,7 +146,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-11",
@@ -160,7 +160,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-12",
@@ -174,7 +174,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-13",
@@ -188,7 +188,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "SC-14",
@@ -202,7 +202,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate."
+      "residualRisk": "Production deployment and external operational claims remain separate."
     },
     {
       "id": "RF-01",

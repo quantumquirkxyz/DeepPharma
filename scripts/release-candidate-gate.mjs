@@ -125,7 +125,7 @@ const artifact = {
   evidence: checks,
   approvals: [],
   blockers,
-  risks: [{ code: 'INSTITUTIONAL_APPROVAL', message: 'Institutional production approval is not established.' }],
+  risks: [{ code: 'EXTERNAL_PRODUCTION_READINESS', message: 'External production readiness is not established.' }],
   createdAt: startedAt,
   expiresAt: null,
   startedAt,
@@ -139,7 +139,7 @@ const artifact = {
     rollbackAuthority: manifest.rollbackAuthority,
     blockers,
     automaticProductionEffect: false,
-    institutionalApproval: 'not established',
+    externalProductionReadiness: 'not established',
   },
   payload: {
     owner: manifest.owner,

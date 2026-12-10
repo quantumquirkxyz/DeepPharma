@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0",
   "artifactType": "release-candidate-gate",
-  "artifactId": "release-candidate-gate-20261209235638896",
-  "traceId": "release-gate-2026-12-09T23:56:38.896Z",
-  "operationId": "release-gate-2026-12-09T23:56:38.896Z",
+  "artifactId": "release-candidate-gate-20261210034251750",
+  "traceId": "release-gate-2026-12-10T03:42:51.750Z",
+  "operationId": "release-gate-2026-12-10T03:42:51.750Z",
   "status": "blocked",
   "sourceArtifacts": [
     "github:quantumquirkxyz/DeepPharma/issues/71",
     "docs/requirements/requirements-traceability.json"
   ],
   "sourceDigests": {
-    "manifest": "sha256:318ae9f130f78df1b1c64fca6cda9662d78d46128e7897ad45cf222851037d9d",
+    "manifest": "sha256:927405b80363e8a4b4a046fc20e45fcfadba1823583717da8ae722191dc4a82d",
     "ledger": "sha256:d24d377d18cf0f7a53578b4b404d83865ec9cb7510c1b06cfd3fe66598dbf67e"
   },
   "fixedPoint": {
     "repository": "quantumquirkxyz/DeepPharma",
     "branch": "feat/issue-71-release-candidate-evidence-gate",
-    "commitSha": "b773e897a500ccfc40b6a9ea3c2a4a6c520f2b2e"
+    "commitSha": "5fdcdc46ce3bf4cb7263480638cb571bac2b2556"
   },
   "producer": "release-candidate-gate",
   "owner": "release owner",
@@ -33,8 +33,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:c8d9e9502f53183238e186fe9b3f13d4b2dfca27f17380c43d6ef07a790fe5fc",
-      "durationMs": 170222,
+      "outputDigest": "sha256:888b8cc421bc4c3087c39fc437eec8582c983acdd2c6372b428024ada5ab4702",
+      "durationMs": 182723,
       "error": null
     },
     {
@@ -48,8 +48,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:287ffc29848b94684846938ba7ea4f403ea5b93f30415b5eac317abeb8a2141d",
-      "durationMs": 1038,
+      "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
+      "durationMs": 1357,
       "error": null
     },
     {
@@ -63,8 +63,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:d37f03891a756931cb004624a4f89deabdab2508639b3590aa3c297fd7b01ab7",
-      "durationMs": 2846,
+      "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
+      "durationMs": 4812,
       "error": null
     },
     {
@@ -78,8 +78,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:451200a7ed8ac5048d3653ab6f38021838a650683304e37508053933d885644b",
-      "durationMs": 843,
+      "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
+      "durationMs": 1562,
       "error": null
     },
     {
@@ -94,7 +94,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-      "durationMs": 256,
+      "durationMs": 341,
       "error": null
     },
     {
@@ -109,7 +109,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-      "durationMs": 266,
+      "durationMs": 362,
       "error": null
     },
     {
@@ -123,8 +123,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:5ba00aba3e61773d259e6157820d193fc5aa56fd6cd766f624c28c4591ab5762",
-      "durationMs": 32100,
+      "outputDigest": "sha256:92ff4a5836a9ba5890c231a3bf7a5b967f6c238a7bac093369f6d1bf2d44025c",
+      "durationMs": 37558,
       "error": null
     },
     {
@@ -141,7 +141,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 45,
+      "durationMs": 51,
       "error": null
     },
     {
@@ -159,7 +159,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-      "durationMs": 40,
+      "durationMs": 50,
       "error": null
     },
     {
@@ -174,7 +174,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 5241,
+      "durationMs": 4650,
       "error": null
     },
     {
@@ -188,8 +188,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:8ae9995ae3b624ffda94a4b816f666a66cea6ee9e537142de8b16d774271fa7c",
-      "durationMs": 114,
+      "outputDigest": "sha256:13f24911b6aba7bad192915224aa4d17ad79f155c26c364b3f57df489d71cdf2",
+      "durationMs": 93,
       "error": null
     },
     {
@@ -204,7 +204,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 2725,
+      "durationMs": 1386,
       "error": null
     },
     {
@@ -218,8 +218,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:c6dee7e15aea41b3625be38098a6cf85914d88d6cb915665597679eb354d1513",
-      "durationMs": 3715,
+      "outputDigest": "sha256:2b8f58aedd18bb73664f29be30b4e6cfacb25fa0d44a393c049a08738dfa6e55",
+      "durationMs": 6074,
       "error": null
     },
     {
@@ -232,8 +232,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:02eec69701671913df57b14dcb852d07f9067a5c94e84ee1ee665afea59eb7e1",
-      "durationMs": 133541,
+      "outputDigest": "sha256:59a767d3df67734e0e018f873c0371ff6a192a6ea2fbd877fe22b9e77ad6b3f9",
+      "durationMs": 137823,
       "error": null
     },
     {
@@ -249,7 +249,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e97e9b145eb78296732646a9dabd3582c16f0d77fd920a75ade33d428ca0aefe",
-      "durationMs": 132036,
+      "durationMs": 132708,
       "error": null
     },
     {
@@ -262,8 +262,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:631b3b1bb2ae68dd4aabbcf01d5f1404dbae383cd1e8a87078cf5333a95b2658",
-      "durationMs": 5349,
+      "outputDigest": "sha256:1176b3689954fe671bff40010cfde3eef8a6f7e965190714d4979fe213d2c3f7",
+      "durationMs": 5295,
       "error": null
     },
     {
@@ -278,7 +278,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 17,
+      "durationMs": 28,
       "error": null
     }
   ],
@@ -341,13 +341,13 @@
   ],
   "risks": [
     {
-      "code": "INSTITUTIONAL_APPROVAL",
-      "message": "Institutional production approval is not established."
+      "code": "EXTERNAL_PRODUCTION_READINESS",
+      "message": "External production readiness is not established."
     }
   ],
-  "createdAt": "2026-12-09T23:56:38.896Z",
+  "createdAt": "2026-12-10T03:42:51.750Z",
   "expiresAt": null,
-  "startedAt": "2026-12-09T23:56:38.896Z",
+  "startedAt": "2026-12-10T03:42:51.750Z",
   "completedAt": null,
   "host": {
     "platform": "linux",
@@ -356,7 +356,7 @@
   },
   "manifest": {
     "path": "docs/quality/release-gate-manifest.json",
-    "digest": "sha256:318ae9f130f78df1b1c64fca6cda9662d78d46128e7897ad45cf222851037d9d"
+    "digest": "sha256:927405b80363e8a4b4a046fc20e45fcfadba1823583717da8ae722191dc4a82d"
   },
   "checks": [
     {
@@ -370,8 +370,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:c8d9e9502f53183238e186fe9b3f13d4b2dfca27f17380c43d6ef07a790fe5fc",
-      "durationMs": 170222,
+      "outputDigest": "sha256:888b8cc421bc4c3087c39fc437eec8582c983acdd2c6372b428024ada5ab4702",
+      "durationMs": 182723,
       "error": null
     },
     {
@@ -385,8 +385,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:287ffc29848b94684846938ba7ea4f403ea5b93f30415b5eac317abeb8a2141d",
-      "durationMs": 1038,
+      "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
+      "durationMs": 1357,
       "error": null
     },
     {
@@ -400,8 +400,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:d37f03891a756931cb004624a4f89deabdab2508639b3590aa3c297fd7b01ab7",
-      "durationMs": 2846,
+      "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
+      "durationMs": 4812,
       "error": null
     },
     {
@@ -415,8 +415,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:451200a7ed8ac5048d3653ab6f38021838a650683304e37508053933d885644b",
-      "durationMs": 843,
+      "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
+      "durationMs": 1562,
       "error": null
     },
     {
@@ -431,7 +431,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-      "durationMs": 256,
+      "durationMs": 341,
       "error": null
     },
     {
@@ -446,7 +446,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-      "durationMs": 266,
+      "durationMs": 362,
       "error": null
     },
     {
@@ -460,8 +460,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:5ba00aba3e61773d259e6157820d193fc5aa56fd6cd766f624c28c4591ab5762",
-      "durationMs": 32100,
+      "outputDigest": "sha256:92ff4a5836a9ba5890c231a3bf7a5b967f6c238a7bac093369f6d1bf2d44025c",
+      "durationMs": 37558,
       "error": null
     },
     {
@@ -478,7 +478,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 45,
+      "durationMs": 51,
       "error": null
     },
     {
@@ -496,7 +496,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-      "durationMs": 40,
+      "durationMs": 50,
       "error": null
     },
     {
@@ -511,7 +511,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 5241,
+      "durationMs": 4650,
       "error": null
     },
     {
@@ -525,8 +525,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:8ae9995ae3b624ffda94a4b816f666a66cea6ee9e537142de8b16d774271fa7c",
-      "durationMs": 114,
+      "outputDigest": "sha256:13f24911b6aba7bad192915224aa4d17ad79f155c26c364b3f57df489d71cdf2",
+      "durationMs": 93,
       "error": null
     },
     {
@@ -541,7 +541,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 2725,
+      "durationMs": 1386,
       "error": null
     },
     {
@@ -555,8 +555,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:c6dee7e15aea41b3625be38098a6cf85914d88d6cb915665597679eb354d1513",
-      "durationMs": 3715,
+      "outputDigest": "sha256:2b8f58aedd18bb73664f29be30b4e6cfacb25fa0d44a393c049a08738dfa6e55",
+      "durationMs": 6074,
       "error": null
     },
     {
@@ -569,8 +569,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:02eec69701671913df57b14dcb852d07f9067a5c94e84ee1ee665afea59eb7e1",
-      "durationMs": 133541,
+      "outputDigest": "sha256:59a767d3df67734e0e018f873c0371ff6a192a6ea2fbd877fe22b9e77ad6b3f9",
+      "durationMs": 137823,
       "error": null
     },
     {
@@ -586,7 +586,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e97e9b145eb78296732646a9dabd3582c16f0d77fd920a75ade33d428ca0aefe",
-      "durationMs": 132036,
+      "durationMs": 132708,
       "error": null
     },
     {
@@ -599,8 +599,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:631b3b1bb2ae68dd4aabbcf01d5f1404dbae383cd1e8a87078cf5333a95b2658",
-      "durationMs": 5349,
+      "outputDigest": "sha256:1176b3689954fe671bff40010cfde3eef8a6f7e965190714d4979fe213d2c3f7",
+      "durationMs": 5295,
       "error": null
     },
     {
@@ -615,7 +615,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 17,
+      "durationMs": 28,
       "error": null
     }
   ],
@@ -632,7 +632,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -654,7 +654,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -676,7 +676,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -698,7 +698,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -720,7 +720,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -742,7 +742,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -764,7 +764,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -786,7 +786,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -808,7 +808,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -830,7 +830,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -852,7 +852,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -874,7 +874,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -896,7 +896,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -918,7 +918,7 @@
         "npm run traceability"
       ],
       "testResult": "pending",
-      "residualRisk": "Institutional approval and production evidence remain separate.",
+      "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
       "sourceExists": true,
       "evidenceExists": true,
@@ -2159,7 +2159,7 @@
       "RNF-22:pending-evidence"
     ],
     "automaticProductionEffect": false,
-    "institutionalApproval": "not established"
+    "externalProductionReadiness": "not established"
   },
   "payload": {
     "owner": "release owner",
@@ -2168,7 +2168,7 @@
       "verified": true,
       "evidence": {
         "checkId": "backup-restore",
-        "outputDigest": "sha256:631b3b1bb2ae68dd4aabbcf01d5f1404dbae383cd1e8a87078cf5333a95b2658"
+        "outputDigest": "sha256:1176b3689954fe671bff40010cfde3eef8a6f7e965190714d4979fe213d2c3f7"
       }
     },
     "canary": {
@@ -2187,8 +2187,8 @@
         "executable": "npm",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:c8d9e9502f53183238e186fe9b3f13d4b2dfca27f17380c43d6ef07a790fe5fc",
-        "durationMs": 170222,
+        "outputDigest": "sha256:888b8cc421bc4c3087c39fc437eec8582c983acdd2c6372b428024ada5ab4702",
+        "durationMs": 182723,
         "error": null
       },
       {
@@ -2202,8 +2202,8 @@
         "executable": "npm",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:287ffc29848b94684846938ba7ea4f403ea5b93f30415b5eac317abeb8a2141d",
-        "durationMs": 1038,
+        "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
+        "durationMs": 1357,
         "error": null
       },
       {
@@ -2217,8 +2217,8 @@
         "executable": "npm",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:d37f03891a756931cb004624a4f89deabdab2508639b3590aa3c297fd7b01ab7",
-        "durationMs": 2846,
+        "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
+        "durationMs": 4812,
         "error": null
       },
       {
@@ -2232,8 +2232,8 @@
         "executable": "npm",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:451200a7ed8ac5048d3653ab6f38021838a650683304e37508053933d885644b",
-        "durationMs": 843,
+        "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
+        "durationMs": 1562,
         "error": null
       },
       {
@@ -2248,7 +2248,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-        "durationMs": 256,
+        "durationMs": 341,
         "error": null
       },
       {
@@ -2263,7 +2263,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-        "durationMs": 266,
+        "durationMs": 362,
         "error": null
       },
       {
@@ -2277,8 +2277,8 @@
         "executable": "uv",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:5ba00aba3e61773d259e6157820d193fc5aa56fd6cd766f624c28c4591ab5762",
-        "durationMs": 32100,
+        "outputDigest": "sha256:92ff4a5836a9ba5890c231a3bf7a5b967f6c238a7bac093369f6d1bf2d44025c",
+        "durationMs": 37558,
         "error": null
       },
       {
@@ -2295,7 +2295,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-        "durationMs": 45,
+        "durationMs": 51,
         "error": null
       },
       {
@@ -2313,7 +2313,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-        "durationMs": 40,
+        "durationMs": 50,
         "error": null
       },
       {
@@ -2328,7 +2328,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-        "durationMs": 5241,
+        "durationMs": 4650,
         "error": null
       },
       {
@@ -2342,8 +2342,8 @@
         "executable": "bun",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:8ae9995ae3b624ffda94a4b816f666a66cea6ee9e537142de8b16d774271fa7c",
-        "durationMs": 114,
+        "outputDigest": "sha256:13f24911b6aba7bad192915224aa4d17ad79f155c26c364b3f57df489d71cdf2",
+        "durationMs": 93,
         "error": null
       },
       {
@@ -2358,7 +2358,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-        "durationMs": 2725,
+        "durationMs": 1386,
         "error": null
       },
       {
@@ -2372,8 +2372,8 @@
         "executable": "bun",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:c6dee7e15aea41b3625be38098a6cf85914d88d6cb915665597679eb354d1513",
-        "durationMs": 3715,
+        "outputDigest": "sha256:2b8f58aedd18bb73664f29be30b4e6cfacb25fa0d44a393c049a08738dfa6e55",
+        "durationMs": 6074,
         "error": null
       },
       {
@@ -2386,8 +2386,8 @@
         "executable": "bash",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:02eec69701671913df57b14dcb852d07f9067a5c94e84ee1ee665afea59eb7e1",
-        "durationMs": 133541,
+        "outputDigest": "sha256:59a767d3df67734e0e018f873c0371ff6a192a6ea2fbd877fe22b9e77ad6b3f9",
+        "durationMs": 137823,
         "error": null
       },
       {
@@ -2403,7 +2403,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:e97e9b145eb78296732646a9dabd3582c16f0d77fd920a75ade33d428ca0aefe",
-        "durationMs": 132036,
+        "durationMs": 132708,
         "error": null
       },
       {
@@ -2416,8 +2416,8 @@
         "executable": "bash",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:631b3b1bb2ae68dd4aabbcf01d5f1404dbae383cd1e8a87078cf5333a95b2658",
-        "durationMs": 5349,
+        "outputDigest": "sha256:1176b3689954fe671bff40010cfde3eef8a6f7e965190714d4979fe213d2c3f7",
+        "durationMs": 5295,
         "error": null
       },
       {
@@ -2432,7 +2432,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "durationMs": 17,
+        "durationMs": 28,
         "error": null
       }
     ],

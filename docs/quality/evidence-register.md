@@ -57,7 +57,7 @@
 ## Local release-candidate evidence — 2026-12-09 (issue #71)
 
 Executed locally on the release-candidate branch. These rows record real runs only;
-they are local/academic evidence and do not establish institutional production approval.
+they are local/open-source evidence and do not establish external production readiness.
 The release-candidate gate verdict in
 [`artifacts/release-candidate-gate.json`](../../artifacts/release-candidate-gate.json)
 remains **blocked** until every RF/RNF/SC ledger row in
@@ -78,9 +78,9 @@ carries executed evidence.
 | Skill metrics collection | skill runtime metrics | Executed 2026-12-09; **PARTIAL — 0 samples, duration not available**; no performance claim | command: `npm run metrics` |
 | Release-candidate gate | full manifest check suite | Executed 2026-12-09; **BLOCKED** — all RF/RNF/SC rows `pending-evidence`; no institutional approval | command: `node scripts/release-candidate-gate.mjs` |
 
-The PASS rows above establish local/academic validation only. SUS, load/concurrency,
+The PASS rows above establish local/open-source validation only. SUS, load/concurrency,
 external security, ML model approval, the approved performance benchmark of ADR-022 and
-human review remain **Not executed** (see the table above), and no institutional approval
+human review remain **Not executed** (see the table above), and no external production readiness
 exists. Detailed commands and the local/institutional boundary are recorded in
 [`release-evidence-2026-12-09.md`](release-evidence-2026-12-09.md).
 
