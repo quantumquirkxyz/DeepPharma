@@ -9,6 +9,7 @@
     "test:qslp-autopilot": "node --test tests/qslp-autopilot.test.mjs",
     "test:lifecycle": "node --test tests/skill-lifecycle.test.mjs",
     "inventory": "node scripts/skill-inventory.mjs",
+    "docs:check": "node scripts/check-docs.mjs enforce",
     "baseline": "node scripts/baseline-report.mjs",
     "baseline:compare": "node scripts/baseline-scorecard.mjs",
     "validate": "node .agents/skills/platform/validate-skills.mjs",
