@@ -2,7 +2,8 @@
 
 **Status:** Controlled draft pending stakeholder validation
 **Version:** 0.2
-**Source:** Academic context, SDD, and DEC-003–DEC-003
+**Source:** Project context, requirements, implementation contracts, and
+`DEC-001`–`DEC-008`
 
 | Term | Provisional definition | Status |
 | --- | --- | --- |
@@ -18,7 +19,7 @@
 | Risk level (`risk_level`) | `CRITICO`, `MEDIO`, `OK` or `INDETERMINADO`; classification is separate from result/run state | Threshold validation pending |
 | Risk origin (`risk_origin`) | `MODELO_ML` or `FALLBACK_DETERMINISTA`; identifies how the result was produced | Accepted distinction; operational use pending |
 | Risk result state (`risk_result_state`) | `PENDIENTE`, `CALCULADO`, `INDETERMINADO` or `FALLBACK_DETERMINISTA` | Accepted distinction; operational validation pending |
-| Run state (`run_state`) | MVP: `PENDIENTE`, `EJECUTANDO`, `COMPLETADO` or `FALLIDO`. `COMPLETADA_CON_LIMITACIONES` and `BLOQUEADO` are `<<propuesto>>`/`<<diferido>>` extensions of DEC-008 | MVP contract accepted; future extension deferred |
+| Run state (`run_state`) | MVP: `PENDIENTE`, `EJECUTANDO`, `COMPLETADO` or `FALLIDO`. `COMPLETADA_CON_LIMITACIONES` and `BLOQUEADO` are deferred extensions of DEC-008 | MVP contract accepted; future extension deferred |
 | Alert state (`alert_state`) | `NUEVA`, `RECONOCIDA`, `EN_REVISION`, `RESUELTA` or `DESCARTADA`, according to DEC-006 | Accepted for MVP; transition permissions pending |
 | Inventory state (`inventory_state`) | `ACTUAL` or `DESACTUALIZADO` | Accepted distinction; currency policy pending |
 | Critical risk | Risk level requiring priority attention | Validation of threshold pending |
@@ -40,8 +41,8 @@
 | Institutional data | Data provided by an institution and subject to authorization and use restrictions | Conceptually confirmed |
 | Single cutover / corte único | One coordinated contract transition in which incompatible contracts are replaced together rather than supported through a compatibility period | Accepted for reorganization; execution plan pending |
 | Technical gate | Reproducible validation with retained evidence for platform or bundle behavior | Accepted for reorganization; gate set pending |
-| Academic gate | Evidence-backed validation of approved academic requirements and design deliverables | Accepted for reorganization; rubric mapping pending |
-| Institutional production | Separately authorized and evidenced operational deployment; it is not inferred from local technical or academic validation | Accepted separation; institutional criteria pending |
+| Requirements validation gate | Evidence-backed validation of approved requirements and design deliverables | Accepted for reorganization; criteria pending |
+| Authorized production | Separately authorized and evidenced operational deployment; it is not inferred from local technical validation | Accepted separation; deployment criteria pending |
 
 ## Terms that must not be conflated
 

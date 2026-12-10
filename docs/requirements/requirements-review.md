@@ -52,7 +52,7 @@ evidence`, never an execution claim.
 
 The requirements are classified into:
 
-- `academic`: required by the rubric;
+- `validation`: required evidence for the usability activity;
 -`MVP`: required for functional bullet tracer;
 -`future`: depends on unavailable data, contracts or decisions;
 -`candidate` - requires approval before entering scope.

@@ -7,11 +7,11 @@
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the Open Source product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 198,
+    "files": 202,
     "by_format": {
       "html": 1,
       "json": 7,
-      "md": 143,
+      "md": 147,
       "mjs": 1,
       "puml": 23,
       "svg": 23
@@ -1224,6 +1224,30 @@
     {
       "path": "docs/spec/tasks-mvp-inventory-risk.md",
       "area": "spec",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/api/README.md",
+      "area": "reference/api",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/README.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/README.md",
+      "area": "reference/software-engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/README.md",
+      "area": "requirements/use-cases",
       "format": "md",
       "kind": "document"
     }

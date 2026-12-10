@@ -27,7 +27,7 @@ publication are not implemented by this slice.
 |RF-03| The system must generate risk predictions using an approved model or an explicitly identified deterministic fallback, and record traceability. |CU-03| Proposed |
 |RF-04| The system must allow you to consult, filter and manage prioritized alerts within the authorized scope. |CU-04,CU-14,CU-15| Proposed |
 |RF-05| The system must record and consult current inventory by medication and health center. |CU-05,CU-13| Proposed |
-|RF-06| The project must execute a documented SUS assessment on the prototype. |CU-06| Academic |
+|RF-06| The project must execute a documented SUS assessment on the prototype. |CU-06| Validation activity |
 |RF-07| The system must validate data sets against a versioned schema. |CU-07| Proposed |
 |RF-08| The system must generate reproducible versions of preprocessed data. |CU-08| Proposed |
 |RF-09| The system must synchronize inventory using adapters from authorized external sources. |CU-09| Proposed |
@@ -46,4 +46,4 @@ publication are not implemented by this slice.
 - Each requirement must be kept atomic, verifiable and traceable.
 - “Proposed” does not mean approved by stakeholders.
 - Candidate requirements will be consolidated after reviewing duplications and scope of the MVP.
--`CU-06`It is an academic validation requirement, not necessarily a functionality of the MVP.
+- `CU-06` is a validation activity, not necessarily an MVP feature.

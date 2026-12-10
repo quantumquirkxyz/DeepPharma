@@ -22,6 +22,9 @@ DeepPharma Open Source project. The normative language is English.
 | Operate, recover, or troubleshoot the system | [`operations/`](operations/) |
 | Review verification and release evidence | [`quality/`](quality/) |
 
+The stable lookup surface is [`reference/`](reference/README.md). Use its API
+index for consumer-facing route and error contracts.
+
 ## Authority model
 
 `CONTEXT.md`, accepted decisions, accepted contracts, accepted requirements,

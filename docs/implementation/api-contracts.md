@@ -1,7 +1,8 @@
 # Initial API Contracts
 
 **Version:** 0.2
-**Status:** Propuesta conceptual para planificación; boundary and OpenAPI details pending implementation
+**Status:** Conceptual planning baseline; boundary and OpenAPI details pending
+implementation
 **Source:** use cases and architecture
 
 ## Principles

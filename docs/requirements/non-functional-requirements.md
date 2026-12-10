@@ -11,7 +11,7 @@
 |RNF-03| ML Performance | Measure prediction-run completion under a documented environment, volume and percentile. | Evaluation objective; target pending |
 |RNF-04| UI Performance | Measure dashboard loading under a documented environment, volume and percentile. | Evaluation objective; target pending |
 |RNF-05| Performance | Reflect an inventory update within the approved target time. | Slope measurement |
-|RNF-06| Usability | Obtain and document the SUS evaluation under the approved protocol. | Academic |
+|RNF-06| Usability | Obtain and document the SUS evaluation under the approved protocol. | Validation activity |
 |RNF-07| Reproducibility | Repeat a validation with the same version and configuration producing an explainable result. | Proposed |
 |RNF-08| ML Reproducibility | Repeat processing and training with dataset, configuration and registered seeds. | Proposed |
 |RNF-09| Integration | Log timeout, error and recovery from external sources without silent loss of valid data. | Proposed |

@@ -15,7 +15,7 @@ requirements, scenarios, acceptance criteria and pending.
 |---|---|---|---|
 |CU-01–CU-19| All specifications contain essential RUP sections | Documentally verified relationships, sources, rules and criteria; open external dependencies | Document review |
 |CU-04,CU-05| They also have detailed realizations | Consistent with DS/DCOL/DCDpreliminaries | Revised draft |
-|CU-06| It has a separate academic scope from the MVP | SUS protocol and pending sample | Academic draft |
+|CU-06| It has a separate validation scope from the MVP | SUS protocol and pending sample | Validation draft |
 
 ## Consistency findings
 
@@ -33,6 +33,6 @@ evaluate and approve models.
 ## Conclusion
 
 The specifications have a sufficient documentary structure for the
-academic review and its dependencies are registered. They should not be marked
+validation review and its dependencies are registered. They should not be marked
 as executed evidence nor as institutional approval while they exist
 external clarifications or pending evidence.

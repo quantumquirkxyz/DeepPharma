@@ -15,7 +15,7 @@ human-readable view.
 |---|---|---|---|
 | Dataset loading, validation and preprocessing | `apps/api/app/data_pipeline.py` | CU-01, CU-07, CU-08 | Module tests pass within the 105-test API suite; primitives only, not complete institutional ingestion |
 | Inventory and audit | `apps/api/app/inventory.py`, `apps/api/app/risk.py` | CU-05, CU-13; selected `ESC-CU04` audit paths | **105 API tests pass** in clean isolated SQLite; coverage was not recorded in this baseline; **2 advisory deprecation warnings**; local validation evidence is recorded without production assurance |
-| Risk run and dashboard | `POST /api/v1/risk/runs`, `GET /api/v1/alerts/dashboard` | CU-03, CU-04; manual/indeterminate and critical/empty scenarios | 2 focused tests pass plus API regression tests; remaining academic scenarios pending |
+| Risk run and dashboard | `POST /api/v1/risk/runs`, `GET /api/v1/alerts/dashboard` | CU-03, CU-04; manual/indeterminate and critical/empty scenarios | 2 focused tests pass plus API regression tests; remaining baseline scenarios pending |
 | External integration seam | `apps/api/app/integrations.py` | CU-09, CU-19 | 4 module tests pass with a simulated adapter; no real source contract verified |
 | Reports and exports | `apps/api/app/reports.py` | CU-17 | Endpoint code exists; no dedicated report/export acceptance test was executed |
 | Reproducible ML pipeline | `apps/api/app/ml_pipeline.py` | CU-02, CU-10, CU-11 | **Implemented and module-tested**: temporal split, seed/configuration/dataset/artifact digests, metrics, baseline and operational explanation; no institutional or clinical validity claim |
@@ -64,11 +64,11 @@ coverage only; it is not an execution claim.
 
 | State/condition | CU-03/CU-04 treatment | Evidence status |
 |---|---|---|
-| `INDETERMINADO` | Missing denominator or insufficient data; never converted to `OK`, and displayed separately from `OK`. | Designed; focused implementation test exists, full academic case pending |
+| `INDETERMINADO` | Missing denominator or insufficient data; never converted to `OK`, and displayed separately from `OK`. | Designed; focused implementation test exists, full case pending |
 | `DESACTUALIZADO` | Retain the prior result with date, origin and limitation; do not present it as current. | Designed/documentary; execution of `CP-CU03-05` and `CP-CU04-05` pending |
 | `FALLBACK_DETERMINISTA` | Explicit, auditable route only when authorised; never represented as `MODELO_ML`. | Designed/documentary; `CP-CU03-04` pending |
 | `ERROR` | Query or processing failure; do not reinterpret as empty or publish partial data as current. | Designed; `CP-CU04-03` and `CP-CU04-06` failure paths pending |
-| `VACIO` | No permitted matches; retain editable filters and distinguish from query error. | Designed; focused empty-state test exists, academic case pending |
+| `VACIO` | No permitted matches; retain editable filters and distinguish from query error. | Designed; focused empty-state test exists, case pending |
 | Audit | Preserve actor, date, previous/new state, origin, version, data/cut and limitation fields. | Documentary; broader audit acceptance pending |
 
 ## 3. Architecture evidence additions
