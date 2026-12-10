@@ -59,7 +59,24 @@ This separation is an explicit academic decision: `CU-06` will have its own spec
 - MVP notification is simulated/logged only: the system records the attempted notification and its result, without institutional delivery. Real delivery through `EXT-03` is outside MVP and requires an explicit contract.
 - Internal timers and automations are not external actors.
 
-## 6. Pending and required evidence
+## 6. Assumptions for the current business-process model
+
+The following assumptions are live model inputs, not confirmed institutional
+facts. They must remain visible until a source or stakeholder validation
+replaces them:
+
+- `ASM-01`: the pharmacist records or consults current stock.
+- `ASM-02`: the pharmacy administrator can record or consult stock within an
+  assigned operational scope.
+- `ASM-03`: stock review can reveal a replenishment need.
+- `ASM-04`: a replenishment request is handled by a central warehouse or
+  procurement process outside DeepPharma.
+- `ASM-05`: SALMI or another existing system may support stock registration,
+  subject to an authorized integration contract.
+- `ASM-06`: an unavailable medicine may require an operational response or
+  alternative, but DeepPharma does not decide clinical treatment.
+
+## 7. Pending and required evidence
 
 - Confirm permissions, contract and SALMI integration format.
 - Verify availability, stability and license of the historical source of the Open Data Portal.

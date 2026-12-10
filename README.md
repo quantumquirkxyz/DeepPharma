@@ -2,15 +2,16 @@
 
 <img alt="Version" src="https://img.shields.io/badge/version-4.8.0-facc15?style=flat-square&labelColor=0f172a" />
 
-Academic and experimental software for medicine inventory management and
-operational stockout-risk exploration. DeepPharma is **not** a clinical
-decision system, does not claim institutional truth, and does not provide a
-production SALMI integration.
+DeepPharma is open-source experimental software for medicine-inventory
+management and operational stockout-risk exploration. It is a local,
+reproducible engineering baseline—not a clinical decision system, a source of
+clinical truth, or a production SALMI integration.
 
 **Versioning:** Quirk Skills bundle version: `4.8.0`.
 
-> **Current status:** the latest local implementation wave is present and
-> verified. This is not a production, clinical or institutional release.
+> **Current status:** the local implementation is available for development,
+> testing and experimentation. Production deployment, clinical use and
+> external-system integration are outside this repository's current scope.
 
 ## What exists today
 
@@ -31,10 +32,9 @@ production SALMI integration.
 - Basic alert creation, acknowledgement and history.
 - Alembic migration chain through the current local schema.
 
-### Explicitly not complete
+### Explicitly out of scope or incomplete
 
-The following capabilities remain pending for production, institutional or
-complete-MVP assurance; local implementation evidence is listed above:
+The following capabilities are not provided by this baseline:
 
 - 30-day consumption-based coverage and `INDETERMINATE` handling.
 - Real model serving, external registry publication and canary health evaluation.
@@ -42,14 +42,15 @@ complete-MVP assurance; local implementation evidence is listed above:
 - Restricted audit queries with integrity verification.
 - Simulated notifications with idempotent retry.
 - Health-center scope enforcement, retention, incident controls and kill switch.
-- Institutional data governance, external security assessment and full release verification against AC-01–AC-14.
+- External security assessment and release verification beyond the local checks
+  listed below.
 
 A promotion workflow is documented as a future design only; it is not implemented
 in this baseline slice. Its proposed API contract, states, traceability, fallback,
 rollback and known UI gap are documented in
 [`docs/architecture/promotion-platform.md`](docs/architecture/promotion-platform.md).
 
-Synthetic, public, or explicitly authorised data only. No institutional data or
+Use synthetic, public, or explicitly authorised data only. No restricted data or
 credentials belong in this repository.
 
 ## Architecture
@@ -112,7 +113,7 @@ flowchart TD
     PR --> Evidence["Tests and evidence"]
 ```
 
-The public GitHub Project is the delivery index:
+The public GitHub Project is the delivery index for the current work:
 
 - [DeepPharma — MVP Project](https://github.com/users/quantumquirkxyz/projects/31)
 - [Repository](https://github.com/quantumquirkxyz/DeepPharma)
@@ -201,14 +202,14 @@ Latest local evidence:
 - Web: **7 tests passed**; lint, TypeScript check and production build passed.
 - Corrected HTTP benchmark: historical partial evidence only; not rerun in this
   validation and not a production SLO.
-- Alembic upgrade, downgrade and re-upgrade pass through migration `012_model_registry_and_drift` on clean isolated SQLite, and the PostgreSQL Compose staging run applied migrations `001`–`012`; the disposable staging run is not production or institutional evidence.
+- Alembic upgrade, downgrade and re-upgrade pass through migration `012_model_registry_and_drift` on clean isolated SQLite, and the PostgreSQL Compose staging run applied migrations `001`–`012`; the disposable staging run is local test evidence only.
 - Skill-bundle quality gate: currently blocked by missing external fixture
   files; this is separate from the API and web product gates.
 
 Evidence and limitations are tracked in
 [`docs/quality/evidence-register.md`](docs/quality/evidence-register.md).
-Passing local checks do not constitute production, clinical, security or
-institutional assurance.
+Passing local checks do not establish clinical validity, production readiness,
+security certification or external-system compatibility.
 
 ## Engineering documentation
 
@@ -227,12 +228,12 @@ institutional assurance.
 ## Security and data rules
 
 - Configure `SECRET_KEY` outside the repository.
-- Never commit `.env` files, passwords, tokens, private keys or institutional
-  data.
+- Never commit `.env` files, passwords, tokens, private keys or restricted data.
 - Keep synthetic fixtures clearly labelled.
 - Treat `baseline-rules-1` as an operational fallback, not a clinical model.
-- Do not connect to SALMI or send institutional notifications without an
-  authorised contract and approved implementation ticket.
+- The SALMI connection is simulated/future only. Do not connect to a SALMI
+  instance or send external notifications without an authorised data contract,
+  an implementation ticket and an explicit review of the integration boundary.
 
 ## Contribution workflow
 

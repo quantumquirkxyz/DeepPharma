@@ -52,8 +52,8 @@ end note
 
 note bottom
   Modelo hipotético académico provisional.
-  ASM-01 a ASM-06 están documentados en
-  docs/analysis/current-process-audit.md.
+  ASM-01 a ASM-06 son supuestos explícitos de este diagrama;
+  deben contrastarse con los requisitos vigentes antes de reutilizarse.
   No representa el proceso institucional confirmado.
   Las relaciones deben validarse antes de usarse como fuente de requisitos.
 end note

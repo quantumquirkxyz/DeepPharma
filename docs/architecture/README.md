@@ -13,7 +13,8 @@ scope or are referenced as pending work. Current diagrams and data contracts use
 - [Architecture document](architecture-document.md)
 - [M3 specification and architecture handoff](m3-specification-and-architecture.md)
 - [Promotion platform design record](promotion-platform.md)
-- [Follow-up 3](../follow-ups/seguimiento-3-vistas-arquitectura.md)
+- Las vistas históricas de entregables purgados no son fuentes vigentes; las
+  vistas actuales se mantienen en `views/` y en los documentos de esta carpeta.
 - [Editable views](views/)
 - [Logical data model](data-model.md)
 - [Quality scenarios](quality-scenarios.md)

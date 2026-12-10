@@ -33,7 +33,7 @@ note right of Control
 La rama 3.2e ERROR es distinta de VACIO y se activa si falla la consulta MEDIO.
 end note
 note bottom
-  Fuente canónica de detalle: seguimiento-2-comunicacion-escenario-2.puml.
+  Fuente canónica: este archivo PlantUML; el entregable histórico fue retirado.
   ACT-02/ACT-05 consultan solo dentro de su autorización por ámbito.
 end note
 @enduml

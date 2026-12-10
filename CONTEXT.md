@@ -2,12 +2,12 @@
 
 ## Product context
 
-DeepPharma is an open-source experimental software project whose purpose is to
-manage medicine inventory and support anticipation of operational stockout risk
-using data, a reproducible ML pipeline and an explicit deterministic fallback. The
-MVP calls this result a **baseline determinista de riesgo operativo**, not a
-clinical prediction. DeepPharma is not a clinical decision system and does not
-claim institutional truth, clinical accuracy, or a production SALMI integration.
+DeepPharma is an open-source experimental software project for managing
+medicine inventory and exploring operational stockout risk with data, a
+reproducible ML pipeline and an explicit deterministic fallback. The MVP calls
+this result a **baseline determinista de riesgo operativo**, not a clinical
+prediction. DeepPharma is not a clinical decision system, does not establish
+clinical truth or accuracy, and does not provide a production SALMI integration.
 
 ### Primary value actor
 
@@ -18,21 +18,22 @@ and manage alerts within an authorised health-center scope.
 
 - System administrator: identity, roles, configuration and audit.
 - ML engineer: future datasets, experiments and model lifecycle.
-- External source: a future authorised SALMI or public-data adapter; it is a
-  system actor, not a human role.
+- External source: a simulated adapter for a future authorised SALMI or
+  public-data source; it is a system actor, not a human role.
 
 ### Product boundary
 
 The MVP boundary contains current inventory, validated dataset intake,
 deterministic operational-risk baseline, auditable alert lifecycle, backend
-RBAC and a simulated external-source adapter. Historical ML training with real
-data, real SALMI integration, institutional notifications and clinical
+RBAC and a simulated external-source adapter. Historical ML training with
+restricted data, a real SALMI integration, external notifications and clinical
 decisions are outside the MVP.
 
 ### Evidence posture
 
-The current business process is a demo boundary, not a production claim. Synthetic
-fixtures are acceptable for this open-source MVP and must remain labelled as synthetic.
+The current business process is an experimental boundary, not a production
+claim. Synthetic fixtures are acceptable for this open-source MVP and must
+remain labelled as synthetic.
 
 ## Repository identity
 
@@ -51,22 +52,22 @@ fixtures are acceptable for this open-source MVP and must remain labelled as syn
   baseline, auditable alerts, RBAC and simulated SALMI adapter.
 - **ML boundary:** the MVP includes reproducible ML training/evaluation using
   synthetic or authorised public data, with real experiment metrics and
-  explicit limitations. Institutional validity is not claimed.
+  explicit limitations. Clinical or deployment validity is not claimed.
 - **Explicitly outside MVP:** using unauthorised private or restricted data and
   connecting to an authorised SALMI contract.
 - **Data posture:** synthetic, public or authorised data only; no invented
-  metrics or institutional evidence.
+  metrics or unsupported evidence.
 - **Current implementation:** FastAPI/SQLAlchemy/Alembic API and Next.js
   frontend, with SQLite for local development and PostgreSQL-compatible
   configuration.
-- **Documentation status:** MVP requirements and architecture baseline approved
-  for planning; tracker work items are published and metadata gates have passed.
-- **Reorganization decision:** DeepPharma and the Skills bundle are one combined
-  scope for the conceptual reorganization. Approved requirements and accepted
-  ADRs are the source of truth; PDFs are design evidence only. Incompatible
-  contracts use one cutover, and migration requires a controlled window,
-  verified backup, explicit downtime, and rollback by restoration. Technical and
-  release gates require evidence; external production deployment remains separate; this release is open source only.
+- **Documentation status:** requirements and architecture describe the current
+  engineering baseline; tracker work items are published separately.
+- **Repository boundary:** DeepPharma and the Skills bundle share this
+  repository context. ADRs remain the source of truth for architectural
+  decisions; PDFs and other historical artifacts are not runtime inputs.
+  Incompatible contracts require a controlled migration window, a verified
+  backup, explicit downtime and rollback by restoration. External deployment
+  remains separate from this open-source baseline.
 
 ## Local vocabulary
 
@@ -74,8 +75,7 @@ Use the repository name **DeepPharma** and the quirk Skills terms **canonical sk
 
 Domain definitions and unresolved terms are maintained in
 [`docs/glossary.md`](docs/glossary.md). When a domain fact is missing, record it
-as an explicit clarification rather than silently choosing an institutional
-meaning.
+as an explicit clarification rather than silently choosing a domain meaning.
 
 ## Skills operations
 
@@ -91,11 +91,11 @@ Keep future work limited to the requested change. Preserve repository documentat
 
 The reorganization closure is documented in
 [`docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md`](docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md).
-Open contract, migration, and institutional-production decisions must remain
-visible until separately approved.
+Open contract, migration, and deployment decisions must remain
+visible until separately resolved.
 
 ## Required workflow
 
 Refine with `grill-with-docs`, establish the SDD artifacts, publish a spec
-Issue, derive tickets, then implement one validated slice at a time. Do not
-start implementation from an untracked idea or an unapproved requirement.
+Issue, derive tickets, then implement one validated slice at a time. Keep
+implementation work traceable to a documented requirement or ticket.

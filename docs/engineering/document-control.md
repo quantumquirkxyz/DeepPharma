@@ -2,7 +2,7 @@
 
 **Status:** Active
 **Technical owner:** DeepPharma team
-**Source authority:** `docs/sources/source-register.md`
+**Source authority:** [`docs/README.md`](../README.md) and the authority map below
 
 ## Allowed statuses
 
@@ -21,13 +21,14 @@
 5. A superseded ADR must point to its successor ADR.
 6. Requirement changes update affected use cases, traceability, architecture,
    and tests.
-7. Official academic documents retain authority over professional extensions.
+7. Preserved books in `docs/academic_docs/books/` are reference material only;
+   they are not runtime inputs or substitutes for current project sources.
 
 ## Authority map
 
 | Artifact | Authority |
 |---|---|
-| Rubric and minimums | official academic documents |
+| Historical rubric minimums | Technical evidence gates in [`baseline-closure-checklist.md`](baseline-closure-checklist.md) |
 | Requirements and use cases | `docs/requirements/` after approval |
 | Technical decisions | `docs/adr/` |
 | Current context | `CONTEXT.md` |

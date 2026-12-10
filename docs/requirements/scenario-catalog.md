@@ -96,7 +96,11 @@
 
 ## 2. Academic detail for F1-selected scenarios
 
-The following fichas complete the academic structure for every `ESC-CU03-01..05` and `ESC-CU04-01..06`. The canonical names in section 1 are unchanged. Each numbered step includes its requirement and prototype trace; the [Follow-up 1 document](../follow-ups/seguimiento-1-casos-de-uso.md) contains the expanded narrative and acceptance interpretation.
+The following fichas retain the detailed structure for every
+`ESC-CU03-01..05` and `ESC-CU04-01..06`. The canonical names in section 1 are
+unchanged. Each numbered step includes its requirement and prototype trace;
+the former follow-up deliverables were historical artifacts and were removed
+by the documentation purge.
 
 ### CU-03 — Generate shortage risk predictions
 
@@ -131,7 +135,8 @@ The following fichas complete the academic structure for every `ESC-CU03-01..05`
 
 ### Selection and continuity status
 
-- **Selected for F1 deepening:** all five `ESC-CU03-01..05` and all six `ESC-CU04-01..06`; these are the only scenarios with full fichas in this catalog and in `docs/follow-ups/seguimiento-1-casos-de-uso.md`.
+- **Detailed scenarios:** all five `ESC-CU03-01..05` and all six
+  `ESC-CU04-01..06` have full fichas in this catalog.
 - **Catalogued for later academic continuation:** `ESC-CU01-01..04`, `ESC-CU02-01..04`, `ESC-CU05-01..05` and `ESC-CU06-01..04` remain identified with their canonical names and tests in section 1. Their detailed academic fichas are post-F1 scope; this does not make their six use-case specifications context-only and does not change the rubric.
 - **Additional cases:** `ESC-CU07-01..04` through `ESC-CU19-01..05` remain catalog entries for later consolidation.
 

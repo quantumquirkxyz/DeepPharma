@@ -1,98 +1,44 @@
 {
-  "manifest_version": "1.1",
-  "generated": "2026-12-02",
+  "manifest_version": "1.2",
+  "generated": "2026-12-10",
   "root": "docs/",
   "canonical_index": "docs/README.md",
-  "source_register": "docs/sources/source-register.md",
+  "source_register": "docs/README.md",
   "books_policy": "Preserve original binary books; do not convert to Markdown.",
   "implementation_boundary": "Academic documentation and code implementation remain separate.",
   "counts": {
-    "files": 309,
+    "files": 259,
     "by_format": {
-      "md": 204,
-      "pdf": 20,
-      "pptx": 8,
-      "docx": 2,
-      "doc": 4,
-      "puml": 30,
-      "svg": 38,
       "html": 1,
-      "json": 1,
-      "mjs": 1
+      "json": 7,
+      "md": 195,
+      "mjs": 1,
+      "pdf": 9,
+      "puml": 23,
+      "svg": 23
     },
     "by_area": {
       "README.md": 1,
-      "academic": 7,
-      "academic_docs": 29,
-      "adr": 62,
-      "analysis": 8,
-      "architecture": 30,
-      "design": 28,
+      "academic_docs": 9,
+      "adr": 63,
+      "analysis": 7,
+      "architecture": 33,
+      "design": 26,
       "documentation-manifest.json": 1,
-      "engineering": 9,
+      "engineering": 10,
       "explanation": 4,
-      "follow-ups": 29,
       "glossary.md": 1,
       "how-to": 11,
       "implementation": 2,
-      "operations": 6,
-      "quality": 4,
+      "operations": 5,
+      "quality": 9,
       "reference": 37,
-      "requirements": 34,
+      "requirements": 35,
       "security": 1,
-      "sources": 1,
       "spec": 4
     }
   },
   "entries": [
-    {
-      "path": "docs/README.md",
-      "area": "README.md",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/academic/README.md",
-      "area": "academic",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/academic/coevaluation-template.md",
-      "area": "academic",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/academic/follow-ups.md",
-      "area": "academic",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/academic/knowledge-base.md",
-      "area": "academic",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/academic/rubric.md",
-      "area": "academic",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/academic/source-catalog.md",
-      "area": "academic",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/academic/submission-structure.md",
-      "area": "academic",
-      "format": "md",
-      "kind": "documentation"
-    },
     {
       "path": "docs/academic_docs/books/bruegge-dutoit-object-oriented-software-engineering.pdf",
       "area": "academic_docs",
@@ -143,126 +89,6 @@
     },
     {
       "path": "docs/academic_docs/books/sommerville-ingenieria-de-software.pdf",
-      "area": "academic_docs",
-      "format": "pdf",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/analysis-and-software-design.pptx",
-      "area": "academic_docs",
-      "format": "pptx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/architecture-final-project.pdf",
-      "area": "academic_docs",
-      "format": "pdf",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/architecture-guide-2.3.pdf",
-      "area": "academic_docs",
-      "format": "pdf",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/architecture-overview.pptx",
-      "area": "academic_docs",
-      "format": "pptx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/design-model-construction.pptx",
-      "area": "academic_docs",
-      "format": "pptx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/interaction-diagrams.pptx",
-      "area": "academic_docs",
-      "format": "pptx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/requirements-refinement.pptx",
-      "area": "academic_docs",
-      "format": "pptx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/software-quality.pptx",
-      "area": "academic_docs",
-      "format": "pptx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/software-testing.pptx",
-      "area": "academic_docs",
-      "format": "pptx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/course-materials/use-case-scenarios.pptx",
-      "area": "academic_docs",
-      "format": "pptx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/feedback/Proyecto Final Arquitectura - Ejemplo de Proyecto Final.pdf",
-      "area": "academic_docs",
-      "format": "pdf",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/feedback/Proyecto Final Ing de Soft - Ejemplo de Proyecto Final.pdf",
-      "area": "academic_docs",
-      "format": "pdf",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/feedback/follow-up-1-feedback.pdf",
-      "area": "academic_docs",
-      "format": "pdf",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/official/course-plan-2026.docx",
-      "area": "academic_docs",
-      "format": "docx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/official/course-syllabus-8457-2026.doc",
-      "area": "academic_docs",
-      "format": "doc",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/official/final-project-assignment-isa-2s26.docx",
-      "area": "academic_docs",
-      "format": "docx",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/official/rup-architecture-template-2006-2007.doc",
-      "area": "academic_docs",
-      "format": "doc",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/official/rup-use-case-specification-template-2006.doc",
-      "area": "academic_docs",
-      "format": "doc",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/official/traceability-matrix-template.doc",
-      "area": "academic_docs",
-      "format": "doc",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/academic_docs/supplementary/feismo-ingenieria-del-software-2.pdf",
       "area": "academic_docs",
       "format": "pdf",
       "kind": "academic-source"
@@ -634,14 +460,14 @@
       "kind": "documentation"
     },
     {
-      "path": "docs/adr/README.md",
+      "path": "docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md",
       "area": "adr",
       "format": "md",
       "kind": "documentation"
     },
     {
-      "path": "docs/analysis/current-process-audit.md",
-      "area": "analysis",
+      "path": "docs/adr/README.md",
+      "area": "adr",
       "format": "md",
       "kind": "documentation"
     },
@@ -694,12 +520,6 @@
       "kind": "documentation"
     },
     {
-      "path": "docs/architecture/README.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
       "path": "docs/architecture/api-data-security-consistency.md",
       "area": "architecture",
       "format": "md",
@@ -730,6 +550,24 @@
       "kind": "documentation"
     },
     {
+      "path": "docs/architecture/fixtures/layered-execution-plane.json",
+      "area": "architecture",
+      "format": "json",
+      "kind": "structured-data"
+    },
+    {
+      "path": "docs/architecture/layered-execution-plane.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/m3-specification-and-architecture.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
       "path": "docs/architecture/notes/alerta-revision-migracion.md",
       "area": "architecture",
       "format": "md",
@@ -755,6 +593,12 @@
     },
     {
       "path": "docs/architecture/quality-scenarios.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/README.md",
       "area": "architecture",
       "format": "md",
       "kind": "documentation"
@@ -928,16 +772,16 @@
       "kind": "diagram-or-prototype"
     },
     {
-      "path": "docs/design/prototypes/README.md",
-      "area": "design",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
       "path": "docs/design/prototypes/dashboard-prototype.html",
       "area": "design",
       "format": "html",
       "kind": "diagram-or-prototype"
+    },
+    {
+      "path": "docs/design/prototypes/README.md",
+      "area": "design",
+      "format": "md",
+      "kind": "documentation"
     },
     {
       "path": "docs/design/sequence/DS-CU04-01.puml",
@@ -971,18 +815,6 @@
     },
     {
       "path": "docs/design/sequence/DS-CU05-01.svg",
-      "area": "design",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/design/use-case-diagrams/UC-ACADEMIC-VALIDATION-01.puml",
-      "area": "design",
-      "format": "puml",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/design/use-case-diagrams/UC-ACADEMIC-VALIDATION-01.svg",
       "area": "design",
       "format": "svg",
       "kind": "diagram-or-prototype"
@@ -1090,14 +922,14 @@
       "kind": "documentation"
     },
     {
-      "path": "docs/engineering/tracker-design.md",
+      "path": "docs/engineering/reorganization-refined-plan.md",
       "area": "engineering",
       "format": "md",
       "kind": "documentation"
     },
     {
-      "path": "docs/explanation/README.md",
-      "area": "explanation",
+      "path": "docs/engineering/tracker-design.md",
+      "area": "engineering",
       "format": "md",
       "kind": "documentation"
     },
@@ -1120,188 +952,14 @@
       "kind": "documentation"
     },
     {
-      "path": "docs/follow-ups/README.md",
-      "area": "follow-ups",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/follow-ups/feedback-follow-up-1.pdf",
-      "area": "follow-ups",
-      "format": "pdf",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/follow-ups/Seguimiento-1.pdf",
-      "area": "follow-ups",
-      "format": "pdf",
-      "kind": "academic-deliverable"
-    },
-    {
-      "path": "docs/follow-ups/Seguimiento-2.pdf",
-      "area": "follow-ups",
-      "format": "pdf",
-      "kind": "academic-deliverable"
-    },
-    {
-      "path": "docs/follow-ups/Seguimiento-3.pdf",
-      "area": "follow-ups",
-      "format": "pdf",
-      "kind": "academic-deliverable"
-    },
-    {
-      "path": "docs/follow-ups/feedback-follow-up-2.pdf",
-      "area": "follow-ups",
-      "format": "pdf",
-      "kind": "academic-source"
-    },
-    {
-      "path": "docs/follow-ups/prototipos/prototipo-cu03.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/prototipos/prototipo-cu04.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-1-casos-de-uso.md",
-      "area": "follow-ups",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-1-modelo-casos-uso.puml",
-      "area": "follow-ups",
-      "format": "puml",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-1-modelo-casos-uso.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-clases-diseno.puml",
-      "area": "follow-ups",
-      "format": "puml",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-clases-diseno.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-comunicacion-escenario-1.puml",
-      "area": "follow-ups",
-      "format": "puml",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-comunicacion-escenario-1.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-comunicacion-escenario-2.puml",
-      "area": "follow-ups",
-      "format": "puml",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-comunicacion-escenario-2.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-diagramas-interaccion.md",
-      "area": "follow-ups",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-1-confirmacion.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-1-dashboard-critico.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-1-detalle.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-2-error.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-2-resultados-medio.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-pantalla-escenario-2-vacio.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-secuencia-escenario-1.puml",
-      "area": "follow-ups",
-      "format": "puml",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-secuencia-escenario-1.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-secuencia-escenario-2.puml",
-      "area": "follow-ups",
-      "format": "puml",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-2-secuencia-escenario-2.svg",
-      "area": "follow-ups",
-      "format": "svg",
-      "kind": "diagram-or-prototype"
-    },
-    {
-      "path": "docs/follow-ups/seguimiento-3-vistas-arquitectura.md",
-      "area": "follow-ups",
+      "path": "docs/explanation/README.md",
+      "area": "explanation",
       "format": "md",
       "kind": "documentation"
     },
     {
       "path": "docs/glossary.md",
       "area": "glossary.md",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/how-to/README.md",
-      "area": "how-to",
       "format": "md",
       "kind": "documentation"
     },
@@ -1331,6 +989,12 @@
     },
     {
       "path": "docs/how-to/installation.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/how-to/README.md",
       "area": "how-to",
       "format": "md",
       "kind": "documentation"
@@ -1366,20 +1030,14 @@
       "kind": "documentation"
     },
     {
-      "path": "docs/implementation/README.md",
-      "area": "implementation",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
       "path": "docs/implementation/api-contracts.md",
       "area": "implementation",
       "format": "md",
       "kind": "documentation"
     },
     {
-      "path": "docs/operations/README.md",
-      "area": "operations",
+      "path": "docs/implementation/README.md",
+      "area": "implementation",
       "format": "md",
       "kind": "documentation"
     },
@@ -1408,10 +1066,34 @@
       "kind": "documentation"
     },
     {
-      "path": "docs/operations/secrets-tls-rpo-rto.md",
+      "path": "docs/operations/README.md",
       "area": "operations",
       "format": "md",
       "kind": "documentation"
+    },
+    {
+      "path": "docs/quality/baseline-manifest.json",
+      "area": "quality",
+      "format": "json",
+      "kind": "structured-data"
+    },
+    {
+      "path": "docs/quality/evidence-register.md",
+      "area": "quality",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/quality/governance-fixtures.json",
+      "area": "quality",
+      "format": "json",
+      "kind": "structured-data"
+    },
+    {
+      "path": "docs/quality/project-32-mapping.json",
+      "area": "quality",
+      "format": "json",
+      "kind": "structured-data"
     },
     {
       "path": "docs/quality/README.md",
@@ -1420,10 +1102,16 @@
       "kind": "documentation"
     },
     {
-      "path": "docs/quality/evidence-register.md",
+      "path": "docs/quality/release-evidence-2026-12-09.md",
       "area": "quality",
       "format": "md",
       "kind": "documentation"
+    },
+    {
+      "path": "docs/quality/release-gate-manifest.json",
+      "area": "quality",
+      "format": "json",
+      "kind": "structured-data"
     },
     {
       "path": "docs/quality/test-catalog.md",
@@ -1434,6 +1122,12 @@
     {
       "path": "docs/quality/test-plan.md",
       "area": "quality",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/README.md",
+      "area": "README.md",
       "format": "md",
       "kind": "documentation"
     },
@@ -1660,12 +1354,6 @@
       "kind": "documentation"
     },
     {
-      "path": "docs/requirements/README.md",
-      "area": "requirements",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
       "path": "docs/requirements/acceptance-traceability-mvp.md",
       "area": "requirements",
       "format": "md",
@@ -1720,10 +1408,22 @@
       "kind": "documentation"
     },
     {
+      "path": "docs/requirements/README.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "documentation"
+    },
+    {
       "path": "docs/requirements/requirements-review.md",
       "area": "requirements",
       "format": "md",
       "kind": "documentation"
+    },
+    {
+      "path": "docs/requirements/requirements-traceability.json",
+      "area": "requirements",
+      "format": "json",
+      "kind": "structured-data"
     },
     {
       "path": "docs/requirements/scenario-catalog.md",
@@ -1866,12 +1566,6 @@
     {
       "path": "docs/security/security-model.md",
       "area": "security",
-      "format": "md",
-      "kind": "documentation"
-    },
-    {
-      "path": "docs/sources/source-register.md",
-      "area": "sources",
       "format": "md",
       "kind": "documentation"
     },

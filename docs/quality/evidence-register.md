@@ -1,6 +1,9 @@
 # Quality Evidence Register
 
-**Status:** Final local validation reconciled 2026-12-09; execution evidence is recorded below. Rows marked pre-existing describe repository evidence, not functionality delivered by issue #59. No production or institutional assurance is claimed.
+**Status:** Repository evidence inventory reconciled 2026-12-09; this register
+does not independently re-run or authenticate the commands named in its rows.
+Rows marked pre-existing describe repository evidence, not functionality
+delivered by issue #59. No production or institutional assurance is claimed.
 
 | Evidence | Scope | Status | Source |
 |---|---|---|---|
@@ -104,14 +107,13 @@ for the authoritative design-only boundary.
 | Promotion slice (pre-existing evidence) | RF-PROM-01..04; start/list, validation, fallback, human approval, publish, rollback, scoped access and idempotency | **DESIGNED, NOT EXECUTED** in issue #59; no runtime implementation is included |
 | Deferred scenarios | CP-CU01..CP-CU19, including all `ESC-CUxx-nn` entries | Designed/documented only unless listed above; no claim of complete scenario execution |
 
-## Follow-up PDFs
+## Historical source references
 
-`docs/follow-ups/Seguimiento-1.pdf`, `Seguimiento-2.pdf` and
-`Seguimiento-3.pdf` are present and tracked in the documentation inventory as
-historical design deliverables. They document CU-01..CU-06, the CU-04 interaction
-scenarios and the conceptual architecture views; they are not implementation
-or production evidence. Their SHA-256 values are recorded in the follow-up
-index.
+The original rubric minimums and Follow-up 3 architecture requirements are
+represented by the technical gates in
+[`../engineering/baseline-closure-checklist.md`](../engineering/baseline-closure-checklist.md)
+and the current architecture documents. These references define expected
+artifacts only; they are not execution evidence.
 
 ## Rule
 
