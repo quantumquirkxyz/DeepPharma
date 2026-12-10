@@ -1,69 +1,35 @@
 # Test Plan
 
-**Version:** 0.1
-**Status:** Proposed strategy; catalog designed and execution pending
-**Sources:** `SRC-01`, `SRC-15`, requirements, and scenario catalog
+- **Status:** Accepted
+- **Owner:** Project maintainer
+- **Date:** 2026-12-10
+- **Scope:** Unit, integration, contract, negative, and documentation verification
+- **Verification:** `npm test`, targeted API tests, and `npm run docs:check`
 
-## 1. Objective
+## Levels
 
-Verify that DeepPharma meets functional requirements, business rules, and
-quality attributes through traceable tests executed with evidence.
+- **Unit:** domain rules and isolated helpers.
+- **Integration:** persistence, services, adapters, and component seams.
+- **Contract:** API, schema, migration, and frontend boundaries.
+- **System:** complete local workflows when implemented.
+- **Negative:** invalid data, denied scope, and failure paths.
+- **Documentation:** links, decision indexing, and evidence metadata.
 
-## 2. Levels
+Use the smallest level that proves the behavior. This follows
+[DEC-007](../decisions/DEC-007-testing.md).
 
-- **Unit:** isolated functions, classes, and rules.
-- **Integration:** interaction among persistence, services, adapters, and components.
-- **System:** complete use-case flows.
-- **Acceptance:** fulfillment of scenarios and actor needs.
+## Priority
 
-Level selection is governed by `docs/decisions/DEC-007-estrategia-de-pruebas.md`.
+1. Data validation and provenance.
+2. Scoped authorization and auditability.
+3. Inventory and alert lifecycle behavior.
+4. Risk evaluation and deterministic fallback behavior.
+5. Recovery, observability, and UI contracts.
+6. Deferred performance, usability, and external assessments.
 
-## 3. Techniques
+## Evidence requirements
 
-- Equivalence partitioning.
-- Boundary-value analysis.
-- Decision tables.
-- State transition.
-- Black-box testing.
-- White-box testing.
-- Branch coverage.
-- Regression testing.
-- Exploratory testing.
-
-## 4. Additional Types
-
-- Data integrity.
-- Performance.
-- Security and authorization.
-- Accessibility.
-- Usability.
-- Compatibility.
-- Failure recovery.
-- Data quality.
-- ML model evaluation.
-- Experiment reproducibility.
-
-## 5. Priority
-
-1. Main scenarios from `CU-01` to `CU-05`.
-2. Data, authorization, prediction, and alert exceptions.
-3. Integration and model scenarios.
-4. `CU-06` and SUS evaluation.
-5. Candidate extension cases.
-
-## 6. Minimum Evidence
-
-Each execution must retain:
-
-- identifier;
-- date and environment;
-- code version;
-- input data;
-- steps;
-- expected result;
-- actual result;
-- status;
-- evidence;
-- associated defect, if any.
-
-A test will not be marked as passed without verifiable execution.
+Every executed test record includes an identifier, date, environment, revision,
+data source, command or steps, expected and actual result, status, and link to
+the output or defect. Catalog entries remain pending until those fields exist.
+Do not infer clinical validity or production readiness from local test results.

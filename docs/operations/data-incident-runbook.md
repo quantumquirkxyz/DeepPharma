@@ -1,16 +1,23 @@
 # Data Incident Runbook
 
-**Status:** Accepted operational requirement; institutional parameters pending.
+- **Status:** Accepted
+- **Owner:** Project maintainer
+- **Date:** 2026-12-10
+- **Scope:** Local and repository-level data incidents
+- **Verification:** Review against DEC-003, DEC-006, and DEC-008; retain a redacted incident record
 
-## Flow
+Use this flow for suspected exposure, corruption, unauthorized access, or
+incorrect data handling:
 
-1. Identify and record the incident with `traceId` or an equivalent identifier.
-2. Contain the affected access, process, or credential.
+1. Assign an incident identifier and record `traceId` where available.
+2. Contain the affected access, process, credential, or environment.
 3. Preserve logs, hashes, versions, and relevant evidence.
-4. Determine the affected datasets, users, environments, and operations.
-5. Notify the appropriate data, security, or privacy owner.
-6. Restore from a verified copy if applicable.
-7. Document impact, cause, recovery, and preventive actions.
+4. Determine affected data classes, users, environments, and operations.
+5. Notify the project maintainer and applicable security or privacy owner.
+6. Restore only from a verified copy when recovery is required.
+7. Record impact, cause, actions, verification, and follow-up work.
 
-Evidence must not be deleted to “clean up” the environment, and affected data
-must not be published in tickets or logs.
+Do not delete evidence to clean up an environment. Do not put affected data,
+secrets, or tokens in tickets, logs, commits, or public reports. Follow
+[DEC-003](../decisions/DEC-003-data-policy.md) and deny-by-default access from
+[DEC-006](../decisions/DEC-006-authorization.md).

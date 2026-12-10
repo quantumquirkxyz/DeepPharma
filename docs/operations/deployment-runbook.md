@@ -1,59 +1,31 @@
 # Deployment Runbook
 
-**Status:** Local Docker/Compose and CI baseline implemented; production pending.
+- **Status:** Accepted
+- **Owner:** Project maintainer
+- **Date:** 2026-12-10
+- **Scope:** Local Docker Compose and CI validation
+- **Verification:** Compose configuration, infrastructure validation, health checks, and migration tests
 
-## Preconditions
+This is a local and disposable deployment procedure. Production deployment is
+out of scope until secret storage, TLS, resource, retention, recovery, and
+rollback controls are separately accepted ([DEC-008](../decisions/DEC-008-operations.md)).
 
-- configuration supplied outside the repository;
-- `SECRET_KEY` configured with a secure length;
-- database accessible;
-- identifiable code version;
-- backup and rollback defined.
+## Procedure
 
-## Proposed Sequence
+1. Copy `.env.example` to `.env` and replace every `CHANGE_ME` value.
+2. Run `docker compose config --quiet`.
+3. Start with `docker compose up --build`.
+4. Verify `GET /health`, `GET /ready`, and `GET /health/readiness`.
+5. Verify the worker ready marker and web startup.
+6. Record revision, migration head, checks, result, and limitations.
+7. Stop with `docker compose down`; use `-v` only to discard disposable data.
 
-1. Validate configuration without printing secrets.
-2. Run `alembic upgrade head`.
-3. Run `GET /health` and `GET /ready`; readiness must include the database check.
-4. Start the API and worker with identifiable versions.
-5. Verify endpoints and the applied migration.
-6. Record deployment evidence.
+Compose waits for PostgreSQL, applies Alembic migrations, gates web startup on
+API health, and checks worker readiness. Authentication evidence is limited to
+demo or explicitly created test identities.
 
 ## Rollback
 
-Do not run an automatic downgrade without a reviewed data strategy.
-Rollback must define application, schema, and data compatibility.
-
-## Local Compose Baseline
-
-The repository provides `Dockerfile.api`, `Dockerfile.web`, and
-`docker-compose.yml` for a non-production PostgreSQL target. Copy `.env.example`
-to `.env`, generate a unique `SECRET_KEY`, and run `docker compose up --build`.
-PostgreSQL readiness, API liveness/readiness, worker readiness, and web startup ordering are checked by Compose. CI additionally runs infrastructure validation, dependency/security scans, API tests and web lint/typecheck/build.
-
-## Staging Record (2026-12-03)
-
-The local Compose staging path used project `deeppharma-staging-20261203` with
-loopback ports `18000` (API) and `13000` (web), database
-`deeppharma_staging`, and non-secret validation placeholders supplied only for
-that run. The run does not record password or signing-key values.
-
-The staging run verified PostgreSQL health and applied Alembic migrations
-`001_initial_schema` through `012_model_registry_and_drift`. API, worker and
-web were healthy with zero restarts. `GET /health`, `GET /ready` and
-`GET /health/readiness` returned HTTP 200; `/openapi.json` included the three
-jobs routes (`POST /api/v1/jobs`, `GET /api/v1/jobs/{job_id}` and
-`POST /api/v1/jobs/{job_id}/cancel`). Worker readiness and web dependency
-ordering passed. The mounted queue directory and `jobs.sqlite3` were owned by
-`appuser` (`10001:10001`), resolving the earlier SQLite permission failure.
-Historical failed startup messages remain in the container log, but no current
-worker log entries report a permission error. Migration tests cover isolated
-upgrade and downgrade/re-upgrade; PostgreSQL migration execution passed through
-`012` during this run.
-
-Authentication is intentionally limited to local/demo or explicitly created test
-identities. No institutional identity provider, institutional seed, or
-production authorization assurance is included.
-
-Production deployment still requires an approved secret store, TLS/reverse proxy,
-resource limits, retention/RPO/RTO values, and an explicit rollback policy.
+Do not run an automatic downgrade. First determine application, schema, and data
+compatibility, then restore into an isolated database using
+[backup and recovery](backup-recovery.md). Record the decision and outcome.
