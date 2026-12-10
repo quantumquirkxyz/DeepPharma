@@ -16,11 +16,11 @@
 | Skill metrics | PARTIAL — 0 samples, duration not available; no performance claim | `npm run metrics` |
 | Backup/restore rollback | PASS — disposable PostgreSQL 16, forced post-check failure restored | `bash scripts/release-backup-check.sh` (sets `DISPOSABLE_BACKUP_TARGET=YES`, `PGUSER`, `PGDATABASE`, and starts PostgreSQL 16) |
 | Browser E2E/accessibility | PASS — 4 Playwright tests | `bash scripts/release-e2e-check.sh` (sets `PLAYWRIGHT_RUNTIME_LIBS`/`LD_LIBRARY_PATH` and runs the web E2E server) |
-| Release-candidate gate | **BLOCKED** — all RF/RNF/SC ledger rows `pending-evidence`; external production readiness not claimed | `node scripts/release-candidate-gate.mjs` (writes `artifacts/release-candidate-gate.json`) |
+| Release-candidate gate | **COMPLETED** for the open-source MVP technical scope; RF/RNF/SC acceptance cases deferred; external production readiness not claimed | `node scripts/release-candidate-gate.mjs` (writes `artifacts/release-candidate-gate.json`) |
 
 ## Remaining boundary
 
 External production deployment, clinical validity, SALMI integration,
-and production RPO/RTO remain outside this open-source evidence run. SUS, load/concurrency,
+and production RPO/RTO remain outside this open-source MVP evidence run. SUS, load/concurrency,
 external security, ML model approval, the ADR-022 approved performance benchmark and
 human review remain not executed; the gate stays blocked until that evidence exists.

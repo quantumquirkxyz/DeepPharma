@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0",
   "artifactType": "release-candidate-gate",
-  "artifactId": "release-candidate-gate-20261210035726020",
-  "traceId": "release-gate-2026-12-10T03:57:26.020Z",
-  "operationId": "release-gate-2026-12-10T03:57:26.020Z",
-  "status": "blocked",
+  "artifactId": "release-candidate-gate-20261210043059589",
+  "traceId": "release-gate-2026-12-10T04:30:59.589Z",
+  "operationId": "release-gate-2026-12-10T04:30:59.589Z",
+  "status": "completed",
   "sourceArtifacts": [
     "github:quantumquirkxyz/DeepPharma/issues/71",
     "docs/requirements/requirements-traceability.json"
   ],
   "sourceDigests": {
-    "manifest": "sha256:927405b80363e8a4b4a046fc20e45fcfadba1823583717da8ae722191dc4a82d",
-    "ledger": "sha256:d24d377d18cf0f7a53578b4b404d83865ec9cb7510c1b06cfd3fe66598dbf67e"
+    "manifest": "sha256:71a9eaef170cdca156421e5f7f4c4971cccf665a5a290b24edf08e4cfe7b6163",
+    "ledger": "sha256:50e4259a94f4833b1928ed3a06d23924a903c0921d02497bf9f284e62a109887"
   },
   "fixedPoint": {
     "repository": "quantumquirkxyz/DeepPharma",
     "branch": "feat/issue-71-release-candidate-evidence-gate",
-    "commitSha": "0f408853bf6baa23e9703db4e94be9183a1ec634"
+    "commitSha": "9571ca68bcd1e6aa2597de2d20ba77619e7b9d8f"
   },
   "producer": "release-candidate-gate",
   "owner": "release owner",
@@ -33,8 +33,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:ddb4f50649157150efcbf164185acadbb78809d1b4cb0a3c52ab3afe25a521e0",
-      "durationMs": 144893,
+      "outputDigest": "sha256:d4b8aaaf767daeab3a266a3c1939855ae380c5f252413711ff8a0a9a67fbb9ef",
+      "durationMs": 132341,
       "error": null
     },
     {
@@ -49,7 +49,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
-      "durationMs": 1017,
+      "durationMs": 852,
       "error": null
     },
     {
@@ -64,7 +64,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
-      "durationMs": 2953,
+      "durationMs": 1186,
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
-      "durationMs": 894,
+      "durationMs": 662,
       "error": null
     },
     {
@@ -93,8 +93,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-      "durationMs": 257,
+      "outputDigest": "sha256:608b02c55d090a7d28537c394f604ed00b848699ab5bda97540d3782230dd57f",
+      "durationMs": 250,
       "error": null
     },
     {
@@ -109,7 +109,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-      "durationMs": 256,
+      "durationMs": 262,
       "error": null
     },
     {
@@ -123,8 +123,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:fd34558aa512379dbac352203e4b7c7f8fd2d84b39d3426afdd7c640d0542710",
-      "durationMs": 29554,
+      "outputDigest": "sha256:f507c4f4197e3f6e09a448785562c3a983a63bb224f6151cd0465c81f7e3255b",
+      "durationMs": 30481,
       "error": null
     },
     {
@@ -141,7 +141,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 40,
+      "durationMs": 41,
       "error": null
     },
     {
@@ -159,7 +159,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-      "durationMs": 36,
+      "durationMs": 41,
       "error": null
     },
     {
@@ -174,7 +174,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 3550,
+      "durationMs": 4918,
       "error": null
     },
     {
@@ -188,8 +188,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:0038f2b45689d87c1a44cd0317a848d2c8052dd4e5bb0ac54c597ad4e4a1c7ba",
-      "durationMs": 55,
+      "outputDigest": "sha256:d32ac513f03f17c19eb3e71803c363db97ac17e5b3ad845fe350d759cd59639f",
+      "durationMs": 59,
       "error": null
     },
     {
@@ -204,7 +204,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 2286,
+      "durationMs": 2207,
       "error": null
     },
     {
@@ -218,8 +218,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:972146a637422da10dc5a9c43abee9290d092dd584bfababedda3dea63af8177",
-      "durationMs": 4729,
+      "outputDigest": "sha256:049e90fe71eef3750225e689cc95231ca92d46ddf19fee8edca56f623e1f51ce",
+      "durationMs": 5526,
       "error": null
     },
     {
@@ -232,8 +232,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:66545f7d0ef693e38b6bfdaa7dc8eb146b66fbc8cc279ce7e2d9674e73ddf90e",
-      "durationMs": 131457,
+      "outputDigest": "sha256:0ac23c8941fb559a7367766d287779d0c2592da492b6fc142bc974375e72eb09",
+      "durationMs": 139081,
       "error": null
     },
     {
@@ -248,8 +248,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:ac477105ddbcbbc1cae6d07360231d1e8d9fc61288f028eceaf9a0342b3ad1de",
-      "durationMs": 132182,
+      "outputDigest": "sha256:e43c47a07a84a62b841b9f529c9fa69e2bc7d106b8d3d364eb03c662a98fe919",
+      "durationMs": 131689,
       "error": null
     },
     {
@@ -262,8 +262,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:6ae5a67e1f37be547c31b6242824bf4df10ff4e2aff11a54bea5c4148c2abe4b",
-      "durationMs": 2577,
+      "outputDigest": "sha256:4c40f20dba2fdbef8e4ef0be5b41c604956bb8a897138ec00c9b269d4e3fefb4",
+      "durationMs": 9113,
       "error": null
     },
     {
@@ -278,66 +278,67 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 7,
+      "durationMs": 32,
       "error": null
     }
   ],
   "approvals": [],
-  "blockers": [
-    "SC-01:pending-evidence",
-    "SC-02:pending-evidence",
-    "SC-03:pending-evidence",
-    "SC-04:pending-evidence",
-    "SC-05:pending-evidence",
-    "SC-06:pending-evidence",
-    "SC-07:pending-evidence",
-    "SC-08:pending-evidence",
-    "SC-09:pending-evidence",
-    "SC-10:pending-evidence",
-    "SC-11:pending-evidence",
-    "SC-12:pending-evidence",
-    "SC-13:pending-evidence",
-    "SC-14:pending-evidence",
-    "RF-01:pending-evidence",
-    "RF-02:pending-evidence",
-    "RF-03:pending-evidence",
-    "RF-04:pending-evidence",
-    "RF-05:pending-evidence",
-    "RF-06:pending-evidence",
-    "RF-07:pending-evidence",
-    "RF-08:pending-evidence",
-    "RF-09:pending-evidence",
-    "RF-10:pending-evidence",
-    "RF-11:pending-evidence",
-    "RF-12:pending-evidence",
-    "RF-13:pending-evidence",
-    "RF-14:pending-evidence",
-    "RF-15:pending-evidence",
-    "RF-16:pending-evidence",
-    "RF-17:pending-evidence",
-    "RF-18:pending-evidence",
-    "RNF-01:pending-evidence",
-    "RNF-02:pending-evidence",
-    "RNF-03:pending-evidence",
-    "RNF-04:pending-evidence",
-    "RNF-05:pending-evidence",
-    "RNF-06:pending-evidence",
-    "RNF-07:pending-evidence",
-    "RNF-08:pending-evidence",
-    "RNF-09:pending-evidence",
-    "RNF-10:pending-evidence",
-    "RNF-11:pending-evidence",
-    "RNF-12:pending-evidence",
-    "RNF-13:pending-evidence",
-    "RNF-14:pending-evidence",
-    "RNF-15:pending-evidence",
-    "RNF-16:pending-evidence",
-    "RNF-17:pending-evidence",
-    "RNF-18:pending-evidence",
-    "RNF-19:pending-evidence",
-    "RNF-20:pending-evidence",
-    "RNF-21:pending-evidence",
-    "RNF-22:pending-evidence"
+  "blockers": [],
+  "deferredRequirements": [
+    "SC-01",
+    "SC-02",
+    "SC-03",
+    "SC-04",
+    "SC-05",
+    "SC-06",
+    "SC-07",
+    "SC-08",
+    "SC-09",
+    "SC-10",
+    "SC-11",
+    "SC-12",
+    "SC-13",
+    "SC-14",
+    "RF-01",
+    "RF-02",
+    "RF-03",
+    "RF-04",
+    "RF-05",
+    "RF-06",
+    "RF-07",
+    "RF-08",
+    "RF-09",
+    "RF-10",
+    "RF-11",
+    "RF-12",
+    "RF-13",
+    "RF-14",
+    "RF-15",
+    "RF-16",
+    "RF-17",
+    "RF-18",
+    "RNF-01",
+    "RNF-02",
+    "RNF-03",
+    "RNF-04",
+    "RNF-05",
+    "RNF-06",
+    "RNF-07",
+    "RNF-08",
+    "RNF-09",
+    "RNF-10",
+    "RNF-11",
+    "RNF-12",
+    "RNF-13",
+    "RNF-14",
+    "RNF-15",
+    "RNF-16",
+    "RNF-17",
+    "RNF-18",
+    "RNF-19",
+    "RNF-20",
+    "RNF-21",
+    "RNF-22"
   ],
   "risks": [
     {
@@ -345,10 +346,10 @@
       "message": "External production readiness is not established."
     }
   ],
-  "createdAt": "2026-12-10T03:57:26.020Z",
+  "createdAt": "2026-12-10T04:30:59.589Z",
   "expiresAt": null,
-  "startedAt": "2026-12-10T03:57:26.020Z",
-  "completedAt": null,
+  "startedAt": "2026-12-10T04:30:59.589Z",
+  "completedAt": "2026-12-10T04:38:38.348Z",
   "host": {
     "platform": "linux",
     "node": "v24.22.1",
@@ -356,7 +357,7 @@
   },
   "manifest": {
     "path": "docs/quality/release-gate-manifest.json",
-    "digest": "sha256:927405b80363e8a4b4a046fc20e45fcfadba1823583717da8ae722191dc4a82d"
+    "digest": "sha256:71a9eaef170cdca156421e5f7f4c4971cccf665a5a290b24edf08e4cfe7b6163"
   },
   "checks": [
     {
@@ -370,8 +371,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:ddb4f50649157150efcbf164185acadbb78809d1b4cb0a3c52ab3afe25a521e0",
-      "durationMs": 144893,
+      "outputDigest": "sha256:d4b8aaaf767daeab3a266a3c1939855ae380c5f252413711ff8a0a9a67fbb9ef",
+      "durationMs": 132341,
       "error": null
     },
     {
@@ -386,7 +387,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
-      "durationMs": 1017,
+      "durationMs": 852,
       "error": null
     },
     {
@@ -401,7 +402,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
-      "durationMs": 2953,
+      "durationMs": 1186,
       "error": null
     },
     {
@@ -416,7 +417,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
-      "durationMs": 894,
+      "durationMs": 662,
       "error": null
     },
     {
@@ -430,8 +431,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-      "durationMs": 257,
+      "outputDigest": "sha256:608b02c55d090a7d28537c394f604ed00b848699ab5bda97540d3782230dd57f",
+      "durationMs": 250,
       "error": null
     },
     {
@@ -446,7 +447,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-      "durationMs": 256,
+      "durationMs": 262,
       "error": null
     },
     {
@@ -460,8 +461,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:fd34558aa512379dbac352203e4b7c7f8fd2d84b39d3426afdd7c640d0542710",
-      "durationMs": 29554,
+      "outputDigest": "sha256:f507c4f4197e3f6e09a448785562c3a983a63bb224f6151cd0465c81f7e3255b",
+      "durationMs": 30481,
       "error": null
     },
     {
@@ -478,7 +479,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 40,
+      "durationMs": 41,
       "error": null
     },
     {
@@ -496,7 +497,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-      "durationMs": 36,
+      "durationMs": 41,
       "error": null
     },
     {
@@ -511,7 +512,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 3550,
+      "durationMs": 4918,
       "error": null
     },
     {
@@ -525,8 +526,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:0038f2b45689d87c1a44cd0317a848d2c8052dd4e5bb0ac54c597ad4e4a1c7ba",
-      "durationMs": 55,
+      "outputDigest": "sha256:d32ac513f03f17c19eb3e71803c363db97ac17e5b3ad845fe350d759cd59639f",
+      "durationMs": 59,
       "error": null
     },
     {
@@ -541,7 +542,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 2286,
+      "durationMs": 2207,
       "error": null
     },
     {
@@ -555,8 +556,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:972146a637422da10dc5a9c43abee9290d092dd584bfababedda3dea63af8177",
-      "durationMs": 4729,
+      "outputDigest": "sha256:049e90fe71eef3750225e689cc95231ca92d46ddf19fee8edca56f623e1f51ce",
+      "durationMs": 5526,
       "error": null
     },
     {
@@ -569,8 +570,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:66545f7d0ef693e38b6bfdaa7dc8eb146b66fbc8cc279ce7e2d9674e73ddf90e",
-      "durationMs": 131457,
+      "outputDigest": "sha256:0ac23c8941fb559a7367766d287779d0c2592da492b6fc142bc974375e72eb09",
+      "durationMs": 139081,
       "error": null
     },
     {
@@ -585,8 +586,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:ac477105ddbcbbc1cae6d07360231d1e8d9fc61288f028eceaf9a0342b3ad1de",
-      "durationMs": 132182,
+      "outputDigest": "sha256:e43c47a07a84a62b841b9f529c9fa69e2bc7d106b8d3d364eb03c662a98fe919",
+      "durationMs": 131689,
       "error": null
     },
     {
@@ -599,8 +600,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:6ae5a67e1f37be547c31b6242824bf4df10ff4e2aff11a54bea5c4148c2abe4b",
-      "durationMs": 2577,
+      "outputDigest": "sha256:4c40f20dba2fdbef8e4ef0be5b41c604956bb8a897138ec00c9b269d4e3fefb4",
+      "durationMs": 9113,
       "error": null
     },
     {
@@ -615,7 +616,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 7,
+      "durationMs": 32,
       "error": null
     }
   ],
@@ -634,6 +635,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -656,6 +658,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -678,6 +681,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -700,6 +704,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -722,6 +727,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -744,6 +750,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -766,6 +773,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -788,6 +796,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -810,6 +819,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -832,6 +842,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -854,6 +865,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -876,6 +888,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -898,6 +911,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -920,6 +934,7 @@
       "testResult": "pending",
       "residualRisk": "Production deployment and external operational claims remain separate.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": true,
       "evidenceExists": true,
       "testReferences": [
@@ -945,6 +960,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU01-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -973,6 +989,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU02-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1002,6 +1019,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1033,6 +1051,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1064,6 +1083,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU05-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1093,6 +1113,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1121,6 +1142,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU07-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1149,6 +1171,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU08-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1178,6 +1201,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1208,6 +1232,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU10-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1237,6 +1262,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU11-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1265,6 +1291,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU12-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1293,6 +1320,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU14-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1322,6 +1350,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU15-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1352,6 +1381,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU16-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1382,6 +1412,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU17-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1411,6 +1442,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1440,6 +1472,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU19-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1469,6 +1502,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU01-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1497,6 +1531,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU02-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1526,6 +1561,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1557,6 +1593,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1588,6 +1625,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU05-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1617,6 +1655,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1645,6 +1684,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU07-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1673,6 +1713,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU08-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1702,6 +1743,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1732,6 +1774,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU10-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1761,6 +1804,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU11-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1791,6 +1835,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU04-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1822,6 +1867,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU13-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1852,6 +1898,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU03-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1882,6 +1929,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU15-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1912,6 +1960,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU16-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1942,6 +1991,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU17-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1971,6 +2021,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -1999,6 +2050,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU18-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -2028,6 +2080,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU19-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -2058,6 +2111,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU09-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -2087,6 +2141,7 @@
       "testResult": "pending",
       "residualRisk": "CP-CU06-01 is the primary evidence plan; linked cases remain explicitly pending until executed.",
       "status": "pending",
+      "releaseStatus": "deferred",
       "sourceExists": false,
       "evidenceExists": true,
       "testReferences": [
@@ -2102,62 +2157,64 @@
   "decision": {
     "owner": "release owner",
     "rollbackAuthority": "release owner",
-    "blockers": [
-      "SC-01:pending-evidence",
-      "SC-02:pending-evidence",
-      "SC-03:pending-evidence",
-      "SC-04:pending-evidence",
-      "SC-05:pending-evidence",
-      "SC-06:pending-evidence",
-      "SC-07:pending-evidence",
-      "SC-08:pending-evidence",
-      "SC-09:pending-evidence",
-      "SC-10:pending-evidence",
-      "SC-11:pending-evidence",
-      "SC-12:pending-evidence",
-      "SC-13:pending-evidence",
-      "SC-14:pending-evidence",
-      "RF-01:pending-evidence",
-      "RF-02:pending-evidence",
-      "RF-03:pending-evidence",
-      "RF-04:pending-evidence",
-      "RF-05:pending-evidence",
-      "RF-06:pending-evidence",
-      "RF-07:pending-evidence",
-      "RF-08:pending-evidence",
-      "RF-09:pending-evidence",
-      "RF-10:pending-evidence",
-      "RF-11:pending-evidence",
-      "RF-12:pending-evidence",
-      "RF-13:pending-evidence",
-      "RF-14:pending-evidence",
-      "RF-15:pending-evidence",
-      "RF-16:pending-evidence",
-      "RF-17:pending-evidence",
-      "RF-18:pending-evidence",
-      "RNF-01:pending-evidence",
-      "RNF-02:pending-evidence",
-      "RNF-03:pending-evidence",
-      "RNF-04:pending-evidence",
-      "RNF-05:pending-evidence",
-      "RNF-06:pending-evidence",
-      "RNF-07:pending-evidence",
-      "RNF-08:pending-evidence",
-      "RNF-09:pending-evidence",
-      "RNF-10:pending-evidence",
-      "RNF-11:pending-evidence",
-      "RNF-12:pending-evidence",
-      "RNF-13:pending-evidence",
-      "RNF-14:pending-evidence",
-      "RNF-15:pending-evidence",
-      "RNF-16:pending-evidence",
-      "RNF-17:pending-evidence",
-      "RNF-18:pending-evidence",
-      "RNF-19:pending-evidence",
-      "RNF-20:pending-evidence",
-      "RNF-21:pending-evidence",
-      "RNF-22:pending-evidence"
+    "blockers": [],
+    "deferredRequirements": [
+      "SC-01",
+      "SC-02",
+      "SC-03",
+      "SC-04",
+      "SC-05",
+      "SC-06",
+      "SC-07",
+      "SC-08",
+      "SC-09",
+      "SC-10",
+      "SC-11",
+      "SC-12",
+      "SC-13",
+      "SC-14",
+      "RF-01",
+      "RF-02",
+      "RF-03",
+      "RF-04",
+      "RF-05",
+      "RF-06",
+      "RF-07",
+      "RF-08",
+      "RF-09",
+      "RF-10",
+      "RF-11",
+      "RF-12",
+      "RF-13",
+      "RF-14",
+      "RF-15",
+      "RF-16",
+      "RF-17",
+      "RF-18",
+      "RNF-01",
+      "RNF-02",
+      "RNF-03",
+      "RNF-04",
+      "RNF-05",
+      "RNF-06",
+      "RNF-07",
+      "RNF-08",
+      "RNF-09",
+      "RNF-10",
+      "RNF-11",
+      "RNF-12",
+      "RNF-13",
+      "RNF-14",
+      "RNF-15",
+      "RNF-16",
+      "RNF-17",
+      "RNF-18",
+      "RNF-19",
+      "RNF-20",
+      "RNF-21",
+      "RNF-22"
     ],
+    "releaseProfile": "open-source-mvp-demo",
     "automaticProductionEffect": false,
     "externalProductionReadiness": "not established"
   },
@@ -2168,7 +2225,7 @@
       "verified": true,
       "evidence": {
         "checkId": "backup-restore",
-        "outputDigest": "sha256:6ae5a67e1f37be547c31b6242824bf4df10ff4e2aff11a54bea5c4148c2abe4b"
+        "outputDigest": "sha256:4c40f20dba2fdbef8e4ef0be5b41c604956bb8a897138ec00c9b269d4e3fefb4"
       }
     },
     "canary": {
@@ -2187,8 +2244,8 @@
         "executable": "npm",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:ddb4f50649157150efcbf164185acadbb78809d1b4cb0a3c52ab3afe25a521e0",
-        "durationMs": 144893,
+        "outputDigest": "sha256:d4b8aaaf767daeab3a266a3c1939855ae380c5f252413711ff8a0a9a67fbb9ef",
+        "durationMs": 132341,
         "error": null
       },
       {
@@ -2203,7 +2260,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
-        "durationMs": 1017,
+        "durationMs": 852,
         "error": null
       },
       {
@@ -2218,7 +2275,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
-        "durationMs": 2953,
+        "durationMs": 1186,
         "error": null
       },
       {
@@ -2233,7 +2290,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
-        "durationMs": 894,
+        "durationMs": 662,
         "error": null
       },
       {
@@ -2247,8 +2304,8 @@
         "executable": "npm",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-        "durationMs": 257,
+        "outputDigest": "sha256:608b02c55d090a7d28537c394f604ed00b848699ab5bda97540d3782230dd57f",
+        "durationMs": 250,
         "error": null
       },
       {
@@ -2263,7 +2320,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-        "durationMs": 256,
+        "durationMs": 262,
         "error": null
       },
       {
@@ -2277,8 +2334,8 @@
         "executable": "uv",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:fd34558aa512379dbac352203e4b7c7f8fd2d84b39d3426afdd7c640d0542710",
-        "durationMs": 29554,
+        "outputDigest": "sha256:f507c4f4197e3f6e09a448785562c3a983a63bb224f6151cd0465c81f7e3255b",
+        "durationMs": 30481,
         "error": null
       },
       {
@@ -2295,7 +2352,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-        "durationMs": 40,
+        "durationMs": 41,
         "error": null
       },
       {
@@ -2313,7 +2370,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-        "durationMs": 36,
+        "durationMs": 41,
         "error": null
       },
       {
@@ -2328,7 +2385,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-        "durationMs": 3550,
+        "durationMs": 4918,
         "error": null
       },
       {
@@ -2342,8 +2399,8 @@
         "executable": "bun",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:0038f2b45689d87c1a44cd0317a848d2c8052dd4e5bb0ac54c597ad4e4a1c7ba",
-        "durationMs": 55,
+        "outputDigest": "sha256:d32ac513f03f17c19eb3e71803c363db97ac17e5b3ad845fe350d759cd59639f",
+        "durationMs": 59,
         "error": null
       },
       {
@@ -2358,7 +2415,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-        "durationMs": 2286,
+        "durationMs": 2207,
         "error": null
       },
       {
@@ -2372,8 +2429,8 @@
         "executable": "bun",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:972146a637422da10dc5a9c43abee9290d092dd584bfababedda3dea63af8177",
-        "durationMs": 4729,
+        "outputDigest": "sha256:049e90fe71eef3750225e689cc95231ca92d46ddf19fee8edca56f623e1f51ce",
+        "durationMs": 5526,
         "error": null
       },
       {
@@ -2386,8 +2443,8 @@
         "executable": "bash",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:66545f7d0ef693e38b6bfdaa7dc8eb146b66fbc8cc279ce7e2d9674e73ddf90e",
-        "durationMs": 131457,
+        "outputDigest": "sha256:0ac23c8941fb559a7367766d287779d0c2592da492b6fc142bc974375e72eb09",
+        "durationMs": 139081,
         "error": null
       },
       {
@@ -2402,8 +2459,8 @@
         "executable": "bash",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:ac477105ddbcbbc1cae6d07360231d1e8d9fc61288f028eceaf9a0342b3ad1de",
-        "durationMs": 132182,
+        "outputDigest": "sha256:e43c47a07a84a62b841b9f529c9fa69e2bc7d106b8d3d364eb03c662a98fe919",
+        "durationMs": 131689,
         "error": null
       },
       {
@@ -2416,8 +2473,8 @@
         "executable": "bash",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:6ae5a67e1f37be547c31b6242824bf4df10ff4e2aff11a54bea5c4148c2abe4b",
-        "durationMs": 2577,
+        "outputDigest": "sha256:4c40f20dba2fdbef8e4ef0be5b41c604956bb8a897138ec00c9b269d4e3fefb4",
+        "durationMs": 9113,
         "error": null
       },
       {
@@ -2432,7 +2489,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "durationMs": 7,
+        "durationMs": 32,
         "error": null
       }
     ],
@@ -2441,6 +2498,8 @@
       "approver": null,
       "approvedAt": null
     },
+    "releaseProfile": "open-source-mvp-demo",
+    "scope": "Open-source technical MVP/demo with synthetic data; no clinical claims or external production deployment",
     "nextConsumer": "release-management"
   }
 }

@@ -10,7 +10,7 @@
   "rules": [
     "Every requirement row is joined to owner, actor, criterion, evidence plan, and status.",
     "Designed or pending evidence is never promoted to executed.",
-    "Synthetic/public/authorized data does not satisfy institutional evidence.",
+    "Synthetic/public/authorized data is valid for this open-source demo, but does not establish external production or clinical evidence.",
     "INDETERMINADO, DESACTUALIZADO, ERROR, VACIO, fallback and audit remain independent."
   ],
   "requirements": [

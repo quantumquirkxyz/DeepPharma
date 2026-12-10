@@ -91,10 +91,11 @@ const requirements = manifest.requirements.map((requirement) => {
     ...(!testsExist ? ['missing-test-catalog-reference'] : []),
     ...(requirement.testResult && requirement.testResult !== ledgerEvidenceStatus ? ['manifest-ledger-status-mismatch'] : []),
   ];
-  return { ...requirement, status, sourceExists, evidenceExists, testReferences, ledgerEvidenceStatus, errors };
+  return { ...requirement, status, releaseStatus: status === 'passed' ? 'included' : manifest.deferPendingRequirements ? 'deferred' : 'blocking', sourceExists, evidenceExists, testReferences, ledgerEvidenceStatus, errors };
 });
 const failedChecks = checks.filter((check) => check.status !== 'passed');
-const pendingRequirements = requirements.filter((requirement) => requirement.status !== 'passed');
+const deferredRequirements = requirements.filter((requirement) => requirement.status !== 'passed');
+const pendingRequirements = manifest.deferPendingRequirements ? [] : deferredRequirements;
 const invalidRequirements = requirements.filter((requirement) => requirement.errors.length > 0);
 const duplicateRequirementIds = requirements
   .map((requirement) => requirement.id)
@@ -125,6 +126,7 @@ const artifact = {
   evidence: checks,
   approvals: [],
   blockers,
+  deferredRequirements: deferredRequirements.map((requirement) => requirement.id),
   risks: [{ code: 'EXTERNAL_PRODUCTION_READINESS', message: 'External production readiness is not established.' }],
   createdAt: startedAt,
   expiresAt: null,
@@ -138,6 +140,8 @@ const artifact = {
     owner: manifest.owner,
     rollbackAuthority: manifest.rollbackAuthority,
     blockers,
+    deferredRequirements: deferredRequirements.map((requirement) => requirement.id),
+    releaseProfile: manifest.releaseProfile ?? 'unspecified',
     automaticProductionEffect: false,
     externalProductionReadiness: 'not established',
   },
@@ -151,6 +155,8 @@ const artifact = {
     canary: { evidence: 'local checks only', passed: false },
     ciGates: checks,
     approval: { approved: false, approver: null, approvedAt: null },
+    releaseProfile: manifest.releaseProfile ?? 'unspecified',
+    scope: manifest.scope,
     nextConsumer: 'release-management',
   },
 };

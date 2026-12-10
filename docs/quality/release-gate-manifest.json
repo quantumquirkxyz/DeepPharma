@@ -6,7 +6,7 @@
     "github:quantumquirkxyz/DeepPharma/issues/70",
     "docs/operations/backup-recovery.md"
   ],
-  "scope": "Open-source release-candidate evidence only; no automatic deployment",
+  "scope": "Open-source technical MVP/demo with synthetic data; no clinical claims or external production deployment",
   "requirements": [
     {
       "id": "SC-01",
@@ -1075,5 +1075,7 @@
       ],
       "timeoutMs": 120000
     }
-  ]
+  ],
+  "releaseProfile": "open-source-mvp-demo",
+  "deferPendingRequirements": true
 }

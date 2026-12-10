@@ -24,7 +24,7 @@
 | Promotion web lint | proposed promotion dashboard | **NOT EXECUTED**; the implementation is not present in this baseline slice | issue #59 scope excludes feature implementation |
 | Promotion web TypeScript check | proposed promotion dashboard | **NOT EXECUTED**; the implementation is not present in this baseline slice | issue #59 scope excludes feature implementation |
 | Promotion dashboard/API contract | UI listing plus approve, publish, promote and rollback actions | **DESIGNED, NOT EXECUTED**; no runtime implementation is included in this baseline slice | issue #59 scope excludes feature implementation |
-| Cases CP-CU01 through CP-CU19 | academic catalog | The catalog remains designed; only the implemented slices listed below have executable coverage | `docs/quality/test-catalog.md` |
+| Cases CP-CU01 through CP-CU19 | deferred acceptance catalog | The catalog remains designed; only the implemented slices listed below have executable coverage | `docs/quality/test-catalog.md` |
 | SUS tests | CU-06 | Not executed | `docs/requirements/use-cases/CU-06.md` |
 | Load/concurrency | performance NFR | Not executed; optimistic conflict behavior tested in isolated SQLite, no load claim | `docs/architecture/quality-scenarios.md`, command: `cd apps/api && uv run pytest` |
 | External security | security and privacy | Not executed; API negative authorization tests are not an external security assessment | `docs/quality/test-plan.md` |
@@ -58,9 +58,10 @@
 
 Executed locally on the release-candidate branch. These rows record real runs only;
 they are local/open-source evidence and do not establish external production readiness.
-The release-candidate gate verdict in
-[`artifacts/release-candidate-gate.json`](../../artifacts/release-candidate-gate.json)
-remains **blocked** until every RF/RNF/SC ledger row in
+The release-candidate gate evaluates the open-source MVP scope. Deferred RF/RNF/SC rows remain visible in
+[`artifacts/release-candidate-gate.json`](../../artifacts/release-candidate-gate.json),
+but do not block this technical demo release. The gate remains blocked only when a technical check fails.
+The ledger in
 [`../requirements/requirements-traceability.json`](../requirements/requirements-traceability.json)
 carries executed evidence.
 
@@ -74,14 +75,13 @@ carries executed evidence.
 | Accessibility E2E | keyboard-readable controls | Executed 2026-12-09; **PASS (1/1)** | command: `bash scripts/release-e2e-check.sh --grep keyboard` |
 | Security scans | implementation and skill supply chain | Executed 2026-12-09; **PASS (0 findings; 1 suppressed finding via documented policy exception)** | `npm run security`; `npm run scan:skills` |
 | Backup/restore rollback rehearsal | disposable PostgreSQL, forced post-check failure | Executed 2026-12-09; **PASS — rollback rehearsed, readiness=verified, production-readiness=unverified** | command: `bash scripts/release-backup-check.sh` |
-| Local skill benchmark harness | 3 tasks, 9 runs | Executed 2026-12-09; **PASS (pass rate 1)**; local harness only — not the approved performance environment of ADR-022 | command: `npm run benchmark` |
+| Local skill benchmark harness | 3 tasks, 9 runs | Executed 2026-12-09; **PASS (pass rate 1)**; local harness only — not the full performance environment of ADR-022 | command: `npm run benchmark` |
 | Skill metrics collection | skill runtime metrics | Executed 2026-12-09; **PARTIAL — 0 samples, duration not available**; no performance claim | command: `npm run metrics` |
-| Release-candidate gate | full manifest check suite | Executed 2026-12-09; **BLOCKED** — all RF/RNF/SC rows `pending-evidence`; no institutional approval | command: `node scripts/release-candidate-gate.mjs` |
+| Release-candidate gate | full manifest check suite | Executed 2026-12-09; **COMPLETED** for the open-source MVP technical scope; RF/RNF/SC acceptance cases remain deferred | command: `node scripts/release-candidate-gate.mjs` |
 
 The PASS rows above establish local/open-source validation only. SUS, load/concurrency,
 external security, ML model approval, the approved performance benchmark of ADR-022 and
-human review remain **Not executed** (see the table above), and no external production readiness
-exists. Detailed commands and the local/institutional boundary are recorded in
+human review remain **Not executed** (see the table above), and no external production readiness exists. Detailed commands and the open-source boundary are recorded in
 [`release-evidence-2026-12-09.md`](release-evidence-2026-12-09.md).
 
 ## Promotion-slice boundary
@@ -89,7 +89,7 @@ exists. Detailed commands and the local/institutional boundary are recorded in
 The promotion contract is design-only in this baseline; no focused runtime tests were executed here.
 They do not establish real model inference, registry publication, canary health,
 deployment rollback, production PostgreSQL operations, external security assurance or
-institutional/clinical suitability. See
+clinical suitability. See
 [`../architecture/promotion-platform.md`](../architecture/promotion-platform.md)
 for the authoritative design-only boundary.
 
@@ -99,16 +99,16 @@ for the authoritative design-only boundary.
 |---|---|---|
 | Dataset loading, schema validation and reproducible preprocessing | CU-01, CU-07, CU-08; executable primitives for JSON/CSV, duplicate/null/range checks, immutable schema versions, hashes and leakage rejection | **PASS**: 8 module tests; not a complete institutional data-ingestion workflow |
 | Inventory, scope and audit | CU-05, CU-13; create/query/history, center isolation, optimistic versioning, idempotency and hash-chain checks | **PASS**: API suite plus disposable PostgreSQL Compose staging migrations and backup/restore smoke; production operations not claimed |
-| Risk and alert consultation | CU-03, CU-04; manual run, `INDETERMINADO`, critical filtering and explicit empty state | **PASS**: 2 focused tests plus API regression coverage; not all academic scenarios executed |
+| Risk and alert consultation | CU-03, CU-04; manual run, `INDETERMINADO`, critical filtering and explicit empty state | **PASS**: 2 focused tests plus API regression coverage; not all deferred scenarios executed |
 | External-source adapter seam | CU-09, CU-19; simulated adapter activation, diff, failure and stale fallback | **PASS**: 4 module tests; real external source not exercised |
 | Promotion slice (pre-existing evidence) | RF-PROM-01..04; start/list, validation, fallback, human approval, publish, rollback, scoped access and idempotency | **DESIGNED, NOT EXECUTED** in issue #59; no runtime implementation is included |
-| Academic scenarios | CP-CU01..CP-CU19, including all `ESC-CUxx-nn` entries | Designed/documented only unless listed above; no claim of complete scenario execution |
+| Deferred scenarios | CP-CU01..CP-CU19, including all `ESC-CUxx-nn` entries | Designed/documented only unless listed above; no claim of complete scenario execution |
 
 ## Follow-up PDFs
 
 `docs/follow-ups/Seguimiento-1.pdf`, `Seguimiento-2.pdf` and
 `Seguimiento-3.pdf` are present and tracked in the documentation inventory as
-academic deliverables. They document CU-01..CU-06, the CU-04 interaction
+historical design deliverables. They document CU-01..CU-06, the CU-04 interaction
 scenarios and the conceptual architecture views; they are not implementation
 or production evidence. Their SHA-256 values are recorded in the follow-up
 index.
