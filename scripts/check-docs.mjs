@@ -155,22 +155,22 @@ async function checkIndexes(files, findings) {
   }
 }
 
-async function checkAdrs(files, findings) {
-  const adrDirectory = path.join(docsRoot, "decisions");
-  const indexPath = path.join(adrDirectory, "README.md");
+async function checkDecisions(files, findings) {
+  const decisionDirectory = path.join(docsRoot, "decisions");
+  const indexPath = path.join(decisionDirectory, "README.md");
   let index;
   try {
     index = await readFile(indexPath, "utf8");
   } catch (error) {
-    add(findings, "adr-not-indexed", {
+    add(findings, "decision-not-indexed", {
       path: relative(indexPath),
       message: `cannot read ADR index: ${error.message}`,
     });
     return;
   }
-  for (const file of sort(files.filter((item) => item.startsWith(adrDirectory) && /^ADR-\d+-.+\.md$/u.test(path.basename(item))))) {
+  for (const file of sort(files.filter((item) => item.startsWith(decisionDirectory) && /^DEC-\d+-.+\.md$/u.test(path.basename(item))))) {
     if (!index.includes(path.basename(file))) {
-      add(findings, "adr-not-indexed", { path: relative(file) });
+      add(findings, "decision-not-indexed", { path: relative(file) });
     }
   }
 }
@@ -214,7 +214,7 @@ await checkLinks(files, findings);
 await checkManifest(files, findings);
 await checkScope(files, findings);
 await checkIndexes(files, findings);
-await checkAdrs(files, findings);
+await checkDecisions(files, findings);
 await checkStatuses(files, findings);
 
 printReport(mode, findings);
@@ -223,7 +223,7 @@ if (mode === "enforce") {
   const blockingFindings = findings.filter(
     (finding) =>
       finding.category === "broken-link" ||
-      finding.category === "adr-not-indexed" ||
+      finding.category === "decision-not-indexed" ||
       finding.category.startsWith("manifest-") ||
       finding.category === "academic-scope",
   );

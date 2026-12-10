@@ -33,7 +33,7 @@ y espacios. Las pantallas SVG conceptuales no se consideran salidas PlantUML.
   y `FALLIDO`; estados/infraestructura futura están marcados `<<propuesto>>` o
   `<<diferido>>`.
 - F2/F3 distinguen `ERROR` de `VACIO` tras el cambio a `MEDIO`.
-- La prioridad nivel/cobertura/probabilidad es criterio candidato; ADR-057 solo
+- La prioridad nivel/cobertura/probabilidad es criterio candidato; DEC-001 solo
   acepta la fórmula base de cobertura y deja parámetros operativos pendientes.
 
 Además, para cubrir cualquier fuente F1/F2 ya modificada en el árbol, se compiló:

@@ -78,8 +78,8 @@ pool, and operational SLOs remain deferred.
 | Persistence | `apps/api/app/database.py`, `models.py`, Alembic migrations, SQLite database | repository/UoW port is not extracted |
 | Domain policy | risk and inventory functions plus model invariants | domain package is not isolated |
 | Data/ML | requirements and architecture documentation | no dedicated `apps/api/app/data` or ML runtime module is present |
-| External adapter | ADR-004 and synthetic-data policy | simulated adapter implementation is not present in this checkout |
-| Jobs/execution plane | ADR-005 and design documents | no job store, API, worker, lease, retry, or cancellation runtime exists |
+| External adapter | DEC-003 and synthetic-data policy | simulated adapter implementation is not present in this checkout |
+| Jobs/execution plane | DEC-008 and design documents | no job store, API, worker, lease, retry, or cancellation runtime exists |
 
 ## Rejected alternative
 

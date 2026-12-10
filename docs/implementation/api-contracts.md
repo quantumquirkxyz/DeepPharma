@@ -16,7 +16,7 @@
 ## Candidate Resources
 
 All paths in this section are relative to the global `/api/v1` prefix required by
-ADR-011. Thus `/datasets` is exposed as `/api/v1/datasets` in the MVP contract.
+DEC-005. Thus `/datasets` is exposed as `/api/v1/datasets` in the MVP contract.
 `/datasets` is the canonical dataset resource. `/historical-datasets` is only a
 candidate compatibility alias and is not a current route or implementation claim.
 
@@ -68,7 +68,7 @@ This document does not claim production approval.
 
 ## Runtime Notes
 
-All routes are under `/api/v1`. Center access is deny-by-default through `usuarios_centros`; an empty assignment returns no data or 403 for mutations. `RevisionAlerta` is canonical, append-only and hash-linked, while `/history` and request field `comentario` remain documented historical aliases. Risk coverage follows ADR-057 and reports `INDETERMINADO` when consumption data is absent. Critical-condition notifications are persisted idempotently in `notificaciones_simuladas` after the alert transaction; no delivery is claimed. The MVP remains synchronous; scheduler/queue/worker extensions remain deferred by ADR-005.
+All routes are under `/api/v1`. Center access is deny-by-default through `usuarios_centros`; an empty assignment returns no data or 403 for mutations. `RevisionAlerta` is canonical, append-only and hash-linked, while `/history` and request field `comentario` remain documented historical aliases. Risk coverage follows DEC-001 and reports `INDETERMINADO` when consumption data is absent. Critical-condition notifications are persisted idempotently in `notificaciones_simuladas` after the alert transaction; no delivery is claimed. The MVP remains synchronous; scheduler/queue/worker extensions remain deferred by DEC-008.
 
 Dataset application is transactional: `POST /datasets` and `POST /datasets/validate` validate every record, require every referenced center to belong to the authenticated user, persist the dataset, and apply valid rows to `InventarioActual` plus `RegistroInventario` in one database transaction. A rejected dataset is retained for validation traceability but never changes inventory. Authorization is all-or-nothing for mixed-center payloads; persistence errors roll back both dataset and inventory changes and return a safe `409` with the request `traceId`. Dataset inventory history uses `fuente=DATASET`, the authenticated actor, and the propagated/generated `traceId`.
 

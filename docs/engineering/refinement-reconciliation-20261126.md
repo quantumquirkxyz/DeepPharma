@@ -1,6 +1,6 @@
 # Refinement Reconciliation — 2026-11-26
 
-**Status:** `blocked` with a manual exception approved by `ADR-060`
+**Status:** `blocked` with a manual exception approved by `DEC-001`
 
 The independent review invalidated the first artifact version because of
 incomplete traceability, contradictory statuses, and unverifiable digests. The
@@ -13,7 +13,7 @@ oracles, risks, and fixed-point hashes.
 - `*-final.json` artifacts are the only current candidate version.
 - No Project, Milestone, Issue, Sub-Spec, Ticket, branch, or PR is created.
 - `refined-awaiting-review` is not emitted.
-- The manual exception in `ADR-060` permits hierarchical planning and
+- The manual exception in `DEC-001` permits hierarchical planning and
   publication, but does not make automatic refinement successful.
 
 ## Required work

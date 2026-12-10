@@ -21,7 +21,7 @@
 
 ## Unified source/model policy
 
-QA-03 and QA-07 use the same policy as ADR-004, ADR-024, `ESC-CU03-01` and the
+QA-03 and QA-07 use the same policy as DEC-003, DEC-002, `ESC-CU03-01` and the
 catalogue: last valid result is retained and marked `DESACTUALIZADO`; inventory
 is never silently modified. Approved/configured fallback is identified as
 `FALLBACK_DETERMINISTA`. Without it, the run is blocked/failed and no new result

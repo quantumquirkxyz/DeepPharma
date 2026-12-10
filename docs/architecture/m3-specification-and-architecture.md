@@ -3,8 +3,8 @@
 **Issue:** #52
 **Status:** local architecture handoff; not an institutional or production
 approval
-**Source:** approved M3 specification, ADR-001, ADR-004, ADR-005, ADR-024 and
-ADR-052
+**Source:** approved M3 specification, DEC-004, DEC-003, DEC-008, DEC-002 and
+DEC-001
 
 ## 1. Boundary contract
 
@@ -49,7 +49,7 @@ approved implementation ticket.
 
 ## 3. Specification hierarchy and gates
 
-ADR-052 defines the hierarchy:
+DEC-001 defines the hierarchy:
 
 1. A **Parent Spec** is published from an approved, non-stale
    `RequirementsArtifact`.
@@ -92,8 +92,8 @@ follow-up work.
 | Layer boundaries identified | Sections 1–2 and the machine-readable fixture |
 | Owner, contract, direction and test seam per boundary | Section 1 |
 | Worker/job, idempotency and failure semantics | Section 2 and `layered-execution-plane.md` |
-| Parent, sub-spec and ticket gates | Section 3 and ADR-052 |
-| Alternatives and rejected complexity | Section 4 and ADR-001/ADR-005 |
+| Parent, sub-spec and ticket gates | Section 3 and DEC-001 |
+| Alternatives and rejected complexity | Section 4 and DEC-004/DEC-008 |
 
 This handoff records local, reproducible design evidence only. It does not
 authorize production deployment, institutional acceptance or clinical claims.

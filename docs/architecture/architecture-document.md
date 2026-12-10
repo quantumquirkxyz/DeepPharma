@@ -3,7 +3,7 @@
 **Version:** 0.3
 **Status:** Baseline local implementada y verificada; no baseline institucional ni producción
 **Methodology:** RUP / UML 2.5.1 / 4+1 parcial
-**Primary ADR:** `ADR-001-monolito-modular-en-capas.md`
+**Primary ADR:** `DEC-004-monolito-modular-en-capas.md`
 
 ## 1. Purpose
 
@@ -23,7 +23,7 @@ evidence is distinct from institutional approval and production readiness.
 ## 3. Architectural style and state contract
 
 DeepPharma remains a layered modular monolith. The MVP synchronous contract uses
-`PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, and `FALLIDO` when applicable (ADR-005).
+`PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, and `FALLIDO` when applicable (DEC-008).
 `COMPLETADA_CON_LIMITACIONES` and `BLOQUEADO` remain domain states where
 applicable. The execution-plane contract is documented separately in
 [`layered-execution-plane.md`](layered-execution-plane.md), but the current

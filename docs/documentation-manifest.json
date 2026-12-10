@@ -7,19 +7,20 @@
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the Open Source product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 190,
+    "files": 198,
     "by_format": {
-      "md": 135,
-      "puml": 23,
-      "svg": 23,
-      "json": 7,
       "html": 1,
-      "mjs": 1
+      "json": 7,
+      "md": 143,
+      "mjs": 1,
+      "puml": 23,
+      "svg": 23
     },
     "by_area": {
+      "README.md": 1,
       "analysis": 7,
       "architecture": 32,
-      "decisions": 1,
+      "decisions": 9,
       "design": 26,
       "documentation-manifest.json": 1,
       "documentation-migration-inventory.md": 1,
@@ -31,7 +32,6 @@
       "implementation": 2,
       "operations": 5,
       "quality": 9,
-      "README.md": 1,
       "reference": 38,
       "requirements": 35,
       "security": 1,
@@ -39,6 +39,12 @@
     }
   },
   "entries": [
+    {
+      "path": "docs/README.md",
+      "area": "README.md",
+      "format": "md",
+      "kind": "document"
+    },
     {
       "path": "docs/analysis/use-case-catalog-review.md",
       "area": "analysis",
@@ -79,6 +85,12 @@
       "path": "docs/analysis/vopc/VOPC-CU05-01.svg",
       "area": "analysis",
       "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "area": "architecture",
+      "format": "md",
       "kind": "document"
     },
     {
@@ -155,12 +167,6 @@
     },
     {
       "path": "docs/architecture/quality-scenarios.md",
-      "area": "architecture",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/README.md",
       "area": "architecture",
       "format": "md",
       "kind": "document"
@@ -274,6 +280,54 @@
       "kind": "document"
     },
     {
+      "path": "docs/decisions/DEC-001-documentation-authority.md",
+      "area": "decisions",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/decisions/DEC-002-product-boundary.md",
+      "area": "decisions",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/decisions/DEC-003-data-policy.md",
+      "area": "decisions",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/decisions/DEC-004-modular-architecture.md",
+      "area": "decisions",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/decisions/DEC-005-api-versioning.md",
+      "area": "decisions",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/decisions/DEC-006-authorization.md",
+      "area": "decisions",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/decisions/DEC-007-testing.md",
+      "area": "decisions",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/decisions/DEC-008-operations.md",
+      "area": "decisions",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/decisions/README.md",
       "area": "decisions",
       "format": "md",
@@ -340,15 +394,15 @@
       "kind": "document"
     },
     {
-      "path": "docs/design/prototypes/dashboard-prototype.html",
-      "area": "design",
-      "format": "html",
-      "kind": "document"
-    },
-    {
       "path": "docs/design/prototypes/README.md",
       "area": "design",
       "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/prototypes/dashboard-prototype.html",
+      "area": "design",
+      "format": "html",
       "kind": "document"
     },
     {
@@ -439,7 +493,7 @@
       "path": "docs/documentation-manifest.json",
       "area": "documentation-manifest.json",
       "format": "json",
-      "kind": "manifest"
+      "kind": "document"
     },
     {
       "path": "docs/documentation-migration-inventory.md",
@@ -514,6 +568,12 @@
       "kind": "document"
     },
     {
+      "path": "docs/explanation/README.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/explanation/agent-engineering-methodologies-2026.md",
       "area": "explanation",
       "format": "md",
@@ -532,14 +592,14 @@
       "kind": "document"
     },
     {
-      "path": "docs/explanation/README.md",
-      "area": "explanation",
+      "path": "docs/glossary.md",
+      "area": "glossary.md",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/glossary.md",
-      "area": "glossary.md",
+      "path": "docs/how-to/README.md",
+      "area": "how-to",
       "format": "md",
       "kind": "document"
     },
@@ -569,12 +629,6 @@
     },
     {
       "path": "docs/how-to/installation.md",
-      "area": "how-to",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/how-to/README.md",
       "area": "how-to",
       "format": "md",
       "kind": "document"
@@ -610,14 +664,20 @@
       "kind": "document"
     },
     {
+      "path": "docs/implementation/README.md",
+      "area": "implementation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/implementation/api-contracts.md",
       "area": "implementation",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/implementation/README.md",
-      "area": "implementation",
+      "path": "docs/operations/README.md",
+      "area": "operations",
       "format": "md",
       "kind": "document"
     },
@@ -646,8 +706,8 @@
       "kind": "document"
     },
     {
-      "path": "docs/operations/README.md",
-      "area": "operations",
+      "path": "docs/quality/README.md",
+      "area": "quality",
       "format": "md",
       "kind": "document"
     },
@@ -676,12 +736,6 @@
       "kind": "document"
     },
     {
-      "path": "docs/quality/README.md",
-      "area": "quality",
-      "format": "md",
-      "kind": "document"
-    },
-    {
       "path": "docs/quality/release-evidence-2026-12-09.md",
       "area": "quality",
       "format": "md",
@@ -702,12 +756,6 @@
     {
       "path": "docs/quality/test-plan.md",
       "area": "quality",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/README.md",
-      "area": "README.md",
       "format": "md",
       "kind": "document"
     },
@@ -940,6 +988,12 @@
       "kind": "document"
     },
     {
+      "path": "docs/requirements/README.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/requirements/acceptance-traceability-mvp.md",
       "area": "requirements",
       "format": "md",
@@ -989,12 +1043,6 @@
     },
     {
       "path": "docs/requirements/rbac-matrix.md",
-      "area": "requirements",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/requirements/README.md",
       "area": "requirements",
       "format": "md",
       "kind": "document"

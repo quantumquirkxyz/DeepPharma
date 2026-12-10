@@ -7,11 +7,11 @@
 
 These points remain open and will not be resolved by assumption:
 
-- Resolved by `ADR-057`: 30-day rolling window, average daily consumption, and
+- Resolved by `DEC-001`: 30-day rolling window, average daily consumption, and
   undefined coverage when no valid denominator exists.
-- Resolved by `ADR-059`: minimum statuses for Dataset, Risk, Inventory, and
+- Resolved by `DEC-001`: minimum statuses for Dataset, Risk, Inventory, and
   Alerts.
-- Resolved by `ADR-058`: initial, non-production benchmark objectives.
+- Resolved by `DEC-001`: initial, non-production benchmark objectives.
 - Resolved by explicit decision: private Project and public repository.
 
 Evidence gaps remain as traceable work. They do not authorize claims of
@@ -32,7 +32,7 @@ tickets implementable without assumptions.
 - [x] Separation between the baseline, ML prediction, and operational alert.
 - [x] Non-negative integer stock for the MVP.
 - [x] Confirm integer units for the MVP.
-- [x] Confirm the consumption formula and coverage days (`ADR-057`).
+- [x] Confirm the consumption formula and coverage days (`DEC-001`).
 
 ### R-02 Requirements
 
@@ -57,7 +57,7 @@ tickets implementable without assumptions.
   retention.
 - [x] Authorize the candidate architecture as an MVP technical decision;
   full baseline approval pending.
-- [x] Consolidate duplicate ADRs under `docs/adr/`.
+- [x] Consolidate duplicate ADRs under `docs/decisions/`.
 - [x] Document module, port, and adapter boundaries; implementation pending.
 
 ### R-04 Models
@@ -68,7 +68,7 @@ tickets implementable without assumptions.
 - [x] API–data–security review.
 - [x] Architectural baseline review.
 - [ ] Review consistency between the conceptual, logical, and physical models in code.
-- [x] Complete the domain model and states (`ADR-059`).
+- [x] Complete the domain model and states (`DEC-001`).
 - [x] Define documented import and error contracts; implementation pending.
 - [x] Record the proposed physical model and candidate indexes.
 

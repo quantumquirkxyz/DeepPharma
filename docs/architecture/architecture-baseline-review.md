@@ -6,11 +6,11 @@
 
 | Element | Document | Status |
 |---|---|---|
-| Style | `ADR-001-monolito-modular-en-capas.md` | Accepted decision; conceptual mapping |
-| SALMI/source boundary | `ADR-004-salmi-adaptable.md` | Accepted boundary; simulated adapter |
-| Jobs | `ADR-005-jobs-y-evaluacion-asincrona.md` | MVP synchronous; worker/queue deferred |
-| Fallback | `ADR-024-fallback-auditable-ml.md` | Approved/configured fallback only |
-| Alert transitions | `ADR-018-maquina-estados-alertas.md` | Valid/invalid mutation rule |
+| Style | `DEC-004-monolito-modular-en-capas.md` | Accepted decision; conceptual mapping |
+| SALMI/source boundary | `DEC-003-salmi-adaptable.md` | Accepted boundary; simulated adapter |
+| Jobs | `DEC-008-jobs-y-evaluacion-asincrona.md` | MVP synchronous; worker/queue deferred |
+| Fallback | `DEC-002-fallback-auditable-ml.md` | Approved/configured fallback only |
+| Alert transitions | `DEC-006-maquina-estados-alertas.md` | Valid/invalid mutation rule |
 
 ## Verified views
 

@@ -17,7 +17,7 @@ const REQUIRED_FIELDS = [
   'useCases',
   'scenarios',
   'tests',
-  'adrs',
+  'decisions',
 ];
 
 function fileExistsWithPrefix(directory, prefix) {
@@ -44,7 +44,7 @@ function validate(root = ROOT) {
   const scenarioPath = path.join(root, 'docs', 'requirements', 'scenario-catalog.md');
   const testPath = path.join(root, 'docs', 'quality', 'test-catalog.md');
   const matrixPath = path.join(root, 'docs', 'requirements', 'traceability-matrix.md');
-  const adrDir = path.join(root, 'docs', 'adr');
+  const decisionDir = path.join(root, 'docs', 'decisions');
   const functionalText = readRequired(functionalPath, 'functional-requirements.md');
   const nonFunctionalText = readRequired(nonFunctionalPath, 'non-functional-requirements.md');
   const scenarioText = readRequired(scenarioPath, 'scenario-catalog.md');
@@ -112,8 +112,8 @@ function validate(root = ROOT) {
     ),
     ...useCaseTexts,
   ];
-  const sourceAdrs = new Set(
-    traceabilitySourceTexts.flatMap((text) => [...text.matchAll(/\bADR-\d{3}\b/g)].map((match) => match[0])),
+  const sourceDecisions = new Set(
+    traceabilitySourceTexts.flatMap((text) => [...text.matchAll(/\bDEC-\d{3}\b/g)].map((match) => match[0])),
   );
   const ledgerText = readRequired(ledgerPath, 'requirements-traceability.json');
   let ledger = {};
@@ -196,8 +196,10 @@ function validate(root = ROOT) {
         }
       });
     }
-    for (const adr of row.adrs ?? []) {
-      if (!fileExistsWithPrefix(adrDir, `${adr}-`)) errors.push(`${row.id}: orphan ADR ${adr}`);
+    for (const decision of row.decisions ?? []) {
+      if (!fileExistsWithPrefix(decisionDir, `${decision}-`)) {
+        errors.push(`${row.id}: orphan decision ${decision}`);
+      }
     }
     if (!['pending', 'designed', 'documentary', 'partial', 'executed'].includes(row.evidenceStatus)) {
       errors.push(`${row.id}: invalid evidenceStatus ${row.evidenceStatus}`);
@@ -218,9 +220,9 @@ function validate(root = ROOT) {
   for (const test of testIds) {
     if (!ledgerTests.has(test)) errors.push(`test missing from ledger: ${test}`);
   }
-  const ledgerAdrs = new Set(rows.flatMap((row) => row.adrs ?? []));
-  for (const adr of sourceAdrs) {
-    if (!ledgerAdrs.has(adr)) errors.push(`ADR missing from ledger: ${adr}`);
+  const ledgerDecisions = new Set(rows.flatMap((row) => row.decisions ?? []));
+  for (const decision of sourceDecisions) {
+    if (!ledgerDecisions.has(decision)) errors.push(`decision missing from ledger: ${decision}`);
   }
 
   const payload = {

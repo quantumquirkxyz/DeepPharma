@@ -31,19 +31,19 @@ delivered by issue #59. No production or institutional assurance is claimed.
 | SUS tests | CU-06 | Not executed | `docs/requirements/use-cases/CU-06.md` |
 | Load/concurrency | performance NFR | Not executed; optimistic conflict behavior tested in isolated SQLite, no load claim | `docs/architecture/quality-scenarios.md`, command: `cd apps/api && uv run pytest` |
 | External security | security and privacy | Not executed; API negative authorization tests are not an external security assessment | `docs/quality/test-plan.md` |
-| ML model approval | reproducible report, comparison, human review | Not executed | `docs/adr/ADR-009-ciclo-de-vida-ml.md` |
-| Performance benchmark | environment, volume, percentiles, errors, and configuration | Not executed | `docs/adr/ADR-022-medicion-de-rendimiento.md` |
+| ML model approval | reproducible report, comparison, human review | Not executed | `docs/decisions/DEC-002-ciclo-de-vida-ml.md` |
+| Performance benchmark | environment, volume, percentiles, errors, and configuration | Not executed | `docs/decisions/DEC-007-medicion-de-rendimiento.md` |
 | Partial inventory-read benchmark | 100 requests, TestClient, and in-memory SQLite | Partial; not an approved environment; historical artifact not present in this checkout | historical reference: `20261126` benchmark run |
 | Complete local benchmark | Validation of 1,000 rows and 100 reads | Partial; environment not approved; historical artifact not present in this checkout | historical reference: `20261126` benchmark run |
 | Approved HTTP evaluation benchmark | Initial concurrent measurement | Superseded; harness invalid; historical artifact not present in this checkout | historical reference: `20261126` benchmark run |
 | Corrected HTTP evaluation benchmark | HTTP validation and concurrent-read measurement | Historical partial evidence; not rerun in this validation and not a production SLO | historical reference: `20261126` benchmark run |
-| SUS evaluation | protocol, participants, tasks, instrument, and results | Not executed | `docs/adr/ADR-023-evaluacion-sus-separada.md` |
-| ML fallback | model failure/withdrawal, visible degradation, and recovery | Fallback and promotion remain designed, not executed in this baseline; real model inference and production recovery not verified | `docs/adr/ADR-024-fallback-auditable-ml.md` |
-| Risk lineage | origin, artifact, dataset, horizon, timestamp, and `traceId` | Not executed | `docs/adr/ADR-025-trazabilidad-de-resultados-de-riesgo.md` |
-| ML monitoring | quality, distribution, reference, and controlled change | Local drift comparison and persistence verified; production thresholds, alert routing and monitoring ownership not verified | `docs/adr/ADR-026-monitoreo-de-deriva-ml.md` |
-| ML reproducibility | code, dependencies, seed, configuration, dataset, and environment | Local deterministic pipeline and artifact metadata verified; institutional dataset, approved environment and release reproducibility not verified | `docs/adr/ADR-027-reproducibilidad-de-experimentos-ml.md` |
-| ML explainability | influential variables, limitations, and origin without causality | Operational feature-contribution payload verified; clinical validity and institutional review not verified | `docs/adr/ADR-028-explicabilidad-operativa-ml.md` |
-| Human review | prediction does not execute automatic actions and decision is audited | Not executed | `docs/adr/ADR-029-revision-humana-obligatoria.md` |
+| SUS evaluation | protocol, participants, tasks, instrument, and results | Not executed | `docs/decisions/DEC-007-evaluacion-sus-separada.md` |
+| ML fallback | model failure/withdrawal, visible degradation, and recovery | Fallback and promotion remain designed, not executed in this baseline; real model inference and production recovery not verified | `docs/decisions/DEC-002-fallback-auditable-ml.md` |
+| Risk lineage | origin, artifact, dataset, horizon, timestamp, and `traceId` | Not executed | `docs/decisions/DEC-002-trazabilidad-de-resultados-de-riesgo.md` |
+| ML monitoring | quality, distribution, reference, and controlled change | Local drift comparison and persistence verified; production thresholds, alert routing and monitoring ownership not verified | `docs/decisions/DEC-008-monitoreo-de-deriva-ml.md` |
+| ML reproducibility | code, dependencies, seed, configuration, dataset, and environment | Local deterministic pipeline and artifact metadata verified; institutional dataset, approved environment and release reproducibility not verified | `docs/decisions/DEC-002-reproducibilidad-de-experimentos-ml.md` |
+| ML explainability | influential variables, limitations, and origin without causality | Operational feature-contribution payload verified; clinical validity and institutional review not verified | `docs/decisions/DEC-002-explicabilidad-operativa-ml.md` |
+| Human review | prediction does not execute automatic actions and decision is audited | Not executed | `docs/decisions/DEC-006-revision-humana-obligatoria.md` |
 | Reproducible ML pipeline (pre-existing evidence) | content-addressed dataset/config/artifact, temporal split, metrics, baseline and operational explanation | Pre-existing repository evidence; not delivered or revalidated by issue #59 | `apps/api/app/ml_pipeline.py`, `apps/api/tests/test_ml_pipeline.py` |
 | Model registry and drift (pre-existing evidence) | auditable local lifecycle, hash-chained events, kill switch and numeric drift comparison | Pre-existing repository evidence; not delivered or revalidated by issue #59 | `apps/api/app/model_registry.py`, `apps/api/app/drift_monitoring.py`, `apps/api/tests/test_model_registry_and_drift.py` |
 | Worker queue (pre-existing evidence) | durable SQLite jobs, idempotency, leases, retries, cancellation and cooperative worker | Pre-existing repository evidence; not delivered or revalidated by issue #59 | `apps/api/app/job_queue.py`, `apps/api/tests/test_job_queue.py` |
@@ -52,10 +52,10 @@ delivered by issue #59. No production or institutional assurance is claimed.
 | Reports, datasets and users frontend (pre-existing evidence) | API-backed report/export, dataset validation and admin users/roles panels with explicit loading/empty/error states | Pre-existing repository evidence; not delivered or revalidated by issue #59 | `apps/web/app/WorkspacePanels.tsx`, `apps/web/test/`, commands below |
 | Auditing (pre-existing evidence) | append-only inventory events, integrity chain, ORM mutation protection and compensating-record rule | Pre-existing repository evidence; not delivered or revalidated by issue #59 | `apps/api/tests/test_health.py`, command: `cd apps/api && uv run pytest` |
 | Audit access | role, scope, rejection, and query traceability | Partial; negative cross-center authorization test executed, broader audit access/security not executed | `apps/api/tests/test_health.py`, command: `cd apps/api && uv run pytest` |
-| Data separation | restricted original, minimal projection, and exceptional access | Not executed | `docs/adr/ADR-032-dataset-original-restringido.md` |
-| Restricted-data protection | encryption, access, auditing, and rotation without secrets in Git | Not executed | `docs/adr/ADR-033-proteccion-de-datasets-restringidos.md` |
-| Data incident | containment, evidence, assessment, communication, and recovery | Not executed | `docs/adr/ADR-034-incidentes-de-datos.md` |
-| Kill switch and rollback | permissions, deactivation, fallback, recovery, and auditing | Not executed | `docs/adr/ADR-035-kill-switch-y-rollback.md` |
+| Data separation | restricted original, minimal projection, and exceptional access | Not executed | `docs/decisions/DEC-003-dataset-original-restringido.md` |
+| Restricted-data protection | encryption, access, auditing, and rotation without secrets in Git | Not executed | `docs/decisions/DEC-003-proteccion-de-datasets-restringidos.md` |
+| Data incident | containment, evidence, assessment, communication, and recovery | Not executed | `docs/decisions/DEC-008-incidentes-de-datos.md` |
+| Kill switch and rollback | permissions, deactivation, fallback, recovery, and auditing | Not executed | `docs/decisions/DEC-008-kill-switch-y-rollback.md` |
 
 ## Local release-candidate evidence — 2026-12-09 (issue #71)
 
@@ -78,12 +78,12 @@ carries executed evidence.
 | Accessibility E2E | keyboard-readable controls | Executed 2026-12-09; **PASS (1/1)** | command: `bash scripts/release-e2e-check.sh --grep keyboard` |
 | Security scans | implementation and skill supply chain | Executed 2026-12-09; **PASS (0 findings; 1 suppressed finding via documented policy exception)** | `npm run security`; `npm run scan:skills` |
 | Backup/restore rollback rehearsal | disposable PostgreSQL, forced post-check failure | Executed 2026-12-09; **PASS — rollback rehearsed, readiness=verified, production-readiness=unverified** | command: `bash scripts/release-backup-check.sh` |
-| Local skill benchmark harness | 3 tasks, 9 runs | Executed 2026-12-09; **PASS (pass rate 1)**; local harness only — not the full performance environment of ADR-022 | command: `npm run benchmark` |
+| Local skill benchmark harness | 3 tasks, 9 runs | Executed 2026-12-09; **PASS (pass rate 1)**; local harness only — not the full performance environment of DEC-007 | command: `npm run benchmark` |
 | Skill metrics collection | skill runtime metrics | Executed 2026-12-09; **PARTIAL — 0 samples, duration not available**; no performance claim | command: `npm run metrics` |
 | Release-candidate gate | full manifest check suite | Executed 2026-12-09; **COMPLETED** for the open-source MVP technical scope; RF/RNF/SC acceptance cases remain deferred | command: `node scripts/release-candidate-gate.mjs` |
 
 The PASS rows above establish local/open-source validation only. SUS, load/concurrency,
-external security, ML model approval, the approved performance benchmark of ADR-022 and
+external security, ML model approval, the approved performance benchmark of DEC-007 and
 human review remain **Not executed** (see the table above), and no external production readiness exists. Detailed commands and the open-source boundary are recorded in
 [`release-evidence-2026-12-09.md`](release-evidence-2026-12-09.md).
 

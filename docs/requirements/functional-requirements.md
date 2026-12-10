@@ -35,7 +35,7 @@ publication are not implemented by this slice.
 |RF-11| The system must record the life cycle of approved models. |CU-11| Proposed |
 |RF-12| The system must show available explanations of predictions with their model and version. |CU-04,CU-12| Candidate |
 |RF-13| The system must show the details and origin of an alert. |CU-04,CU-14| Candidate |
-|RF-14| The system must record recognition, review and resolution transitions of alerts according to ADR-018. |CU-04,CU-15| Candidate |
+|RF-14| The system must record recognition, review and resolution transitions of alerts according to DEC-006. |CU-04,CU-15| Candidate |
 |RF-15| MVP: the system must record a simulated notification attempt for critical conditions; institutional delivery through authorized channels is outside MVP and requires a future contract. |CU-16| Proposed |
 |RF-16| The system must generate inventory, risk and management reports. |CU-17| Candidate |
 |RF-17| The system must manage users, roles and access scopes. |CU-18| Candidate |

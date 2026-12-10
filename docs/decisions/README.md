@@ -4,14 +4,14 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 
-This directory is the new decision record surface for DeepPharma. Existing ADR
-files were intentionally removed as part of the documentation rebuild. New
-records are created from current project context rather than migrated history.
+This directory is the decision record surface for DeepPharma. Existing
+historical records are not retained. These decisions are derived from the
+current project context and approved product decisions.
 
 ## Required format
 
 ```markdown
-# ADR-NNN: Title
+# DEC-NNN: Title
 
 - Status: Proposed | Accepted | Superseded | Rejected
 - Date: YYYY-MM-DD
@@ -27,3 +27,16 @@ records are created from current project context rather than migrated history.
 Only `Accepted` decisions are normative. Each decision covers one stable
 technical choice and must not silently expand the product boundary in
 `CONTEXT.md`.
+
+## Accepted decisions
+
+| Decision | Topic |
+|---|---|
+| [DEC-001](DEC-001-documentation-authority.md) | Documentation authority |
+| [DEC-002](DEC-002-product-boundary.md) | Product boundary |
+| [DEC-003](DEC-003-data-policy.md) | Data policy |
+| [DEC-004](DEC-004-modular-architecture.md) | Modular architecture |
+| [DEC-005](DEC-005-api-versioning.md) | API versioning |
+| [DEC-006](DEC-006-authorization.md) | Authorization |
+| [DEC-007](DEC-007-testing.md) | Testing |
+| [DEC-008](DEC-008-operations.md) | Operations |

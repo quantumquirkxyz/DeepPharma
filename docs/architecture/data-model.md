@@ -30,7 +30,7 @@ The model keeps independent fields: `run_state`, `risk_level`, `risk_origin`,
 `PENDIENTE`, `EJECUTANDO`, `COMPLETADO`, and `FALLIDO` when applicable. The
 proposed extension adds `COMPLETADA_CON_LIMITACIONES`, `BLOQUEADO`, and deferred
 worker/queue/scheduler semantics; this does not claim implementation and follows
-ADR-005.
+DEC-008.
 
 ## Integrity rules
 
@@ -39,7 +39,7 @@ ADR-005.
 - `PrediccionRiesgo` references model, version, source, date, horizon and origin.
 - `AlertaDesabastecimiento` references a prediction or operational condition and publication/vigencia.
 - `RevisionAlerta` retains `estadoAnterior`, `estadoNuevo`, `actor`, `fecha`, and `observacion`.
-- Invalid ADR-018 transitions are rejected without mutation; terminal alerts cannot be modified.
+- Invalid DEC-006 transitions are rejected without mutation; terminal alerts cannot be modified.
 - `ConjuntoDatos`, `Experimento`, and `Modelo` retain versions and provenance.
 - A `Modelo` requires evaluation and explicit approval before inference.
 - `FuenteIntegracion` does not store secrets in plain text.

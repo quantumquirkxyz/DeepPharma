@@ -22,5 +22,5 @@
 
 External production deployment, clinical validity, SALMI integration,
 and production RPO/RTO remain outside this open-source MVP evidence run. SUS, load/concurrency,
-external security, ML model approval, the ADR-022 approved performance benchmark and
+external security, ML model approval, the DEC-007 approved performance benchmark and
 human review remain not executed; the gate stays blocked until that evidence exists.

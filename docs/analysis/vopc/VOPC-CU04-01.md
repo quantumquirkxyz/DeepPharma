@@ -11,7 +11,7 @@
 |---|---|---|
 | `VistaDashboardAlertas`, `VistaDetalleAlerta` | Boundary | Capturar filtros/contexto y mostrar lista, detalle, confirmación o error |
 | `ControladorAlertas` | Control | Coordinar solicitudes de vistas sin acceder directamente a entidades; transportar `ActorContexto` |
-| `ServicioAlertas`, `ServicioPriorizacionAlertas` | Service | Autorizar por ámbito, validar ADR-018, aplicar prioridad pendiente/provisional y decidir si se persiste |
+| `ServicioAlertas`, `ServicioPriorizacionAlertas` | Service | Autorizar por ámbito, validar DEC-006, aplicar prioridad pendiente/provisional y decidir si se persiste |
 | `RepositorioAlertas`, `RepositorioRevision` | Repository | Consultar resultados/detalle y persistir solo revisiones autorizadas y válidas |
 | Entidades CU-04 | Entity | Alertas, predicción, inventario, medicamento, centro, revisión y usuario |
 
@@ -21,7 +21,7 @@
 - `risk_origin` es `MODELO_ML` o `FALLBACK_DETERMINISTA`; `EstadoResultado` es independiente.
 - `ActorContexto` transporta identidad, `RolUsuario` y ámbito autorizado; las variantes son `ACT-02` Farmacéutico y `ACT-05` Administrador de farmacia, sin inventar permisos.
 - La revisión registra `estadoAnterior`, `estadoNuevo`, actor, fecha y observación en `ConfirmacionRevision`.
-- La transición se valida contra autorización por ámbito y ADR-018. Si es válida, `RepositorioRevision.guardarRevision` retorna `PersistenciaRevision[confirmada]` y se muestra confirmación.
+- La transición se valida contra autorización por ámbito y DEC-006. Si es válida, `RepositorioRevision.guardarRevision` retorna `PersistenciaRevision[confirmada]` y se muestra confirmación.
 - Si es inválida o no hay permiso, retorna `ConfirmacionRevision[rechazada]`, se muestra error y no se invoca ni persiste `RevisionAlerta`. No existe `REVISADA`.
 
 ## Operaciones y recorrido
@@ -30,7 +30,7 @@
 |---|---|---|
 | `consultar` | `VistaDashboardAlertas → ControladorAlertas → ServicioAlertas → RepositorioAlertas` | `FiltrosAlerta, ActorContexto` en la entrada; el servicio valida ámbito antes de `obtenerPorFiltros` |
 | `obtenerPorId` | `VistaDetalleAlerta → ControladorAlertas → ServicioAlertas → RepositorioAlertas` | `UUID, ActorContexto`; el servicio revalida el ámbito antes de consultar detalle/evidencia |
-| `registrarRevision` | `VistaDetalleAlerta → ControladorAlertas → ServicioAlertas → RepositorioRevision` | `DatosRevision, ActorContexto`; valida autorización por ámbito y transición ADR-018 antes de leer estado y guardar |
+| `registrarRevision` | `VistaDetalleAlerta → ControladorAlertas → ServicioAlertas → RepositorioRevision` | `DatosRevision, ActorContexto`; valida autorización por ámbito y transición DEC-006 antes de leer estado y guardar |
 
 `ActorContexto` identifica al actor, su `RolUsuario` y el ámbito autorizado. `ACT-02` (Farmacéutico) y `ACT-05` (Administrador de farmacia) son variantes explícitas del mismo contrato; sus permisos se aplican únicamente al ámbito recibido, sin asumir equivalencia de privilegios.
 

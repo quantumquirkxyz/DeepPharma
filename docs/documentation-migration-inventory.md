@@ -19,7 +19,7 @@
 | `CONTEXT.md` | rewrite | `CONTEXT.md` | Rebuilt as the product authority. |
 | `README.md` | rewrite | `README.md` | Open Source entry point. |
 | `docs/README.md` | rewrite | `docs/README.md` | Diataxis navigation. |
-| `docs/adr/` | remove | `docs/decisions/` | Existing decisions are deleted and rebuilt from zero. |
+| `docs/decisions/` | remove | `docs/decisions/` | Existing decisions are deleted and rebuilt from zero. |
 | `docs/academic/` | remove | none | Academic authority and deliverables removed. |
 | `docs/follow-ups/` | remove | none | Historical academic deliverables removed. |
 | `docs/sources/` | remove | none | Academic source authority removed. |

@@ -30,7 +30,7 @@
 |---|---|
 | Historical rubric minimums | Technical evidence gates in [`baseline-closure-checklist.md`](baseline-closure-checklist.md) |
 | Requirements and use cases | `docs/requirements/` after approval |
-| Technical decisions | `docs/adr/` |
+| Technical decisions | `docs/decisions/` |
 | Current context | `CONTEXT.md` |
 | Tests and evidence | `docs/quality/` |
 | SDD | `docs/spec/` |

@@ -16,7 +16,7 @@ quality attributes through traceable tests executed with evidence.
 - **System:** complete use-case flows.
 - **Acceptance:** fulfillment of scenarios and actor needs.
 
-Level selection is governed by `docs/adr/ADR-010-estrategia-de-pruebas.md`.
+Level selection is governed by `docs/decisions/DEC-007-estrategia-de-pruebas.md`.
 
 ## 3. Techniques
 

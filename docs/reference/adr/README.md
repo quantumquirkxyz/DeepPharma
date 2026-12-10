@@ -1,17 +1,17 @@
-# ADRs
+# Decision records
 
-Architecture Decision Records. Entry point shipped to consuming repositories.
+Decision records. Entry point shipped to consuming repositories.
 
 This directory is a **template surface**: the installer copies this README into a
-target repository that has no ADR convention yet. It does not hold this
-repository's decision records.
+target repository that has no decision-record convention yet. It does not hold
+this repository's decision records.
 
 Where the records live here:
 
 | Path | Contents |
 |---|---|
-| `.agents/adr/` | Decisions about the bundle itself (frontmatter format, `adr: NNNN`) |
-| `docs/adr/` | Repository-level design records (`ADR-001` … `ADR-062`) |
+| `.agents/adr/` | Decisions about the bundle itself |
+| `docs/decisions/` | Repository-level design records (`DEC-001` … `DEC-008`) |
 | `docs/reference/adr/` | This README only |
 
 Rules:
@@ -20,4 +20,6 @@ Rules:
 - Do not publish placeholders.
 - Review the record before shipping.
 
-Compatibility view: `docs/architecture/ADR-001-monolito-modular-en-capas.md` is a non-canonical compatibility page; `docs/adr/` is the sole authoritative ADR location. `.claude/skills/` is maintained as relative symlinks to `.agents/skills/` (see `.agents/AGENTS.md` and `README.md`).
+`docs/decisions/` is the sole authoritative repository decision location.
+`.claude/skills/` is maintained as relative symlinks to `.agents/skills/` (see
+`.agents/AGENTS.md` and `README.md`).
