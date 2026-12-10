@@ -217,7 +217,7 @@ security certification or external-system compatibility.
 - [`docs/requirements/`](docs/requirements/): requirements and traceability.
 - [`docs/architecture/`](docs/architecture/): architecture views and risks.
 - [`docs/design/`](docs/design/): UML source diagrams and exports.
-- [`docs/adr/`](docs/adr/): canonical architectural decisions.
+- [`docs/decisions/`](docs/decisions/): current technical decisions.
 - [`docs/spec/`](docs/spec/): SDD constitution, specification, plan and tasks.
 - [`docs/quality/`](docs/quality/): test plan, catalog and evidence register.
 - [`docs/operations/`](docs/operations/): deployment, backup and incident

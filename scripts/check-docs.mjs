@@ -14,8 +14,7 @@ import process from "node:process";
 const repo = process.cwd();
 const docsRoot = path.join(repo, "docs");
 const manifestPath = path.join(docsRoot, "documentation-manifest.json");
-const academicDocsRoot = path.join(docsRoot, "academic_docs");
-const academicManifestPath = path.join(academicDocsRoot, "documentation-manifest.json");
+const localBooksRoot = path.join(docsRoot, "_local-books");
 
 // These are scope markers, not a request to delete the academic source files.
 // In particular, binary books remain preserved and are reported as inventory
@@ -43,14 +42,10 @@ const STATUS_VOCABULARY = new Set([
 
 const relative = (file) => path.relative(repo, file).split(path.sep).join("/");
 const sort = (items) => [...items].sort((a, b) => a.localeCompare(b));
-const isAcademicDocsFile = (file) => {
-  const relativePath = path.relative(academicDocsRoot, file);
-  return relativePath === "" || (!relativePath.startsWith(`..${path.sep}`) && relativePath !== "..");
-};
-
 async function walk(directory) {
   const result = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.isDirectory() && path.join(directory, entry.name) === localBooksRoot) continue;
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) result.push(...(await walk(full)));
     else result.push(full);
@@ -113,24 +108,13 @@ async function checkOneManifest(manifestFile, files, findings) {
 }
 
 async function checkManifest(files, findings) {
-  await checkOneManifest(
-    manifestPath,
-    files.filter((file) => file !== academicManifestPath),
-    findings,
-  );
-  if (existsSync(academicManifestPath)) {
-    await checkOneManifest(
-      academicManifestPath,
-      files.filter((file) => isAcademicDocsFile(file) && file !== academicManifestPath),
-      findings,
-    );
-  }
+  await checkOneManifest(manifestPath, files, findings);
 }
 
 async function checkScope(files, findings) {
   for (const file of files) {
     const repoPath = relative(file);
-    if (ACADEMIC_PATH.test(repoPath) && !isAcademicDocsFile(file)) {
+    if (ACADEMIC_PATH.test(repoPath)) {
       add(findings, "academic-scope", { path: repoPath, reason: "academic path" });
     }
     if (!file.endsWith(".md")) continue;
@@ -172,7 +156,7 @@ async function checkIndexes(files, findings) {
 }
 
 async function checkAdrs(files, findings) {
-  const adrDirectory = path.join(docsRoot, "adr");
+  const adrDirectory = path.join(docsRoot, "decisions");
   const indexPath = path.join(adrDirectory, "README.md");
   let index;
   try {

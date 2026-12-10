@@ -1,101 +1,100 @@
 # DeepPharma Context
 
-## Product context
+## Product identity
 
-DeepPharma is an open-source experimental software project for managing
-medicine inventory and exploring operational stockout risk with data, a
-reproducible ML pipeline and an explicit deterministic fallback. The MVP calls
-this result a **baseline determinista de riesgo operativo**, not a clinical
-prediction. DeepPharma is not a clinical decision system, does not establish
-clinical truth or accuracy, and does not provide a production SALMI integration.
+DeepPharma is an Open Source project for managing medicine inventory and
+evaluating operational stockout-risk signals. It supports reproducible
+evaluations, explainable rules, and auditable alerts for authorized users.
 
-### Primary value actor
+The product is not a clinical decision system. Its outputs are operational
+signals, not diagnoses, treatment recommendations, or therapeutic decisions.
 
-The pharmacist needs to consult current inventory, understand operational risk
-and manage alerts within an authorised health-center scope.
+## Product boundary
 
-### Supporting actors
+The current boundary includes:
 
-- System administrator: identity, roles, configuration and audit.
-- ML engineer: future datasets, experiments and model lifecycle.
-- External source: a simulated adapter for a future authorised SALMI or
-  public-data source; it is a system actor, not a human role.
+- medicine and inventory records;
+- dataset validation and import;
+- reproducible operational-risk evaluation;
+- deterministic fallback rules;
+- alert lifecycle management;
+- scoped authorization and auditability;
+- local development and simulated external-source seams.
 
-### Product boundary
+The current boundary excludes clinical decisions, unauthorized private data,
+real external integrations, and production deployment claims.
 
-The MVP boundary contains current inventory, validated dataset intake,
-deterministic operational-risk baseline, auditable alert lifecycle, backend
-RBAC and a simulated external-source adapter. Historical ML training with
-restricted data, a real SALMI integration, external notifications and clinical
-decisions are outside the MVP.
-
-### Evidence posture
-
-The current business process is an experimental boundary, not a production
-claim. Synthetic fixtures are acceptable for this open-source MVP and must
-remain labelled as synthetic.
+Only synthetic, public, or explicitly authorized data may be used. Fixtures must
+be labelled according to their data source.
 
 ## Repository identity
 
 - **Repository:** DeepPharma
-- **Purpose:** Open-source experimental medicine-inventory and stockout-risk
-  software project.
+- **Audience:** Open Source developers and contributors
+- **Normative language:** English
+- **License:** see `LICENSE`
 - **Canonical skills:** `.agents/skills/`
-- **Compatibility view:** `.claude/skills/` (generated symlinks; do not edit by hand)
+- **Compatibility view:** `.claude/skills/` (generated; do not edit by hand)
 - **Skill provenance:** `skills-lock.json`
 
-## Project engineering baseline
+## Documentation authority
 
-- **Planning method:** SDD with constitution, spec, plan, tasks and verification.
-- **Tracker:** GitHub Issues; spec issues precede implementation tickets.
-- **Executable MVP:** inventory, dataset validation/import, deterministic risk
-  baseline, auditable alerts, RBAC and simulated SALMI adapter.
-- **ML boundary:** the MVP includes reproducible ML training/evaluation using
-  synthetic or authorised public data, with real experiment metrics and
-  explicit limitations. Clinical or deployment validity is not claimed.
-- **Explicitly outside MVP:** using unauthorised private or restricted data and
-  connecting to an authorised SALMI contract.
-- **Data posture:** synthetic, public or authorised data only; no invented
-  metrics or unsupported evidence.
-- **Current implementation:** FastAPI/SQLAlchemy/Alembic API and Next.js
-  frontend, with SQLite for local development and PostgreSQL-compatible
-  configuration.
-- **Documentation status:** requirements and architecture describe the current
-  engineering baseline; tracker work items are published separately.
-- **Repository boundary:** DeepPharma and the Skills bundle share this
-  repository context. ADRs remain the source of truth for architectural
-  decisions; PDFs and other historical artifacts are not runtime inputs.
-  Incompatible contracts require a controlled migration window, a verified
-  backup, explicit downtime and rollback by restoration. External deployment
-  remains separate from this open-source baseline.
+The maintained documentation is the current source of truth:
 
-## Local vocabulary
+1. `CONTEXT.md` defines identity, scope, and product limits.
+2. `docs/decisions/` contains accepted technical decisions.
+3. Accepted contracts, requirements, security policies, and operations policies
+   define expected behavior within their areas.
+4. Tutorials, guides, explanations, reports, and drafts are informative.
 
-Use the repository name **DeepPharma** and the quirk Skills terms **canonical skill**, **compatibility view**, and **provenance**. Do not assume domain terms, workflows, or deployment details that are not documented in this repository.
+When implementation contradicts accepted documentation, treat the contradiction
+as an implementation defect. Change the normative document first when the
+documented behavior is wrong.
 
-Domain definitions and unresolved terms are maintained in
-[`docs/glossary.md`](docs/glossary.md). When a domain fact is missing, record it
-as an explicit clarification rather than silently choosing a domain meaning.
+## Documentation lifecycle
 
-## Skills operations
+Documents use these states:
 
-- Run the full bundle gate with `node .agents/skills/platform/check-all.mjs`.
-- Validate the installation with `node .agents/skills/platform/validate-skills.mjs`.
-- Audit semantics with `node .agents/skills/platform/audit-semantics.mjs`.
-- Check compatibility drift with `node .agents/skills/platform/fix-compatibility-view.mjs --dry-run`.
-- Keep canonical skills and the compatibility view synchronized; preserve symlinks and lockfile hashes.
+- `Draft`
+- `Proposed`
+- `Accepted`
+- `Deprecated`
+- `Superseded`
+- `Rejected`
 
-## Scope discipline
+Only `Accepted` documents are normative. Deprecated, superseded, and rejected
+decisions are not retained as a public historical archive.
 
-Keep future work limited to the requested change. Preserve repository documentation and ADRs unless explicitly asked to change them.
+Every normative document declares an owner, status, date, scope, and verification
+method. Documentation changes are made through Pull Requests and must pass the
+documentation validation gate.
 
-The reorganization closure is documented in
-[`docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md`](docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md).
-Open contract, migration, and deployment decisions must remain
-visible until separately resolved.
+## Documentation architecture
 
-## Required workflow
+The documentation follows Diataxis:
 
-Refine with `grill-with-docs`, establish the SDD artifacts, publish a spec
-Issue, derive tickets, then implement one validated slice at a time. Keep
-implementation work traceable to a documented requirement or ticket.
+- `docs/tutorials/` teaches a complete first outcome.
+- `docs/guides/` explains how to perform a specific task.
+- `docs/reference/` defines stable contracts and configuration.
+- `docs/explanation/` explains concepts and trade-offs.
+- `docs/architecture/` describes the current technical design.
+- `docs/decisions/` contains new accepted ADRs.
+- `docs/operations/` covers deployment, recovery, and incidents.
+- `docs/quality/` covers verification and release evidence.
+
+The migration inventory is maintained in
+[`docs/documentation-migration-inventory.md`](docs/documentation-migration-inventory.md).
+
+## Engineering baseline
+
+The implementation uses a FastAPI/SQLAlchemy/Alembic API and a Next.js web
+application, with SQLite for local development and PostgreSQL-compatible
+configuration. Engineering decisions must be documented in English and verified
+by executable checks where practical.
+
+## Local reference material
+
+Third-party software-engineering books may be kept locally under
+`docs/_local-books/`. They are ignored by Git, are not project documentation,
+and have no normative authority. Project decisions must be expressed in the
+project's own words.

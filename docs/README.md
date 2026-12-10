@@ -1,64 +1,47 @@
 # DeepPharma Documentation
 
-This is the documentation index for the open-source experimental software
-project. It directs maintainers, contributors and agents to the correct source
-without duplicating specialized documents.
+This directory contains the maintained technical documentation for the
+DeepPharma Open Source project. The normative language is English.
 
-**Complete inventory:** [`documentation-manifest.json`](documentation-manifest.json)
-**Ordering audit and decisions:** [`engineering/documentation-audit.md`](engineering/documentation-audit.md)
+## Start here
 
-## Recommended path
+1. Read [`../README.md`](../README.md) for the project overview and local setup.
+2. Read [`../CONTEXT.md`](../CONTEXT.md) for identity, scope, and authority.
+3. Choose a documentation mode below.
 
-| Need | Read first | Then |
-|---|---|---|
-| Understand the problem and actors | [`CONTEXT.md`](../CONTEXT.md) | [`requirements/actors-and-goals.md`](requirements/actors-and-goals.md) |
-| Review requirements | [`requirements/README.md`](requirements/README.md) | Requirements, rules, cases, and traceability |
-| Review OO analysis | [`analysis/`](analysis/) | VOPC and responsibilities |
-| Review UML realizations | [`design/`](design/) | Editable and compiled diagrams |
-| Review architecture | [`architecture/README.md`](architecture/README.md) | RUP document and views |
-| Review decisions | [`adr/README.md`](adr/README.md) | Canonical ADRs |
-| Review quality | [`quality/README.md`](quality/README.md) | Plan, catalog, and evidence |
-| Implement afterward | [`spec/`](spec/) | Plan, tasks, and technical contracts |
+## Documentation modes
 
-## Documentation Map
+| Need | Location |
+|---|---|
+| Learn the project through a guided outcome | [`tutorials/`](tutorials/) |
+| Complete a specific task | [`guides/`](guides/) |
+| Use a stable contract or configuration | [`reference/`](reference/) |
+| Understand a concept or trade-off | [`explanation/`](explanation/) |
+| Understand the current technical design | [`architecture/`](architecture/) |
+| Review an accepted technical decision | [`decisions/`](decisions/) |
+| Operate, recover, or troubleshoot the system | [`operations/`](operations/) |
+| Review verification and release evidence | [`quality/`](quality/) |
 
-| Area | Purpose | Status | Consumer |
-|---|---|---|---|
-| `requirements/` | Actors, requirements, rules, cases, scenarios, and traceability | Proposed baseline | Analysis/design |
-| `analysis/` | BCE, VOPC, audits, and responsibilities | Under refinement | Design |
-| `design/` | UML diagrams and realizations | Under refinement | Architecture/implementation |
-| `architecture/` | Implemented local baseline, views, quality, and risks | Experimental baseline | Design/implementation |
-| `adr/` | Architectural decisions with alternatives | Canonical | Team/agents |
-| `quality/` | Test strategy, catalog, and evidence | Proposed | QA/implementation |
-| `implementation/` | Technical contracts and boundaries | Implementation baseline | Implementation |
-| `spec/` | Constitution, specification, plan, and SDD tasks | Implementation draft | Implementation |
-| `engineering/` | Gates, consistency, and repository governance | Active | Agents/team |
-| `security/` | Security, privacy, and threats | Proposed | Architecture/operations |
-| `operations/` | Deployment, observability, and recovery | Local baseline verified; production controls pending | Implementation/operations |
+## Authority model
 
-## Documentation rules
+`CONTEXT.md`, accepted decisions, accepted contracts, accepted requirements,
+and accepted security or operations policies are normative. Tutorials, guides,
+explanations, reports, and drafts are informative and cannot override them.
 
-1. A document declares its version, status, source, scope, and consumer when
-   that information is relevant.
-2. `Proposal`, `Draft`, or `Pending` describes document maturity; it is not a
-   claim that the software is ready for production or clinical use.
-3. Every stable technical decision must live in an ADR.
-4. Every compliance or security claim must have verifiable evidence.
-5. Requirement changes update affected cases, scenarios, traceability,
-   design, architecture, and tests.
-6. Secrets, restricted data and credentials are not stored.
-7. Use synthetic, public or explicitly authorised data only, and label synthetic
-   fixtures clearly.
-8. The SALMI boundary is simulated/future only; no clinical decision is made by
-   this software.
+## Documentation policy
 
-## Validation gates
+- All persisted documentation is written in English.
+- Every normative document declares an owner, status, date, scope, and
+  verification method.
+- Changes are reviewed through Pull Requests.
+- Incompatible changes include impact, migration, and rollback information.
+- Third-party books remain local-only under `docs/_local-books/` and are not
+  project documentation.
+- Run `npm run docs:check` before submitting documentation changes.
 
-- **Refinement:** no critical conflicts or undocumented decisions remain.
-- **Tracker:** a Spec Issue is published, followed by derived tickets.
-- **Implementation:** each ticket has criteria and evidence.
-- **Closure:** code, documentation, tests, and evidence match.
+## Foundation documents
 
-Engineering status is maintained in
-[`engineering/refinement-baseline.md`](engineering/refinement-baseline.md) and in
-the `.reports/` reports.
+- [`documentation-policy.md`](documentation-policy.md)
+- [`documentation-migration-inventory.md`](documentation-migration-inventory.md)
+- [`decisions/README.md`](decisions/README.md)
+- [`reference/documentation-validation.md`](reference/documentation-validation.md)
