@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
   "artifactType": "release-candidate-gate",
-  "artifactId": "release-candidate-gate-20261210034251750",
-  "traceId": "release-gate-2026-12-10T03:42:51.750Z",
-  "operationId": "release-gate-2026-12-10T03:42:51.750Z",
+  "artifactId": "release-candidate-gate-20261210035726020",
+  "traceId": "release-gate-2026-12-10T03:57:26.020Z",
+  "operationId": "release-gate-2026-12-10T03:57:26.020Z",
   "status": "blocked",
   "sourceArtifacts": [
     "github:quantumquirkxyz/DeepPharma/issues/71",
@@ -16,7 +16,7 @@
   "fixedPoint": {
     "repository": "quantumquirkxyz/DeepPharma",
     "branch": "feat/issue-71-release-candidate-evidence-gate",
-    "commitSha": "5fdcdc46ce3bf4cb7263480638cb571bac2b2556"
+    "commitSha": "0f408853bf6baa23e9703db4e94be9183a1ec634"
   },
   "producer": "release-candidate-gate",
   "owner": "release owner",
@@ -33,8 +33,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:888b8cc421bc4c3087c39fc437eec8582c983acdd2c6372b428024ada5ab4702",
-      "durationMs": 182723,
+      "outputDigest": "sha256:ddb4f50649157150efcbf164185acadbb78809d1b4cb0a3c52ab3afe25a521e0",
+      "durationMs": 144893,
       "error": null
     },
     {
@@ -49,7 +49,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
-      "durationMs": 1357,
+      "durationMs": 1017,
       "error": null
     },
     {
@@ -64,7 +64,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
-      "durationMs": 4812,
+      "durationMs": 2953,
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
-      "durationMs": 1562,
+      "durationMs": 894,
       "error": null
     },
     {
@@ -94,7 +94,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-      "durationMs": 341,
+      "durationMs": 257,
       "error": null
     },
     {
@@ -109,7 +109,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-      "durationMs": 362,
+      "durationMs": 256,
       "error": null
     },
     {
@@ -123,8 +123,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:92ff4a5836a9ba5890c231a3bf7a5b967f6c238a7bac093369f6d1bf2d44025c",
-      "durationMs": 37558,
+      "outputDigest": "sha256:fd34558aa512379dbac352203e4b7c7f8fd2d84b39d3426afdd7c640d0542710",
+      "durationMs": 29554,
       "error": null
     },
     {
@@ -141,7 +141,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 51,
+      "durationMs": 40,
       "error": null
     },
     {
@@ -159,7 +159,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-      "durationMs": 50,
+      "durationMs": 36,
       "error": null
     },
     {
@@ -174,7 +174,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 4650,
+      "durationMs": 3550,
       "error": null
     },
     {
@@ -188,8 +188,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:13f24911b6aba7bad192915224aa4d17ad79f155c26c364b3f57df489d71cdf2",
-      "durationMs": 93,
+      "outputDigest": "sha256:0038f2b45689d87c1a44cd0317a848d2c8052dd4e5bb0ac54c597ad4e4a1c7ba",
+      "durationMs": 55,
       "error": null
     },
     {
@@ -204,7 +204,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 1386,
+      "durationMs": 2286,
       "error": null
     },
     {
@@ -218,8 +218,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:2b8f58aedd18bb73664f29be30b4e6cfacb25fa0d44a393c049a08738dfa6e55",
-      "durationMs": 6074,
+      "outputDigest": "sha256:972146a637422da10dc5a9c43abee9290d092dd584bfababedda3dea63af8177",
+      "durationMs": 4729,
       "error": null
     },
     {
@@ -232,8 +232,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:59a767d3df67734e0e018f873c0371ff6a192a6ea2fbd877fe22b9e77ad6b3f9",
-      "durationMs": 137823,
+      "outputDigest": "sha256:66545f7d0ef693e38b6bfdaa7dc8eb146b66fbc8cc279ce7e2d9674e73ddf90e",
+      "durationMs": 131457,
       "error": null
     },
     {
@@ -248,8 +248,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:e97e9b145eb78296732646a9dabd3582c16f0d77fd920a75ade33d428ca0aefe",
-      "durationMs": 132708,
+      "outputDigest": "sha256:ac477105ddbcbbc1cae6d07360231d1e8d9fc61288f028eceaf9a0342b3ad1de",
+      "durationMs": 132182,
       "error": null
     },
     {
@@ -262,8 +262,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:1176b3689954fe671bff40010cfde3eef8a6f7e965190714d4979fe213d2c3f7",
-      "durationMs": 5295,
+      "outputDigest": "sha256:6ae5a67e1f37be547c31b6242824bf4df10ff4e2aff11a54bea5c4148c2abe4b",
+      "durationMs": 2577,
       "error": null
     },
     {
@@ -278,7 +278,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 28,
+      "durationMs": 7,
       "error": null
     }
   ],
@@ -345,9 +345,9 @@
       "message": "External production readiness is not established."
     }
   ],
-  "createdAt": "2026-12-10T03:42:51.750Z",
+  "createdAt": "2026-12-10T03:57:26.020Z",
   "expiresAt": null,
-  "startedAt": "2026-12-10T03:42:51.750Z",
+  "startedAt": "2026-12-10T03:57:26.020Z",
   "completedAt": null,
   "host": {
     "platform": "linux",
@@ -370,8 +370,8 @@
       "executable": "npm",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:888b8cc421bc4c3087c39fc437eec8582c983acdd2c6372b428024ada5ab4702",
-      "durationMs": 182723,
+      "outputDigest": "sha256:ddb4f50649157150efcbf164185acadbb78809d1b4cb0a3c52ab3afe25a521e0",
+      "durationMs": 144893,
       "error": null
     },
     {
@@ -386,7 +386,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
-      "durationMs": 1357,
+      "durationMs": 1017,
       "error": null
     },
     {
@@ -401,7 +401,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
-      "durationMs": 4812,
+      "durationMs": 2953,
       "error": null
     },
     {
@@ -416,7 +416,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
-      "durationMs": 1562,
+      "durationMs": 894,
       "error": null
     },
     {
@@ -431,7 +431,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-      "durationMs": 341,
+      "durationMs": 257,
       "error": null
     },
     {
@@ -446,7 +446,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-      "durationMs": 362,
+      "durationMs": 256,
       "error": null
     },
     {
@@ -460,8 +460,8 @@
       "executable": "uv",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:92ff4a5836a9ba5890c231a3bf7a5b967f6c238a7bac093369f6d1bf2d44025c",
-      "durationMs": 37558,
+      "outputDigest": "sha256:fd34558aa512379dbac352203e4b7c7f8fd2d84b39d3426afdd7c640d0542710",
+      "durationMs": 29554,
       "error": null
     },
     {
@@ -478,7 +478,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-      "durationMs": 51,
+      "durationMs": 40,
       "error": null
     },
     {
@@ -496,7 +496,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-      "durationMs": 50,
+      "durationMs": 36,
       "error": null
     },
     {
@@ -511,7 +511,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-      "durationMs": 4650,
+      "durationMs": 3550,
       "error": null
     },
     {
@@ -525,8 +525,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:13f24911b6aba7bad192915224aa4d17ad79f155c26c364b3f57df489d71cdf2",
-      "durationMs": 93,
+      "outputDigest": "sha256:0038f2b45689d87c1a44cd0317a848d2c8052dd4e5bb0ac54c597ad4e4a1c7ba",
+      "durationMs": 55,
       "error": null
     },
     {
@@ -541,7 +541,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-      "durationMs": 1386,
+      "durationMs": 2286,
       "error": null
     },
     {
@@ -555,8 +555,8 @@
       "executable": "bun",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:2b8f58aedd18bb73664f29be30b4e6cfacb25fa0d44a393c049a08738dfa6e55",
-      "durationMs": 6074,
+      "outputDigest": "sha256:972146a637422da10dc5a9c43abee9290d092dd584bfababedda3dea63af8177",
+      "durationMs": 4729,
       "error": null
     },
     {
@@ -569,8 +569,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:59a767d3df67734e0e018f873c0371ff6a192a6ea2fbd877fe22b9e77ad6b3f9",
-      "durationMs": 137823,
+      "outputDigest": "sha256:66545f7d0ef693e38b6bfdaa7dc8eb146b66fbc8cc279ce7e2d9674e73ddf90e",
+      "durationMs": 131457,
       "error": null
     },
     {
@@ -585,8 +585,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:e97e9b145eb78296732646a9dabd3582c16f0d77fd920a75ade33d428ca0aefe",
-      "durationMs": 132708,
+      "outputDigest": "sha256:ac477105ddbcbbc1cae6d07360231d1e8d9fc61288f028eceaf9a0342b3ad1de",
+      "durationMs": 132182,
       "error": null
     },
     {
@@ -599,8 +599,8 @@
       "executable": "bash",
       "exitCode": 0,
       "status": "passed",
-      "outputDigest": "sha256:1176b3689954fe671bff40010cfde3eef8a6f7e965190714d4979fe213d2c3f7",
-      "durationMs": 5295,
+      "outputDigest": "sha256:6ae5a67e1f37be547c31b6242824bf4df10ff4e2aff11a54bea5c4148c2abe4b",
+      "durationMs": 2577,
       "error": null
     },
     {
@@ -615,7 +615,7 @@
       "exitCode": 0,
       "status": "passed",
       "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "durationMs": 28,
+      "durationMs": 7,
       "error": null
     }
   ],
@@ -2168,7 +2168,7 @@
       "verified": true,
       "evidence": {
         "checkId": "backup-restore",
-        "outputDigest": "sha256:1176b3689954fe671bff40010cfde3eef8a6f7e965190714d4979fe213d2c3f7"
+        "outputDigest": "sha256:6ae5a67e1f37be547c31b6242824bf4df10ff4e2aff11a54bea5c4148c2abe4b"
       }
     },
     "canary": {
@@ -2187,8 +2187,8 @@
         "executable": "npm",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:888b8cc421bc4c3087c39fc437eec8582c983acdd2c6372b428024ada5ab4702",
-        "durationMs": 182723,
+        "outputDigest": "sha256:ddb4f50649157150efcbf164185acadbb78809d1b4cb0a3c52ab3afe25a521e0",
+        "durationMs": 144893,
         "error": null
       },
       {
@@ -2203,7 +2203,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:9bcfd29204f59919b834869511bacc981da2173cc3fd5ce5470b791984f59435",
-        "durationMs": 1357,
+        "durationMs": 1017,
         "error": null
       },
       {
@@ -2218,7 +2218,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:61bc5c15ca4a9ded16fe75a6561529e396f1e66e2be22d6a47706bb8fe365223",
-        "durationMs": 4812,
+        "durationMs": 2953,
         "error": null
       },
       {
@@ -2233,7 +2233,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:db86627bd1e81632656f5d54f23e6e8830292fd64cc0b522aad4d219ff231e97",
-        "durationMs": 1562,
+        "durationMs": 894,
         "error": null
       },
       {
@@ -2248,7 +2248,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:4964a1e7e94ff51406f69df7e288eeb23819e72d1e7d843d8f4be2c0124f9161",
-        "durationMs": 341,
+        "durationMs": 257,
         "error": null
       },
       {
@@ -2263,7 +2263,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:97b5f06160077b7b4932b0701be40d8817085708d67313496b8b09a7329e21bc",
-        "durationMs": 362,
+        "durationMs": 256,
         "error": null
       },
       {
@@ -2277,8 +2277,8 @@
         "executable": "uv",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:92ff4a5836a9ba5890c231a3bf7a5b967f6c238a7bac093369f6d1bf2d44025c",
-        "durationMs": 37558,
+        "outputDigest": "sha256:fd34558aa512379dbac352203e4b7c7f8fd2d84b39d3426afdd7c640d0542710",
+        "durationMs": 29554,
         "error": null
       },
       {
@@ -2295,7 +2295,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-        "durationMs": 51,
+        "durationMs": 40,
         "error": null
       },
       {
@@ -2313,7 +2313,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad",
-        "durationMs": 50,
+        "durationMs": 36,
         "error": null
       },
       {
@@ -2328,7 +2328,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:050c69da23536758722729aeda55a8d0fb9d557495ef6d33d70873a3b64a71c1",
-        "durationMs": 4650,
+        "durationMs": 3550,
         "error": null
       },
       {
@@ -2342,8 +2342,8 @@
         "executable": "bun",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:13f24911b6aba7bad192915224aa4d17ad79f155c26c364b3f57df489d71cdf2",
-        "durationMs": 93,
+        "outputDigest": "sha256:0038f2b45689d87c1a44cd0317a848d2c8052dd4e5bb0ac54c597ad4e4a1c7ba",
+        "durationMs": 55,
         "error": null
       },
       {
@@ -2358,7 +2358,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
-        "durationMs": 1386,
+        "durationMs": 2286,
         "error": null
       },
       {
@@ -2372,8 +2372,8 @@
         "executable": "bun",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:2b8f58aedd18bb73664f29be30b4e6cfacb25fa0d44a393c049a08738dfa6e55",
-        "durationMs": 6074,
+        "outputDigest": "sha256:972146a637422da10dc5a9c43abee9290d092dd584bfababedda3dea63af8177",
+        "durationMs": 4729,
         "error": null
       },
       {
@@ -2386,8 +2386,8 @@
         "executable": "bash",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:59a767d3df67734e0e018f873c0371ff6a192a6ea2fbd877fe22b9e77ad6b3f9",
-        "durationMs": 137823,
+        "outputDigest": "sha256:66545f7d0ef693e38b6bfdaa7dc8eb146b66fbc8cc279ce7e2d9674e73ddf90e",
+        "durationMs": 131457,
         "error": null
       },
       {
@@ -2402,8 +2402,8 @@
         "executable": "bash",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:e97e9b145eb78296732646a9dabd3582c16f0d77fd920a75ade33d428ca0aefe",
-        "durationMs": 132708,
+        "outputDigest": "sha256:ac477105ddbcbbc1cae6d07360231d1e8d9fc61288f028eceaf9a0342b3ad1de",
+        "durationMs": 132182,
         "error": null
       },
       {
@@ -2416,8 +2416,8 @@
         "executable": "bash",
         "exitCode": 0,
         "status": "passed",
-        "outputDigest": "sha256:1176b3689954fe671bff40010cfde3eef8a6f7e965190714d4979fe213d2c3f7",
-        "durationMs": 5295,
+        "outputDigest": "sha256:6ae5a67e1f37be547c31b6242824bf4df10ff4e2aff11a54bea5c4148c2abe4b",
+        "durationMs": 2577,
         "error": null
       },
       {
@@ -2432,7 +2432,7 @@
         "exitCode": 0,
         "status": "passed",
         "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "durationMs": 28,
+        "durationMs": 7,
         "error": null
       }
     ],
