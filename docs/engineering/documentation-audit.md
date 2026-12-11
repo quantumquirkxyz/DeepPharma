@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-10
 **Scope:** current `docs/` tree after the documentation purge
 **Method:** deterministic inventory, relative-link review, manifest reconciliation,
-and preservation check for the nine books
+and preservation check for the nine local-only books
 **Status:** completed with known non-blocking policy findings
 
 ## 1. Executive result
@@ -14,9 +14,9 @@ technical constraints remain in the current requirements, design, architecture,
 ADR, quality, and specification documents. CU-06, its rules, acceptance
 criteria, and scenario tests remain in the technical requirements tree.
 
-The nine original books remain preserved, unconverted, in
-`docs/academic_docs/books/`. They are reference material and are not runtime
-inputs.
+The nine third-party books remain preserved, unconverted, under
+`docs/_local-books/`. They are local reference material, are not project
+documentation, and are not runtime inputs.
 
 ## 2. Current inventory
 
@@ -25,14 +25,14 @@ The complete inventory is generated in
 
 | Format | Count |
 |---|---:|
-| Markdown | 194 |
-| PDF books | 9 |
-| PlantUML | 23 |
-| SVG | 23 |
+| Markdown | 140 |
+| PDF books | local-only |
+| PlantUML | 17 |
+| SVG | 14 |
 | JSON | 7 |
 | HTML | 1 |
 | MJS | 1 |
-| **Total** | **258** |
+| **Tracked documentation files** | **180** |
 
 The manifest is the level-0 map and must change in the same revision as any
 document addition, removal, or rename.
@@ -48,7 +48,7 @@ document addition, removal, or rename.
 | `adr/` | Architectural decisions |
 | `quality/` | Test plan, catalog, and evidence |
 | `engineering/` | Governance, controls, and audits |
-| `academic_docs/books/` | Preserved reference books only |
+| `_local-books/` | Local-only third-party reference books |
 | `spec/` | SDD constitution, specification, plan, and tasks |
 | `operations/`, `security/`, `implementation/` | Operational and technical boundaries |
 
@@ -63,15 +63,15 @@ document addition, removal, or rename.
 - The diagram validation note now names only current PlantUML/SVG inputs.
 - Historical evidence rows remain clearly labelled as historical or not
   executed; they do not become claims of production or institutional assurance.
-- The rubric minimums and Follow-up 3 expectations remain represented by the
-  technical evidence gates in `baseline-closure-checklist.md`.
+- Verification expectations remain represented by the technical evidence gates
+  in `baseline-closure-checklist.md`.
 
 ## 5. Validation
 
 The read-only validator was run with:
 
 ```text
-node scripts/check-docs.mjs inventory
+node scripts/check-docs.mjs enforce
 ```
 
 Relevant results:
@@ -80,15 +80,15 @@ Relevant results:
 |---|---|
 | Relative Markdown links | PASS |
 | Manifest missing/stale entries | PASS |
-| Manifest file count | PASS (`258`) |
-| Nine books preserved | PASS |
-| Academic-scope findings | 9 expected findings for preserved book paths |
-| Missing directory indexes | 10 pre-existing findings |
-| Status vocabulary findings | 27 pre-existing findings |
+| Manifest file count | PASS (`180`) |
+| Nine books preserved locally | PASS |
+| Academic-scope findings | PASS (local-only books excluded from the active tree) |
+| Missing directory indexes | Informational findings |
+| Status vocabulary findings | Informational findings |
 
-The academic-scope, missing-index, status-vocabulary, and token findings are
-inventory policy findings, not broken references. The books are intentionally
-preserved per project scope.
+Missing-index, status-vocabulary, and vocabulary findings are inventory policy
+findings, not broken references. The books remain intentionally local-only and
+are excluded from the active documentation tree.
 
 ## 6. Maintenance rules
 

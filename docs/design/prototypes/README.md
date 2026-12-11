@@ -1,6 +1,6 @@
 # Screen Prototypes
 
-**Status:** Initial academic prototype; pending SUS validation and user review.
+**Status:** Early interaction prototype; pending usability review.
 
 ## Covered screens
 
@@ -21,5 +21,5 @@
 ## Pending evidence
 
 - Review of tasks with target users.
-- Formal application of CU-06/SUS.
+- Usability review against CU-06.
 - Record of changes derived from the evaluation.
