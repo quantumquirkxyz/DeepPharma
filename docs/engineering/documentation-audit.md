@@ -25,7 +25,7 @@ The complete inventory is generated in
 
 | Format | Count |
 |---|---:|
-| Markdown | 140 |
+| Markdown | 149 |
 | PDF books | local-only |
 | PlantUML | 17 |
 | SVG | 14 |
