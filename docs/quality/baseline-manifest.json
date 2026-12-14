@@ -14,14 +14,9 @@
       "authority": "Root project context and product boundary"
     },
     {
-      "path": "docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md",
+      "path": "docs/decisions/DEC-001-documentation-authority.md",
       "sha256": "a37132d3d85fb755807b8f7dd457190d85a30e6e6281ded4c82880c2cd89df64",
       "authority": "Accepted ADR for reorganization"
-    },
-    {
-      "path": "docs/engineering/reorganization-refined-plan.md",
-      "sha256": "7fc073985021c753a9167a85b7c74a9bdd886eb086d40fed33eb39f170b8ccbe",
-      "authority": "Refined reorganization plan (review state, not approved for implementation)"
     },
     {
       "path": "docs/quality/evidence-register.md",
@@ -329,15 +324,15 @@
   "openDecisions": [
     {
       "item": "Final contracts, consumer inventory, migration window order",
-      "context": "ADR-062"
+      "context": "DEC-001"
     },
     {
       "item": "RPO/RTO values, maximum downtime duration, success criteria, rollback authority",
-      "context": "ADR-062"
+      "context": "DEC-001"
     },
     {
       "item": "Institutional production requires separate evidence, controls, and approval",
-      "context": "ADR-062"
+      "context": "DEC-001"
     }
   ],
   "authority": {

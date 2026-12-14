@@ -1,75 +1,50 @@
 # DeepPharma Documentation
 
-This file is the level 0 manifesto: it directs students, instructors,
-AI agents, and future implementers to the correct source without duplicating
-the content of specialized documents.
+This directory contains the maintained technical documentation for the
+DeepPharma Open Source project. The normative language is English.
 
-**Complete inventory:** [`documentation-manifest.json`](documentation-manifest.json)
-**Ordering audit and decisions:** [`engineering/documentation-audit.md`](engineering/documentation-audit.md)
+## Start here
 
-## Recommended Path
+1. Read [`../README.md`](../README.md) for the project overview and local setup.
+2. Read [`../CONTEXT.md`](../CONTEXT.md) for identity, scope, and authority.
+3. Choose a documentation mode below.
 
-| Need | Read first | Then |
-|---|---|---|
-| Understand academic authority | [`sources/source-register.md`](sources/source-register.md) | [`academic/knowledge-base.md`](academic/knowledge-base.md) |
-| Review the assignment | [`academic/README.md`](academic/README.md) | [`follow-ups/README.md`](follow-ups/README.md) |
-| Understand the problem and actors | [`CONTEXT.md`](../CONTEXT.md) | [`requirements/actors-and-goals.md`](requirements/actors-and-goals.md) |
-| Review requirements | [`requirements/README.md`](requirements/README.md) | Requirements, rules, cases, and traceability |
-| Review OO analysis | [`analysis/`](analysis/) | VOPC and responsibilities |
-| Review UML realizations | [`design/`](design/) | Editable and compiled diagrams |
-| Review architecture | [`architecture/README.md`](architecture/README.md) | RUP document and views |
-| Review decisions | [`adr/README.md`](adr/README.md) | Canonical ADRs |
-| Review quality | [`quality/README.md`](quality/README.md) | Plan, catalog, and evidence |
-| Implement afterward | [`spec/`](spec/) | Plan, tasks, and technical contracts |
+## Documentation modes
 
-## Documentation Map
+| Need | Location |
+|---|---|
+| Learn the project through a guided outcome | [`tutorials/`](tutorials/) |
+| Complete a specific task | [`guides/`](guides/) |
+| Use a stable contract or configuration | [`reference/`](reference/) |
+| Understand a concept or trade-off | [`explanation/`](explanation/) |
+| Understand the current technical design | [`architecture/`](architecture/) |
+| Review an accepted technical decision | [`decisions/`](decisions/) |
+| Operate, recover, or troubleshoot the system | [`operations/`](operations/) |
+| Review verification and release evidence | [`quality/`](quality/) |
 
-| Area | Purpose | Status | Consumer |
-|---|---|---|---|
-| `academic/` | Summarized academic authority and deliverables | Canonical for the course | Student/instructor/agent |
-| `academic_docs/` | Original binary sources, organized without converting books | Local, ignored by Git | Academic reference |
-| `follow-ups/` | Follow-ups 1, 2, and 3, editable sources, and artifacts | Reconstructed deliverables | Instructor/team |
-| `sources/` | Hierarchy, IDs, and source register | Canonical | Everyone |
-| `requirements/` | Actors, requirements, rules, cases, scenarios, and traceability | Proposed baseline | Analysis/design |
-| `analysis/` | BCE, VOPC, audits, and responsibilities | Under refinement | Design |
-| `design/` | UML diagrams and realizations | Under refinement | Architecture/implementation |
-| `architecture/` | RUP proposal, implemented local baseline, views, quality, and risks | Proposal plus local baseline; institutional/production approval pending | Design/implementation |
-| `adr/` | Architectural decisions with alternatives | Canonical | Team/agents |
-| `quality/` | Test strategy, catalog, and evidence | Proposed | QA/implementation |
-| `implementation/` | Technical contracts and boundaries | Separate from academic work | Implementation |
-| `spec/` | Constitution, specification, plan, and SDD tasks | Implementation draft | Implementation |
-| `engineering/` | Gates, consistency, and governance | Active | Agents/team |
-| `security/` | Security, privacy, and threats | Proposed | Architecture/operations |
-| `operations/` | Deployment, observability, and recovery | Local baseline verified; production controls pending | Implementation/operations |
+The stable lookup surface is [`reference/`](reference/README.md). Use its API
+index for consumer-facing route and error contracts.
 
-## Documentation Rules
+## Authority model
 
-1. The rubric, assignment statement, and instructor instructions take precedence
-   over technical proposals.
-2. A document declares its version, status, source, scope, and consumer when
-   that information is relevant.
-3. `Proposal`, `Draft`, or `Pending` does not mean approved.
-4. The academic assignment is conceptual; repository code is a separate
-   initiative.
-5. Every stable technical decision must live in an ADR.
-6. Every compliance claim must have verifiable evidence.
-7. Requirement changes update affected cases, scenarios, traceability,
-   design, architecture, and tests.
-8. Books and original sources are preserved in their original format; Markdown
-   summaries are created only for navigation and operational knowledge.
-9. Secrets, unauthorized institutional data, and modified copies of
-   bibliographic sources are not stored.
+`CONTEXT.md`, accepted decisions, accepted contracts, accepted requirements,
+and accepted security or operations policies are normative. Tutorials, guides,
+explanations, reports, and drafts are informative and cannot override them.
 
-## Gates
+## Documentation policy
 
-- **Academic:** deliverables and diagrams comply with the rubric and referenced
-  theory.
-- **Refinement:** no critical conflicts or undocumented decisions remain.
-- **Baseline:** requirements, architecture, and quality have explicit approval.
-- **Tracker:** a Spec Issue is published, followed by derived tickets.
-- **Implementation:** each ticket has criteria and evidence.
-- **Closure:** code, documentation, tests, and evidence match.
+- All persisted documentation is written in English.
+- Every normative document declares an owner, status, date, scope, and
+  verification method.
+- Changes are reviewed through Pull Requests.
+- Incompatible changes include impact, migration, and rollback information.
+- Third-party books remain local-only under `docs/_local-books/` and are not
+  project documentation.
+- Run `npm run docs:check` before submitting documentation changes.
 
-Engineering status is maintained in
-[`engineering/refinement-baseline.md`](engineering/refinement-baseline.md) and in
-the `.reports/` reports.
+## Foundation documents
+
+- [`documentation-policy.md`](documentation-policy.md)
+- [`documentation-migration-inventory.md`](documentation-migration-inventory.md)
+- [`decisions/README.md`](decisions/README.md)
+- [`reference/documentation-validation.md`](reference/documentation-validation.md)

@@ -1,35 +1,37 @@
 # Document Control
 
-**Status:** Active
+**Status:** Accepted
 **Technical owner:** DeepPharma team
-**Source authority:** `docs/sources/source-register.md`
+**Source authority:** [`docs/README.md`](../README.md) and the authority map below
 
 ## Allowed statuses
 
-- `Borrador`: content under development.
-- `Propuesta`: decision or artifact subject to review.
-- `Aceptada`: decision authorized for the MVP.
-- `Ejecutada`: evidence produced by a reproducible execution.
-- `Archivada`: historical document that has been superseded.
+- `Draft`: content under development.
+- `Proposed`: decision or artifact subject to review.
+- `Accepted`: decision authorized for the MVP.
+- `Deprecated`: content no longer recommended for new use.
+- `Superseded`: content replaced by a newer document.
+- `Rejected`: content explicitly declined and not authoritative.
 
 ## Rules
 
 1. Every document declares its version, status, source, and scope.
 2. A proposal is not presented as compliance.
 3. A designed test is not presented as an executed test.
-4. An institutional decision requires a source or external owner.
+4. An organization-provided decision requires a source or external owner.
 5. A superseded ADR must point to its successor ADR.
 6. Requirement changes update affected use cases, traceability, architecture,
    and tests.
-7. Official academic documents retain authority over professional extensions.
+7. Preserved books in `docs/_local-books/` are reference material only;
+   they are not runtime inputs or substitutes for current project sources.
 
 ## Authority map
 
 | Artifact | Authority |
 |---|---|
-| Rubric and minimums | official academic documents |
+| Historical evaluation criteria minimums | Technical evidence gates in [`baseline-closure-checklist.md`](baseline-closure-checklist.md) |
 | Requirements and use cases | `docs/requirements/` after approval |
-| Technical decisions | `docs/adr/` |
+| Technical decisions | `docs/decisions/` |
 | Current context | `CONTEXT.md` |
 | Tests and evidence | `docs/quality/` |
 | SDD | `docs/spec/` |

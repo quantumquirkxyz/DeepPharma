@@ -1,8 +1,10 @@
 # Test Case Catalog
 
-**Version:** 0.1
-**Status:** Traceable index and final local validation reconciled 2026-12-05; most cases remain pending
-execution.
+- **Status:** Accepted
+- **Owner:** Project maintainer
+- **Date:** 2026-12-10
+- **Scope:** Scenario-to-test traceability for implemented and deferred behavior
+- **Verification:** Cross-check with `docs/requirements/requirements-traceability.json` and executed test output
 
 ## 1. Convention
 
@@ -66,7 +68,7 @@ pass independently. Alembic upgrade, downgrade and re-upgrade pass against
 a clean isolated SQLite database, and the disposable PostgreSQL Compose staging
 run applied migrations through `012_model_registry_and_drift`. PostgreSQL
 backup/restore smoke also passed with ephemeral validation credentials; these
-runs do not establish production readiness, institutional security, load,
+runs do not establish production readiness, external security, load,
 retention, or recovery objectives.
 
 CU-02, CU-06, CU-10..CU-12 and CU-14..CU-18 have no complete executable

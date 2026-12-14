@@ -20,23 +20,28 @@ test('release gate is fail-closed when evidence is pending', () => {
   assert.ok(artifact.decision.blockers.length > 0);
 });
 
-test('release gate records executable and output provenance', () => {
-  // The embedded full-gate run must not inherit the browser runtime library path
-  // of an outer gate run: the nested E2E checks would otherwise execute in full
-  // and blow this spawn's timeout, failing root-tests for an environmental reason.
-  const env = { ...process.env };
-  delete env.PLAYWRIGHT_RUNTIME_LIBS;
-  const result = spawnSync(process.execPath, [script, '--no-write'], {
-    cwd: root,
-    encoding: 'utf8',
-    timeout: 300000,
-    env,
-  });
-  const artifact = JSON.parse(result.stdout);
-  assert.ok(artifact.checks.length > 0);
-  for (const check of artifact.checks) {
-    assert.ok(Array.isArray(check.command));
-    assert.match(check.outputDigest, /^sha256:/);
-    assert.ok(check.cwd === root || check.cwd.startsWith(`${root}${path.sep}`));
-  }
-});
+test(
+  'release gate records executable and output provenance',
+  { skip: process.env.RELEASE_GATE_ROOT_TESTS === '1' },
+  () => {
+    // The embedded full-gate run must not recurse through this integration test.
+    // It also must not inherit the browser runtime library path of an outer gate
+    // run: nested E2E checks would otherwise execute in full and blow this
+    // spawn's timeout, failing root-tests for an environmental reason.
+    const env = { ...process.env };
+    delete env.PLAYWRIGHT_RUNTIME_LIBS;
+    const result = spawnSync(process.execPath, [script, '--no-write'], {
+      cwd: root,
+      encoding: 'utf8',
+      timeout: 300000,
+      env,
+    });
+    const artifact = JSON.parse(result.stdout);
+    assert.ok(artifact.checks.length > 0);
+    for (const check of artifact.checks) {
+      assert.ok(Array.isArray(check.command));
+      assert.match(check.outputDigest, /^sha256:/);
+      assert.ok(check.cwd === root || check.cwd.startsWith(`${root}${path.sep}`));
+    }
+  },
+);

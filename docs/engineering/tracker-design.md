@@ -74,6 +74,11 @@ Status also includes `status:needs-info`; it is distinct from
 `area:requirements`. `status:blocked` remains cross-cutting and
 `status:out-of-scope` is terminal.
 
+These tracker labels are an external workflow contract, not artifact lifecycle
+values. When tracker state is serialized into a software-engineering artifact,
+it must be mapped to the closest value in the closed artifact lifecycle
+vocabulary.
+
 Synchronization will be implemented through verifiable GitHub Actions
 automation or UI rules; it will not be assumed that GraphQL creates it.
 

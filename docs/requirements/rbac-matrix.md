@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-Provisionally define which capabilities each human actor may exercise. This matrix guides requirements, use cases, and security; it does not replace validation of institutional permissions.
+Provisionally define which capabilities each human actor may exercise. This matrix guides requirements, use cases, and security; it does not replace validation of organization-provided permissions.
 
 ## 2. Capabilities matrix
 

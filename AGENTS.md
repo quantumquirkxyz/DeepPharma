@@ -19,4 +19,4 @@ Never finish work as one commit when there are two or more independently reviewa
 
 ### Domain docs
 
-This is a single-context repository using root `CONTEXT.md` and `docs/adr/`. See `docs/reference/agents/domain.md`.
+This is a single-context repository using root `CONTEXT.md` and `docs/decisions/`. See `docs/reference/agents/domain.md`.

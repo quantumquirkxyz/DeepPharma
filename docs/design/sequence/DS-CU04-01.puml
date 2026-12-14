@@ -32,7 +32,7 @@ Detalle -> Control : 4.1 registrarRevision(DatosRevision, ActorContexto)
 Control -> Servicio : 4.1.1 registrarRevision(DatosRevision, ActorContexto)
 Servicio -> RepoRevision : 4.1.1.1 obtenerEstadoActual(UUID)
 RepoRevision --> Servicio : 4.1.1.2 estadoAnterior
-Servicio -> Servicio : 4.1.2 validarTransicionADR018(...)
+Servicio -> Servicio : 4.1.2 validarTransicionDEC006(...)
 alt válida y autorizada por ámbito
   Servicio -> RepoRevision : 4.1.3 guardarRevision(RevisionAlerta)
   RepoRevision --> Servicio : 4.1.4 PersistenciaRevision[confirmada]
@@ -46,7 +46,8 @@ else inválida o sin permiso
   end note
 end
 note bottom
-  BCE canónico. ActorContexto aplica autorización por ámbito; ADR-018 valida la transición.
+  BCE canónico. ActorContexto aplica autorización por ámbito según DEC-006;
+  la transición se valida antes de persistirla.
 No existe REVISADA; rechazo no invoca persistencia.
 end note
 @enduml

@@ -34,3 +34,21 @@ Documentation refinement may close when there is consistency among:
 - backend and frontend gates;
 - review of references and statuses;
 - final report with open items, owners, and impact.
+
+## Technical evidence gates
+
+These gates preserve the requirements formerly referenced by the evaluation criteria and
+Follow-up 3, expressed as repository controls rather than as unsupported
+execution claims:
+
+1. **Requirements gate:** every selected use case has stable rules, scenarios,
+   acceptance criteria, and bidirectional traceability.
+2. **Realization gate:** each design source and generated view expresses the
+   same scenario, with receivers, responsibilities, and failure paths visible.
+3. **Architecture gate:** logical, process, deployment, and data views agree on
+   boundaries; proposed integrations and nodes are labelled as unimplemented.
+4. **Evidence gate:** each acceptance criterion records its execution status,
+   reproducible oracle, source artifact, and limitations. A designed case is
+   never converted into a pass result.
+5. **Consistency gate:** generated diagrams, manifests, links, and technical
+   references are validated together before closure.

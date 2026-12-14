@@ -1,7 +1,7 @@
 # Requirements review
 
 **Status:** Documentary baseline for planning under validation; does not constitute
-institutional or productive approval or certification.
+organization-provided or productive approval or certification.
 
 ## Documentary coverage
 
@@ -21,7 +21,7 @@ institutional or productive approval or certification.
 - Each requirement uses a stable identifier.
 - Each requirement must have a case, scenario and test.
 - Performance goals are not considered met without measurement.
-- Institutional capacities do not become facts without a source.
+- Organization-provided capacities do not become facts without a source.
 - Candidate requirements are not confused with approved requirements.
 
 ## Findings
@@ -42,7 +42,7 @@ institutional or productive approval or certification.
 ## Approval
 
 The project owner authorizes this documentary baseline to derive architecture,
-MVP specifications and tickets. This authorization does not approve institutional
+MVP specifications and tickets. This authorization does not approve organization-provided
 requirements. The `Partial` and `Not executed` criteria are future traceable work;
 they are not presented as already implemented behavior. Where only diagrams, ADRs,
 or specifications exist, the status is `designed`, `proposed`, or `documentary
@@ -52,7 +52,7 @@ evidence`, never an execution claim.
 
 The requirements are classified into:
 
-- `academic`: required by the rubric;
+- `validation`: required evidence for the usability activity;
 -`MVP`: required for functional bullet tracer;
 -`future`: depends on unavailable data, contracts or decisions;
 -`candidate` - requires approval before entering scope.

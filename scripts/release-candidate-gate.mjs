@@ -39,7 +39,11 @@ function runCheck(check) {
   const result = spawnSync(check.command, check.args ?? [], {
     cwd: path.join(root, check.cwd ?? '.'),
     encoding: 'utf8',
-    env: { ...process.env, ...(check.env ?? {}) },
+    env: {
+      ...process.env,
+      ...(check.env ?? {}),
+      ...(check.id === 'root-tests' ? { RELEASE_GATE_ROOT_TESTS: '1' } : {}),
+    },
     timeout: check.timeoutMs ?? 120_000,
   });
   const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;

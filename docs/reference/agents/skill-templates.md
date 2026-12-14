@@ -47,7 +47,7 @@ The canonical skills are cross-harness artifacts, so the bundle targets the agen
 |---|---|---|---|
 | `setup-quirk-skills` | seed tracker/domain templates | Configure a repo for quirk workflows | `ask-to`, `triage`, `to-spec` |
 | `make-project` | `references/graphql.md` | Create and configure a GitHub Projects board | project users and work-item skills |
-| `domain-modeling` | `ADR-FORMAT.md`, `CONTEXT-FORMAT.md` | Record and maintain domain vocabulary | `grill-with-docs`, `triage`, `make-project` |
+| `domain-modeling` | `decision-record-format.md`, `CONTEXT-FORMAT.md` | Record and maintain domain vocabulary | `grill-with-docs`, `triage`, `make-project` |
 | `grill-with-docs` | context and ADR updates created during the interview | Sharpen the plan and write durable context | `automatic-refinement` |
 
 ### Routing and learning

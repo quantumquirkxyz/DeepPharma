@@ -1,7 +1,7 @@
 # Traceability matrix
 
 **Version:** 0.6
-**Status:** Final local validation reconciled 2026-12-05; row-level ledger validated, while institutional and production controls remain pending
+**Status:** Final local validation reconciled 2026-12-05; row-level ledger validated, while organization-provided and production controls remain pending
 
 The canonical row-level ledger is
 [`requirements-traceability.json`](requirements-traceability.json). It is validated
@@ -13,16 +13,16 @@ human-readable view.
 
 | Contract area | Code/endpoint | CU/scenarios | Evidence and boundary |
 |---|---|---|---|
-| Dataset loading, validation and preprocessing | `apps/api/app/data_pipeline.py` | CU-01, CU-07, CU-08 | Module tests pass within the 105-test API suite; primitives only, not complete institutional ingestion |
+| Dataset loading, validation and preprocessing | `apps/api/app/data_pipeline.py` | CU-01, CU-07, CU-08 | Module tests pass within the 105-test API suite; primitives only, not complete organization-provided ingestion |
 | Inventory and audit | `apps/api/app/inventory.py`, `apps/api/app/risk.py` | CU-05, CU-13; selected `ESC-CU04` audit paths | **105 API tests pass** in clean isolated SQLite; coverage was not recorded in this baseline; **2 advisory deprecation warnings**; local validation evidence is recorded without production assurance |
-| Risk run and dashboard | `POST /api/v1/risk/runs`, `GET /api/v1/alerts/dashboard` | CU-03, CU-04; manual/indeterminate and critical/empty scenarios | 2 focused tests pass plus API regression tests; remaining academic scenarios pending |
+| Risk run and dashboard | `POST /api/v1/risk/runs`, `GET /api/v1/alerts/dashboard` | CU-03, CU-04; manual/indeterminate and critical/empty scenarios | 2 focused tests pass plus API regression tests; remaining baseline scenarios pending |
 | External integration seam | `apps/api/app/integrations.py` | CU-09, CU-19 | 4 module tests pass with a simulated adapter; no real source contract verified |
 | Reports and exports | `apps/api/app/reports.py` | CU-17 | Endpoint code exists; no dedicated report/export acceptance test was executed |
-| Reproducible ML pipeline | `apps/api/app/ml_pipeline.py` | CU-02, CU-10, CU-11 | **Implemented and module-tested**: temporal split, seed/configuration/dataset/artifact digests, metrics, baseline and operational explanation; no institutional or clinical validity claim |
-| Model registry and drift | `apps/api/app/model_registry.py`, `apps/api/app/drift_monitoring.py`, migrations `018_model_registry` and `019_drift_observations`, `apps/api/tests/test_model_registry.py`, `apps/api/tests/test_drift_monitoring.py` | RF-02, RF-10, RF-11, RNF-14 | **Implemented and tested locally**: approval-gated lifecycle with baseline-comparison and temporal-validation evidence required before approval, hash-linked append-only events, kill switch, persisted drift observations, explicit non-claims of availability, clinical validity and institutional performance, and an explicit `alert_state` that records a degradation-alert handoff as pending until an alert is linked; no external registry, alert routing or production monitor |
+| Reproducible ML pipeline | `apps/api/app/ml_pipeline.py` | CU-02, CU-10, CU-11 | **Implemented and module-tested**: temporal split, seed/configuration/dataset/artifact digests, metrics, baseline and operational explanation; no organization-provided or clinical validity claim |
+| Model registry and drift | `apps/api/app/model_registry.py`, `apps/api/app/drift_monitoring.py`, migrations `018_model_registry` and `019_drift_observations`, `apps/api/tests/test_model_registry.py`, `apps/api/tests/test_drift_monitoring.py` | RF-02, RF-10, RF-11, RNF-14 | **Implemented and tested locally**: approval-gated lifecycle with baseline-comparison and temporal-validation evidence required before approval, hash-linked append-only events, kill switch, persisted drift observations, explicit non-claims of availability, clinical validity and organization-provided performance, and an explicit `alert_state` that records a degradation-alert handoff as pending until an alert is linked; no external registry, alert routing or production monitor |
 | Worker queue | `apps/api/app/job_queue.py` | RF-02, RNF-14 | **Implemented and tested locally**: durable SQLite queue, leases, retries, idempotency and cancellation; production broker/store and worker operations pending |
 | Observability/readiness | `apps/api/app/observability.py`, `GET /ready` | RNF-10, RNF-14 | **Implemented and tested locally**: redacted structured logs, trace/correlation headers, in-process metrics and database readiness; collector, dashboards, SLOs and on-call ownership pending |
-| Reports, datasets and users frontend | `apps/web/app/WorkspacePanels.tsx`, reports/admin/dataset routes | CU-01, CU-13, CU-17, CU-18 | **Implemented and verified** with 7 frontend tests, lint, typecheck and production build; browser acceptance, institutional roles and production identity integration pending |
+| Reports, datasets and users frontend | `apps/web/app/WorkspacePanels.tsx`, reports/admin/dataset routes | CU-01, CU-13, CU-17, CU-18 | **Implemented and verified** with 7 frontend tests, lint, typecheck and production build; browser acceptance, organization-provided roles and production identity integration pending |
 
 ## 0.1 Proposed promotion design
 
@@ -32,7 +32,7 @@ claimed by this slice.
 
 ## 1. Requirements traceability
 
-The final local validation is verified by the root npm suite (**859 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean institutional approval, production deployment, clinical validation or an external security assessment.
+The final local validation is verified by the root npm suite (**859 passed**), **105 API tests** with coverage not recorded in this baseline and 2 advisory deprecation warnings, and **7 frontend tests**. “Implemented” below means repository behavior covered by local checks; it does not mean organization-provided approval, production deployment, clinical validation or an external security assessment.
 
 | Need | Feature | Requirement | Use case | Scenario | Designed test/evidence |
 |---|---|---|---|---|---|
@@ -64,11 +64,11 @@ coverage only; it is not an execution claim.
 
 | State/condition | CU-03/CU-04 treatment | Evidence status |
 |---|---|---|
-| `INDETERMINADO` | Missing denominator or insufficient data; never converted to `OK`, and displayed separately from `OK`. | Designed; focused implementation test exists, full academic case pending |
+| `INDETERMINADO` | Missing denominator or insufficient data; never converted to `OK`, and displayed separately from `OK`. | Designed; focused implementation test exists, full case pending |
 | `DESACTUALIZADO` | Retain the prior result with date, origin and limitation; do not present it as current. | Designed/documentary; execution of `CP-CU03-05` and `CP-CU04-05` pending |
 | `FALLBACK_DETERMINISTA` | Explicit, auditable route only when authorised; never represented as `MODELO_ML`. | Designed/documentary; `CP-CU03-04` pending |
 | `ERROR` | Query or processing failure; do not reinterpret as empty or publish partial data as current. | Designed; `CP-CU04-03` and `CP-CU04-06` failure paths pending |
-| `VACIO` | No permitted matches; retain editable filters and distinguish from query error. | Designed; focused empty-state test exists, academic case pending |
+| `VACIO` | No permitted matches; retain editable filters and distinguish from query error. | Designed; focused empty-state test exists, case pending |
 | Audit | Preserve actor, date, previous/new state, origin, version, data/cut and limitation fields. | Documentary; broader audit acceptance pending |
 
 ## 3. Architecture evidence additions
@@ -76,9 +76,9 @@ coverage only; it is not an execution claim.
 | Criterion | Architecture evidence | Evidence status |
 |---|---|---|
 | Layered and ports/adapters | `logical-view.puml`, `architecture-document.md` | Proposed |
-| Source/model fallback policy | ADR-004, ADR-024, `process-cu03-01.puml`, QA-03 | Proposed |
-| Alert transition audit | ADR-018, `process-cu04-01.puml`, `RevisionAlerta` model | Proposed/documentary evidence |
-| MVP versus deferred deployment | ADR-005, `deployment-view.puml` | Proposed |
+| Source/model fallback policy | DEC-003, DEC-002, `process-cu03-01.puml`, QA-03 | Proposed |
+| Alert transition audit | DEC-006, `process-cu04-01.puml`, `RevisionAlerta` model | Proposed/documentary evidence |
+| MVP versus deferred deployment | DEC-008, `deployment-view.puml` | Proposed |
 | Traceable publication precondition | `process-view.puml`, process details | Proposed |
 
 ## Rules

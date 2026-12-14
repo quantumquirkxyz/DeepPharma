@@ -3,7 +3,7 @@
 This seam validates that a JSON artifact was built from the declared sources
 and that those sources did not change after the artifact was produced. It is an
 integrity and traceability validation; it does not certify content quality,
-clinical validity, or institutional integration.
+clinical validity, or organization-provided integration.
 
 ## Minimum contract
 
@@ -47,7 +47,7 @@ that succeeded.
   and reproducible evidence.
 - Expected evidence: `validation-report.json` and the output of
   `python3 -m json.tool`.
-- Out of scope: unrelated refactorings, institutional data,
+- Out of scope: unrelated refactorings, organization data,
   production certification, clinical claims, and modifications of
   artifacts when validation fails.
 - Residual risk: SHA-256 tests the accidental or deliberate integrity of the

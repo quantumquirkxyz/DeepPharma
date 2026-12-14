@@ -1,12 +1,11 @@
-#Requirements Decision Record
+# Requirements decision log
 
 | ID | Decision | Type | Evidence | Status |
 |---|---|---|---|---|
-| DEC-REQ-01 | MVP stock is non-negative integer in units | MVP Scope |`docs/adr/ADR-002-validacion-de-datasets.md`| Accepted for MVP |
-| DEC-REQ-02 | The deterministic baseline is not presented as validated ML | MVP Scope |`docs/adr/ADR-003-baseline-de-riesgo.md`| Accepted for MVP |
-| DEC-REQ-03 | real SALMI is out until it has an authorized contract | Integration |`docs/adr/ADR-004-salmi-adaptable.md`| Accepted |
-| DEC-REQ-04 | The SUS evaluation is academic and not necessarily an operational feature | Academic |`docs/requirements/use-cases/CU-06.md`| Provisional |
+| DEC-REQ-01 | MVP stock is a non-negative integer in units | MVP scope | [`DEC-003`](../decisions/DEC-003-data-policy.md) | Accepted for MVP |
+| DEC-REQ-02 | The deterministic baseline is not presented as validated ML | MVP scope | [`DEC-002`](../decisions/DEC-002-product-boundary.md) and [`DEC-003`](../decisions/DEC-003-data-policy.md) | Accepted for MVP |
+| DEC-REQ-03 | SALMI remains out until it has an authorized contract | Integration | [`DEC-003`](../decisions/DEC-003-data-policy.md) | Accepted |
+| DEC-REQ-04 | The SUS evaluation is an external validation activity, not an operational feature | Validation scope | [`use-case-catalog.md`](use-case-catalog.md) | Provisional |
 
-Pending institutional decisions remain in
-`docs/requirements/clarifications.md`; They are not replaced by assumptions of the
-team or agent.
+Pending stakeholder and deployment decisions remain in
+[`clarifications.md`](clarifications.md); they are not replaced by assumptions.

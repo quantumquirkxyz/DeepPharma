@@ -1,39 +1,39 @@
 @startuml data-model
-title Modelo logico de datos - DeepPharma
+!theme plain
 hide methods
 skinparam shadowing false
+skinparam classAttributeIconSize 0
 
-entity Usuario
-entity Rol
-entity CentroSalud
-entity Medicamento
-entity InventarioActual
-entity RegistroInventario
-entity ConjuntoDatos
-entity Experimento
-entity Modelo
-entity PrediccionRiesgo
-entity AlertaDesabastecimiento
-entity RevisionAlerta
-entity FuenteIntegracion
+class Usuario
+class CentroSalud
+class Medicamento
+class InventarioActual
+class RegistroInventario
+class ConjuntoDatos
+class PrediccionRiesgo
+class AlertaDesabastecimiento
+class RevisionAlerta
+class ApiIdempotency
+class Job
+class JobEffect
 
-Usuario }o--o{ Rol
-Usuario }o--o{ CentroSalud : ambito
+Usuario }o--o{ CentroSalud : assigned scope
 CentroSalud ||--o{ InventarioActual
 Medicamento ||--o{ InventarioActual
-InventarioActual ||--o{ RegistroInventario
-FuenteIntegracion ||--o{ ConjuntoDatos
-ConjuntoDatos ||--o{ Experimento
-Experimento ||--o{ Modelo
-Modelo ||--o{ PrediccionRiesgo
+InventarioActual ||--o{ RegistroInventario : append-only history
 InventarioActual ||--o{ PrediccionRiesgo
 PrediccionRiesgo ||--o{ AlertaDesabastecimiento
-AlertaDesabastecimiento ||--o{ RevisionAlerta
-Usuario ||--o{ RevisionAlerta
+AlertaDesabastecimiento ||--o{ RevisionAlerta : append-only history
+Usuario ||--o{ RevisionAlerta : actor
+Usuario ||--o{ ApiIdempotency : owner
+Job ||--o| JobEffect : one committed effect
 
-note bottom
-  Cada RevisionAlerta conserva estadoAnterior, estadoNuevo, actor,
-  fecha y observacion. Las claves y restricciones fisicas quedan
-  fuera de este seguimiento.
+note right of InventarioActual
+  Unique medicine + center.
+  Mutations require expected_version.
+end note
+note right of PrediccionRiesgo
+  Keeps origin, model version,
+  limitations and trace identity.
 end note
 @enduml

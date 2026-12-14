@@ -9,7 +9,7 @@ The documentation maintains a coherent separation between:
 
 - technical decisions accepted for the MVP;
 - proposals subject to validation;
-- pending institutional decisions;
+- pending organization-provided decisions;
 - designed tests;
 - executed evidence;
 - implementation gaps.
@@ -17,8 +17,8 @@ The documentation maintains a coherent separation between:
 ## Executed verifications
 
 - 19 use-case specifications present.
-- 35 ADRs registered in the index.
-- 11 PlantUML sources present.
+- 8 accepted decisions registered in the index.
+- 17 PlantUML sources present.
 - Backend: 12 tests passed.
 - Frontend: lint and build passed.
 - `grill-with-docs` artifact JSON valid.
@@ -32,26 +32,26 @@ The documentation maintains a coherent separation between:
 ### Implementation
 
 - reproducible ML pipeline not yet implemented;
-- alert management has scaffolding/partial seams only; the complete ADR-018 state machine, visible state actions, transition enforcement and reopening remain unimplemented;
+- alert management has scaffolding/partial seams only; the complete DEC-006 state machine, visible state actions, transition enforcement and reopening remain unimplemented;
 - simulated notifications pending;
 - versioned API, pagination, limits, and idempotency pending;
 - protection of data endpoints not yet complete.
 
-The plan's “partially implemented” wording refers only to scaffolding and partial seams. It does not claim implementation of the ADR-018 machine. Related tests are designed/documented but not executed; this review records documentation consistency, not runtime evidence.
+The plan's “partially implemented” wording refers only to scaffolding and partial seams. It does not claim implementation of the DEC-006 machine. Related tests are designed/documented but not executed; this review records documentation consistency, not runtime evidence.
 
-### Academic publication
+### External publication
 
 - SUS protocol, sample, and execution pending;
 - performance benchmarks pending;
 - final co-evaluation evidence pending;
-- institutional validation and external semantic evidence for use cases pending.
+- organization-provided validation and external semantic evidence for use cases pending.
 
-### Institutional production
+### Organization-provided production
 
 - SALMI contract;
 - data authorization and classification;
 - specific permissions by center;
-- institutional retention;
+- organization-provided retention;
 - representative environment and SLO/RPO/RTO;
 - quantitative ML approval criteria.
 

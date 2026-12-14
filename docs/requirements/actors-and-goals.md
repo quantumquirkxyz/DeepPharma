@@ -1,8 +1,8 @@
 # Catalog of actors and objectives
 
-**Status:** Canonical draft for Seguimiento 1; pending institutional validation
+**Status:** Canonical draft; pending stakeholder validation
 **Version:** 0.1
-**Source:** DeepPharma academic baseline and confirmed team decisions
+**Source:** DeepPharma requirements baseline and confirmed team decisions
 **Last update:** 2026-11-25
 
 ## 1. Purpose
@@ -35,7 +35,7 @@ The main value actor is `ACT-02` Pharmacist.
 
 SALMI's lack of technical contract is a risk and a restriction. The first MVP will not assume direct access to SALMI; You may use authorized synthetic or public data and adapters.
 
-The data from the Open Data Portal must record origin, version, download date and quality controls. Public, synthetic and institutional data will be distinguished.
+The data from the Open Data Portal must record origin, version, download date and quality controls. Public, synthetic and organization data will be distinguished.
 
 ## 4. High-level use cases
 
@@ -43,23 +43,40 @@ The data from the Open Data Portal must record origin, version, download date an
 | --- | --- | --- | --- |
 |CU-01| Record historical inventory data |ACT-01| Load, validate and prepare historical data |
 |CU-02| Train and evaluate ML models |ACT-03| Compare and register an approved model |
-|CU-03| Generate risk predictions |ACT-01 in the current academic realization; ACT-02/ACT-05 only as institution/RBAC-authorizable variants; internal scheduled event for automation | Produce traceable forecasts with a declared horizon |
-|CU-04| View prioritized alerts |ACT-02/ACT-05, subject to institutional authorization/RBAC | View and review prioritized alerts |
+|CU-03| Generate risk predictions |ACT-01 in the current realization; ACT-02/ACT-05 only as authorized RBAC variants; internal scheduled event for automation | Produce traceable forecasts with a declared horizon |
+|CU-04| View prioritized alerts |ACT-02/ACT-05, subject to organization-provided authorization/RBAC | View and review prioritized alerts |
 |CU-05| Manage inventory in real time |ACT-02/ACT-05| Register, validate and consult inventory |
 
-`CU-06 Evaluate usability with SUS` is a sixth academic specification required by the rubric. It is an external validation activity and does not imply that DeepPharma implements a SUS module.
+`CU-06 Evaluate usability with SUS` is an external product-validation activity. It does not imply that DeepPharma implements a SUS module.
 
-This separation is an explicit academic decision: `CU-06` will have its own specification, scenarios and traceability, but will be classified as a product validation activity.
+`CU-06` has its own specification, scenarios, and traceability, but remains a product-validation activity.
 
 ## 5. Confirmed refinements
 
-- `CU-05` remains a complete academic specification and is refined into registration, validation and querying according to actual objectives. Auto-discovery will not artificially become a stand-alone actor or use case.
+- `CU-05` remains a complete use-case specification and is refined into registration, validation, and querying according to actual objectives. Auto-discovery will not become a stand-alone actor or use case.
 - `CU-02` separates model training and evaluation from `CU-03`, which represents operational inference.
 - `CU-04` will be refined into querying, filtering, detail, acknowledgment and export when each element represents a reusable and traceable objective.
-- MVP notification is simulated/logged only: the system records the attempted notification and its result, without institutional delivery. Real delivery through `EXT-03` is outside MVP and requires an explicit contract.
+- MVP notification is simulated/logged only: the system records the attempted notification and its result, without organization-provided delivery. Real delivery through `EXT-03` is outside MVP and requires an explicit contract.
 - Internal timers and automations are not external actors.
 
-## 6. Pending and required evidence
+## 6. Assumptions for the current business-process model
+
+The following assumptions are live model inputs, not confirmed organization-provided
+facts. They must remain visible until a source or stakeholder validation
+replaces them:
+
+- `ASM-01`: the pharmacist records or consults current stock.
+- `ASM-02`: the pharmacy administrator can record or consult stock within an
+  assigned operational scope.
+- `ASM-03`: stock review can reveal a replenishment need.
+- `ASM-04`: a replenishment request is handled by a central warehouse or
+  procurement process outside DeepPharma.
+- `ASM-05`: SALMI or another existing system may support stock registration,
+  subject to an authorized integration contract.
+- `ASM-06`: an unavailable medicine may require an operational response or
+  alternative, but DeepPharma does not decide clinical treatment.
+
+## 7. Pending and required evidence
 
 - Confirm permissions, contract and SALMI integration format.
 - Verify availability, stability and license of the historical source of the Open Data Portal.

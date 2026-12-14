@@ -1,0 +1,26 @@
+@startuml execution
+!theme plain
+left to right direction
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+component "POST /api/v1/jobs" as submit
+component "Auth + scope\n+ payload validation" as validate
+database "SQLiteJobStore" as store
+component "LocalJobWorker" as worker
+component "Registered handler" as handler
+component "job_effects\n(one effect)" as effects
+
+submit --> validate
+validate --> store : create / replay
+store --> worker : claim + lease
+worker --> handler : bounded execution
+handler --> worker : result / failure
+worker --> store : complete / retry / fail
+store --> effects : atomic effect record
+
+note bottom of store
+  States: PENDIENTE, EJECUTANDO, REINTENTANDO,
+  COMPLETADO, FALLIDO, CANCELADO
+end note
+@enduml

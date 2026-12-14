@@ -1,7 +1,8 @@
 # Initial API Contracts
 
 **Version:** 0.2
-**Status:** Propuesta conceptual para planificación; boundary and OpenAPI details pending implementation
+**Status:** Conceptual planning baseline; boundary and OpenAPI details pending
+implementation
 **Source:** use cases and architecture
 
 ## Principles
@@ -16,7 +17,7 @@
 ## Candidate Resources
 
 All paths in this section are relative to the global `/api/v1` prefix required by
-ADR-011. Thus `/datasets` is exposed as `/api/v1/datasets` in the MVP contract.
+DEC-005. Thus `/datasets` is exposed as `/api/v1/datasets` in the MVP contract.
 `/datasets` is the canonical dataset resource. `/historical-datasets` is only a
 candidate compatibility alias and is not a current route or implementation claim.
 
@@ -56,22 +57,21 @@ candidate compatibility alias and is not a current route or implementation claim
 
 | Resource | Entities | Minimum security | Status |
 |---|---|---|---|
-| `/inventory` | `InventarioActual`, `RegistroInventario` | `inventory:read/write` + explicit center assignment | Implemented |
-| `/datasets` | `ConjuntoDatos` | `inventory:write` + explicit center assignment | Implemented |
+| `/inventory` | `InventarioActual`, `RegistroInventario` | `inventory:read/write` + explicit center scope binding | Implemented |
+| `/datasets` | `ConjuntoDatos` | `inventory:write` + explicit center scope binding | Implemented |
 | `/predictions` | `PrediccionRiesgo` | `inventory:read` | Conceptual |
-| `/alerts` | `AlertaDesabastecimiento`, `RevisionAlerta` | read/manage + explicit center assignment | Implemented |
+| `/alerts` | `AlertaDesabastecimiento`, `RevisionAlerta` | read/manage + explicit center scope binding | Implemented |
 | `/integrations` | external sources | administration | Not implemented |
 
-`RevisionAlerta` is the only current API and data-model name; historical naming is
-isolated in the [migration note](../architecture/notes/alerta-revision-migracion.md).
-This document does not claim production approval.
+`RevisionAlerta` is the current API and data-model name. This document describes
+the local contract and does not claim production approval.
 
 ## Runtime Notes
 
-All routes are under `/api/v1`. Center access is deny-by-default through `usuarios_centros`; an empty assignment returns no data or 403 for mutations. `RevisionAlerta` is canonical, append-only and hash-linked, while `/history` and request field `comentario` remain documented historical aliases. Risk coverage follows ADR-057 and reports `INDETERMINADO` when consumption data is absent. Critical-condition notifications are persisted idempotently in `notificaciones_simuladas` after the alert transaction; no delivery is claimed. The MVP remains synchronous; scheduler/queue/worker extensions remain deferred by ADR-005.
+All routes are under `/api/v1`. Center access is deny-by-default through `usuarios_centros`; an empty scope binding returns no data or 403 for mutations. `RevisionAlerta` is canonical, append-only and hash-linked, while `/history` and request field `comentario` remain documented historical aliases. Risk coverage follows DEC-001 and reports `INDETERMINADO` when consumption data is absent. Critical-condition notifications are persisted idempotently in `notificaciones_simuladas` after the alert transaction; no delivery is claimed. The MVP remains synchronous; scheduler/queue/worker extensions remain deferred by DEC-008.
 
 Dataset application is transactional: `POST /datasets` and `POST /datasets/validate` validate every record, require every referenced center to belong to the authenticated user, persist the dataset, and apply valid rows to `InventarioActual` plus `RegistroInventario` in one database transaction. A rejected dataset is retained for validation traceability but never changes inventory. Authorization is all-or-nothing for mixed-center payloads; persistence errors roll back both dataset and inventory changes and return a safe `409` with the request `traceId`. Dataset inventory history uses `fuente=DATASET`, the authenticated actor, and the propagated/generated `traceId`.
 
 ## Decisions Pending Closure
 
-OpenAPI publication, pagination, domain codes and institutional thresholds remain pending; runtime uses explicit provisional configuration and does not claim production approval.
+OpenAPI publication, pagination, domain codes and organization-provided thresholds remain pending; runtime uses explicit provisional configuration and does not claim production approval.

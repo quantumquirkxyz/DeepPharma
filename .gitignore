@@ -34,8 +34,8 @@ htmlcov/
 .opencode/
 .reports/review/
 
-# Local academic source material is referenced by the source register but is
-# not redistributed as part of the repository.
-docs/academic_docs/
+# Local third-party reference material is not redistributed as part of the
+# repository.
+docs/_local-books/
 .neon
 node_modules/

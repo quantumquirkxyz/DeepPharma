@@ -1,42 +1,32 @@
-# Observability Design
+# Observability
 
-**Status:** Non-invasive local baseline implemented and tested; production collection, ownership and numeric SLOs remain pending measurement.
+- **Status:** Accepted
+- **Owner:** Project maintainer
+- **Date:** 2026-12-10
+- **Scope:** Local logs, health checks, metrics, and audit events
+- **Verification:** `apps/api/tests/test_observability.py` and `apps/api/tests/test_security_hardening.py`
 
 ## Signals
 
-| Signal | Content | Use |
+| Signal | Required content | Purpose |
 |---|---|---|
-| Logs | JSON event, level, redacted fields, correlation ID, `traceId`, duration, result | diagnosis |
-| Metrics | in-process requests, errors, latency, status codes and workflow counts | local capacity and health |
-| Traces | API, persistence, import, ML, and adapters | causality |
-| Audit | actor, action, previous/new status, source | compliance |
+| Logs | JSON event, level, redacted fields, correlation ID, `traceId`, duration, result | Diagnosis |
+| Metrics | In-process requests, errors, latency, status codes, workflow counts | Local health |
+| Health | `/health`, `/ready`, `/health/readiness` | Liveness and dependency state |
+| Audit | Actor, action, scope, previous/new state, source | Accountability |
 
-## Dashboards
+`ObservabilityMiddleware` supplies `X-Correlation-Id` and `X-Trace-Id`.
+`/health` is liveness; readiness checks the database and returns `503` when
+the dependency is unavailable. Compose rotates local JSON logs. The worker
+health check covers process/readiness state, not a durable monitoring service.
 
-- API and database health;
-- validation/import;
-- ML training/evaluation;
-- alerts and transitions;
-- external sources;
-- security and authorization errors.
+## Rules
 
-## Alerts
+- Never log secrets, bearer tokens, passwords, or unclassified sensitive data.
+- Keep identifiers sufficient for diagnosis without copying payloads.
+- Do not present a local metric as a production SLO.
+- Link alerts and incident records to the relevant runbook.
+- Close an incident only after evidence and verification are recorded.
 
-Thresholds must be approved after measurement. Rules must avoid duplicate alerts,
-include context, and link to a runbook.
-
-## Local Baseline
-
-Compose uses the Docker `json-file` driver with 10 MiB maximum file size and
-three retained files for PostgreSQL, API, and web containers. Uvicorn access logging is enabled in the API image. `ObservabilityMiddleware` adds `X-Correlation-Id` and `X-Trace-Id`; `/ready` evaluates the database check and returns `503` when it fails. No secret, bearer token, password, or institutional payload should be logged. The Compose worker has a health check, but queue depth and job latency are not exported as production metrics.
-
-## Operational Boundary
-
-The implementation is verified by the observability tests and the 98-test API suite. A production collector, durable metrics backend, dashboards, alert threshold approval, retention policy and on-call response are not configured.
-
-## Do Not
-
-- log secrets;
-- log sensitive data without classification;
-- present a development metric as a production SLO;
-- close an incident without evidence.
+Durable collectors, dashboards, alert thresholds, retention, and on-call
+ownership are not configured here ([DEC-008](../decisions/DEC-008-operations.md)).

@@ -37,7 +37,7 @@ def calculate_coverage(
     *,
     ventana_dias: int = 30,
 ) -> float | None:
-    """ADR-057 coverage; None is INDETERMINADO, never zero risk."""
+    """Risk coverage; None is INDETERMINADO, never zero risk."""
     if (
         unidades_consumidas is None
         or dias_validos is None

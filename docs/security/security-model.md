@@ -1,37 +1,37 @@
-# Security and Privacy Model
+# Security Model
 
-**Status:** Proposed; pending institutional validation.
+- **Status:** Accepted
+- **Owner:** Project maintainer
+- **Date:** 2026-12-10
+- **Scope:** Open Source application security, data handling, and local evidence
+- **Verification:** API authorization/security tests, documentation checks, and review against DEC-003 and DEC-006
 
-## Identity and Authorization
+This document defines the repository security baseline. It does not claim an
+external security assessment, deployment certification, or clinical assurance.
 
-- OAuth2 Bearer/JWT for the tracer bullet.
-- RBAC in the backend, not only in the interface.
-- Separate the role from the health-center scope.
-- Apply least privilege and deny by default.
-- Audit role changes, assignments, and sensitive actions.
+## Identity and authorization
 
-## Data
+- Enforce bearer-token validation in the backend, not only in the web client.
+- Apply role and resource scope together.
+- Deny by default; users cannot elevate their own privileges.
+- Audit reads, mutations, role changes, scope bindings, and denied actions.
+- Do not expose data for an empty or unauthorized scope.
 
-- Do not store secrets in code, logs, or fixtures.
-- Classify data as synthetic, public, or authorized institutional data.
-- Do not use institutional data until authorization and an approved retention
-  policy are in place.
-- Do not present the absence of data as zero risk.
+These rules are defined by [DEC-006](../decisions/DEC-006-authorization.md).
 
-## Threats to Review
+## Data and secrets
 
-- cross-center access;
-- privilege escalation;
-- expired or reused tokens;
-- dataset exposure;
-- injection through imported files;
-- leakage through errors and logs;
-- abuse of evaluation endpoints.
+- Use only synthetic, public, or explicitly authorized data.
+- Fixtures declare their source and imports retain origin, version, validation
+  status, and date ([DEC-003](../decisions/DEC-003-data-policy.md)).
+- Never commit secrets or place them in logs, fixtures, errors, or evidence.
+- Treat missing data as unknown, not as proof of zero risk.
+- Keep credentials in the environment or an approved secret store.
 
-## Required Evidence
+## Threats and required checks
 
-- positive and negative authorization tests;
-- secret review;
-- per-center scope tests;
-- approved retention policy;
-- incident and response records.
+Review cross-scope access, privilege escalation, token misuse, imported-file
+injection, sensitive error/log leakage, and abuse of evaluation endpoints.
+Evidence must include positive and negative authorization tests, secret review,
+scope tests, and a redacted incident record. Repository tests are implementation
+evidence, not a substitute for an independent assessment.

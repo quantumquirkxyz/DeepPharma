@@ -1,5 +1,11 @@
 # Release evidence — 2026-12-09
 
+- **Status:** Accepted
+- **Owner:** Project maintainer
+- **Date:** 2026-12-09
+- **Scope:** Historical local Open Source MVP validation
+- **Verification:** Re-run the commands in the table before relying on this record
+
 ## Executed evidence
 
 | Area | Result | Evidence |
@@ -20,7 +26,7 @@
 
 ## Remaining boundary
 
-External production deployment, clinical validity, SALMI integration,
-and production RPO/RTO remain outside this open-source MVP evidence run. SUS, load/concurrency,
-external security, ML model approval, the ADR-022 approved performance benchmark and
-human review remain not executed; the gate stays blocked until that evidence exists.
+External production deployment, clinical validity, external integrations, and
+production recovery objectives remain outside this evidence run. Usability,
+load/concurrency, external security, model approval, approved performance
+benchmarking, and human review remain not executed.
