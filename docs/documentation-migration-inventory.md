@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: Existing documentation migration to the Open Source information architecture
+- Verification: `npm run docs:check` validates the inventory's links and manifest.
 
 ## Classification rules
 

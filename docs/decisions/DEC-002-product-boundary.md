@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: Open Source product capabilities and exclusions
+- Verification: Review against `CONTEXT.md` and run the repository test and documentation gates.
 
 ## Context
 

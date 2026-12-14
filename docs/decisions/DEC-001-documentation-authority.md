@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: Maintained project documentation
+- Verification: `npm run docs:check` verifies decision indexing and local links.
 
 ## Context
 

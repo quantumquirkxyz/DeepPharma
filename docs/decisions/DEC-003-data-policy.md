@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: Data used by development, fixtures, and product workflows
+- Verification: Run the data-policy tests and `npm run docs:check`.
 
 ## Context
 

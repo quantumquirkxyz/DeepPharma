@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: Local operation, recovery, and observability
+- Verification: Run the documented local checks and record environment and evidence scope.
 
 ## Context
 

@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: Application structure
+- Verification: Run the architecture checks and `npm test`.
 
 ## Context
 

@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: Verification of application and documentation behavior
+- Verification: Run `npm test` and inspect the resulting evidence.
 
 ## Context
 

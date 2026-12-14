@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-12-10
 - Owner: Project maintainer
+- Scope: Automated validation of maintained project documentation
+- Verification: `npm run docs:check` runs the blocking documentation gate.
 
 ## Blocking checks
 

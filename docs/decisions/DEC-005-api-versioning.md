@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: Public HTTP API
+- Verification: Run API contract tests and `npm run docs:check`.
 
 ## Context
 

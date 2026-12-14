@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: All maintained project documentation
+- Verification: `npm run docs:check` validates metadata, links, and the manifest.
 
 ## Purpose
 

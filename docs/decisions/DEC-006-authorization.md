@@ -4,6 +4,7 @@
 - Date: 2026-12-10
 - Owner: Project maintainer
 - Scope: User actions and data access
+- Verification: Run authorization and API contract tests.
 
 ## Context
 

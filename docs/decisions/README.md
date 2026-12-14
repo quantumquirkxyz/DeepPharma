@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-12-10
 - Owner: Project maintainer
+- Scope: Decision record format and index for accepted technical decisions
+- Verification: `npm run docs:check` validates decision indexing, metadata, and links.
 
 This directory is the decision record surface for DeepPharma. Existing
 historical records are not retained. These decisions are derived from the

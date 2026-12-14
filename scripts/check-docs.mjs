@@ -10,6 +10,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 
 const repo = process.cwd();
 const docsRoot = path.join(repo, "docs");
@@ -55,6 +56,22 @@ async function walk(directory) {
 
 function add(findings, category, detail) {
   findings.push({ category, ...detail });
+}
+
+export function checkNormativeMetadata(file, text, findings, relativePath = relative(file)) {
+  const status = text.match(/^- Status:\s*(.+)$/im)?.[1]?.trim().toLowerCase();
+  if (status !== "accepted") return;
+
+  const required = ["Owner", "Status", "Date", "Scope", "Verification"];
+  for (const field of required) {
+    const pattern = new RegExp(`^- ${field}:\\s*\\S`, "im");
+    if (!pattern.test(text)) {
+      add(findings, "normative-metadata-missing", {
+        file: relativePath,
+        field,
+      });
+    }
+  }
 }
 
 async function checkLinks(files, findings) {
@@ -178,6 +195,7 @@ async function checkDecisions(files, findings) {
 async function checkStatuses(files, findings) {
   for (const file of files.filter((item) => item.endsWith(".md"))) {
     const text = await readFile(file, "utf8");
+    checkNormativeMetadata(file, text, findings);
     for (const match of text.matchAll(/\bstatus:([a-z][a-z0-9-]*)\b/giu)) {
       const value = match[1].toLowerCase();
       if (!STATUS_VOCABULARY.has(value)) {
@@ -202,30 +220,40 @@ function printReport(mode, findings) {
   console.log(JSON.stringify({ mode, findings, counts, total: findings.length }, null, 2));
 }
 
-const mode = process.argv[2] ?? "inventory";
-if (!["inventory", "enforce"].includes(mode)) {
-  console.error("Usage: node scripts/check-docs.mjs [inventory|enforce]");
-  process.exit(2);
+export async function run(mode = "inventory") {
+  if (!["inventory", "enforce"].includes(mode)) {
+    throw new Error("Usage: node scripts/check-docs.mjs [inventory|enforce]");
+  }
+
+  const files = await walk(docsRoot);
+  const findings = [];
+  await checkLinks(files, findings);
+  await checkManifest(files, findings);
+  await checkScope(files, findings);
+  await checkIndexes(files, findings);
+  await checkDecisions(files, findings);
+  await checkStatuses(files, findings);
+
+  printReport(mode, findings);
+  return findings;
 }
 
-const files = await walk(docsRoot);
-const findings = [];
-await checkLinks(files, findings);
-await checkManifest(files, findings);
-await checkScope(files, findings);
-await checkIndexes(files, findings);
-await checkDecisions(files, findings);
-await checkStatuses(files, findings);
-
-printReport(mode, findings);
-
-if (mode === "enforce") {
-  const blockingFindings = findings.filter(
-    (finding) =>
-      finding.category === "broken-link" ||
-      finding.category === "decision-not-indexed" ||
-      finding.category.startsWith("manifest-") ||
-      finding.category === "academic-scope",
-  );
-  process.exit(blockingFindings.length ? 1 : 0);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    const findings = await run(process.argv[2] ?? "inventory");
+    if ((process.argv[2] ?? "inventory") === "enforce") {
+      const blockingFindings = findings.filter(
+        (finding) =>
+          finding.category === "broken-link" ||
+          finding.category === "decision-not-indexed" ||
+          finding.category.startsWith("manifest-") ||
+          finding.category === "normative-metadata-missing" ||
+          finding.category === "academic-scope",
+      );
+      process.exit(blockingFindings.length ? 1 : 0);
+    }
+  } catch (error) {
+    console.error(error.message);
+    process.exit(2);
+  }
 }
