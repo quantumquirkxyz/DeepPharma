@@ -54,7 +54,7 @@ document addition, removal, or rename.
 
 ## 4. Purge reconciliation
 
-- References to deleted `academic/`, `sources/`, and `follow-ups/` documents
+- References to deleted `external/`, `sources/`, and `follow-ups/` documents
   were removed or changed to an explicit historical note.
 - CU-03 and CU-04 retain their scenario and state information; their deleted
   prototype SVGs are not presented as implementation evidence.
@@ -62,7 +62,7 @@ document addition, removal, or rename.
   pointing to the deleted process audit.
 - The diagram validation note now names only current PlantUML/SVG inputs.
 - Historical evidence rows remain clearly labelled as historical or not
-  executed; they do not become claims of production or institutional assurance.
+  executed; they do not become claims of production or external assurance.
 - Verification expectations remain represented by the technical evidence gates
   in `baseline-closure-checklist.md`.
 
@@ -82,7 +82,7 @@ Relevant results:
 | Manifest missing/stale entries | PASS |
 | Manifest file count | PASS (`180`) |
 | Nine books preserved locally | PASS |
-| Academic-scope findings | PASS (local-only books excluded from the active tree) |
+| External-scope findings | PASS (local-only books excluded from the active tree) |
 | Missing directory indexes | Informational findings |
 | Status vocabulary findings | Informational findings |
 

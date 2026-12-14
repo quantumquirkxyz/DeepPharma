@@ -9,7 +9,7 @@ The documentation maintains a coherent separation between:
 
 - technical decisions accepted for the MVP;
 - proposals subject to validation;
-- pending institutional decisions;
+- pending organization-provided decisions;
 - designed tests;
 - executed evidence;
 - implementation gaps.
@@ -39,19 +39,19 @@ The documentation maintains a coherent separation between:
 
 The plan's “partially implemented” wording refers only to scaffolding and partial seams. It does not claim implementation of the DEC-006 machine. Related tests are designed/documented but not executed; this review records documentation consistency, not runtime evidence.
 
-### Academic publication
+### External publication
 
 - SUS protocol, sample, and execution pending;
 - performance benchmarks pending;
 - final co-evaluation evidence pending;
-- institutional validation and external semantic evidence for use cases pending.
+- organization-provided validation and external semantic evidence for use cases pending.
 
-### Institutional production
+### Organization-provided production
 
 - SALMI contract;
 - data authorization and classification;
 - specific permissions by center;
-- institutional retention;
+- organization-provided retention;
 - representative environment and SLO/RPO/RTO;
 - quantitative ML approval criteria.
 

@@ -74,7 +74,7 @@
 |ESC-CU15-03|CU-15| Alternate | Register external replacement action |CP-CU15-03|
 |ESC-CU15-04|CU-15| Alternate | Resolve alert |CP-CU15-04|
 |ESC-CU15-05|CU-15| Exception | Invalid transition |CP-CU15-05|
-|ESC-CU16-01|CU-16| Main | Critical notification attempt recorded (simulated; no institutional delivery) |CP-CU16-01|
+|ESC-CU16-01|CU-16| Main | Critical notification attempt recorded (simulated; no organization-provided delivery) |CP-CU16-01|
 |ESC-CU16-02|CU-16| Alternate | Alert visible on dashboard |CP-CU16-02|
 |ESC-CU16-03|CU-16| Exception | External service not available |CP-CU16-03|
 |ESC-CU16-04|CU-16| Alternate | Retry without duplication |CP-CU16-04|
@@ -120,7 +120,7 @@ and performance values as validation hypotheses or evaluation objectives.
 
 ### CU-04 — View and manage prioritized alerts
 
-**Common actors and rules:** `ACT-02`/`ACT-05` are variants subject to institutional RBAC/authorization; apply `DEC-006`, authorized scope/minimum privilege, visible origin, `VACIO` distinct from `ERROR`, `DESACTUALIZADO` not current, and no `REVISADA` state. The priority order is a candidate criterion pending validation.
+**Common actors and rules:** `ACT-02`/`ACT-05` are variants subject to organization-provided RBAC/authorization; apply `DEC-006`, authorized scope/minimum privilege, visible origin, `VACIO` distinct from `ERROR`, `DESACTUALIZADO` not current, and no `REVISADA` state. The priority order is a candidate criterion pending validation.
 
 | ID and canonical name | Actor | Initial state / preconditions | Trigger | Numbered steps with traceability | Result / postcondition | Alternate flows / exceptions | Rules applied | Prototype trace |
 |---|---|---|---|---|---|---|---|---|
@@ -150,4 +150,4 @@ and performance values as validation hypotheses or evaluation objectives.
 - Main, critical and exception scenarios have priority for testing.
 - Each scenario must derive from a numbered flow of its use case.
 - Identifiers are stable and are not reused.
-- F1-selected scenario steps must identify their requirement and prototype trace; the prototype is conceptual evidence, not implementation or institutional approval.
+- F1-selected scenario steps must identify their requirement and prototype trace; the prototype is conceptual evidence, not implementation or organization-provided approval.

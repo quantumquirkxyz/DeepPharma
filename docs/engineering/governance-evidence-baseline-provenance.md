@@ -8,7 +8,7 @@
 
 ## 1. Problem
 
-DeepPharma needs a durable, reviewable governance and traceability foundation before any MVP requirement can be considered executed. Current execution evidence is partial: some criteria have traceable tests, others have only an academic design without execution, and none can be declared complete without a test oracle and an explicit evidence record.
+DeepPharma needs a durable, reviewable governance and traceability foundation before any MVP requirement can be considered executed. Current execution evidence is partial: some criteria have traceable tests, others have only an unexecuted design without execution, and none can be declared complete without a test oracle and an explicit evidence record.
 
 This sub-spec defines the atomic requirements, observable acceptance criteria, verification seam, test oracle, and evidence expectation for each criterion AC-01–AC-14, under the governed exception in DEC-001.
 
@@ -22,8 +22,8 @@ This sub-spec defines the atomic requirements, observable acceptance criteria, v
 ## 3. Non-objectives
 
 - Production certification.
-- Clinical or institutional validity.
-- Integrations outside the Parent Spec (real SALMI, institutional notifications, unauthorized data).
+- Clinical or organization-provided validity.
+- Integrations outside the Parent Spec (real SALMI, external notifications, unauthorized data).
 - Implementation of product behavior beyond the scope of traceability and evidence.
 
 ## 4. Acceptance criteria (traceability to AC-01–AC-14)
@@ -45,7 +45,7 @@ Each criterion states: atomic requirement, verification seam, test oracle, evide
 | AC-11 | Mock adapter complies with the integration port (US-04) | `DEC-003` | No adapter test exists yet | Adapter complies with the port | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
 | AC-12 | Source failure does not silently mutate inventory (US-04) | `DEC-003` | No failure integration test exists yet | Inventory without silent mutation | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
 | AC-13 | Synchronization records source, result, and error (US-04) | `DEC-003` | No synchronization test exists yet | Record of source, result, and error | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
-| AC-14 | Mock notifications: attempt, result, error, retry (US-04) | `DEC-008` | No notification adapter test exists yet | Record without real institutional delivery | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
+| AC-14 | Mock notifications: attempt, result, error, retry (US-04) | `DEC-008` | No notification adapter test exists yet | Record without real organization-provided delivery | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
 
 **Status legend:** `Executed` = test with direct evidence for the criterion; `Partial` = tracer bullet covers only part of the criterion; `Not executed` = design or ADR exists without executable evidence.
 

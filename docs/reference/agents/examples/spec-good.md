@@ -49,7 +49,7 @@ Add a workflow that publishes a request as structured work with acceptance crite
 
 ## Out of Scope
 
-- Automatic assignment.
+- Automatic scope binding.
 
 ## Risks and Open Questions
 

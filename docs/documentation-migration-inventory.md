@@ -9,7 +9,7 @@
 
 - `rewrite`: useful content that must be expressed in the new structure;
 - `keep`: already valid and aligned with the new policy;
-- `remove`: academic, historical, duplicated, or invalid content;
+- `remove`: external, historical, duplicated, or invalid content;
 - `replace`: a new document is required before the current one is removed.
 
 ## Initial classification
@@ -20,16 +20,16 @@
 | `README.md` | rewrite | `README.md` | Open Source entry point. |
 | `docs/README.md` | rewrite | `docs/README.md` | Diataxis navigation. |
 | `docs/decisions/` | remove | `docs/decisions/` | Existing decisions are deleted and rebuilt from zero. |
-| `docs/academic/` | remove | none | Academic authority and deliverables removed. |
-| `docs/follow-ups/` | remove | none | Historical academic deliverables removed. |
-| `docs/sources/` | remove | none | Academic source authority removed. |
+| `docs/academic/` | remove | none | Legacy source authority and deliverables removed. |
+| `docs/follow-ups/` | remove | none | Historical legacy deliverables removed. |
+| `docs/sources/` | remove | none | External source authority removed. |
 | `docs/_local-books/` | keep locally | none | Third-party books remain outside Git. |
 | `docs/requirements/` | rewrite | `docs/reference/` | Retain only current product requirements and contracts. |
 | `docs/architecture/` | rewrite | `docs/architecture/` | Rebuild around the current design. |
 | `docs/implementation/` | rewrite | `docs/reference/` | Convert contracts into reference documentation. |
 | `docs/operations/` | rewrite | `docs/operations/` | Retain verified operational procedures. |
 | `docs/quality/` | rewrite | `docs/quality/` | Retain executable verification and release evidence. |
-| `docs/engineering/` | replace | `docs/documentation-policy.md` | Replace academic governance with Open Source policy. |
+| `docs/engineering/` | replace | `docs/documentation-policy.md` | Replace legacy governance with Open Source policy. |
 | `docs/design/` | rewrite | `docs/architecture/` | Keep only current design material. |
 | `docs/explanation/` | rewrite | `docs/explanation/` | Convert useful concepts into explanatory documentation. |
 

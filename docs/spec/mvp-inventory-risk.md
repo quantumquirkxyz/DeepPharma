@@ -8,7 +8,7 @@
 
 ## Problem
 
-Users need to record inventory by medicine and health center, validate data
+Users need to record inventory by medicine and care site, validate data
 loads, detect stockout risk, and manage alerts with auditable evidence.
 
 ## Objectives
@@ -52,7 +52,7 @@ As a pharmacist, I want to view the risk of current inventory.
 - AC-06e: approved ML results include an operational explanation, influential
   variables, horizon, limitations, and origin, without asserting causality.
 - AC-06f: no ML result or fallback automatically executes a clinical action,
-  institutional replenishment, or irreversible mutation; every action requires
+  organization-provided replenishment, or irreversible mutation; every action requires
   authorized human review and auditing.
 - AC-06g: domain events and human decisions are recorded as append-only
   audit events, with `traceId` and verifiable integrity.
@@ -79,12 +79,12 @@ As an operator, I want to test an external source without yet depending on SALMI
 - AC-12: failures do not silently modify inventory.
 - AC-13: each synchronization records the source, result, and error.
 - AC-14: simulated notifications record the attempt, result, error, and retry
-  without sending institutional messages.
+  without sending organization-provided messages.
 
 ## MVP Non-Goals
 
-- Claim clinical accuracy or institutional validity without documented data and
+- Claim clinical accuracy or organization-provided validity without documented data and
   evaluation.
 - Connect to real SALMI without an authorized technical contract.
-- Notify real institutional channels.
+- Notify real organization-provided channels.
 - Replace clinical or human supply decisions.

@@ -14,7 +14,7 @@ external security assessment, deployment certification, or clinical assurance.
 - Enforce bearer-token validation in the backend, not only in the web client.
 - Apply role and resource scope together.
 - Deny by default; users cannot elevate their own privileges.
-- Audit reads, mutations, role changes, assignments, and denied actions.
+- Audit reads, mutations, role changes, scope bindings, and denied actions.
 - Do not expose data for an empty or unauthorized scope.
 
 These rules are defined by [DEC-006](../decisions/DEC-006-authorization.md).

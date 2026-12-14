@@ -9,7 +9,7 @@
 The executable MVP covers inventory, data validation and import, baseline
 prediction, auditable alerts, RBAC, and a simulated SALMI adapter. Reproducible
 ML training with synthetic or authorized public data is part of the MVP.
-Unauthorized institutional data and real SALMI integration without an
+Unauthorized organization data and real SALMI integration without an
 authorized contract are out of scope.
 
 ## 2. Architectural Invariants
@@ -27,7 +27,7 @@ authorized contract are out of scope.
 - Automated tests for each slice.
 - Frontend lint and typecheck/build.
 - `git diff --check`.
-- Metrics, institutional data, and model results are not fabricated.
+- Metrics, organization data, and model results are not fabricated.
 - Secrets are not stored in the repository.
 - User interfaces must preserve loading, error, and empty states.
 

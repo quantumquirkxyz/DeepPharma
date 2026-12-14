@@ -13,7 +13,7 @@ Operational inventory and alert actions must be limited to authorized scope.
 
 Authorization is deny-by-default and is evaluated by role and resource scope.
 Users cannot elevate their own privileges. Read access and mutations are
-audited, and an empty or unauthorized assignment must not expose data.
+audited, and an empty or unauthorized scope binding must not expose data.
 
 ## Consequences
 

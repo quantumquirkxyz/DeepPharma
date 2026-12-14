@@ -17,7 +17,7 @@ A use case remains independent when it represents a value goal for an actor, wit
 | CU-03 Generate predictions | Independent | Predictive operation with a scheduled or manual trigger |
 | CU-04 View and manage alerts | Independent | Pharmacist's primary goal |
 | CU-05 Manage inventory | Independent | Operational goal of recording inventory |
-| CU-06 Evaluate SUS usability | Academic independent | Delivery requirement; external activity |
+| CU-06 Evaluate SUS usability | External independent | Delivery requirement; external activity |
 | CU-07 Validate data | Candidate independent / related to CU-01 | Own quality result and training gate |
 | CU-08 Preprocess data | Candidate independent | Reproducible transformation before training |
 | CU-09 Synchronize inventory | Candidate independent | External integration with its own contract and errors |
@@ -59,7 +59,7 @@ These relationships are not frozen until the specifications are reviewed:
 ## 5. Modeling risks
 
 - Too many use cases derived from internal steps.
-- Confusing the academic specification for `CU-06` with an MVP feature.
+- Confusing the external specification for `CU-06` with an MVP feature.
 - Duplicating alert queries between `CU-04` and `CU-14`.
 - Duplicating inventory queries between `CU-05` and `CU-13`.
 - Treating `CU-10` as independent without justifying the approval goal.

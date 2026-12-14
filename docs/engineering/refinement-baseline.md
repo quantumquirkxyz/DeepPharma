@@ -15,7 +15,7 @@ These points remain open and will not be resolved by assumption:
 - Resolved by explicit decision: private Project and public repository.
 
 Evidence gaps remain as traceable work. They do not authorize claims of
-production, institutional, or clinical compliance.
+production, organization-provided, or clinical compliance.
 
 ## Objective
 
@@ -41,7 +41,7 @@ tickets implementable without assumptions.
 - [x] Preliminary use cases and scenarios.
 - [x] Initial MVP criteria.
 - [x] Audit the structure, preliminary duplicates, and requirement statuses.
-- [x] Document the requirements review and classify items as academic/MVP/future.
+- [x] Document the requirements review and classify items as design/MVP/future.
 - [x] Record conflicts, requirements without evidence, and owners in
   clarifications.
 - [x] Consolidate the requirement–use case–scenario–test–code–documentary
@@ -114,4 +114,4 @@ The refinement phase ends only when:
 - Do not create Issues, Milestones, Projects, or PRs.
 - Do not create implementation branches.
 - Do not present the current code as a finished product.
-- Do not claim ML metrics, SALMI integration, or institutional evidence.
+- Do not claim ML metrics, SALMI integration, or external evidence.

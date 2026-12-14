@@ -152,7 +152,7 @@ Validated through `check-all.mjs` with 8 scenario fixtures and 4 behavioral fixt
 
 | Skill | Purpose |
 |---|---|
-| `issue-operations` | Scoped issue creation, updates, comments, labels, assignment, and closure evidence |
+| `issue-operations` | Scoped issue creation, updates, comments, labels, scope binding, and closure evidence |
 | `pr-operations` | PR creation/update/comment/reviewer/label operations without merging |
 | `lockfile-maintenance` | Missing, stale, extra, and mismatched skill lockfile entry repair |
 | `skill-quality-gate` | Release readiness interpretation across schema, semantic, routing, placeholder, and side-effect checks |
@@ -276,7 +276,7 @@ Validated via `skill-lab.mjs validate --json` (15 PASS, 0 FAIL) and promoted to 
 | `math-literature-track` | arXiv, MathSciNet, citation alerts |
 | `math-formal-proof` | Lean/Coq/Isabelle/Agda proof development |
 | `math-computation-reproducible` | SymPy/Mathematica/Magma/Sage/Julia + container |
-| `math-teaching-problem-set` | Problem-set / exam design + rubric |
+| `math-teaching-problem-set` | Problem-set / exam design + evaluation criteria |
 | `math-grant-structure` | NSF/ERC/Simons proposal drafting |
 | `math-presentation-beamer` | Beamer / TikZ / speaker notes |
 | `math-paper-collaboration` | Overleaf/GitHub collaboration + arXiv package |

@@ -14,7 +14,7 @@ claims.
 
 Local development uses the documented SQLite-compatible setup and simulated
 external seams. Backups, recovery, logs, and health evidence are documented
-procedures; production deployment, external delivery, and institutional
+procedures; production deployment, external delivery, and organization-provided
 recovery objectives remain out of scope until separately accepted.
 
 ## Consequences

@@ -11,7 +11,7 @@
 | Entity | Responsibility | Key integrity boundary |
 |---|---|---|
 | `Usuario` | Identity, role, active state, and assigned centers | Access is deny-by-default and scoped by assigned center. |
-| `CentroSalud` | Operational scope | User assignments define the readable and mutable scope. |
+| `CentroSalud` | Operational scope | User scope bindings define the readable and mutable scope. |
 | `Medicamento` | Medicine catalog | Inventory identifies a medicine and center pair. |
 | `InventarioActual` | Current stock | One row per medicine/center; updates use an expected version. |
 | `RegistroInventario` | Append-only stock history | Records actor, source, trace, version, and integrity hash. |

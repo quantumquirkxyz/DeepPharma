@@ -8,7 +8,7 @@
 ## Context
 
 The repository needs one durable source of truth without retaining obsolete
-decision archives or external academic authority.
+decision archives or external legacy source authority.
 
 ## Decision
 

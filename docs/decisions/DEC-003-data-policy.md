@@ -19,7 +19,7 @@ training or evaluation.
 
 ## Consequences
 
-No private or institutional dataset is implied by local development, and no
+No private or organization dataset is implied by local development, and no
 production data claim is made.
 
 ## Alternatives considered

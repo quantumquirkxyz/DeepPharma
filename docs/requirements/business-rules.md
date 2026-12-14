@@ -26,7 +26,7 @@
 |RN-18| A user cannot elevate his or her own privileges. | Accepted as principle;DEC-006|
 |RN-19| Retired versions of models retain their history. | Accepted for MVP;DEC-002|
 |RN-20| Historical results are not silently changed when you change a model. | Accepted for MVP;DEC-002|
-|RN-21| Public, synthetic and institutional data are distinguished. | Accepted for MVP;DEC-003|
+|RN-21| Public, synthetic and organization data are distinguished. | Accepted for MVP;DEC-003|
 |RN-22| An ML explanation does not prove causality. | Accepted for MVP;DEC-003|
 
 Rules marked as proposal require stakeholder review before becoming baseline.

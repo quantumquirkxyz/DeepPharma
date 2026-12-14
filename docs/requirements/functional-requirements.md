@@ -26,7 +26,7 @@ publication are not implemented by this slice.
 |RF-02| The system must train and evaluate models using validated sets and registered configurations. |CU-02| Proposed |
 |RF-03| The system must generate risk predictions using an approved model or an explicitly identified deterministic fallback, and record traceability. |CU-03| Proposed |
 |RF-04| The system must allow you to consult, filter and manage prioritized alerts within the authorized scope. |CU-04,CU-14,CU-15| Proposed |
-|RF-05| The system must record and consult current inventory by medication and health center. |CU-05,CU-13| Proposed |
+|RF-05| The system must record and consult current inventory by medication and care site. |CU-05,CU-13| Proposed |
 |RF-06| The project must execute a documented SUS assessment on the prototype. |CU-06| Validation activity |
 |RF-07| The system must validate data sets against a versioned schema. |CU-07| Proposed |
 |RF-08| The system must generate reproducible versions of preprocessed data. |CU-08| Proposed |
@@ -36,7 +36,7 @@ publication are not implemented by this slice.
 |RF-12| The system must show available explanations of predictions with their model and version. |CU-04,CU-12| Candidate |
 |RF-13| The system must show the details and origin of an alert. |CU-04,CU-14| Candidate |
 |RF-14| The system must record recognition, review and resolution transitions of alerts according to DEC-006. |CU-04,CU-15| Candidate |
-|RF-15| MVP: the system must record a simulated notification attempt for critical conditions; institutional delivery through authorized channels is outside MVP and requires a future contract. |CU-16| Proposed |
+|RF-15| MVP: the system must record a simulated notification attempt for critical conditions; organization-provided delivery through authorized channels is outside MVP and requires a future contract. |CU-16| Proposed |
 |RF-16| The system must generate inventory, risk and management reports. |CU-17| Candidate |
 |RF-17| The system must manage users, roles and access scopes. |CU-18| Candidate |
 |RF-18| The system must allow configuring versioned sources and integrations. |CU-19| Candidate |

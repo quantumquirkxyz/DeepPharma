@@ -37,7 +37,7 @@ Documentation refinement may close when there is consistency among:
 
 ## Technical evidence gates
 
-These gates preserve the requirements formerly referenced by the rubric and
+These gates preserve the requirements formerly referenced by the evaluation criteria and
 Follow-up 3, expressed as repository controls rather than as unsupported
 execution claims:
 
