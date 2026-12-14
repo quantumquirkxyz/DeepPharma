@@ -7,9 +7,9 @@
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the Open Source product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 188,
+    "files": 189,
     "by_format": {
-      "md": 148,
+      "md": 149,
       "puml": 17,
       "svg": 14,
       "json": 7,
@@ -40,7 +40,7 @@
       "security": 2,
       "spec": 5,
       "tutorials": 1,
-      "guides": 1,
+      "guides": 2,
       "analysis/vopc": 1,
       "reference/agents/examples": 1
     }
@@ -480,6 +480,12 @@
     },
     {
       "path": "docs/guides/README.md",
+      "area": "guides",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/guides/how-to.md",
       "area": "guides",
       "format": "md",
       "kind": "document"
