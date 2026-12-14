@@ -14,3 +14,4 @@ workflow conventions used by repository automation and contributors.
 | [Risk profiles](risk-profiles.md) | Risk classification and controls |
 | [Standards registry](standards-registry.md) | Referenced engineering standards |
 | [Knowledge-assurance matrix](ka-matrix.md) | Capability and evidence coverage |
+| [Domain contract tokens](domain-contract-tokens.md) | Retained domain identifiers and safety-boundary vocabulary |

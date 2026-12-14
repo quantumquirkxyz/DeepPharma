@@ -7,9 +7,9 @@
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the Open Source product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 187,
+    "files": 188,
     "by_format": {
-      "md": 147,
+      "md": 148,
       "puml": 17,
       "svg": 14,
       "json": 7,
@@ -34,7 +34,7 @@
       "quality": 9,
       "reference": 39,
       "reference/api": 1,
-      "reference/software-engineering": 1,
+      "reference/software-engineering": 2,
       "requirements": 35,
       "requirements/use-cases": 1,
       "security": 2,
@@ -847,6 +847,12 @@
     {
       "path": "docs/reference/software-engineering/artifact-contracts.md",
       "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/domain-contract-tokens.md",
+      "area": "reference/software-engineering",
       "format": "md",
       "kind": "document"
     },
