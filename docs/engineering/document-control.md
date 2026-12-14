@@ -1,16 +1,17 @@
 # Document Control
 
-**Status:** Active
+**Status:** Accepted
 **Technical owner:** DeepPharma team
 **Source authority:** [`docs/README.md`](../README.md) and the authority map below
 
 ## Allowed statuses
 
-- `Borrador`: content under development.
-- `Propuesta`: decision or artifact subject to review.
-- `Aceptada`: decision authorized for the MVP.
-- `Ejecutada`: evidence produced by a reproducible execution.
-- `Archivada`: historical document that has been superseded.
+- `Draft`: content under development.
+- `Proposed`: decision or artifact subject to review.
+- `Accepted`: decision authorized for the MVP.
+- `Deprecated`: content no longer recommended for new use.
+- `Superseded`: content replaced by a newer document.
+- `Rejected`: content explicitly declined and not authoritative.
 
 ## Rules
 
@@ -21,7 +22,7 @@
 5. A superseded ADR must point to its successor ADR.
 6. Requirement changes update affected use cases, traceability, architecture,
    and tests.
-7. Preserved books in `docs/academic_docs/books/` are reference material only;
+7. Preserved books in `docs/_local-books/` are reference material only;
    they are not runtime inputs or substitutes for current project sources.
 
 ## Authority map
