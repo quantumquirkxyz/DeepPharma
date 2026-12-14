@@ -40,6 +40,12 @@ const STATUS_VOCABULARY = new Set([
   "superseded",
   "expired",
 ]);
+const NORMATIVE_PATHS = new Set([
+  "docs/documentation-policy.md",
+  "docs/documentation-migration-inventory.md",
+  "docs/reference/documentation-validation.md",
+  "docs/decisions/README.md",
+]);
 
 const relative = (file) => path.relative(repo, file).split(path.sep).join("/");
 const sort = (items) => [...items].sort((a, b) => a.localeCompare(b));
@@ -59,8 +65,11 @@ function add(findings, category, detail) {
 }
 
 export function checkNormativeMetadata(file, text, findings, relativePath = relative(file)) {
-  const status = text.match(/^- Status:\s*(.+)$/im)?.[1]?.trim().toLowerCase();
-  if (status !== "accepted") return;
+  const statusMatch = text.match(/^- Status:\s*(.+)$/im);
+  const status = statusMatch?.[1]?.trim().toLowerCase();
+  const isDecision = relativePath.startsWith("docs/decisions/") && relativePath.endsWith(".md");
+  const hasNormativeMetadata = /^- (?:Owner|Date|Scope|Verification):\s*\S/im.test(text);
+  if (!NORMATIVE_PATHS.has(relativePath) && !isDecision && !hasNormativeMetadata) return;
 
   const required = ["Owner", "Status", "Date", "Scope", "Verification"];
   for (const field of required) {
@@ -72,6 +81,7 @@ export function checkNormativeMetadata(file, text, findings, relativePath = rela
       });
     }
   }
+  if (status !== "accepted") return;
 }
 
 async function checkLinks(files, findings) {

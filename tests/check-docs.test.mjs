@@ -41,6 +41,30 @@ test("accepted documents report every missing normative metadata field", () => {
   );
 });
 
+test("normative candidates report a missing status", () => {
+  const findings = [];
+  checkNormativeMetadata(
+    "/repo/docs/documentation-policy.md",
+    [
+      "# Documentation Policy",
+      "- Date: 2026-12-14",
+      "- Owner: Project maintainer",
+      "- Scope: Maintained project documentation",
+      "- Verification: `npm run docs:check`",
+    ].join("\n"),
+    findings,
+    "docs/documentation-policy.md",
+  );
+
+  assert.deepEqual(findings, [
+    {
+      category: "normative-metadata-missing",
+      file: "docs/documentation-policy.md",
+      field: "Status",
+    },
+  ]);
+});
+
 test("non-accepted documents are not required to carry normative metadata", () => {
   const findings = [];
   checkNormativeMetadata("/repo/docs/draft.md", "# Draft\n- Status: Draft", findings, "docs/draft.md");
