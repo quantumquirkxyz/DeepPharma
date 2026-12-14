@@ -7,9 +7,9 @@
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the Open Source product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 180,
+    "files": 181,
     "by_format": {
-      "md": 140,
+      "md": 141,
       "puml": 17,
       "svg": 14,
       "json": 7,
@@ -25,7 +25,7 @@
       "documentation-manifest.json": 1,
       "documentation-migration-inventory.md": 1,
       "documentation-policy.md": 1,
-      "engineering": 9,
+      "engineering": 8,
       "explanation": 4,
       "glossary.md": 1,
       "how-to": 11,
@@ -38,7 +38,9 @@
       "requirements": 35,
       "requirements/use-cases": 1,
       "security": 1,
-      "spec": 4
+      "spec": 4,
+      "tutorials": 1,
+      "guides": 1
     }
   },
   "entries": [
@@ -391,12 +393,6 @@
       "kind": "document"
     },
     {
-      "path": "docs/engineering/baseline-decision.md",
-      "area": "engineering",
-      "format": "md",
-      "kind": "document"
-    },
-    {
       "path": "docs/engineering/document-control.md",
       "area": "engineering",
       "format": "md",
@@ -459,6 +455,12 @@
     {
       "path": "docs/explanation/quirk-method.md",
       "area": "explanation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/guides/README.md",
+      "area": "guides",
       "format": "md",
       "kind": "document"
     },
@@ -1119,6 +1121,12 @@
     {
       "path": "docs/spec/tasks-mvp-inventory-risk.md",
       "area": "spec",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/tutorials/README.md",
+      "area": "tutorials",
       "format": "md",
       "kind": "document"
     }
