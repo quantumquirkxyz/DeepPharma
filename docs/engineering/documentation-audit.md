@@ -32,7 +32,7 @@ The complete inventory is generated in
 | JSON | 7 |
 | HTML | 1 |
 | MJS | 1 |
-| **Tracked documentation files** | **180** |
+| **Tracked documentation files** | **189** |
 
 The manifest is the level-0 map and must change in the same revision as any
 document addition, removal, or rename.
@@ -80,15 +80,15 @@ Relevant results:
 |---|---|
 | Relative Markdown links | PASS |
 | Manifest missing/stale entries | PASS |
-| Manifest file count | PASS (`180`) |
+| Manifest file count | PASS (`189`) |
 | Nine books preserved locally | PASS |
-| External-scope findings | PASS (local-only books excluded from the active tree) |
-| Missing directory indexes | Informational findings |
-| Status vocabulary findings | Informational findings |
+| Blocking documentation gate | PASS (no blocking findings) |
 
-Missing-index, status-vocabulary, and vocabulary findings are inventory policy
-findings, not broken references. The books remain intentionally local-only and
-are excluded from the active documentation tree.
+The validator reported 61 advisory findings: 50 institutional-token findings,
+5 academic-token findings, and 6 status-vocabulary findings. These are retained
+for follow-up vocabulary cleanup and are not claims that those findings passed.
+They do not block the documentation gate. The books remain intentionally
+local-only and are excluded from the active documentation tree.
 
 ## 6. Maintenance rules
 
