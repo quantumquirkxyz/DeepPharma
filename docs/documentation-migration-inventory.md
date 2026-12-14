@@ -40,9 +40,10 @@ The foundation migration is complete. The following maintenance work remains
 explicitly scoped and is not a claim that the migration is unfinished:
 
 1. **Advisory vocabulary cleanup** — Project maintainer; classify or rename the
-   59 findings reported by `node scripts/check-docs.mjs inventory`, then rerun
-   the documentation gate. This is non-blocking and does not include rewriting
-   domain requirements solely to silence a token finding.
+    61 advisory findings reported by `node scripts/check-docs.mjs inventory`;
+    `npm run docs:check` passes because none of these findings is blocking.
+    Rerun the documentation gate after cleanup. This work does not include
+    rewriting domain requirements solely to silence a token finding.
 2. **Community contribution files** — Project maintainer; add or update
    contributor-facing community guidance when product governance requires it,
    then validate links and the manifest in the same change.
