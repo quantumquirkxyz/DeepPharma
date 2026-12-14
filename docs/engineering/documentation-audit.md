@@ -45,7 +45,7 @@ document addition, removal, or rename.
 | `analysis/` | Use-case review and VOPC analysis |
 | `design/` | UML diagrams, prototypes, and realizations |
 | `architecture/` | Local baseline, views, data, quality, and risks |
-| `adr/` | Architectural decisions |
+| `decisions/` | Architectural decisions |
 | `quality/` | Test plan, catalog, and evidence |
 | `engineering/` | Governance, controls, and audits |
 | `_local-books/` | Local-only third-party reference books |
