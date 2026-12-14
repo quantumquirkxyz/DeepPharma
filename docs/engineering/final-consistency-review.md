@@ -17,8 +17,8 @@ The documentation maintains a coherent separation between:
 ## Executed verifications
 
 - 19 use-case specifications present.
-- 35 ADRs registered in the index.
-- 11 PlantUML sources present.
+- 8 accepted decisions registered in the index.
+- 17 PlantUML sources present.
 - Backend: 12 tests passed.
 - Frontend: lint and build passed.
 - `grill-with-docs` artifact JSON valid.
