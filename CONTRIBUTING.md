@@ -1,85 +1,94 @@
-# Contributing to Quirk Skills
+# Contributing to DeepPharma
 
-This document outlines how to contribute to the quirk Skills bundle.
+DeepPharma is open-source experimental software for medicine-inventory
+management and operational stockout-risk exploration. Contributions should keep
+the project reproducible, auditable, and within its product boundary.
 
-## Getting Started
+## Before you start
 
-1. Clone the repository
-2. Run `node .agents/skills/platform/check-all.mjs`
-3. Read `docs/how-to/adoption.md` and use the dry-run sync/adoption flow when working against another repository
-4. Check `docs/how-to/skill-style.md`
+1. Read [`CONTEXT.md`](CONTEXT.md) for product identity, data constraints, and
+   documentation authority.
+2. Read [`docs/README.md`](docs/README.md) and choose the relevant tutorial,
+   guide, reference, or explanation.
+3. Check open issues and existing pull requests before starting overlapping
+   work.
+4. For a substantial change, state the intended behavior, verification plan,
+   and compatibility impact in the issue or pull request.
 
-## Development Workflow
+DeepPharma is not a clinical decision system. Do not add claims about
+diagnosis, treatment, clinical accuracy, production deployment, or external
+system integration without an explicitly accepted project decision and
+evidence.
 
-### Creating a New Skill
+## Local development
 
-```bash
-node .agents/skills/platform/skill-lab.mjs template my-skill --domain testing
-```
-
-This creates a new skill in `.skill-sandbox/my-skill/`.
-
-### Validating Your Skill
-
-```bash
-node .agents/skills/platform/skill-lab.mjs validate .skill-sandbox/my-skill
-```
-
-### Testing Your Skill
-
-```bash
-node .agents/skills/platform/skill-lab.mjs playground --output /tmp/test
-```
-
-## Quality Gates
-
-Before submitting:
-
-1. Run `node .agents/skills/platform/check-all.mjs`
-2. Verify `node .agents/skills/platform/validate-skills.mjs`
-3. Check `node .agents/skills/platform/audit-semantics.mjs`
-4. Confirm `node .agents/skills/platform/evaluate-scenarios.mjs`
-
-## Skill Evolution
-
-To evolve an existing skill:
+The API uses Python 3.12+, `uv`, FastAPI, SQLAlchemy, Alembic, and SQLite for
+local development. The web application uses the repository's Node.js package
+tooling.
 
 ```bash
-node .agents/skills/platform/skill-evolver.mjs <skill-name>
+cd apps/api
+uv sync
+uv run alembic upgrade head
+uv run python -m scripts.seed
+uv run fastapi dev app/main.py
 ```
 
-## Contribution Process
+Use synthetic, public, or explicitly authorized data only. Never commit
+credentials, restricted data, local databases, or environment files.
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Run all validation checks
-5. Submit a pull request
-6. Ensure the CI workflow passes
+## Making changes
 
-## Code of Conduct
+- Keep changes small and focused on one issue or reviewable outcome.
+- Preserve the modular API/web boundaries and existing authorization scope.
+- Update accepted documentation before changing behavior that contradicts it.
+- Keep documentation in English and update
+  [`docs/documentation-manifest.json`](docs/documentation-manifest.json) when
+  adding, removing, or moving documented files.
+- When changing a PlantUML source, update its checked-in SVG companion in the
+  same change. Do not hand-edit generated projections.
+- Mark local-only third-party books under `docs/_local-books/` as preserved
+  reference material; do not redistribute or convert them.
 
-- Preserve existing repository conventions
-- Surface uncertainty and failures explicitly
-- Use the `work-item-router.mjs` for routing
-- Follow the skill style guide
-- Include validation evidence in artifacts
+## Verification
 
-## Questions?
-
-Check `docs/reference/agents/` and `docs/how-to/` for more documentation.
-
-## Release metadata for mergeable changes
-
-All tracked content intended for merge must update release metadata in the same change. Update `VERSION`, add a bullet under `CHANGELOG.md`'s `## [Unreleased]`, and synchronize `package.json`, `registry.yaml`, `skills.json`, the README badge, and `.claude-plugin/plugin.json` to the exact `VERSION`. Choose MAJOR, MINOR, or PATCH according to the release policy in `docs/how-to/release.md`.
-
-Run the canonical checks before submitting:
+Run the checks relevant to the change. Before submitting a pull request, run
+the complete local gates:
 
 ```bash
-node scripts/check-release-metadata.mjs
-node --test tests/version-consistency.test.mjs tests/release-metadata-update.test.mjs
+npm run docs:check
+npm test
+npm run audit
+npm run traceability
+npm run traceability:requirements
 ```
 
-Do not edit generated projections directly. After canonical metadata is complete, run `node scripts/sync-registry.mjs --write`, review its output, and run the generated drift checks. A generated-only regeneration may use `RELEASE_METADATA_EXEMPTION=generated-only`; tracking review/verification/maintenance evidence under `.agents/skills/platform/artifacts/` (JSON, JSONL or Markdown) may use `RELEASE_METADATA_EXEMPTION=evidence-only`; a non-shipping emergency maintenance change requires `RELEASE_METADATA_EXEMPTION=emergency-maintenance` and `RELEASE_METADATA_EXEMPTION_REASON`. These are the only exemptions, and each fails closed on any path outside its declared scope.
+For API changes, also run the API tests:
 
-For a release, finalize the Unreleased notes, run `node .agents/skills/platform/check-all.mjs`, commit the scoped canonical and regenerated files, create tag `v<version>`, and push the branch and tag. Contributors must not commit or push as part of validation-only work.
+```bash
+cd apps/api
+uv run pytest
+```
+
+Record failures, unavailable checks, and environment-specific limitations
+instead of describing them as passing. Run `git diff --check` before committing.
+
+## Pull requests
+
+1. Use a short-lived branch based on the current default branch.
+2. Use a clear conventional English commit message, such as
+   `fix(api): reject stale inventory versions`.
+3. Describe the problem, scope, behavior change, tests, and known limitations.
+4. Include documentation and migration notes when interfaces, data, or
+   operational procedures change.
+5. Keep commits logically separable and do not include unrelated working-tree
+   files.
+
+Reviewers should be able to reproduce the claimed validation from the commands
+and evidence in the pull request.
+
+## Security and conduct
+
+Do not report security-sensitive details in a public issue. Use the repository
+owner's private reporting channel for vulnerabilities. Be respectful,
+constructive, and specific in issues, reviews, and discussions.

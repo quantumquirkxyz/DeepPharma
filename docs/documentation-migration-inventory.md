@@ -44,9 +44,9 @@ explicitly scoped and is not a claim that the migration is unfinished:
     `npm run docs:check` passes because none of these findings is blocking.
     Rerun the documentation gate after cleanup. This work does not include
     rewriting domain requirements solely to silence a token finding.
-2. **Community contribution files** — Project maintainer; add or update
-   contributor-facing community guidance when product governance requires it,
-   then validate links and the manifest in the same change.
+2. **Community contribution files** — `CONTRIBUTING.md` now provides the
+   DeepPharma-specific contributor foundation. Project maintainers own future
+   updates; validate links and the manifest in the same change.
 3. **Future document moves** — The owner of any proposed move must update
    inbound links, the manifest, and this inventory in one pull request; no
    move is currently scheduled.
