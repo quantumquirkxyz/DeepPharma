@@ -41,7 +41,7 @@ class ModelRegistryError(ValueError):
 
 
 class ModelState(StrEnum):
-    """ADR-009 lifecycle states; values mirror ``ExperimentState``."""
+    """Lifecycle states; values mirror ``ExperimentState``."""
 
     TRAINED = "ENTRENADO"
     EVALUATED = "EVALUADO"
@@ -56,7 +56,7 @@ _ALLOWED_TRANSITIONS = {
     ModelState.RETIRED: set(),
 }
 
-# ADR-009 requires every model to retain its dataset, configuration, seed,
+# Every model retains its dataset, configuration, seed,
 # metrics and limitations before it can be evaluated or approved.
 REQUIRED_MODEL_CARD_FIELDS = (
     "dataset_hash",
@@ -374,7 +374,7 @@ class ModelRegistryService:
         return model
 
     def is_operational(self, model_id: str) -> bool:
-        """ADR-009: only an approved model without an active kill switch may infer."""
+        """Only an approved model without an active kill switch may infer."""
 
         model = self.get(model_id)
         return (

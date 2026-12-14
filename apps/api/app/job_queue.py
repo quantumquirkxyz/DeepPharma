@@ -1,4 +1,4 @@
-"""Bounded, durable local job queue for the ADR-005 deferred extension.
+"""Bounded, durable local job queue for the deferred local extension.
 
 This is a single-host SQLite implementation. It gives every job a durable
 identity, an explicit lease, a bounded retry count, terminal failure and

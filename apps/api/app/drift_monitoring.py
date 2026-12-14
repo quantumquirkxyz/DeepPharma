@@ -131,7 +131,7 @@ class DriftMonitoringService:
             model.baseline, observed_metrics or {}, thresholds
         )
         status = "drifted" if comparison["drift_detected"] else "stable"
-        # ADR-026 expects degradation alerts. Without a linked alert, record the
+        # Degradation alerts require a linked alert. Without one, record the
         # handoff as pending instead of implying the alert lifecycle received it.
         if status == "stable":
             alert_state = "not_required"
