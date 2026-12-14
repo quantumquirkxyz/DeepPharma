@@ -11,7 +11,7 @@ and preservation check for the nine local-only books
 The repository now treats the current engineering documentation as canonical.
 Historical summaries and follow-up deliverables are not runtime inputs. Their
 technical constraints remain in the current requirements, design, architecture,
-ADR, quality, and specification documents. CU-06, its rules, acceptance
+decisions, quality, and specification documents. CU-06, its rules, acceptance
 criteria, and scenario tests remain in the technical requirements tree.
 
 The nine third-party books remain preserved, unconverted, under
