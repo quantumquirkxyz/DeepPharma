@@ -96,7 +96,7 @@
 
 ## 2. Detailed scenarios for the selected baseline
 
-The following fichas retain the detailed structure for every
+The following detailed records retain the detailed structure for every
 `ESC-CU03-01..05` and `ESC-CU04-01..06`. The canonical names in section 1 are
 unchanged. Each numbered step includes its requirement and prototype trace;
 the former follow-up deliverables were historical artifacts and were removed
@@ -133,14 +133,14 @@ and performance values as validation hypotheses or evaluation objectives.
 
 ### F2 realization and selection status
 
-- F2 realiza formalmente `ESC-CU04-01` y `ESC-CU04-02`, conservando sus IDs canónicos.
-- `ESC-CU04-01` tiene una traza compuesta de consulta/priorización y enlaza como subflujos las realizaciones independientes `ESC-CU04-03` (detalle) y `ESC-CU04-04` (registro de revisión); no las redefine ni fusiona.
-- `ESC-CU04-02` sigue siendo consulta vacía y cambio explícito a `MEDIO`; vacío, error y resultados medios permanecen estados distintos.
+- F2 formally realizes `ESC-CU04-01` and `ESC-CU04-02`, preserving their canonical IDs.
+- `ESC-CU04-01` has a composite query/prioritization trace and links the independent realizations `ESC-CU04-03` (detail) and `ESC-CU04-04` (review registration) as subflows; it does not redefine or merge them.
+- `ESC-CU04-02` remains an empty-result query with an explicit change to `MEDIO`; empty, error, and medium-result states remain distinct.
 
 ### Selection and continuity status
 
 - **Detailed scenarios:** all five `ESC-CU03-01..05` and all six
-  `ESC-CU04-01..06` have full fichas in this catalog.
+  `ESC-CU04-01..06` have full detailed records in this catalog.
 - **Catalogued for later refinement:** `ESC-CU01-01..04`, `ESC-CU02-01..04`, `ESC-CU05-01..05`, and `ESC-CU06-01..04` remain identified with their canonical names and tests in section 1. Their detailed records are outside the current slice; the use-case specifications remain valid.
 - **Additional cases:** `ESC-CU07-01..04` through `ESC-CU19-01..05` remain catalog entries for later consolidation.
 

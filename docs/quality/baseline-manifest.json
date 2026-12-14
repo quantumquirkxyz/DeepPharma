@@ -19,11 +19,6 @@
       "authority": "Accepted ADR for reorganization"
     },
     {
-      "path": "docs/engineering/reorganization-refined-plan.md",
-      "sha256": "7fc073985021c753a9167a85b7c74a9bdd886eb086d40fed33eb39f170b8ccbe",
-      "authority": "Refined reorganization plan (review state, not approved for implementation)"
-    },
-    {
       "path": "docs/quality/evidence-register.md",
       "sha256": "9d2ecdbab6d115ccb88045095dc1b8ba6f5e5e7d3a267792c8e3bfe78906b400",
       "authority": "Quality evidence register"
