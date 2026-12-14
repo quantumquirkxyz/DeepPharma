@@ -19,24 +19,24 @@ Farmaceutico --> Dashboard : consultar(FiltrosAlerta, ActorContexto)
 Administrador --> Dashboard : consultar(FiltrosAlerta, ActorContexto)
 Dashboard --> Control : consultar(FiltrosAlerta, ActorContexto)
 Control --> Servicio : consultar(FiltrosAlerta, ActorContexto)
-Servicio --> Servicio : validarAutorizacionPorAmbito(ActorContexto)
+Servicio --> Servicio : validarAutorizacionDEC006(ActorContexto)
 Servicio --> Repo : obtenerPorFiltros(FiltrosAlerta, ActorContexto)
 Repo --> Alerta : carga alertas en ámbito
 Servicio --> Priorizador : priorizarAlertas(...)
 Control --> Dashboard : mostrarAlertasPriorizadas(...)
 Dashboard --> Control : obtenerPorId(UUID, ActorContexto)
 Control --> Servicio : obtenerPorId(UUID, ActorContexto)
-Servicio --> Servicio : validarAutorizacionPorAmbito(ActorContexto)
+Servicio --> Servicio : validarAutorizacionDEC006(ActorContexto)
 Servicio --> Repo : obtenerPorId(UUID, ActorContexto)
 Repo --> Prediccion : carga evidencia
 Repo --> Inventario : carga cobertura/estado
 Control --> Detalle : mostrarDetalle(DetalleAlerta)
 Detalle --> Control : registrarRevision(DatosRevision, ActorContexto)
 Control --> Servicio : registrarRevision(DatosRevision, ActorContexto)
-Servicio --> Servicio : validarAutorizacionPorAmbito(ActorContexto)
+Servicio --> Servicio : validarAutorizacionDEC006(ActorContexto)
 Servicio --> RepoRevision : obtenerEstadoActual(UUID, ActorContexto)
 RepoRevision --> Servicio : estadoAnterior
-Servicio --> Servicio : validarTransicionADR018(ActorContexto)
+Servicio --> Servicio : validarTransicionDEC006(ActorContexto)
 ' Rama válida y autorizada
   Servicio --> RepoRevision : guardarRevision(RevisionAlerta, ActorContexto)
   RepoRevision --> Servicio : PersistenciaRevision[confirmada]
