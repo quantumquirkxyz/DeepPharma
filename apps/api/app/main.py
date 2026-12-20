@@ -181,8 +181,20 @@ app.add_api_route(
 app.add_api_route(
     "/health", legacy_health, methods=["GET"], tags=["system"], include_in_schema=False
 )
-app.add_api_route("/ready", readiness, methods=["GET"], tags=["system"])
-app.add_api_route("/health/readiness", readiness, methods=["GET"], tags=["system"])
+app.add_api_route(
+    "/ready",
+    readiness,
+    methods=["GET"],
+    tags=["system"],
+    responses={503: {"model": ErrorResponse}},
+)
+app.add_api_route(
+    "/health/readiness",
+    readiness,
+    methods=["GET"],
+    tags=["system"],
+    responses={503: {"model": ErrorResponse}},
+)
 
 _base_openapi = app.openapi
 
