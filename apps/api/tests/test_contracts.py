@@ -34,4 +34,6 @@ def test_openapi_exposes_named_catalog_and_contract_headers() -> None:
     assert "/api/v1/datasets" in document["paths"]
     assert "Idempotency-Key" in str(document["paths"]["/api/v1/datasets"]["post"])
     assert "/api/v1/health" in document["paths"]
+    assert "/ready" in document["paths"]
+    assert "/health/readiness" in document["paths"]
     assert "ErrorResponse" in document["components"]["schemas"]
