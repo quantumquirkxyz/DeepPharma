@@ -90,7 +90,7 @@ Each criterion states: atomic requirement, verification seam, test oracle, evide
 
 - `docs/requirements/acceptance-traceability-mvp.md`: AC-01–AC-14 matrix with statuses.
 - `docs/quality/evidence-register.md`: record of executed and unexecuted evidence.
-- `docs/decisions/ADR-001-excepcion-gobernada-refinement.md`: refinement exception.
+- `docs/decisions/ADR-001-documentation-authority.md`: governed refinement exception.
 - `.agents/skills/platform/artifacts/provenance/issue-25-validation-report.json`: archived provenance validation report.
 - `docs/engineering/baseline-closure-checklist.md`: documentation-refinement closure checklist.
 
