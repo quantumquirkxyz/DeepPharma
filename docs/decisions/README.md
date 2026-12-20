@@ -34,11 +34,11 @@ technical choice and must not silently expand the product boundary in
 
 | Decision | Topic |
 |---|---|
-| [DEC-001](DEC-001-documentation-authority.md) | Documentation authority |
-| [DEC-002](DEC-002-product-boundary.md) | Product boundary |
-| [DEC-003](DEC-003-data-policy.md) | Data policy |
-| [DEC-004](DEC-004-modular-architecture.md) | Modular architecture |
-| [DEC-005](DEC-005-api-versioning.md) | API versioning |
-| [DEC-006](DEC-006-authorization.md) | Authorization |
-| [DEC-007](DEC-007-testing.md) | Testing |
-| [DEC-008](DEC-008-operations.md) | Operations |
+| [ADR-001](ADR-001-documentation-authority.md) | Documentation authority |
+| [ADR-002](ADR-002-product-boundary.md) | Product boundary |
+| [ADR-003](ADR-003-data-policy.md) | Data policy |
+| [ADR-004](ADR-004-modular-architecture.md) | Modular architecture |
+| [ADR-005](ADR-005-api-versioning.md) | API versioning |
+| [ADR-006](ADR-006-authorization.md) | Authorization |
+| [ADR-007](ADR-007-testing.md) | Testing |
+| [ADR-008](ADR-008-operations.md) | Operations |

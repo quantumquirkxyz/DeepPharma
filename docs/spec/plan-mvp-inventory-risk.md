@@ -23,7 +23,7 @@ The layered modular monolith is retained:
 3. **Reproducible ML and risk:** prepare the dataset, train/evaluate the model,
    record the experiment, and retain the versioned baseline fallback.
 4. **Alert management:** scaffolding/partial slice only; filters and persistence
-   seams exist, but the complete DEC-006 state machine, visible per-state actions,
+   seams exist, but the complete ADR-006 state machine, visible per-state actions,
    transition enforcement, tests and reopening behavior are not implemented. The
    documentation remains conceptual and the relevant tests have not been executed.
 5. **Simulated SALMI:** port, fixture adapter, and safe synchronization.

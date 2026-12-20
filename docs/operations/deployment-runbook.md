@@ -8,7 +8,7 @@
 
 This is a local and disposable deployment procedure. Production deployment is
 out of scope until secret storage, TLS, resource, retention, recovery, and
-rollback controls are separately accepted ([DEC-008](../decisions/DEC-008-operations.md)).
+rollback controls are separately accepted ([ADR-008](../decisions/ADR-008-operations.md)).
 
 ## Procedure
 

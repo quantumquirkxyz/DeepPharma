@@ -1,4 +1,4 @@
-# DEC-007: Testing strategy
+# ADR-007: Testing strategy
 
 - Status: Accepted
 - Date: 2026-12-10

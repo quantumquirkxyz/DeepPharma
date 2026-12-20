@@ -11,7 +11,7 @@ Where the records live here:
 | Path | Contents |
 |---|---|
 | `.agents/adr/` | Decisions about the bundle itself |
-| `docs/decisions/` | Repository-level design records (`DEC-001` … `DEC-008`) |
+| `docs/decisions/` | Repository-level design records (`ADR-001` … `ADR-008`) |
 | `docs/reference/adr/` | This README only |
 
 Rules:

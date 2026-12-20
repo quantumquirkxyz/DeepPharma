@@ -1,4 +1,4 @@
-# DEC-003: Data policy
+# ADR-003: Data policy
 
 - Status: Accepted
 - Date: 2026-12-10

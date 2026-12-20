@@ -16,7 +16,7 @@
 - **Documentation:** links, decision indexing, and evidence metadata.
 
 Use the smallest level that proves the behavior. This follows
-[DEC-007](../decisions/DEC-007-testing.md).
+[ADR-007](../decisions/ADR-007-testing.md).
 
 ## Priority
 

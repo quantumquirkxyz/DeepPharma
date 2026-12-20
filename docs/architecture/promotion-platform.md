@@ -13,5 +13,5 @@ external model registry or promotion service is part of the current runtime.
 Any future model promotion workflow must preserve dataset provenance, evaluation
 evidence, explicit approval, version identity, and rollback information. It must
 also remain within the product boundary in `CONTEXT.md` and the data policy in
-[DEC-003](../decisions/DEC-003-data-policy.md). This page is an architecture
+[ADR-003](../decisions/ADR-003-data-policy.md). This page is an architecture
 boundary, not a claim that a promotion dashboard or external registry exists.

@@ -1,4 +1,4 @@
-# DEC-002: Product boundary
+# ADR-002: Product boundary
 
 - Status: Accepted
 - Date: 2026-12-10

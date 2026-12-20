@@ -29,4 +29,4 @@ health check covers process/readiness state, not a durable monitoring service.
 - Close an incident only after evidence and verification are recorded.
 
 Durable collectors, dashboards, alert thresholds, retention, and on-call
-ownership are not configured here ([DEC-008](../decisions/DEC-008-operations.md)).
+ownership are not configured here ([ADR-008](../decisions/ADR-008-operations.md)).

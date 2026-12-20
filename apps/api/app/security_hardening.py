@@ -42,7 +42,7 @@ _SENSITIVE_RE = re.compile(
 )
 
 # Paths considered public (no authentication required). Everything else is
-# Denied by default per the scoped authorization decision (DEC-006).
+# Denied by default per the scoped authorization decision (ADR-006).
 PUBLIC_PATH_PREFIXES = frozenset(
     {
         "/health",

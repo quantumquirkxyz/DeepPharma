@@ -8,7 +8,7 @@
 
 This procedure covers local evidence only. Retention, encryption, recovery
 objectives, and authority for a deployed service are environment decisions
-outside this repository ([DEC-008](../decisions/DEC-008-operations.md)).
+outside this repository ([ADR-008](../decisions/ADR-008-operations.md)).
 
 ## Backup
 

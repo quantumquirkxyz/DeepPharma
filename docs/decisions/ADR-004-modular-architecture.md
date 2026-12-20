@@ -1,4 +1,4 @@
-# DEC-004: Modular architecture
+# ADR-004: Modular architecture
 
 - Status: Accepted
 - Date: 2026-12-10
