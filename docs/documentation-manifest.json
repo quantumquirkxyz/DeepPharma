@@ -174,49 +174,49 @@
       "kind": "document"
     },
     {
-      "path": "docs/decisions/DEC-001-documentation-authority.md",
+      "path": "docs/decisions/ADR-001-documentation-authority.md",
       "area": "decisions",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/decisions/DEC-002-product-boundary.md",
+      "path": "docs/decisions/ADR-002-product-boundary.md",
       "area": "decisions",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/decisions/DEC-003-data-policy.md",
+      "path": "docs/decisions/ADR-003-data-policy.md",
       "area": "decisions",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/decisions/DEC-004-modular-architecture.md",
+      "path": "docs/decisions/ADR-004-modular-architecture.md",
       "area": "decisions",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/decisions/DEC-005-api-versioning.md",
+      "path": "docs/decisions/ADR-005-api-versioning.md",
       "area": "decisions",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/decisions/DEC-006-authorization.md",
+      "path": "docs/decisions/ADR-006-authorization.md",
       "area": "decisions",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/decisions/DEC-007-testing.md",
+      "path": "docs/decisions/ADR-007-testing.md",
       "area": "decisions",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/decisions/DEC-008-operations.md",
+      "path": "docs/decisions/ADR-008-operations.md",
       "area": "decisions",
       "format": "md",
       "kind": "document"

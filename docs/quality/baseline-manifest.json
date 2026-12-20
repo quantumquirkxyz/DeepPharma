@@ -14,7 +14,7 @@
       "authority": "Root project context and product boundary"
     },
     {
-      "path": "docs/decisions/DEC-001-documentation-authority.md",
+      "path": "docs/decisions/ADR-001-documentation-authority.md",
       "sha256": "a37132d3d85fb755807b8f7dd457190d85a30e6e6281ded4c82880c2cd89df64",
       "authority": "Accepted ADR for reorganization"
     },
@@ -324,15 +324,15 @@
   "openDecisions": [
     {
       "item": "Final contracts, consumer inventory, migration window order",
-      "context": "DEC-001"
+      "context": "ADR-001"
     },
     {
       "item": "RPO/RTO values, maximum downtime duration, success criteria, rollback authority",
-      "context": "DEC-001"
+      "context": "ADR-001"
     },
     {
       "item": "Institutional production requires separate evidence, controls, and approval",
-      "context": "DEC-001"
+      "context": "ADR-001"
     }
   ],
   "authority": {

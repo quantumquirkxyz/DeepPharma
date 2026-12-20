@@ -216,24 +216,24 @@ test('requirements traceability rejects decision coverage removed from the ledge
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
   for (const row of ledger.requirements) {
-    row.decisions = row.decisions.filter((decision) => decision !== 'DEC-008');
+    row.decisions = row.decisions.filter((decision) => decision !== 'ADR-008');
   }
   fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
   const result = validate(fixture);
-  assert.ok(result.errors.some((error) => error.includes('decision missing from ledger: DEC-008')));
+  assert.ok(result.errors.some((error) => error.includes('decision missing from ledger: ADR-008')));
 });
 
 test('requirements traceability scans decision references in requirement sources', () => {
   const fixture = makeFixture();
   fs.cpSync(path.join(ROOT, 'docs'), path.join(fixture, 'docs'), { recursive: true });
   const functionalPath = path.join(fixture, 'docs', 'requirements', 'functional-requirements.md');
-  fs.appendFileSync(functionalPath, '\nDEC-001 is required for this source fixture.\n');
+  fs.appendFileSync(functionalPath, '\nADR-001 is required for this source fixture.\n');
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
-  for (const row of ledger.requirements) row.decisions = row.decisions.filter((decision) => decision !== 'DEC-001');
+  for (const row of ledger.requirements) row.decisions = row.decisions.filter((decision) => decision !== 'ADR-001');
   fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
   const result = validate(fixture);
-  assert.ok(result.errors.some((error) => error.includes('decision missing from ledger: DEC-001')));
+  assert.ok(result.errors.some((error) => error.includes('decision missing from ledger: ADR-001')));
 });
 
 test('requirements traceability scans decision references in acceptance sources', () => {
@@ -242,10 +242,10 @@ test('requirements traceability scans decision references in acceptance sources'
   const ledgerPath = path.join(fixture, 'docs', 'requirements', 'requirements-traceability.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
   for (const row of ledger.requirements) {
-    row.decisions = row.decisions.filter((decision) => !['DEC-008', 'DEC-006'].includes(decision));
+    row.decisions = row.decisions.filter((decision) => !['ADR-008', 'ADR-006'].includes(decision));
   }
   fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2));
   const result = validate(fixture);
-  assert.ok(result.errors.some((error) => error.includes('decision missing from ledger: DEC-008')));
-  assert.ok(result.errors.some((error) => error.includes('decision missing from ledger: DEC-006')));
+  assert.ok(result.errors.some((error) => error.includes('decision missing from ledger: ADR-008')));
+  assert.ok(result.errors.some((error) => error.includes('decision missing from ledger: ADR-006')));
 });

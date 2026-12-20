@@ -220,7 +220,7 @@ async function main() {
       }
     }
 
-    // DEC-004 contract: a skill that declares an artifactType must say what it
+    // ADR-004 contract: a skill that declares an artifactType must say what it
     // emits. Empty `outputs` is schema-legal, so the bundle-wide debt is reported
     // as structured data (artifactOutputDebt) rather than warning noise that would
     // break the documented `totalWarnings: 0` release invariant. --strict promotes

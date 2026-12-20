@@ -113,7 +113,7 @@ function validate(root = ROOT) {
     ...useCaseTexts,
   ];
   const sourceDecisions = new Set(
-    traceabilitySourceTexts.flatMap((text) => [...text.matchAll(/\bDEC-\d{3}\b/g)].map((match) => match[0])),
+    traceabilitySourceTexts.flatMap((text) => [...text.matchAll(/\bADR-\d{3}\b/g)].map((match) => match[0])),
   );
   const ledgerText = readRequired(ledgerPath, 'requirements-traceability.json');
   let ledger = {};
