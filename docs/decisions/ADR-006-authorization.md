@@ -1,4 +1,4 @@
-# DEC-006: Scoped authorization
+# ADR-006: Scoped authorization
 
 - Status: Accepted
 - Date: 2026-12-10

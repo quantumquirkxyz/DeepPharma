@@ -3,7 +3,7 @@
 **Status:** Controlled draft pending stakeholder validation
 **Version:** 0.2
 **Source:** Project context, requirements, implementation contracts, and
-`DEC-001`–`DEC-008`
+`ADR-001`–`ADR-008`
 
 | Term | Provisional definition | Status |
 | --- | --- | --- |
@@ -13,14 +13,14 @@
 | Current inventory | Most recently known stock status by medicine and health center | Conceptually confirmed |
 | Stock | Quantity of a medicine available at a given time | Unit and rules pending |
 | Consumption | Quantity used or dispensed during a period | Source and periodicity pending |
-| Days of coverage | Estimated time during which available stock covers expected consumption; base formula is accepted by DEC-001 while operational parameters remain pending | Base formula accepted; parameters and validation pending |
+| Days of coverage | Estimated time during which available stock covers expected consumption; base formula is accepted by ADR-001 while operational parameters remain pending | Base formula accepted; parameters and validation pending |
 | Replenishment time / lead time | Time between a replenishment request and the medicine's effective availability | Regulatory source pending |
 | Stockout | Situation in which availability does not satisfy demand or the defined operational threshold | Verifiable criterion required |
 | Risk level (`risk_level`) | `CRITICO`, `MEDIO`, `OK` or `INDETERMINADO`; classification is separate from result/run state | Threshold validation pending |
 | Risk origin (`risk_origin`) | `MODELO_ML` or `FALLBACK_DETERMINISTA`; identifies how the result was produced | Accepted distinction; operational use pending |
 | Risk result state (`risk_result_state`) | `PENDIENTE`, `CALCULADO`, `INDETERMINADO` or `FALLBACK_DETERMINISTA` | Accepted distinction; operational validation pending |
-| Run state (`run_state`) | MVP: `PENDIENTE`, `EJECUTANDO`, `COMPLETADO` or `FALLIDO`. `COMPLETADA_CON_LIMITACIONES` and `BLOQUEADO` are deferred extensions of DEC-008 | MVP contract accepted; future extension deferred |
-| Alert state (`alert_state`) | `NUEVA`, `RECONOCIDA`, `EN_REVISION`, `RESUELTA` or `DESCARTADA`, according to DEC-006 | Accepted for MVP; transition permissions pending |
+| Run state (`run_state`) | MVP: `PENDIENTE`, `EJECUTANDO`, `COMPLETADO` or `FALLIDO`. `COMPLETADA_CON_LIMITACIONES` and `BLOQUEADO` are deferred extensions of ADR-008 | MVP contract accepted; future extension deferred |
+| Alert state (`alert_state`) | `NUEVA`, `RECONOCIDA`, `EN_REVISION`, `RESUELTA` or `DESCARTADA`, according to ADR-006 | Accepted for MVP; transition permissions pending |
 | Inventory state (`inventory_state`) | `ACTUAL` or `DESACTUALIZADO` | Accepted distinction; currency policy pending |
 | Critical risk | Risk level requiring priority attention | Validation of threshold pending |
 | Medium risk | Intermediate risk level requiring follow-up | Validation of threshold pending |
@@ -39,7 +39,7 @@
 | Public data | Data whose publication and reuse are authorized | License verification required |
 | Synthetic data | Artificially generated data for development or demonstration that does not represent identifiable real records | Conceptually confirmed |
 | Institutional data | Data provided by an institution and subject to authorization and use restrictions | Conceptually confirmed |
-| Single cutover / corte único | One coordinated contract transition in which incompatible contracts are replaced together rather than supported through a compatibility period | Accepted for reorganization; execution plan pending |
+| Single cutover | One coordinated contract transition in which incompatible contracts are replaced together rather than supported through a compatibility period | Accepted for reorganization; execution plan pending |
 | Technical gate | Reproducible validation with retained evidence for platform or bundle behavior | Accepted for reorganization; gate set pending |
 | Requirements validation gate | Evidence-backed validation of approved requirements and design deliverables | Accepted for reorganization; criteria pending |
 | Authorized production | Separately authorized and evidenced operational deployment; it is not inferred from local technical validation | Accepted separation; deployment criteria pending |
@@ -62,7 +62,7 @@ source is incorporated.
 
 ## States and parameter caveat
 
-DEC-001 accepts the base coverage formula and rolling-consumption concept. The 30-day horizon, denominator units/periodicity, the `<10`, `10–20`, and `>20` day examples, and the 10-minute, 2-second, and 5-minute values are illustrative scenario parameters or evaluation objectives. They are not institutional rules, SLOs, or approved acceptance thresholds. Their validation requires the clarifications and hypotheses recorded in `docs/requirements/clarifications.md`.
+ADR-001 accepts the base coverage formula and rolling-consumption concept. The 30-day horizon, denominator units/periodicity, the `<10`, `10–20`, and `>20` day examples, and the 10-minute, 2-second, and 5-minute values are illustrative scenario parameters or evaluation objectives. They are not institutional rules, SLOs, or approved acceptance thresholds. Their validation requires the clarifications and hypotheses recorded in `docs/requirements/clarifications.md`.
 
 ## Critical open items
 

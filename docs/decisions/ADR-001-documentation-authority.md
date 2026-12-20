@@ -1,4 +1,4 @@
-# DEC-001: Documentation authority
+# ADR-001: Documentation authority
 
 - Status: Accepted
 - Date: 2026-12-10

@@ -14,4 +14,4 @@ consistently.
 
 The catalog in [`../use-case-catalog.md`](../use-case-catalog.md) is the index of
 scope and status. A use-case file does not override `CONTEXT.md`, accepted
-decisions `DEC-001` through `DEC-008`, or an approved API contract.
+decisions `ADR-001` through `ADR-008`, or an approved API contract.

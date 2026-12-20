@@ -22,23 +22,23 @@ real external-source delivery, or production deployment.
 
 ## Accepted decisions applied here
 
-- [DEC-002](../decisions/DEC-002-product-boundary.md) limits the product to
+- [ADR-002](../decisions/ADR-002-product-boundary.md) limits the product to
   operational inventory and risk signals.
-- [DEC-003](../decisions/DEC-003-data-policy.md) requires synthetic, public, or
+- [ADR-003](../decisions/ADR-003-data-policy.md) requires synthetic, public, or
   explicitly authorized data with declared provenance.
-- [DEC-004](../decisions/DEC-004-modular-architecture.md) selects a modular
+- [ADR-004](../decisions/ADR-004-modular-architecture.md) selects a modular
   monolith with explicit domain, application, persistence, adapter, API, and web
   boundaries.
-- [DEC-005](../decisions/DEC-005-api-versioning.md) makes `/api/v1` the public
+- [ADR-005](../decisions/ADR-005-api-versioning.md) makes `/api/v1` the public
   HTTP compatibility boundary.
-- [DEC-006](../decisions/DEC-006-authorization.md) requires deny-by-default,
+- [ADR-006](../decisions/ADR-006-authorization.md) requires deny-by-default,
   role-and-scope authorization and auditability.
-- [DEC-007](../decisions/DEC-007-testing.md) defines unit, integration, negative,
+- [ADR-007](../decisions/ADR-007-testing.md) defines unit, integration, negative,
   contract, and documentation evidence at the relevant seams.
-- [DEC-008](../decisions/DEC-008-operations.md) limits operational claims to the
+- [ADR-008](../decisions/ADR-008-operations.md) limits operational claims to the
   documented local setup and simulated seams.
 
 The architecture is informative; accepted decisions and contracts remain
 normative. When this page conflicts with implementation or accepted decisions,
 update the architecture description or treat the implementation as defective
-according to [DEC-001](../decisions/DEC-001-documentation-authority.md).
+according to [ADR-001](../decisions/ADR-001-documentation-authority.md).

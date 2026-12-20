@@ -195,7 +195,7 @@ async function checkDecisions(files, findings) {
     });
     return;
   }
-  for (const file of sort(files.filter((item) => item.startsWith(decisionDirectory) && /^DEC-\d+-.+\.md$/u.test(path.basename(item))))) {
+  for (const file of sort(files.filter((item) => item.startsWith(decisionDirectory) && /^ADR-\d+-.+\.md$/u.test(path.basename(item))))) {
     if (!index.includes(path.basename(file))) {
       add(findings, "decision-not-indexed", { path: relative(file) });
     }

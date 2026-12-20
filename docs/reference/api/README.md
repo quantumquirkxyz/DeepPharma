@@ -9,10 +9,10 @@ The running implementation is the final authority for routes marked
 | Topic | Document |
 | --- | --- |
 | Resource paths, common errors, authorization, and runtime behavior | [API contract](README.md) |
-| API versioning | [DEC-005](../../decisions/DEC-005-api-versioning.md) |
-| Authorization and scope | [DEC-006](../../decisions/DEC-006-authorization.md) |
-| Testing expectations | [DEC-007](../../decisions/DEC-007-testing.md) |
-| Operations and deferred runtime extensions | [DEC-008](../../decisions/DEC-008-operations.md) |
+| API versioning | [ADR-005](../../decisions/ADR-005-api-versioning.md) |
+| Authorization and scope | [ADR-006](../../decisions/ADR-006-authorization.md) |
+| Testing expectations | [ADR-007](../../decisions/ADR-007-testing.md) |
+| Operations and deferred runtime extensions | [ADR-008](../../decisions/ADR-008-operations.md) |
 
 ## Reading rules
 
@@ -23,4 +23,4 @@ The running implementation is the final authority for routes marked
 - Historical aliases are labeled as aliases and must not be treated as new
   canonical resource names.
 - The MVP is synchronous. Scheduler, queue, worker, and external delivery
-  extensions remain deferred by `DEC-008`.
+  extensions remain deferred by `ADR-008`.

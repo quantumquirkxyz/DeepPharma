@@ -16,7 +16,7 @@ decisions.
 
 - [`CONTEXT.md`](../../CONTEXT.md) defines product identity and scope.
 - [`docs/decisions/`](../decisions/README.md) contains accepted decisions
-  `DEC-001` through `DEC-008`.
+  `ADR-001` through `ADR-008`.
 - This index is a map. The linked document remains the source of truth for its
   subject.
 

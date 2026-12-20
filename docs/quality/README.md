@@ -9,7 +9,7 @@
 This section records what was verified and what remains unverified. A designed
 case is not an executed test. A pass requires reproducible execution with
 environment, revision, input/data source, result, and evidence
-([DEC-007](../decisions/DEC-007-testing.md)).
+([ADR-007](../decisions/ADR-007-testing.md)).
 
 ## Documents
 

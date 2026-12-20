@@ -1,4 +1,4 @@
-# DEC-008: Operations boundary
+# ADR-008: Operations boundary
 
 - Status: Accepted
 - Date: 2026-12-10

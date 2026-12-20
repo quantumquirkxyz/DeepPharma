@@ -81,12 +81,12 @@ The evidence rows above carry the executed scope and limitations.
 | Accessibility E2E | keyboard-readable controls | Executed 2026-12-09; **PASS (1/1)** | command: `bash scripts/release-e2e-check.sh --grep keyboard` |
 | Security scans | implementation and skill supply chain | Executed 2026-12-09; **PASS (0 findings; 1 suppressed finding via documented policy exception)** | `npm run security`; `npm run scan:skills` |
 | Backup/restore rollback rehearsal | disposable PostgreSQL, forced post-check failure | Executed 2026-12-09; **PASS — rollback rehearsed, readiness=verified, production-readiness=unverified** | command: `bash scripts/release-backup-check.sh` |
-| Local skill benchmark harness | 3 tasks, 9 runs | Executed 2026-12-09; **PASS (pass rate 1)**; local harness only — not the full performance environment of DEC-007 | command: `npm run benchmark` |
+| Local skill benchmark harness | 3 tasks, 9 runs | Executed 2026-12-09; **PASS (pass rate 1)**; local harness only — not the full performance environment of ADR-007 | command: `npm run benchmark` |
 | Skill metrics collection | skill runtime metrics | Executed 2026-12-09; **PARTIAL — 0 samples, duration not available**; no performance claim | command: `npm run metrics` |
 | Release-candidate gate | full manifest check suite | Executed 2026-12-09; **COMPLETED** for the open-source MVP technical scope; RF/RNF/SC acceptance cases remain deferred | command: `node scripts/release-candidate-gate.mjs` |
 
 The PASS rows above establish local/open-source validation only. SUS, load/concurrency,
-external security, ML model approval, the approved performance benchmark of DEC-007 and
+external security, ML model approval, the approved performance benchmark of ADR-007 and
 human review remain **Not executed** (see the table above), and no external production readiness exists. Detailed commands and the open-source boundary are recorded in
 [`release-evidence-2026-12-09.md`](release-evidence-2026-12-09.md).
 

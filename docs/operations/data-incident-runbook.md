@@ -4,7 +4,7 @@
 - **Owner:** Project maintainer
 - **Date:** 2026-12-10
 - **Scope:** Local and repository-level data incidents
-- **Verification:** Review against DEC-003, DEC-006, and DEC-008; retain a redacted incident record
+- **Verification:** Review against ADR-003, ADR-006, and ADR-008; retain a redacted incident record
 
 Use this flow for suspected exposure, corruption, unauthorized access, or
 incorrect data handling:
@@ -19,5 +19,5 @@ incorrect data handling:
 
 Do not delete evidence to clean up an environment. Do not put affected data,
 secrets, or tokens in tickets, logs, commits, or public reports. Follow
-[DEC-003](../decisions/DEC-003-data-policy.md) and deny-by-default access from
-[DEC-006](../decisions/DEC-006-authorization.md).
+[ADR-003](../decisions/ADR-003-data-policy.md) and deny-by-default access from
+[ADR-006](../decisions/ADR-006-authorization.md).

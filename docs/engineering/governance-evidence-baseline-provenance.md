@@ -2,7 +2,7 @@
 
 **Status:** Sub-spec draft; documentary evidence only; no production deployment or production validation is claimed.
 **Trace:** Parent Spec #2 → Sub-Spec #7 → Ticket #25.
-**Criteria:** AC-01–AC-14, DEC-001.
+**Criteria:** AC-01–AC-14, ADR-001.
 **Version:** 0.1
 **Date:** 2026-11-27
 
@@ -10,14 +10,14 @@
 
 DeepPharma needs a durable, reviewable governance and traceability foundation before any MVP requirement can be considered executed. Current execution evidence is partial: some criteria have traceable tests, others have only an unexecuted design without execution, and none can be declared complete without a test oracle and an explicit evidence record.
 
-This sub-spec defines the atomic requirements, observable acceptance criteria, verification seam, test oracle, and evidence expectation for each criterion AC-01–AC-14, under the governed exception in DEC-001.
+This sub-spec defines the atomic requirements, observable acceptance criteria, verification seam, test oracle, and evidence expectation for each criterion AC-01–AC-14, under the governed exception in ADR-001.
 
 ## 2. Objectives
 
-- Define atomic requirements traceable to Parent Spec #2 and the named criteria (AC-01–AC-14, DEC-001).
+- Define atomic requirements traceable to Parent Spec #2 and the named criteria (AC-01–AC-14, ADR-001).
 - Identify, for each criterion, the explicit seam, test oracle, and evidence expectation before declaring readiness.
 - Mark unexecuted behavior as such so that it cannot be presented as complete.
-- Preserve the DEC-001 exception without presenting anything that remains blocked or partial as automatic compliance.
+- Preserve the ADR-001 exception without presenting anything that remains blocked or partial as automatic compliance.
 
 ## 3. Non-objectives
 
@@ -41,11 +41,11 @@ Each criterion states: atomic requirement, verification seam, test oracle, evide
 | AC-07 | Reevaluation does not duplicate active alerts (US-03) | Risk integration | `test_risk_evaluation_creates_prediction_and_critical_alert` | No duplication of active alerts | Executed | `docs/requirements/acceptance-traceability-mvp.md` |
 | AC-08 | Authorized alert status changes (US-03) | `test_token_scopes_follow_user_role` and alert patch | Partial | Only authorized roles change statuses | Partial | `docs/requirements/acceptance-traceability-mvp.md` |
 | AC-09 | Transition: actor, previous status, new status, comment (US-03) | History assertions in risk integration | Partial | Transition fully recorded | Executed | `docs/requirements/acceptance-traceability-mvp.md` |
-| AC-10 | Closed alerts cannot be modified | `DEC-006` | No executable terminal-state test yet | Closed alerts immutable | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
-| AC-11 | Mock adapter complies with the integration port (US-04) | `DEC-003` | No adapter test exists yet | Adapter complies with the port | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
-| AC-12 | Source failure does not silently mutate inventory (US-04) | `DEC-003` | No failure integration test exists yet | Inventory without silent mutation | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
-| AC-13 | Synchronization records source, result, and error (US-04) | `DEC-003` | No synchronization test exists yet | Record of source, result, and error | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
-| AC-14 | Mock notifications: attempt, result, error, retry (US-04) | `DEC-008` | No notification adapter test exists yet | Record without real organization-provided delivery | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
+| AC-10 | Closed alerts cannot be modified | `ADR-006` | No executable terminal-state test yet | Closed alerts immutable | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
+| AC-11 | Mock adapter complies with the integration port (US-04) | `ADR-003` | No adapter test exists yet | Adapter complies with the port | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
+| AC-12 | Source failure does not silently mutate inventory (US-04) | `ADR-003` | No failure integration test exists yet | Inventory without silent mutation | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
+| AC-13 | Synchronization records source, result, and error (US-04) | `ADR-003` | No synchronization test exists yet | Record of source, result, and error | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
+| AC-14 | Mock notifications: attempt, result, error, retry (US-04) | `ADR-008` | No notification adapter test exists yet | Record without real organization-provided delivery | Not executed | `docs/requirements/acceptance-traceability-mvp.md` |
 
 **Status legend:** `Executed` = test with direct evidence for the criterion; `Partial` = tracer bullet covers only part of the criterion; `Not executed` = design or ADR exists without executable evidence.
 
@@ -70,7 +70,7 @@ Each criterion states: atomic requirement, verification seam, test oracle, evide
 - Parent Spec #2 must maintain `status:ready` or higher. Evidence: issue #7 (the source of truth for the sub-spec) states in Dependencies, "Parent Spec #2 must remain status:ready or higher", and marks it as satisfied (status:ready). Trace: Parent Spec #2 → Sub-Spec #7 → Ticket #25 (line 4).
 - Hierarchy alone does not imply an execution blocker; a real execution prerequisite is required for each criterion.
 - Ticket #25 (provenance artifact) is the immediate consumer and already implements the seam validator.
-- DEC-001 records the temporary automatic-refinement exception; this sub-spec preserves it and does not present it as successful execution.
+- ADR-001 records the temporary automatic-refinement exception; this sub-spec preserves it and does not present it as successful execution.
 
 ## 7. Risks
 
@@ -90,7 +90,7 @@ Each criterion states: atomic requirement, verification seam, test oracle, evide
 
 - `docs/requirements/acceptance-traceability-mvp.md`: AC-01–AC-14 matrix with statuses.
 - `docs/quality/evidence-register.md`: record of executed and unexecuted evidence.
-- `docs/decisions/DEC-001-excepcion-gobernada-refinement.md`: refinement exception.
+- `docs/decisions/ADR-001-documentation-authority.md`: governed refinement exception.
 - `.agents/skills/platform/artifacts/provenance/issue-25-validation-report.json`: archived provenance validation report.
 - `docs/engineering/baseline-closure-checklist.md`: documentation-refinement closure checklist.
 

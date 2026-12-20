@@ -76,9 +76,9 @@ coverage only; it is not an execution claim.
 | Criterion | Architecture evidence | Evidence status |
 |---|---|---|
 | Layered and ports/adapters | `logical-view.puml`, `architecture-document.md` | Proposed |
-| Source/model fallback policy | DEC-003, DEC-002, `process-cu03-01.puml`, QA-03 | Proposed |
-| Alert transition audit | DEC-006, `process-cu04-01.puml`, `RevisionAlerta` model | Proposed/documentary evidence |
-| MVP versus deferred deployment | DEC-008, `deployment-view.puml` | Proposed |
+| Source/model fallback policy | ADR-003, ADR-002, `process-cu03-01.puml`, QA-03 | Proposed |
+| Alert transition audit | ADR-006, `process-cu04-01.puml`, `RevisionAlerta` model | Proposed/documentary evidence |
+| MVP versus deferred deployment | ADR-008, `deployment-view.puml` | Proposed |
 | Traceable publication precondition | `process-view.puml`, process details | Proposed |
 
 ## Rules

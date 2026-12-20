@@ -1,4 +1,4 @@
-# DEC-005: API versioning
+# ADR-005: API versioning
 
 - Status: Accepted
 - Date: 2026-12-10

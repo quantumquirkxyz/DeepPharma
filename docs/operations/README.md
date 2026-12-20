@@ -8,14 +8,14 @@
 
 This section is the operational source of truth for the Open Source repository.
 It documents reproducible local procedures, not a production service
-commitment. See [DEC-008](../decisions/DEC-008-operations.md).
+commitment. See [ADR-008](../decisions/ADR-008-operations.md).
 
 ## Boundary
 
 - Direct API development uses SQLite; Compose provides a disposable PostgreSQL
   environment.
 - Only synthetic, public, or explicitly authorized data may be used. Fixtures
-  declare their source ([DEC-003](../decisions/DEC-003-data-policy.md)).
+  declare their source ([ADR-003](../decisions/ADR-003-data-policy.md)).
 - `/health` is liveness. `/ready` and `/health/readiness` check dependencies.
 - Logs are redacted and bounded; they must not contain secrets or sensitive
   payloads.
