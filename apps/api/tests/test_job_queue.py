@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
+import subprocess
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import pytest
 
@@ -111,6 +118,123 @@ def test_duplicate_key_with_same_payload_is_one_job(store) -> None:
 
     LocalJobWorker(store).drain()
     assert store.effect_for("center:1", "sample.echo", "job-key-1") is not None
+
+
+def test_subprocess_duplicate_submission_commits_one_effect(tmp_path) -> None:
+    """Separate processes must serialize the idempotent create/claim path."""
+
+    database = tmp_path / "jobs.db"
+    gate = tmp_path / "start"
+    ready_dir = tmp_path / "ready"
+    ready_dir.mkdir()
+    SQLiteJobStore(database)
+    worker_count = 8
+    script = """
+import json
+import sys
+import time
+from pathlib import Path
+
+from app.job_queue import SQLiteJobStore
+
+database, gate, ready, worker_id = sys.argv[1:]
+Path(ready).touch()
+while not Path(gate).exists():
+    time.sleep(0.005)
+store = SQLiteJobStore(database)
+record, created = store.create_job(
+    scope="center:concurrent",
+    job_type="sample.echo",
+    idempotency_key="same-key",
+    payload={"note": "synthetic"},
+)
+claimed = store.claim(worker_id)
+completed = False
+if claimed is not None:
+    store.complete(claimed[0].job_id, worker_id, {"ok": True})
+    completed = True
+print(json.dumps({"created": created, "job_id": record.job_id, "completed": completed}))
+"""
+    processes: list[subprocess.Popen[str]] = []
+    try:
+        for index in range(worker_count):
+            processes.append(
+                subprocess.Popen(
+                    [
+                        sys.executable,
+                        "-c",
+                        script,
+                        str(database),
+                        str(gate),
+                        str(ready_dir / f"{index}.ready"),
+                        f"process-{index}",
+                    ],
+                    cwd=Path(__file__).parents[1],
+                    text=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                )
+            )
+
+        deadline = time.monotonic() + 10
+        while len(list(ready_dir.glob("*.ready"))) != worker_count:
+            if time.monotonic() >= deadline:
+                raise AssertionError("subprocess workers did not become ready")
+            time.sleep(0.01)
+        gate.touch()
+        results = []
+        for process in processes:
+            stdout, stderr = process.communicate(timeout=10)
+            assert process.returncode == 0, stderr
+            results.append(json.loads(stdout))
+    finally:
+        gate.touch()
+        for process in processes:
+            if process.poll() is None:
+                process.kill()
+                process.wait()
+
+    assert sum(result["created"] for result in results) == 1
+    assert len({result["job_id"] for result in results}) == 1
+    assert sum(result["completed"] for result in results) == 1
+    assert SQLiteJobStore(database).counts_by_status() == {JobStatus.COMPLETED.value: 1}
+    assert (
+        SQLiteJobStore(database).effect_for(
+            "center:concurrent", "sample.echo", "same-key"
+        )
+        is not None
+    )
+
+
+def test_threads_claim_each_job_once(tmp_path) -> None:
+    """Concurrent claimers must never lease the same pending job twice."""
+
+    database = tmp_path / "jobs.db"
+    seed = SQLiteJobStore(database)
+    job_count = 24
+    for index in range(job_count):
+        seed.create_job(
+            scope="center:concurrent",
+            job_type="sample.echo",
+            idempotency_key=f"key-{index}",
+            payload={"index": index},
+        )
+
+    barrier = threading.Barrier(job_count)
+
+    def claim(index: int) -> str:
+        store = SQLiteJobStore(database)
+        barrier.wait(timeout=10)
+        claimed = store.claim(f"thread-{index}")
+        assert claimed is not None
+        return claimed[0].job_id
+
+    with ThreadPoolExecutor(max_workers=job_count) as executor:
+        claimed_ids = list(executor.map(claim, range(job_count)))
+
+    assert len(claimed_ids) == job_count
+    assert len(set(claimed_ids)) == job_count
+    assert seed.counts_by_status() == {JobStatus.RUNNING.value: job_count}
 
 
 def test_duplicate_key_with_conflicting_payload_is_rejected(store) -> None:
