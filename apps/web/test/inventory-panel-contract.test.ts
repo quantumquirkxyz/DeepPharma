@@ -16,3 +16,10 @@ test("inventory updates use optimistic versions and refresh conflicts", () => {
   assert.ok(panel.includes("requestError.status === 409"));
   assert.ok(panel.includes("Se recargó la versión actual"));
 });
+
+test("inventory updates look up the selected pair outside the filtered display list", () => {
+  assert.ok(panel.includes("const currentInventory = await readResponse<InventoryItem[]>"));
+  assert.ok(panel.includes("medicamento_id: medicamentoId"));
+  assert.ok(panel.includes("centro_salud_id: centroSaludId"));
+  assert.ok(panel.includes("const selectedInventory = currentInventory[0]"));
+});

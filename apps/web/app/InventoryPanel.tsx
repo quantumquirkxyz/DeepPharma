@@ -432,12 +432,14 @@ export function InventoryPanel() {
   async function submitUpdate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormMessage("");
-    const selectedInventory = items.find(
-      (item) =>
-        item.medicamento_id === Number(medicamentoId) &&
-        item.centro_salud_id === Number(centroSaludId),
-    );
     try {
+      const currentInventory = await readResponse<InventoryItem[]>(
+        await fetch(`${apiUrl}/api/v1/inventory?${new URLSearchParams({
+          medicamento_id: medicamentoId,
+          centro_salud_id: centroSaludId,
+        })}`, { headers }),
+      );
+      const selectedInventory = currentInventory[0];
       await readResponse(await fetch(`${apiUrl}/api/v1/inventory`, {
         method: "POST",
         headers: { ...headers, "Content-Type": "application/json" },
