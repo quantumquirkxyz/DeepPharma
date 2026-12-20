@@ -25,4 +25,3 @@ Preserve these canonical labels exactly: `bug`, `enhancement`, `needs-triage`,
 - Tickets use `ready-for-agent` plus justified area or priority labels.
 - Keep assignees, labels, milestones, project items, relationships, and
   development branches aligned with the canonical work-item format.
-

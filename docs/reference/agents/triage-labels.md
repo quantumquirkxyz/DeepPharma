@@ -19,4 +19,3 @@ Use the following canonical GitHub labels for repository triage:
 | `ready-for-agent` | Fully specified and ready for an agent |
 | `ready-for-human` | Requires human implementation or merge |
 | `wontfix` | Will not be actioned |
-

@@ -20,4 +20,3 @@ under `docs/decisions/`.
 - Record a clarification when a needed concept is absent; do not silently invent
   one.
 - Surface contradictions with accepted decisions instead of overriding them.
-
