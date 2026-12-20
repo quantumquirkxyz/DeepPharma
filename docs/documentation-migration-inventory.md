@@ -1,52 +1,61 @@
 # Documentation Migration Inventory
 
-- Status: Accepted
-- Date: 2026-12-10
+- Status: Reconciled
+- Date: 2026-12-15
 - Owner: Project maintainer
-- Scope: Existing documentation migration to the Open Source information architecture
-- Verification: `npm run docs:check` validates the inventory's links and manifest.
+- Scope: Reduce active documentation to the DeepPharma product core
+- Verification: `npm run docs:check`, link validation, manifest consistency, and contributor review
+
+## Target tree
+
+The contributor-facing index prioritizes the product core:
+
+- `README.md` and `CONTEXT.md`;
+- `docs/decisions/`, `docs/reference/`, `docs/operations/`, and `docs/quality/`;
+- the canonical requirements, architecture, specification, and how-to documents
+  retained below because repository tests, skills, and contributor references
+  consume them;
+- `docs/documentation-policy.md` and this inventory.
+
+Tooling documentation remains outside `docs/`; retained compatibility references
+are not evidence of product capability.
 
 ## Classification rules
 
-- `rewrite`: useful content that must be expressed in the new structure;
-- `keep`: already valid and aligned with the new policy;
-- `remove`: external, historical, duplicated, or invalid content;
-- `replace`: a new document is required before the current one is removed.
+- **retain**: current contributor-facing product content with a clear owner and consumer;
+- **merge**: current content moved into one canonical document;
+- **rewrite**: current content whose boundary or language is wrong;
+- **remove**: historical, research-style, duplicate, tooling-specific, vague, or unconsumed content.
 
-## Completed migration
+## Migration map
 
-| Current area | Classification | Target | State | Owner | Verification |
-|---|---|---|---|---|---|
-| `CONTEXT.md` | rewrite | `CONTEXT.md` | Complete | Project maintainer | `npm run docs:check` and review against product boundary |
-| `README.md` | rewrite | `README.md` | Complete | Project maintainer | Link validation and contributor review |
-| `docs/README.md` | rewrite | `docs/README.md` | Complete | Project maintainer | `npm run docs:check` |
-| `docs/decisions/` | remove/rebuild | `docs/decisions/` | Complete | Project maintainer | Indexed accepted decisions and documentation gate |
-| `docs/academic/` | remove | none | Complete | Project maintainer | No active tree or manifest entry |
-| `docs/follow-ups/` | remove | none | Complete | Project maintainer | No active tree or manifest entry |
-| `docs/sources/` | remove | none | Complete | Project maintainer | No active tree or manifest entry |
-| `docs/_local-books/` | keep locally | none | Complete | Project maintainer | Nine books preserved outside Git |
-| `docs/requirements/` | rewrite | `docs/requirements/` and `docs/reference/` | Complete | Project maintainer | Requirements and traceability checks |
-| `docs/architecture/` | rewrite | `docs/architecture/` | Complete | Project maintainer | Architecture links and application tests |
-| `docs/implementation/` | rewrite | `docs/implementation/` and `docs/reference/` | Complete | Project maintainer | Contract review and documentation gate |
-| `docs/operations/` | rewrite | `docs/operations/` | Complete | Project maintainer | Operational checks and documentation gate |
-| `docs/quality/` | rewrite | `docs/quality/` | Complete | Project maintainer | Quality evidence and repository tests |
-| `docs/engineering/` | replace | `docs/engineering/` and foundation policies | Complete | Project maintainer | Documentation audit and gate |
-| `docs/design/` | rewrite | `docs/design/` and `docs/architecture/` | Complete | Project maintainer | Diagram/link validation |
-| `docs/explanation/` | rewrite | `docs/explanation/` | Complete | Project maintainer | Link validation and editorial review |
+The previous compaction proposal removed canonical files still consumed by the
+repository. Those files are restored and indexed; no deletion is pending in this
+inventory. Future consolidation must first update every inbound link, test, and
+skill reference in the same change.
 
-## Remaining scoped work
+| Area | Action | Destination | State |
+|---|---|---|---|
+| `CONTEXT.md`, `README.md`, `docs/README.md` | retain and reconcile | same files | complete |
+| `docs/decisions/`, `docs/reference/`, `docs/operations/`, `docs/quality/` | retain | same directories | complete |
+| `docs/architecture/` and `docs/requirements/` | restore and retain | same directories | complete |
+| `docs/how-to/`, `docs/spec/`, `docs/implementation/`, `docs/security/` | restore and retain | same directories | complete |
+| `docs/reference/agents/` and `docs/reference/software-engineering/` | restore and retain | same directories | complete |
+| `docs/analysis/`, `docs/design/`, `docs/engineering/`, `docs/explanation/`, `docs/guides/`, `docs/tutorials/` | restore and index | same directories | complete |
+| `docs/documentation-manifest.json` | regenerate | same file | complete |
 
-The foundation migration is complete. The following maintenance work remains
-explicitly scoped and is not a claim that the migration is unfinished:
+## Required checks before removal
 
-1. **Advisory vocabulary cleanup** — Project maintainer; classify or rename the
-    61 advisory findings reported by `node scripts/check-docs.mjs inventory`;
-    `npm run docs:check` passes because none of these findings is blocking.
-    Rerun the documentation gate after cleanup. This work does not include
-    rewriting domain requirements solely to silence a token finding.
-2. **Community contribution files** — `CONTRIBUTING.md` now provides the
-   DeepPharma-specific contributor foundation. Project maintainers own future
-   updates; validate links and the manifest in the same change.
-3. **Future document moves** — The owner of any proposed move must update
-   inbound links, the manifest, and this inventory in one pull request; no
-   move is currently scheduled.
+1. Search inbound links and script references.
+2. Copy only current, verified contract or procedure content.
+3. Update `docs/README.md`, `README.md`, and this inventory together.
+4. Regenerate `documentation-manifest.json`.
+5. Run `npm run docs:check`.
+6. Review the final tree as a contributor.
+
+## Explicit non-goals
+
+- Do not move tooling documentation into a public archive.
+- Do not preserve duplicate requirements or historical release narratives.
+- Do not turn operational signals into clinical claims.
+- Do not delete `.agents/skills/` or runtime tooling outside `docs/`.

@@ -5,7 +5,7 @@ from datetime import UTC, date, datetime
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Security, status
-from sqlalchemy import func, select, update
+from sqlalchemy import case, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -123,19 +123,17 @@ def list_inventory(
         query = query.where(InventarioActual.centro_salud_id == centro_salud_id)
     if periodo is not None:
         query = query.where(InventarioActual.periodo == periodo)
-    records = list(db.scalars(query))
     if fecha is not None:
-        records = [
-            record
-            for record in records
-            if record.actualizado_en is not None
-            and record.actualizado_en.date() == fecha
-        ]
+        query = query.where(func.date(InventarioActual.actualizado_en) == fecha.isoformat())
     if estado is not None:
-        records = [
-            record for record in records if _inventory_state(record.periodo) == estado
-        ]
-    records = records[:limit]
+        current_period = datetime.now(UTC).strftime("%Y-%m")
+        state_expression = case(
+            (InventarioActual.periodo.is_(None), "ACTUAL"),
+            (InventarioActual.periodo == current_period, "ACTUAL"),
+            else_="DESACTUALIZADO",
+        )
+        query = query.where(state_expression == estado)
+    records = list(db.scalars(query.limit(limit)))
     for record in records:
         _record_inventory_read(
             db,

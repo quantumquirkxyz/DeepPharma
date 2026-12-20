@@ -120,6 +120,14 @@ def test_security_middleware_allows_public_path_without_token():
     assert len(recorder) == 0
 
 
+def test_security_middleware_does_not_treat_public_prefix_lookalikes_as_public():
+    recorder = AccessDeniedRecorder()
+    client = TestClient(_app_with_middleware(recorder))
+    response = client.get("/publicity/health")
+    assert response.status_code == 401
+    assert len(recorder) == 1
+
+
 def test_security_middleware_allows_bearer_token():
     recorder = AccessDeniedRecorder()
     client = TestClient(_app_with_middleware(recorder))

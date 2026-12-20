@@ -1,35 +1,32 @@
 # DeepPharma Documentation
 
-This directory contains the maintained technical documentation for the
-DeepPharma Open Source project. The normative language is English.
+This directory contains the maintained documentation for DeepPharma. It is
+written for open source contributors and uses English as its normative language.
 
 ## Start here
 
 1. Read [`../README.md`](../README.md) for the project overview and local setup.
 2. Read [`../CONTEXT.md`](../CONTEXT.md) for identity, scope, and authority.
-3. Choose a documentation mode below.
+3. Open only the area needed for the task below.
 
 ## Documentation modes
 
 | Need | Location |
 |---|---|
-| Learn the project through a guided outcome | [`tutorials/`](tutorials/) |
-| Complete a specific task | [`guides/`](guides/) |
-| Use a stable contract or configuration | [`reference/`](reference/) |
-| Understand a concept or trade-off | [`explanation/`](explanation/) |
-| Understand the current technical design | [`architecture/`](architecture/) |
-| Review an accepted technical decision | [`decisions/`](decisions/) |
-| Operate, recover, or troubleshoot the system | [`operations/`](operations/) |
-| Review verification and release evidence | [`quality/`](quality/) |
+| Understand identity, scope, vocabulary, and limits | [`../CONTEXT.md`](../CONTEXT.md) |
+| Review a difficult-to-reverse decision | [`decisions/`](decisions/) |
+| Understand the current runtime shape | [`reference/architecture.md`](reference/architecture.md) |
+| Use an API or configuration contract | [`reference/`](reference/) |
+| Run, recover, or troubleshoot locally | [`operations/`](operations/) |
+| Review checks, evidence, and known limits | [`quality/`](quality/) |
 
-The stable lookup surface is [`reference/`](reference/README.md). Use its API
-index for consumer-facing route and error contracts.
+The stable lookup surface is [`reference/`](reference/README.md). It contains
+consumer-facing API and configuration contracts.
 
 ## Authority model
 
-`CONTEXT.md`, accepted decisions, accepted contracts, accepted requirements,
-and accepted security or operations policies are normative. Tutorials, guides,
-explanations, reports, and drafts are informative and cannot override them.
+`CONTEXT.md`, accepted decisions, accepted contracts, and accepted operations or
+quality policies are normative. Reports and drafts cannot override them.
 
 ## Documentation policy
 

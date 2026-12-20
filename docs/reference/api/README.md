@@ -1,7 +1,6 @@
 # API reference
 
-This directory is the API lookup surface for DeepPharma. The current contract
-is documented in [`docs/implementation/api-contracts.md`](../../implementation/api-contracts.md).
+This directory is the API lookup surface for DeepPharma. The current contract is documented by the running API and the route summaries in this directory.
 The running implementation is the final authority for routes marked
 `Implemented`; proposed resources remain explicitly marked.
 
@@ -9,7 +8,7 @@ The running implementation is the final authority for routes marked
 
 | Topic | Document |
 | --- | --- |
-| Resource paths, common errors, authorization, and runtime behavior | [Initial API contracts](../../implementation/api-contracts.md) |
+| Resource paths, common errors, authorization, and runtime behavior | [API contract](README.md) |
 | API versioning | [DEC-005](../../decisions/DEC-005-api-versioning.md) |
 | Authorization and scope | [DEC-006](../../decisions/DEC-006-authorization.md) |
 | Testing expectations | [DEC-007](../../decisions/DEC-007-testing.md) |

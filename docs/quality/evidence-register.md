@@ -32,9 +32,9 @@ production readiness, or external security assurance.
 | Promotion web lint | proposed promotion dashboard | **NOT EXECUTED**; the implementation is not present in this baseline slice | issue #59 scope excludes feature implementation |
 | Promotion web TypeScript check | proposed promotion dashboard | **NOT EXECUTED**; the implementation is not present in this baseline slice | issue #59 scope excludes feature implementation |
 | Promotion dashboard/API contract | UI listing plus approve, publish, promote and rollback actions | **DESIGNED, NOT EXECUTED**; no runtime implementation is included in this baseline slice | issue #59 scope excludes feature implementation |
-| Cases CP-CU01 through CP-CU19 | deferred acceptance catalog | The catalog remains designed; only the implemented slices listed below have executable coverage | `docs/quality/test-catalog.md` |
-| SUS tests | CU-06 | Not executed | `docs/requirements/use-cases/CU-06.md` |
-| Load/concurrency | performance NFR | Not executed; optimistic conflict behavior tested in isolated SQLite, no load claim | `docs/architecture/quality-scenarios.md`, command: `cd apps/api && uv run pytest` |
+| Implemented and deferred cases | deferred acceptance catalog | The catalog remains designed; only the implemented slices listed below have executable coverage | `docs/quality/test-catalog.md` |
+| SUS tests | CU-06 | Not executed | deferred; no active product contract |
+| Load/concurrency | performance boundary | Not executed; optimistic conflict behavior tested in isolated SQLite, no load claim | command: `cd apps/api && uv run pytest` |
 | External security | security and privacy | Not executed; API negative authorization tests are not an external security assessment | `docs/quality/test-plan.md` |
 | Model approval | reproducible report, comparison, human review | Not executed | `docs/quality/test-plan.md` |
 | Performance benchmark | environment, volume, percentiles, errors, and configuration | Not executed | `docs/quality/test-plan.md` |
@@ -69,9 +69,7 @@ they are local/open-source evidence and do not establish external production rea
 The release-candidate gate evaluates the open-source MVP scope. Deferred RF/RNF/SC rows remain visible in
 [`artifacts/release-candidate-gate.json`](../../artifacts/release-candidate-gate.json),
 but do not block this technical demo release. The gate remains blocked only when a technical check fails.
-The ledger in
-[`../requirements/requirements-traceability.json`](../requirements/requirements-traceability.json)
-carries executed evidence.
+The evidence rows above carry the executed scope and limitations.
 
 | Evidence | Scope | Status | Source |
 |---|---|---|---|
@@ -92,14 +90,20 @@ external security, ML model approval, the approved performance benchmark of DEC-
 human review remain **Not executed** (see the table above), and no external production readiness exists. Detailed commands and the open-source boundary are recorded in
 [`release-evidence-2026-12-09.md`](release-evidence-2026-12-09.md).
 
+## PostgreSQL validation boundary
+
+PostgreSQL-compatible configuration is supported by the API, but this checkout
+contains no reproducible PostgreSQL integration fixture. Migration and schema
+claims therefore remain limited to the static migration tests and the documented
+SQLite validation; no named external runtime is treated as evidence.
+
 ## Promotion-slice boundary
 
 The promotion contract is design-only in this baseline; no focused runtime tests were executed here.
 They do not establish real model inference, registry publication, canary health,
 deployment rollback, production PostgreSQL operations, external security assurance or
-clinical suitability. See
-[`../architecture/promotion-platform.md`](../architecture/promotion-platform.md)
-for the authoritative design-only boundary.
+clinical suitability. The product boundary and current implementation limits are
+specified in `CONTEXT.md`.
 
 ## Implemented CU and scenario coverage
 
@@ -114,10 +118,8 @@ for the authoritative design-only boundary.
 
 ## Historical source references
 
-The original baseline requirements are represented by the technical gates in
-[`../engineering/baseline-closure-checklist.md`](../engineering/baseline-closure-checklist.md)
-and the current architecture documents. These references define expected
-artifacts only; they are not execution evidence.
+The current quality gates and implementation limits define the active baseline.
+Historical requirements are not treated as execution evidence.
 
 ## Rule
 

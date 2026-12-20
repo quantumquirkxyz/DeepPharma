@@ -14,7 +14,7 @@ Continuous integration must fail when it finds:
 - a stale or incomplete documentation manifest;
 - an unindexed accepted decision;
 - a normative document without owner, status, date, scope, or verification;
-- academic paths in the active documentation tree;
+- research-source paths in the active documentation tree;
 - duplicate normative authority;
 - an invalid `CONTEXT.md`;
 - manually modified generated documentation artifacts.

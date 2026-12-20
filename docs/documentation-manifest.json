@@ -1,15 +1,15 @@
 {
   "manifest_version": "2.0",
-  "generated": "2026-12-14",
+  "generated": "2026-12-20",
   "root": "docs/",
   "canonical_index": "docs/README.md",
   "source_register": "docs/README.md",
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
-  "implementation_boundary": "Documentation defines the Open Source product boundary; implementation must conform to accepted documentation.",
+  "implementation_boundary": "Documentation defines the DeepPharma product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 189,
+    "files": 191,
     "by_format": {
-      "md": 149,
+      "md": 151,
       "puml": 17,
       "svg": 14,
       "json": 7,
@@ -19,6 +19,7 @@
     "by_area": {
       "README.md": 1,
       "analysis": 8,
+      "analysis/vopc": 1,
       "architecture": 11,
       "decisions": 9,
       "design": 26,
@@ -28,24 +29,30 @@
       "engineering": 9,
       "explanation": 4,
       "glossary.md": 1,
+      "guides": 2,
       "how-to": 11,
       "implementation": 2,
       "operations": 5,
       "quality": 9,
-      "reference": 39,
+      "reference": 40,
+      "reference/agents": 1,
+      "reference/agents/examples": 1,
       "reference/api": 1,
       "reference/software-engineering": 2,
       "requirements": 35,
       "requirements/use-cases": 1,
       "security": 2,
       "spec": 5,
-      "tutorials": 1,
-      "guides": 2,
-      "analysis/vopc": 1,
-      "reference/agents/examples": 1
+      "tutorials": 1
     }
   },
   "entries": [
+    {
+      "path": "docs/README.md",
+      "area": "README.md",
+      "format": "md",
+      "kind": "document"
+    },
     {
       "path": "docs/analysis/README.md",
       "area": "analysis",
@@ -101,6 +108,12 @@
       "kind": "document"
     },
     {
+      "path": "docs/architecture/README.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/architecture/data-model.md",
       "area": "architecture",
       "format": "md",
@@ -131,13 +144,13 @@
       "kind": "document"
     },
     {
-      "path": "docs/architecture/README.md",
+      "path": "docs/architecture/system-overview.md",
       "area": "architecture",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/architecture/system-overview.md",
+      "path": "docs/architecture/views/README.md",
       "area": "architecture",
       "format": "md",
       "kind": "document"
@@ -152,12 +165,6 @@
       "path": "docs/architecture/views/execution.puml",
       "area": "architecture",
       "format": "puml",
-      "kind": "document"
-    },
-    {
-      "path": "docs/architecture/views/README.md",
-      "area": "architecture",
-      "format": "md",
       "kind": "document"
     },
     {
@@ -281,15 +288,15 @@
       "kind": "document"
     },
     {
-      "path": "docs/design/prototypes/dashboard-prototype.html",
-      "area": "design",
-      "format": "html",
-      "kind": "document"
-    },
-    {
       "path": "docs/design/prototypes/README.md",
       "area": "design",
       "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/prototypes/dashboard-prototype.html",
+      "area": "design",
+      "format": "html",
       "kind": "document"
     },
     {
@@ -395,6 +402,12 @@
       "kind": "document"
     },
     {
+      "path": "docs/engineering/README.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/engineering/baseline-closure-checklist.md",
       "area": "engineering",
       "format": "md",
@@ -425,12 +438,6 @@
       "kind": "document"
     },
     {
-      "path": "docs/engineering/README.md",
-      "area": "engineering",
-      "format": "md",
-      "kind": "document"
-    },
-    {
       "path": "docs/engineering/refinement-baseline.md",
       "area": "engineering",
       "format": "md",
@@ -445,6 +452,12 @@
     {
       "path": "docs/engineering/tracker-design.md",
       "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/explanation/README.md",
+      "area": "explanation",
       "format": "md",
       "kind": "document"
     },
@@ -467,12 +480,6 @@
       "kind": "document"
     },
     {
-      "path": "docs/explanation/README.md",
-      "area": "explanation",
-      "format": "md",
-      "kind": "document"
-    },
-    {
       "path": "docs/glossary.md",
       "area": "glossary.md",
       "format": "md",
@@ -487,6 +494,12 @@
     {
       "path": "docs/guides/how-to.md",
       "area": "guides",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/README.md",
+      "area": "how-to",
       "format": "md",
       "kind": "document"
     },
@@ -516,12 +529,6 @@
     },
     {
       "path": "docs/how-to/installation.md",
-      "area": "how-to",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/how-to/README.md",
       "area": "how-to",
       "format": "md",
       "kind": "document"
@@ -557,14 +564,20 @@
       "kind": "document"
     },
     {
+      "path": "docs/implementation/README.md",
+      "area": "implementation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/implementation/api-contracts.md",
       "area": "implementation",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/implementation/README.md",
-      "area": "implementation",
+      "path": "docs/operations/README.md",
+      "area": "operations",
       "format": "md",
       "kind": "document"
     },
@@ -593,8 +606,8 @@
       "kind": "document"
     },
     {
-      "path": "docs/operations/README.md",
-      "area": "operations",
+      "path": "docs/quality/README.md",
+      "area": "quality",
       "format": "md",
       "kind": "document"
     },
@@ -623,12 +636,6 @@
       "kind": "document"
     },
     {
-      "path": "docs/quality/README.md",
-      "area": "quality",
-      "format": "md",
-      "kind": "document"
-    },
-    {
       "path": "docs/quality/release-evidence-2026-12-09.md",
       "area": "quality",
       "format": "md",
@@ -653,14 +660,20 @@
       "kind": "document"
     },
     {
-      "path": "docs/README.md",
-      "area": "README.md",
+      "path": "docs/reference/README.md",
+      "area": "reference",
       "format": "md",
       "kind": "document"
     },
     {
       "path": "docs/reference/adr/README.md",
       "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/README.md",
+      "area": "reference/agents",
       "format": "md",
       "kind": "document"
     },
@@ -689,14 +702,14 @@
       "kind": "document"
     },
     {
-      "path": "docs/reference/agents/examples/pr-body-good.md",
-      "area": "reference",
+      "path": "docs/reference/agents/examples/README.md",
+      "area": "reference/agents/examples",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/reference/agents/examples/README.md",
-      "area": "reference/agents/examples",
+      "path": "docs/reference/agents/examples/pr-body-good.md",
+      "area": "reference",
       "format": "md",
       "kind": "document"
     },
@@ -839,14 +852,20 @@
       "kind": "document"
     },
     {
+      "path": "docs/reference/architecture.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/reference/documentation-validation.md",
       "area": "reference",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/reference/README.md",
-      "area": "reference",
+      "path": "docs/reference/software-engineering/README.md",
+      "area": "reference/software-engineering",
       "format": "md",
       "kind": "document"
     },
@@ -893,12 +912,6 @@
       "kind": "document"
     },
     {
-      "path": "docs/reference/software-engineering/README.md",
-      "area": "reference/software-engineering",
-      "format": "md",
-      "kind": "document"
-    },
-    {
       "path": "docs/reference/software-engineering/risk-profiles.md",
       "area": "reference",
       "format": "md",
@@ -913,6 +926,12 @@
     {
       "path": "docs/reference/software-engineering/workflow-state-model.md",
       "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/README.md",
+      "area": "requirements",
       "format": "md",
       "kind": "document"
     },
@@ -966,12 +985,6 @@
     },
     {
       "path": "docs/requirements/rbac-matrix.md",
-      "area": "requirements",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/requirements/README.md",
       "area": "requirements",
       "format": "md",
       "kind": "document"
@@ -1145,6 +1158,12 @@
       "kind": "document"
     },
     {
+      "path": "docs/spec/README.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/spec/constitution.md",
       "area": "spec",
       "format": "md",
@@ -1158,12 +1177,6 @@
     },
     {
       "path": "docs/spec/plan-mvp-inventory-risk.md",
-      "area": "spec",
-      "format": "md",
-      "kind": "document"
-    },
-    {
-      "path": "docs/spec/README.md",
       "area": "spec",
       "format": "md",
       "kind": "document"
