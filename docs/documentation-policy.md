@@ -13,20 +13,20 @@ and aligned with Open Source contributor needs.
 
 ## Information architecture
 
-Documentation follows four Diataxis modes:
+The active product documentation has five areas:
 
-- tutorials for guided learning;
-- guides for task completion;
-- reference for stable contracts;
-- explanation for concepts and trade-offs.
+- `CONTEXT.md` for identity, vocabulary, scope, and limits;
+- `docs/decisions/` for difficult-to-reverse decisions;
+- `docs/reference/` for stable contracts and configuration;
+- `docs/operations/` for local operation, recovery, and incidents;
+- `docs/quality/` for executable checks, evidence, and limitations.
 
-Architecture, decisions, operations, and quality are supporting areas that use
-the same ownership and lifecycle rules.
+The root `README.md` and `docs/README.md` are the contributor entry points.
 
 ## Normative authority
 
-Only `CONTEXT.md`, accepted decisions, accepted contracts, accepted
-requirements, and accepted security or operations policies are normative.
+Only `CONTEXT.md`, accepted decisions, accepted contracts, and accepted
+operations or quality policies are normative.
 Implementation must conform to normative documentation. A contradiction is an
 implementation defect until the normative document is changed.
 
@@ -48,6 +48,13 @@ Documentation changes use Pull Requests. Changes to context, decisions,
 contracts, requirements, architecture, security, or operations require explicit
 review. Incompatible changes must include impact, migration, rollback, and
 verification information.
+
+## Retention
+
+A document must help a contributor understand, execute, verify, or operate
+DeepPharma. Duplicate, research-style, historical, draft, or unconsumed material is
+removed from the active tree. Tooling documentation does not belong in the
+DeepPharma product documentation surface.
 
 ## Language and sources
 

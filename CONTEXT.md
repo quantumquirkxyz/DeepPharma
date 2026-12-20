@@ -1,100 +1,92 @@
 # DeepPharma Context
 
-## Product identity
+## Product
 
-DeepPharma is an Open Source project for managing medicine inventory and
-evaluating operational stockout-risk signals. It supports reproducible
-evaluations, explainable rules, and auditable alerts for authorized users.
+DeepPharma is an open source application for medicine inventory and operational
+stockout-risk signals. It helps authorized users review inventory, validate data,
+evaluate risk, and manage auditable alerts.
 
-The product is not a clinical decision system. Its outputs are operational
-signals, not diagnoses, treatment recommendations, or therapeutic decisions.
+DeepPharma is not a clinical decision system. It does not diagnose, recommend
+treatment, decide purchases, or claim to be a source of clinical truth.
 
-## Product boundary
+## Current boundary
 
-The current boundary includes:
+The product includes:
 
-- medicine and inventory records;
+- medicine and health-center catalogs;
+- current inventory and append-only inventory history;
 - dataset validation and import;
-- reproducible operational-risk evaluation;
-- deterministic fallback rules;
+- reproducible local risk evaluation;
+- an explicitly labelled deterministic baseline;
 - alert lifecycle management;
-- scoped authorization and auditability;
-- local development and simulated external-source seams.
+- role and health-center authorization;
+- auditability, idempotency, readiness, and local operational tooling.
 
-The current boundary excludes clinical decisions, unauthorized private data,
-real external integrations, and production deployment claims.
+The product excludes clinical decisions, unauthorized private data, real SALMI
+or notification integrations, production availability claims, and institutional
+approval. Local fixtures use synthetic, public, or explicitly authorized data
+and must declare their provenance.
 
-Only synthetic, public, or explicitly authorized data may be used. Fixtures must
-be labelled according to their data source.
+## Current implementation shape
 
-## Repository identity
+DeepPharma is a modular monolith:
 
-- **Repository:** DeepPharma
-- **Audience:** Open Source developers and contributors
-- **Normative language:** English
-- **License:** see `LICENSE`
-- **Canonical skills:** `.agents/skills/`
-- **Compatibility view:** `.claude/skills/` (generated; do not edit by hand)
-- **Skill provenance:** `skills-lock.json`
+- `apps/api/` is a FastAPI application using SQLAlchemy and Alembic.
+- `apps/web/` is a Next.js client.
+- SQLite is the default local database; PostgreSQL-compatible configuration is
+  supported and must be verified separately.
+- API routes are versioned under `/api/v1`.
+- Database migrations, not startup code, own schema changes.
+- Local jobs and simulated adapters are development seams, not distributed
+  production services.
+
+The implementation is a local MVP baseline. Passing local checks does not prove
+clinical validity, production readiness, external security assurance, or
+institutional compatibility.
+
+## Domain vocabulary
+
+- **Inventory:** the current known stock for a medicine at a health center.
+- **Inventory history:** append-only records of stock changes, actor, source,
+  version, trace, and integrity metadata.
+- **Risk signal:** an operational result with a level, origin, horizon, and
+  limitations. It is not a clinical prediction.
+- **Alert:** an auditable operational condition derived from a risk signal.
+- **Indeterminate:** insufficient data for a reliable operational calculation;
+  it must not be presented as low risk or as `OK`.
+- **Stale inventory:** data whose currency is not sufficient to present it as
+  current.
+- **Deterministic baseline:** a versioned operational fallback, never an
+  approved clinical model.
 
 ## Documentation authority
 
-The maintained documentation is the current source of truth:
+The active documentation is intentionally small:
 
-1. `CONTEXT.md` defines identity, scope, and product limits.
-2. `docs/decisions/` contains accepted technical decisions.
-3. Accepted contracts, requirements, security policies, and operations policies
-   define expected behavior within their areas.
-4. Tutorials, guides, explanations, reports, and drafts are informative.
+1. `CONTEXT.md` defines product identity, vocabulary, scope, and limits.
+2. `docs/decisions/` records accepted, difficult-to-reverse decisions.
+3. `docs/reference/` defines stable consumer contracts and configuration.
+4. `docs/operations/` defines local operation, recovery, and incidents.
+5. `docs/quality/` records executable checks and their evidence boundaries.
 
-When implementation contradicts accepted documentation, treat the contradiction
-as an implementation defect. Change the normative document first when the
-documented behavior is wrong.
+The root `README.md` is the contributor entry point and `docs/README.md` is the
+documentation index. When code contradicts accepted documentation, treat the
+contradiction as a defect; change the normative document first only when the
+documented decision is wrong.
 
-## Documentation lifecycle
+## Documentation rules
 
-Documents use these states:
+Persisted documentation is written in English and serves open source
+contributors. A document remains active only when it helps someone understand,
+execute, verify, or operate DeepPharma. Duplicate, academic, historical, draft,
+or unconsumed material is removed from the active tree rather than preserved as
+a public archive.
 
-- `Draft`
-- `Proposed`
-- `Accepted`
-- `Deprecated`
-- `Superseded`
-- `Rejected`
-
-Only `Accepted` documents are normative. Deprecated, superseded, and rejected
-decisions are not retained as a public historical archive.
-
-Every normative document declares an owner, status, date, scope, and verification
-method. Documentation changes are made through Pull Requests and must pass the
-documentation validation gate.
-
-## Documentation architecture
-
-The documentation follows Diataxis:
-
-- `docs/tutorials/` teaches a complete first outcome.
-- `docs/guides/` explains how to perform a specific task.
-- `docs/reference/` defines stable contracts and configuration.
-- `docs/explanation/` explains concepts and trade-offs.
-- `docs/architecture/` describes the current technical design.
-- `docs/decisions/` contains new accepted ADRs.
-- `docs/operations/` covers deployment, recovery, and incidents.
-- `docs/quality/` covers verification and release evidence.
-
-The migration inventory is maintained in
-[`docs/documentation-migration-inventory.md`](docs/documentation-migration-inventory.md).
-
-## Engineering baseline
-
-The implementation uses a FastAPI/SQLAlchemy/Alembic API and a Next.js web
-application, with SQLite for local development and PostgreSQL-compatible
-configuration. Engineering decisions must be documented in English and verified
-by executable checks where practical.
+Accepted normative documents declare an owner, status, scope, date, and
+verification method. Documentation changes are reviewed and must pass
+`npm run docs:check`.
 
 ## Local reference material
 
-Third-party software-engineering books may be kept locally under
-`docs/_local-books/`. They are ignored by Git, are not project documentation,
-and have no normative authority. Project decisions must be expressed in the
-project's own words.
+Third-party books under `docs/_local-books/` are local-only, ignored by Git, and
+not project documentation. Decisions are expressed in DeepPharma's own words.

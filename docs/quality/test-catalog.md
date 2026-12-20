@@ -4,7 +4,7 @@
 - **Owner:** Project maintainer
 - **Date:** 2026-12-10
 - **Scope:** Scenario-to-test traceability for implemented and deferred behavior
-- **Verification:** Cross-check with `docs/requirements/requirements-traceability.json` and executed test output
+- **Verification:** Cross-check with executed test output and `docs/quality/evidence-register.md`
 
 ## 1. Convention
 
@@ -89,5 +89,5 @@ The CU-03/CU-04 cases retain independent states and evidence status:
 | Audit | `ESC-CU03-01..05`, `ESC-CU04-01..06` | Required fields are documented; broader acceptance remains pending |
 
 No row above upgrades a designed or partial case to executed. The
-machine-checkable requirement joins and orphan checks are in
-[`requirements-traceability.json`](../requirements/requirements-traceability.json).
+quality evidence register is the canonical record of executed and deferred
+verification.
