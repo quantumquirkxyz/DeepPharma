@@ -920,6 +920,25 @@ def test_cors_allows_real_patch_endpoint() -> None:
     assert "PATCH" in response.headers["access-control-allow-methods"]
 
 
+def test_allowed_origins_trim_remove_empty_and_deduplicate() -> None:
+    from app.main import _parse_allowed_origins
+
+    assert _parse_allowed_origins(
+        " https://one.example , ,https://two.example,https://one.example,  "
+    ) == ["https://one.example", "https://two.example"]
+
+
+def test_allowed_origins_does_not_broaden_explicit_values() -> None:
+    from app.main import _parse_allowed_origins
+
+    assert _parse_allowed_origins(
+        " https://one.example/path , HTTPS://ONE.EXAMPLE "
+    ) == [
+        "https://one.example/path",
+        "HTTPS://ONE.EXAMPLE",
+    ]
+
+
 def test_inventory_rejects_non_integer_center_contract() -> None:
     seed_reference_data()
     for value in (True, 1.0, " 1 ", "1"):
