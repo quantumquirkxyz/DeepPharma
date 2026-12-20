@@ -15,7 +15,7 @@
     },
     {
       "path": "docs/decisions/ADR-001-documentation-authority.md",
-      "sha256": "a37132d3d85fb755807b8f7dd457190d85a30e6e6281ded4c82880c2cd89df64",
+      "sha256": "06c611ee2fcfd4b3b994d5d1b814e41b971e145f29e5d2e26b6dddcb2f2669a4",
       "authority": "Accepted ADR for reorganization"
     },
     {
