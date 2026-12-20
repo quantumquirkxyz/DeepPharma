@@ -534,7 +534,8 @@ def test_risk_evaluation_same_key_is_concurrent_and_replay_idempotent(tmp_path) 
                 response = concurrent_client.post(url, headers=headers)
                 return response.status_code, response.json()
 
-        # SQLite temporal cubre esta regresión concurrente; PostgreSQL se valida aparte.
+        # SQLite exercises the same SQLAlchemy savepoint/replay path used by
+        # PostgreSQL. No PostgreSQL integration service is configured here.
         with ThreadPoolExecutor(max_workers=8) as executor:
             responses = list(executor.map(lambda _: evaluate(), range(8)))
 
@@ -561,7 +562,10 @@ def test_risk_evaluation_same_key_is_concurrent_and_replay_idempotent(tmp_path) 
         assert db.query(PrediccionRiesgo).count() == 1
         assert db.query(AlertaDesabastecimiento).count() == 1
         assert db.query(NotificacionSimulada).count() == 1
-        assert db.query(ApiIdempotency).filter_by(key=headers["Idempotency-Key"]).count() == 1
+        assert (
+            db.query(ApiIdempotency).filter_by(key=headers["Idempotency-Key"]).count()
+            == 1
+        )
         db.close()
 
         with TestClient(app) as concurrent_client:
@@ -571,6 +575,20 @@ def test_risk_evaluation_same_key_is_concurrent_and_replay_idempotent(tmp_path) 
     finally:
         app.dependency_overrides[get_db] = previous_override
         concurrent_engine.dispose()
+
+
+def test_risk_key_locks_are_released_after_each_request() -> None:
+    from app import risk
+
+    with risk._risk_key_locks_guard:
+        risk._risk_key_locks.clear()
+
+    for index in range(256):
+        with risk._risk_evaluation_lock(f"attacker-controlled-{index}"):
+            pass
+
+    with risk._risk_key_locks_guard:
+        assert risk._risk_key_locks == {}
 
 
 def test_dataset_rejects_json_types_before_scope_check() -> None:
