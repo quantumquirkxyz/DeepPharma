@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import threading
+from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import (
@@ -34,6 +35,16 @@ router = APIRouter(prefix="/api/v1/jobs", tags=["jobs"])
 
 _store: SQLiteJobStore | None = None
 _store_lock = threading.Lock()
+_API_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _resolve_job_database_path(configured_path: str | None) -> str:
+    """Resolve local job database paths independently of the process cwd."""
+
+    path = configured_path or "deeppharma_jobs.db"
+    if path == ":memory:" or Path(path).is_absolute():
+        return path
+    return str((_API_ROOT / path).resolve())
 
 
 def get_job_store() -> SQLiteJobStore:
@@ -43,7 +54,7 @@ def get_job_store() -> SQLiteJobStore:
     with _store_lock:
         if _store is None:
             _store = SQLiteJobStore(
-                os.getenv("JOB_DATABASE_PATH", "./deeppharma_jobs.db"),
+                _resolve_job_database_path(os.getenv("JOB_DATABASE_PATH")),
                 lease_seconds=int(os.getenv("JOB_LEASE_SECONDS", "30")),
                 max_attempts=int(os.getenv("JOB_MAX_ATTEMPTS", "3")),
             )
