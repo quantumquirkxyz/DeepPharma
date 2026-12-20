@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import pytest
 
@@ -12,7 +13,7 @@ from fastapi.testclient import TestClient
 from test_health import auth_headers, seed_reference_data
 
 from app.job_queue import SQLiteJobStore
-from app.jobs_api import get_job_store
+from app.jobs_api import _resolve_job_database_path, get_job_store, reset_job_store
 from app.main import app
 from app.worker import LocalJobWorker
 
@@ -222,3 +223,35 @@ def test_sqlite_store_survives_a_new_connection(tmp_path) -> None:
     assert persisted.status.value == "COMPLETADO"
     assert persisted.effect_id
     assert reopened.effect_for("center:1", "sample.echo", "durable-key") is not None
+
+
+def test_job_database_relative_path_is_absolute_and_api_rooted() -> None:
+    resolved = _resolve_job_database_path("./runtime/jobs.db")
+
+    assert resolved == str(
+        (Path(__file__).parents[1] / "runtime" / "jobs.db").resolve()
+    )
+    assert Path(resolved).is_absolute()
+
+
+def test_job_database_absolute_path_is_preserved(tmp_path) -> None:
+    configured = str(tmp_path / "explicit" / "jobs.db")
+
+    assert _resolve_job_database_path(configured) == configured
+
+
+def test_job_database_memory_path_is_preserved() -> None:
+    assert _resolve_job_database_path(":memory:") == ":memory:"
+
+
+def test_job_database_configured_path_creates_missing_parents(
+    monkeypatch, tmp_path
+) -> None:
+    monkeypatch.setenv("JOB_DATABASE_PATH", str(tmp_path / "nested" / "jobs.db"))
+    reset_job_store()
+    try:
+        store = get_job_store()
+        assert Path(store.path) == tmp_path / "nested" / "jobs.db"
+        assert Path(store.path).exists()
+    finally:
+        reset_job_store()

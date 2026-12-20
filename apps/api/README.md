@@ -16,6 +16,9 @@ uv run python -m scripts.seed
 The tracer bullet uses SQLite by default for local development. Set
 `DATABASE_URL` to a PostgreSQL SQLAlchemy URL for the target environment.
 Set `SECRET_KEY` to a securely generated value before starting the API.
+Local jobs use `JOB_DATABASE_PATH` when set. Relative values are resolved from
+`apps/api` (not the process working directory), parent directories are created
+automatically, and `:memory:` remains available for tests.
 
 ## Current endpoints
 
