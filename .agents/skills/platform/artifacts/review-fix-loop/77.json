@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "ReviewFixLoopArtifact",
+  "artifactId": "review-fix-loop-77-2026-12-06",
+  "loopId": "loop-pr-77-main-2026-12-06",
+  "ledgerRef": "pr-77-review-fix-loop",
+  "operationId": "review-fix-loop-77-2026-12-06",
+  "status": "budget-exceeded",
+  "pr": 77,
+  "branch": "feat/issue-62-layered-execution-plane",
+  "fixedPoint": {
+    "ref": "main",
+    "commit": "e003bdfd67af731f46e0e1fa3dd1c61dff92d037"
+  },
+  "revisionFence": "64f95c57551b5e5ea1e391f11c8d3233ee2a6a18",
+  "budget": {
+    "maxRepairPasses": 3,
+    "repairPassesUsed": 3,
+    "plansPosted": 3,
+    "implementationCommits": 3,
+    "pushes": 3
+  },
+  "progressEvidence": [
+    {"state": "review", "reviewRevision": "70a24fd6af589683c7289c23975b02983fa43a11", "standardsFindings": 2, "specFindings": 2},
+    {"state": "plan-fixes", "planDigest": "sha256:5fe4dcef4680774c2bc05edc44ddf54a25f7fbad393eccc904c56c6db62a9397"},
+    {"state": "implement-fixes", "commit": "853b92404002f610facc3e3147a4917d27982815", "focusedTests": "2 passed", "rootTests": "861 passed"},
+    {"state": "review", "reviewRevision": "3875a5ac63c873ec0aba1c2368358fd0e227104b", "standardsFindings": 1, "specFindings": 0},
+    {"state": "plan-fixes", "planDigest": "sha256:591909ad9de52d6d3ee98f319b51b3e3546b9654604261f984786cae8c6be596"},
+    {"state": "implement-fixes", "commit": "c642bf08897ef2fd26e4744ada419ffd53ce24e9", "rootTests": "861 passed"},
+    {"state": "verify", "reviewRevision": "64f95c57551b5e5ea1e391f11c8d3233ee2a6a18", "standardsFindings": 1, "specFindings": 0, "finding": "Version policy requires 4.5.0 for the new validator"},
+    {"state": "budget-exceeded", "reason": "Three repair passes exhausted before a fourth metadata correction"}
+  ],
+  "recoveryPolicy": {
+    "unknownEffects": "reconcile by operationId, PR, branch, revision fence, and exact SHA before retry",
+    "repeatGuard": "stop after three consecutive repetitions of the same blocker",
+    "scope": "issue #62 and PR #77 only"
+  },
+  "checkpoints": [
+    {"stage": "before-plan", "head": "70a24fd6af589683c7289c23975b02983fa43a11"},
+    {"stage": "after-repair", "head": "853b92404002f610facc3e3147a4917d27982815"},
+      {"stage": "after-final-repair", "head": "64f95c57551b5e5ea1e391f11c8d3233ee2a6a18"}
+  ],
+  "findings": {
+    "standards": {"initial": 2, "final": 1},
+    "spec": {"initial": 2, "final": 0},
+    "deferred": ["release-version-policy"]
+  },
+  "validation": {
+    "commands": [
+      "node --test tests/layered-execution-plane.test.mjs",
+      "node scripts/validate-layered-execution-plane.mjs",
+      "npm test",
+      "git diff --check main...HEAD"
+    ],
+    "result": "passed",
+    "rootTests": 861,
+    "focusedTests": 2,
+    "diffDigest": "sha256:1effda1d8f5fde494fea63672fdc474716c9406aaf0d41a2ce3ae8af6c72ddde"
+  },
+  "nextConsumer": "implement-review-fixes"
+}

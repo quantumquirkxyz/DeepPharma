@@ -1,0 +1,51 @@
+{
+  "artifactType": "SetupQuirkSkillsArtifact",
+  "operationId": "setup-quirk-skills-2026-12-05T05-27-06Z-quantumquirkxyz-deeppharma",
+  "status": "complete",
+  "approval": {
+    "explicit": true,
+    "evidence": "User explicitly requested execution, GitHub Issues configuration, label preservation, documentation updates, and validation; user explicitly prohibited issue/ticket creation."
+  },
+  "provider": {
+    "type": "github",
+    "repository": "quantumquirkxyz/DeepPharma",
+    "remote": "https://github.com/quantumquirkxyz/DeepPharma.git",
+    "capabilities": {"issues": true, "labels": true},
+    "permissions": {"viewerPermission": "ADMIN", "authScopes": ["repo", "workflow", "project"]}
+  },
+  "scope": {
+    "tracker": "github-issues",
+    "domainLayout": "single-context",
+    "createIssues": false,
+    "legacyReferenceCorrected": "docs/reference/agents/issue-tracker.md"
+  },
+  "labels": {
+    "preserved": ["bug", "enhancement", "wontfix"],
+    "created": ["needs-triage", "needs-info", "ready-for-agent", "ready-for-human"],
+    "canonicalSetVerified": ["bug", "enhancement", "needs-triage", "needs-info", "ready-for-agent", "ready-for-human", "wontfix"]
+  },
+  "idempotency": {
+    "key": "setup-quirk-skills-2026-12-05T05-27-06Z-quantumquirkxyz-deeppharma",
+    "result": "reconciled-existing-labels-and-generated-projections",
+    "reconciliation": "No duplicate labels, Agent skills block, issues, or tickets were created."
+  },
+  "generatedProjections": [
+    {"path": "AGENTS.md", "sha256": "64ea32f3fa64aabe8009a8578ac4b5082fcad143ef9c3ca3cb5b6e45ac65033c"},
+    {"path": "docs/reference/agents/issue-tracker.md", "sha256": "23d34d50746db984d8d821fba97c1811e4916f1966fb060dbba759ef06faa2cb"},
+    {"path": "docs/reference/agents/domain.md", "sha256": "2d33363a01a041cbd208a1e8ba540e449e9f98db20023cc1382f76ba10788a5d"},
+    {"path": "docs/reference/agents/triage-labels.md", "sha256": "04bf93aaaf092e40389ea268531a938664dd1f748720baec3bbb5f56b9599587"}
+  ],
+  "validation": {
+    "json": "passed",
+    "links_and_paths": "passed",
+    "legacy_reference_in_generated_docs": "passed",
+    "canonical_labels": "passed",
+    "git_diff_check": "passed",
+    "issue_creation": "not-run-by-design; read-only issue probe passed"
+  },
+  "rollback": {
+    "plan": "Delete only the four labels listed in labels.created after remote reconciliation; restore the four generated documentation files from their pre-operation Git revision. Remove this artifact directory only if the setup operation itself is rolled back.",
+    "evidence": "Operation-scoped paths are limited to AGENTS.md, docs/reference/agents/{issue-tracker,domain,triage-labels}.md, and this artifact directory; no issue/ticket mutation was executed."
+  },
+  "nextConsumer": "triage, to-spec, to-tickets, implement, and related engineering skills read docs/reference/agents/*.md"
+}

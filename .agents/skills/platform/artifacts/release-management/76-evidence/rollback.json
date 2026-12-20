@@ -1,0 +1,10 @@
+{
+  "type": "controlled-rollback-rehearsal",
+  "baseCommit": "332f84e97765e20ddbcd512a4495544b31e2f106",
+  "commit": "a3be2bb45d245563a21cb77bbec708005020a89e",
+  "method": "git apply --reverse --check",
+  "patchDigest": "sha256:8c356f9c5db500f418a2ac28f833171728630cca431fec0a61ddd5318d8677a0",
+  "passed": true,
+  "result": "Complete PR patch reverse-applies cleanly to the fixed point.",
+  "limitation": "No target-environment migration or runtime health recovery was exercised."
+}

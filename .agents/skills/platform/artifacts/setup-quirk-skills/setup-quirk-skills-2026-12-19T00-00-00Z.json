@@ -1,0 +1,59 @@
+{
+  "artifactType": "SetupQuirkSkillsArtifact",
+  "operationId": "setup-quirk-skills-2026-12-19T00-00-00Z",
+  "repository": "quantumquirkxyz/DeepPharma",
+  "provider": {
+    "name": "github",
+    "tracker": "GitHub Issues",
+    "repositoryIdentityVerified": true,
+    "issuesEnabled": true,
+    "viewerPermission": "ADMIN"
+  },
+  "scope": {
+    "layout": "single-context",
+    "contextFile": "CONTEXT.md",
+    "adrDirectory": "docs/decisions/",
+    "labels": [
+      "bug",
+      "enhancement",
+      "needs-triage",
+      "needs-info",
+      "ready-for-agent",
+      "ready-for-human",
+      "wontfix",
+      "security",
+      "documentation",
+      "priority-high",
+      "priority-low",
+      "testing",
+      "performance"
+    ]
+  },
+  "approval": {
+    "explicit": true,
+    "evidence": "User confirmed GitHub tracker, custom label list, and exact proposed changes in conversation."
+  },
+  "idempotency": {
+    "result": "reconciled-existing-configuration",
+    "existingArtifact": ".agents/skills/platform/artifacts/setup-quirk-skills/setup-quirk-skills-2026-12-05T05-27-06Z.json"
+  },
+  "generatedProjections": [
+    "AGENTS.md",
+    "docs/reference/agents/issue-tracker.md",
+    "docs/reference/agents/triage-labels.md",
+    "docs/reference/agents/domain.md"
+  ],
+  "rollback": {
+    "plan": "Restore the three modified documentation files from their pre-operation contents and remove this operation artifact.",
+    "evidence": "No tracker labels or GitHub issues were mutated."
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      "GitHub remote matches repository identity",
+      "GitHub Issues are enabled",
+      "Single-context domain layout is documented",
+      "Canonical and custom labels are documented consistently"
+    ]
+  }
+}

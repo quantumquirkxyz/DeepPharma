@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "release-candidate-artifact",
+  "artifactId": "release-candidate-pr-80-c5c327b724e189ded518314c1c0656a22edb8bfc",
+  "traceId": "release-management-pr-80-c5c327b724e189ded518314c1c0656a22edb8bfc",
+  "operationId": "ship-subissue-pr-80-c5c327b724e189ded518314c1c0656a22edb8bfc",
+  "status": "approved",
+  "sourceArtifacts": ["https://github.com/quantumquirkxyz/DeepPharma/pull/80", "https://github.com/quantumquirkxyz/DeepPharma/issues/52"],
+  "sourceDigests": {"reviewedCommit": "sha256:c5c327b724e189ded518314c1c0656a22edb8bfc", "implementArtifact": "sha256:4b8e4521d3b6c112760ba89cfeee121888a2ee6e37f993d8ad57085a568efc52"},
+  "fixedPoint": {"base": "main", "baseCommit": "8a2d83e53c906ed9fb941fe2fa3b784c5659a17c", "commitSha": "c5c327b724e189ded518314c1c0656a22edb8bfc"},
+  "producer": "release-management",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "deployment",
+  "evidence": [
+    {"kind":"verification","reference":".agents/skills/platform/artifacts/implement/52.json","status":"present"},
+    {"kind":"ci","command":"npm test","status":"pass","result":"861 passed"},
+    {"kind":"ci","command":"generated-card tests","status":"pass"},
+    {"kind":"sbom","status":"present","reference":".agents/skills/platform/artifacts/release-management/80-evidence/sbom.spdx.json"},
+    {"kind":"vex","status":"present","reference":".agents/skills/platform/artifacts/release-management/80-evidence/vex.json"},
+    {"kind":"signed-attestation","status":"present-local","signatureVerified":true,"reference":".agents/skills/platform/artifacts/release-management/80-evidence/attestation.sig"},
+    {"kind":"canary","status":"passed-local-controlled","reference":".agents/skills/platform/artifacts/release-management/80-evidence/canary.json"},
+    {"kind":"rollback-verification","status":"passed-local-controlled","reference":".agents/skills/platform/artifacts/release-management/80-evidence/rollback.json"}
+  ],
+  "approvals": [
+    {"type":"merge","approved":true,"approver":"quantumquirkxyz","approvedAt":"2026-12-07T01:36:23Z","scope":"PR #80"},
+    {"type":"project-update","approved":true,"approver":"quantumquirkxyz","approvedAt":"2026-12-07T01:36:23Z","scope":"issue #52"},
+    {"type":"issue-closure","approved":true,"approver":"quantumquirkxyz","approvedAt":"2026-12-07T01:36:23Z","scope":"issue #52"}
+  ],
+  "blockers": [],
+  "risks": [{"description":"No staging or production canary was run; evidence is limited to local controlled rehearsal.","owner":"quantumquirkxyz"}],
+  "createdAt":"2026-12-07T01:36:23Z",
+  "expiresAt":null,
+  "payload": {
+    "provenance":{"commitSha":"c5c327b724e189ded518314c1c0656a22edb8bfc","sourceDigests":{"implement":"sha256:4b8e4521d3b6c112760ba89cfeee121888a2ee6e37f993d8ad57085a568efc52","review":"sha256:c5c327b724e189ded518314c1c0656a22edb8bfc"},"attestation":{"status":"present-local","signatureVerified":true,"trustBoundary":"ephemeral local rehearsal key"}},
+    "owner":"quantumquirkxyz",
+    "rollback":{"plan":"Revert the verified merge commit and verify repository and downstream health.","verified":true,"evidence":".agents/skills/platform/artifacts/release-management/80-evidence/rollback.json","limitation":"Local controlled rehearsal only; no target environment."},
+    "canary":{"evidence":".agents/skills/platform/artifacts/release-management/80-evidence/canary.json","passed":true,"environment":"local-controlled-rehearsal"},
+    "ciGates":[{"name":"npm test","status":"pass","result":"861 passed"},{"name":"generated-card reproducibility","status":"pass"},{"name":"implementation validator","status":"pass"},{"name":"release metadata","status":"pass"}],
+    "approval":{"approved":true,"approver":"quantumquirkxyz","approvedAt":"2026-12-07T01:36:23Z"},
+    "nextConsumer":"deployment"
+  }
+}

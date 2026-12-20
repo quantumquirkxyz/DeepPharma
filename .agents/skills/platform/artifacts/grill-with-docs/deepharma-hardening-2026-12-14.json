@@ -1,0 +1,60 @@
+{
+  "artifactId": "deepharma-hardening-2026-12-14",
+  "artifactType": "grill-with-docs",
+  "operationId": "grill-deepharma-hardening-2026-12-14",
+  "parentOperationId": null,
+  "objective": "Refinar el siguiente ciclo de DeepPharma con evidencia de code review e investigación comparativa, priorizando hardening transaccional y funcional antes de ampliar el dominio o integrar servicios externos.",
+  "context": "DeepPharma es el producto de inventario farmacéutico y señales operativas de riesgo. Quirk Skills es únicamente el conjunto de skills utilizado para trabajar sobre el repositorio. La revisión encontró defectos en la actualización web con expected_version, idempotencia concurrente de risk/evaluate, filtrado tardío de inventario y matching inseguro de prefijos públicos. La investigación GitHub comparó OpenLMIS stock management, OpenLMIS ref-distro, DHIS2 core y un ejemplo archivado de DeepAR Retail.",
+  "documents": [
+    "CONTEXT.md",
+    "README.md",
+    "docs/architecture/system-overview.md",
+    "docs/quality/evidence-register.md"
+  ],
+  "constraints": [
+    "Mantener el monolito modular; no introducir microservicios por imitación.",
+    "No convertir señales operativas en decisiones clínicas.",
+    "Usar sólo datos sintéticos, públicos o autorizados.",
+    "No afirmar producción, integración SALMI ni seguridad externa sin evidencia específica.",
+    "PostgreSQL debe validarse en un entorno Compose desechable y reproducible.",
+    "Los conflictos de versión no deben sobrescribirse automáticamente.",
+    "La idempotencia debe cubrir concurrencia y replay determinista.",
+    "No escribir ADRs o glosario normativo hasta validar las decisiones con el flujo documental correspondiente."
+  ],
+  "evidence": [
+    {"id": "DP-001", "kind": "code-review", "summary": "La UI envía POST sin expected_version y no puede actualizar inventario existente."},
+    {"id": "DP-002", "kind": "code-review", "summary": "risk/evaluate confirma predicciones antes de registrar ApiIdempotency, permitiendo duplicados concurrentes."},
+    {"id": "DP-003", "kind": "code-review", "summary": "Inventario materializa registros antes de aplicar filtros y límite."},
+    {"id": "DP-004", "kind": "code-review", "summary": "El matcher de rutas usa startswith para excepciones públicas."},
+    {"id": "DP-005", "kind": "evidence-gap", "summary": "La evidencia PostgreSQL ejecutada no está garantizada por la revisión actual."},
+    {"id": "GH-COMP-01", "kind": "github-research", "summary": "OpenLMIS muestra stock cards, eventos, validadores separados y pirámide de pruebas."},
+    {"id": "GH-COMP-02", "kind": "github-research", "summary": "DHIS2 muestra separación de suites y perfiles de entorno, pero su escala excede DeepPharma."},
+    {"id": "GH-COMP-03", "kind": "github-research", "summary": "DeepAR Retail muestra estados explícitos de retraining, pero está archivado y acoplado a AWS."}
+  ],
+  "decisions": [
+    {"id": "DEC-REF-01", "status": "confirmed", "decision": "DeepPharma es el producto; Quirk Skills es tooling de trabajo y no requiere una frontera de producto independiente."},
+    {"id": "DEC-REF-02", "status": "confirmed", "decision": "El próximo ciclo prioriza hardening P0/P1 antes de lotes, forecasting avanzado o integraciones externas."},
+    {"id": "DEC-REF-03", "status": "confirmed", "decision": "La evidencia PostgreSQL se obtiene mediante Compose desechable con migraciones, append-only, concurrencia/idempotencia y autorización."},
+    {"id": "DEC-REF-04", "status": "confirmed", "decision": "Un conflicto 409 de inventario rechaza y recarga; conserva la entrada del usuario y exige confirmación explícita nueva."},
+    {"id": "DEC-REF-05", "status": "confirmed", "decision": "Una Idempotency-Key válida representa una sola ejecución efectiva y devuelve el mismo conjunto de efectos bajo reintentos concurrentes; divergencias responden 409."}
+  ],
+  "residualRisks": [
+    "La investigación comparativa es estructural y documental; no ejecutó los proyectos externos.",
+    "La política exacta de claim transaccional debe diseñarse con las capacidades SQLite/PostgreSQL soportadas.",
+    "La priorización no resuelve todavía el orden exacto de implementación de los cuatro defectos.",
+    "El estado Git contiene artefactos no rastreados preexistentes.",
+    "No se ha verificado aún la solución mediante tests o runtime."
+  ],
+  "nextConsumer": "plan-review-fixes o implement, después de convertir DP-001..DP-005 en un plan trazable y validarlo con tests de regresión.",
+  "sourceDigests": [
+    "sha256:eac755a13e9573fc2ff12c8285836cf9e9fbdd615be5bc3a86bd88a1677a87fa",
+    "sha256:d591e86382ba666c5b4634c65ad926da3defd00ae4dc692799887b19bef059e2",
+    "sha256:c48dc96a2e8c752633d9fd5867e9a00661bfc624c56f0b434dbead7edd817471",
+    "sha256:164bee8bf5ec17402b84268131eda81173cdf853691c10c37890d4861b7d59b5",
+    "sha256:ad3d7c5657ed1c694ddcb44599edaaf77de7f2b4285cf75b394c56645dd87b0e",
+    "sha256:98cd9841c1fc2bd329c98d94d2d5c6e1ecd2e661d69627d6aaba55dd5d9c232d",
+    "sha256:eedefbd6802e4fabd708a3949652a32d9e965a364a091aad86429065a42ae0eb",
+    "sha256:1db1089758e50e34be68878468f0ed94c15243dc37c7d86af41a44c57bf9023f"
+  ],
+  "createdAt": "2026-12-14T22:08:00Z"
+}

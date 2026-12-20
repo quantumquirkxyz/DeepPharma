@@ -1,0 +1,61 @@
+{
+  "artifactId": "deepharma-documentation-refinement-2026-12-14",
+  "artifactType": "grill-with-docs",
+  "operationId": "grill-deepharma-documentation-refinement-2026-12-14",
+  "parentOperationId": "grill-deepharma-hardening-2026-12-14",
+  "objective": "Refinar la documentación de DeepPharma para que sea un proyecto open source claro, mantenible y accionable, con un CONTEXT exhaustivo sin duplicación, una identidad única de producto, un árbol documental compacto y una nueva serie de ADRs coherentes.",
+  "context": "DeepPharma es el producto open source de inventario farmacéutico y señales operativas de riesgo. El repositorio contiene documentación extensa con carpetas y documentos que pueden duplicar decisiones, requisitos, análisis o históricos. La documentación debe servir a contributors para entender, ejecutar, verificar y operar el producto, sin rastro de presentación académica ni afirmaciones clínicas o productivas no demostradas.",
+  "documents": [
+    "CONTEXT.md",
+    "README.md",
+    "docs/README.md",
+    "docs/documentation-policy.md",
+    "docs/documentation-migration-inventory.md",
+    "docs/decisions/",
+    "docs/architecture/",
+    "docs/reference/",
+    "docs/operations/",
+    "docs/quality/"
+  ],
+  "constraints": [
+    "DeepPharma será la única identidad de producto en CONTEXT.md.",
+    "No mencionar Quirk Skills en el contexto del producto.",
+    "CONTEXT.md será exhaustivo como orientación consolidada, pero no duplicará contratos ni procedimientos completos.",
+    "El árbol público activo se reducirá y se conservará un documento sólo si ayuda a entender, ejecutar, verificar u operar DeepPharma.",
+    "Los documentos redundantes, vagos, históricos o sin consumidor se fusionarán o retirarán.",
+    "Las ADRs se reescribirán completamente con contenido nuevo y refinado.",
+    "Las nuevas ADRs conservarán sólo decisiones confirmadas y verificables; las preguntas abiertas quedarán explícitas.",
+    "Persisted documentation remains English under the accepted documentation policy.",
+    "Cada movimiento documental debe actualizar enlaces entrantes, manifest e inventory en la misma unidad revisable.",
+    "No se modificará código de producto dentro de esta fase de documentación."
+  ],
+  "evidence": [
+    {"id": "DOC-001", "kind": "policy", "summary": "La política documental define CONTEXT, ADRs, contratos y políticas aceptadas como fuentes normativas."},
+    {"id": "DOC-002", "kind": "migration-inventory", "summary": "La migración previa declara completada la reorganización, pero deja cleanup vocabular y movimientos futuros pendientes."},
+    {"id": "DOC-003", "kind": "repository-review", "summary": "La revisión encontró mezcla de identidades, versiones, evidencia histórica y documentos extensos."},
+    {"id": "DOC-004", "kind": "user-decision", "summary": "El usuario confirmó DeepPharma como única identidad y pidió eliminar la mención literal a Quirk Skills."}
+  ],
+  "decisions": [
+    {"id": "DOC-DEC-01", "status": "confirmed", "decision": "Refinar el CONTEXT.md actual en lugar de reemplazarlo por un manifiesto mínimo."},
+    {"id": "DOC-DEC-02", "status": "confirmed", "decision": "DeepPharma será la única identidad de producto; no se mencionará Quirk Skills en el contexto del producto."},
+    {"id": "DOC-DEC-03", "status": "confirmed", "decision": "Reducir y fusionar el árbol documental por función, retirando material sin consumidor, redundante, histórico o vago."},
+    {"id": "DOC-DEC-04", "status": "confirmed", "decision": "Reescribir completamente las ADRs con contenido nuevo y refinado, sin trasladar automáticamente contradicciones del conjunto anterior."},
+    {"id": "DOC-DEC-05", "status": "confirmed", "decision": "Aplicar globalmente el criterio de permanencia: utilidad para entender, ejecutar, verificar u operar DeepPharma."}
+  ],
+  "residualRisks": [
+    "Todavía no se ha inventariado documento por documento el árbol completo ni asignado destino individual.",
+    "Reescribir ADRs puede perder contexto válido si no se comparan cuidadosamente las decisiones aceptadas actuales.",
+    "Retirar documentos puede romper enlaces o herramientas que todavía los consuman.",
+    "La política exige documentación en inglés aunque la conversación de refinamiento sea en español.",
+    "La validación final requiere npm run docs:check y revisión de enlaces/manifest."
+  ],
+  "nextConsumer": "docs-management para inventariar, clasificar y ejecutar la consolidación documental; después revisión de documentación y docs:check.",
+  "sourceDigests": [
+    "sha256:eac755a13e9573fc2ff12c8285836cf9e9fbdd615be5bc3a86bd88a1677a87fa",
+    "sha256:d591e86382ba666c5b4634c65ad926da3defd00ae4dc692799887b19bef059e2",
+    "sha256:24550e6c01424f23f4fec4e707fc2f64df29a19499204e748bdcd6927a1afd8d",
+    "sha256:75b65fa8f3db3bfc190695c9afeca13b17ef81caf1214d0c42f12f4a3c1a9189",
+    "sha256:ff3bc51e11d787ea79924d048062dcc09a1776a27c8792d36218ee3d0bcf22ae"
+  ],
+  "createdAt": "2026-12-14T22:21:00Z"
+}

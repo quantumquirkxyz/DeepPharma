@@ -1,0 +1,20 @@
+{
+  "commit": "a3be2bb45d245563a21cb77bbec708005020a89e",
+  "createdAt": "2026-12-06T18:20:00Z",
+  "evidenceDigests": {
+    "canary.json": "sha256:efcc8499039df321bb3b68edb18141c4282621fdde867820f591e83e87c295ee",
+    "rollback.json": "sha256:1414f6cb7fd920cb4ddad454d94656885094b8e085cc2a345fbc197e37230490",
+    "sbom.spdx.json": "sha256:70f04b119f102280f12bb8a77a94de486338489b6b64b44c8709154355d62beb",
+    "vex.json": "sha256:76df507257120c57b803b213f6f862a6a2236f2391447108630a9ffaaf5f0fa6"
+  },
+  "fixedPoint": "332f84e97765e20ddbcd512a4495544b31e2f106",
+  "sourceDigests": {
+    "implement": "sha256:4e014e596676f9c3f6f6f7975ee58141e6f37a0c224c104c1ffa66355115c367",
+    "verification": "sha256:e9a9fd41ebe4e8672881d44a2bff82a62c13ca6154830eabe3a2994d25bde321"
+  },
+  "trustBoundary": "ephemeral local rehearsal key",
+  "type": "local-controlled-provenance-attestation",
+  "signatureVerified": true,
+  "signature": "/home/quantumquirkxyz/DeepPharma/.agents/skills/platform/artifacts/release-management/76-evidence/attestation.sig",
+  "publicKey": "/home/quantumquirkxyz/DeepPharma/.agents/skills/platform/artifacts/release-management/76-evidence/attestation.pub"
+}

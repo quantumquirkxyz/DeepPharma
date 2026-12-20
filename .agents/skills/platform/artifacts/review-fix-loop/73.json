@@ -1,0 +1,70 @@
+{
+  "artifactType": "ReviewFixLoopArtifact",
+  "artifactId": "review-fix-loop-73-2026-12-06",
+  "loopId": "loop-pr-73-2026-12-06",
+  "operationId": "review-fix-loop-pr-73-2026-12-06",
+  "ledgerRef": "pr-73-review-fix-loop",
+  "status": "completed",
+  "fixedPoint": {
+    "ref": "main",
+    "commit": "94dc4ceaaafbf10c012835c8508401a85c9239d8",
+    "revisionFence": "e098ec1ac1f078eba4551039fa88318ac2e71df2"
+  },
+  "budget": {
+    "maxReviewPasses": 4,
+    "reviewPasses": 4,
+    "implementationPasses": 3,
+    "pushes": 3,
+    "comments": 6,
+    "budgetExceeded": false
+  },
+  "progressEvidence": [
+    {"state": "review", "revision": "d19b442a937bfd6c9d611471bf4e7ab067d4a01f", "standardsFindings": 0, "specFindings": 3},
+    {"state": "implement-fixes", "commit": "1581df11c44ddf801d82e9e92df173e92bbe8a47", "findingsFixed": 3},
+    {"state": "review", "revision": "1581df11c44ddf801d82e9e92df173e92bbe8a47", "standardsFindings": 1, "specFindings": 2},
+    {"state": "implement-fixes", "commit": "ab7a35d0baaefbac4d7655a52cd7cec81b82d510", "findingsFixed": 3},
+    {"state": "review", "revision": "ab7a35d0baaefbac4d7655a52cd7cec81b82d510", "standardsFindings": 0, "specFindings": 2},
+    {"state": "implement-fixes", "commit": "e098ec1ac1f078eba4551039fa88318ac2e71df2", "findingsFixed": 2},
+    {"state": "verify", "revision": "e098ec1ac1f078eba4551039fa88318ac2e71df2", "standardsFindings": 0, "specFindings": 0}
+  ],
+  "recoveryPolicy": {
+    "sameFindingLimit": 3,
+    "unknownEffects": "reconcile by operationId, branch, fixed point and SHA before retry",
+    "rollback": "no compensation required; all owned effects reconciled"
+  },
+  "source": {
+    "issue": "https://github.com/quantumquirkxyz/DeepPharma/issues/60",
+    "pullRequest": "https://github.com/quantumquirkxyz/DeepPharma/pull/73",
+    "issueDigest": "sha256:4f2a909ede01a0064e6ad61324c14212cf8f0dc0d1a3909243d5a0617c6dc18f",
+    "planDigests": [
+      "sha256:c1fe0df9cfa3a79b62346b9ede1787021233b3effd772956a101e350e94c420b",
+      "sha256:fd8a2a2286f0303e660e114e28d3d3649f0d06a51105d8d4aac8fd753275814c"
+    ]
+  },
+  "changedFiles": [
+    ".agents/skills/platform/check-all.mjs",
+    ".agents/skills/platform/fix-compatibility-view.mjs",
+    ".agents/skills/platform/governance-validator.mjs",
+    ".agents/skills/platform/tests/compatibility-view.test.mjs",
+    ".agents/skills/platform/tests/governance-validator.test.mjs",
+    "docs/quality/governance-fixtures.json",
+    "docs/quality/project-32-mapping.json"
+  ],
+  "validation": {
+    "focusedTests": "7 passed",
+    "npmTest": "839 passed",
+    "checkAll": "exit 0; report-only non-gating failures in generate-adapters and trajectory-eval",
+    "compatibilityDryRun": "exit 0; 288 scanned, 0 pending, no actions",
+    "validateSkills": "exit 0",
+    "auditSemantics": "exit 0",
+    "skipped": ["memory check: .agents/memory absent", "API/web tests: no API/web files changed"]
+  },
+  "review": {
+    "standardsFindings": 0,
+    "specFindings": 0,
+    "publishedReview": "https://github.com/quantumquirkxyz/DeepPharma/pull/73",
+    "traceId": "fb939cbd-17d2-4c60-b480-2929d92155e6"
+  },
+  "nextConsumer": "ship-subissue",
+  "riskRemaining": "Two non-gating report-only checks remain pre-existing; merge and issue closure are not performed by this loop."
+}

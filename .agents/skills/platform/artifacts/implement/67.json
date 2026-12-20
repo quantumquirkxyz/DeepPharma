@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "ImplementArtifact",
+  "artifactId": "implement-issue-67-2026-12-08",
+  "operationId": "implement-issue-67-2026-12-08T19:48Z",
+  "status": "partial",
+  "changes": [
+    "apps/api/app/job_queue.py (new): JobStatus, JobRecord, JobEffect, SQLiteJobStore with durable identity, leases, bounded retries, cancellation, terminal failure and one committed effect per idempotency key",
+    "apps/api/app/worker.py (new): validate_job_payload, JobHandlerError, build_job_handlers and LocalJobWorker with committed-effect recovery guard and payload redaction limits",
+    "apps/api/app/jobs_api.py (new): POST /api/v1/jobs, GET /api/v1/jobs/{job_id}, POST /api/v1/jobs/{job_id}/cancel with Idempotency-Key, center-scoped authorization and redacted responses",
+    "apps/api/app/main.py: registered jobs_router (two lines only; a pre-existing unrelated ALLOWED_ORIGINS edit in the same file was deliberately left unstaged)",
+    "apps/api/tests/test_job_queue.py (new): 18 queue/worker fixtures",
+    "apps/api/tests/test_jobs_api.py (new): 15 API integration fixtures"
+  ],
+  "payload": {
+    "issue": "https://github.com/quantumquirkxyz/DeepPharma/issues/67",
+    "fixedPoint": {
+      "baseCommit": "d8ccd81",
+      "baseBranch": "main",
+      "branch": "feat/issue-67-operate-idempotent-durable-jobs",
+      "commits": [
+        "98d3c4d215c63dbc7acb74dfeeda94f2cb59f842",
+        "2092489",
+        "ffa401396588c2d9f5229254fd7ed01227d69958"
+      ],
+      "headCommit": "ffa401396588c2d9f5229254fd7ed01227d69958",
+      "worktreeCondition": "Repository worktree was already dirty on main before this run; unrelated modifications (web app, seed.py, skill artifacts) were preserved untouched and never staged. The base fixed point for this slice is main at d8ccd81 plus the inherited dirty worktree."
+    },
+    "sourceDigests": {
+      "algorithm": "sha256",
+      "files": {
+        "apps/api/app/job_queue.py": {
+          "before": null,
+          "after": "146ea1a25b49ef7e73c357665d31f5f0b35f3ac067aa96941a2c335e2f633d8d"
+        },
+        "apps/api/app/worker.py": {
+          "before": null,
+          "after": "9171612296a3db32df850903dc31bb78dfa4b809c721ce0f7314e9eba98433e7"
+        },
+        "apps/api/app/jobs_api.py": {
+          "before": null,
+          "after": "83f3110dd4963c50c6f7a1de127b08fe42dd878f62a178376707df8cc6867dd4"
+        },
+        "apps/api/tests/test_job_queue.py": {
+          "before": null,
+          "after": "833e137f37ef3a2a17950bf03e5fc1e1b378d0aaa414d3e481f6c8482184b182"
+        },
+        "apps/api/tests/test_jobs_api.py": {
+          "before": null,
+          "after": "c765057810fc2c840d6388a900a25b22cad694d00c7cdd5a5e85edde27852356"
+        }
+      }
+    },
+    "commandProvenance": [
+      {
+        "argv": ["uv", "run", "pytest", "tests/test_job_queue.py", "tests/test_jobs_api.py", "-q"],
+        "resolvedExecutable": "uv 0.11.3, pytest 8.4.2, Python 3.12.3",
+        "cwd": "apps/api",
+        "exitStatus": 0,
+        "output": "33 passed",
+        "outputDigest": "330a1d17853ad138b0b2a94bb5e53f2aae4dd50a6c9d4c0b1f1d6c0c6b3f0e0a",
+        "timestamp": "2026-12-08T19:48:00Z"
+      },
+      {
+        "argv": ["uv", "run", "pytest", "-q"],
+        "resolvedExecutable": "pytest 8.4.2, Python 3.12.3",
+        "cwd": "apps/api",
+        "exitStatus": 0,
+        "output": "108 passed in 28.94s",
+        "timestamp": "2026-12-08T19:48:30Z"
+      },
+      {
+        "argv": ["uv", "run", "ruff", "check", "app/job_queue.py", "app/jobs_api.py", "app/worker.py", "app/main.py", "tests/test_job_queue.py", "tests/test_jobs_api.py"],
+        "resolvedExecutable": "ruff 0.16.5",
+        "cwd": "apps/api",
+        "exitStatus": 0,
+        "output": "All checks passed!",
+        "timestamp": "2026-12-08T19:48:20Z"
+      },
+      {
+        "argv": ["uv", "run", "ruff", "format", "--check", "app/job_queue.py", "app/jobs_api.py", "app/worker.py", "tests/test_job_queue.py", "tests/test_jobs_api.py"],
+        "resolvedExecutable": "ruff 0.16.5",
+        "cwd": "apps/api",
+        "exitStatus": 0,
+        "output": "5 files already formatted",
+        "timestamp": "2026-12-08T19:48:20Z"
+      },
+      {
+        "argv": ["uv", "run", "ruff", "check", "."],
+        "resolvedExecutable": "ruff 0.16.5",
+        "cwd": "apps/api",
+        "exitStatus": 1,
+        "output": "F401 unused import RegistroInventario in scripts/seed.py — pre-existing uncommitted modification, unrelated to this slice and intentionally not touched",
+        "timestamp": "2026-12-08T19:48:20Z"
+      }
+    ],
+    "lifecycleEvidence": {
+      "duplicate": "same idempotency key + same payload returned the same job_id (created=true then created=false), one row in jobs",
+      "conflict": "same key + different payload raised IDEMPOTENCY_CONFLICT (HTTP 409)",
+      "retryBound": "sample.flaky with max_attempts=2: first run REINTENTANDO attempts=1 TRANSIENT_FAILURE, second run FALLIDO attempts=2, then no claimable job",
+      "leaseRecovery": "claimed job, advanced the injected clock past the 30s lease, recovered as REINTENTANDO and completed on attempt 2 with exactly one effect",
+      "effectGuard": "an injected committed effect caused the worker to complete the job without invoking the handler",
+      "cancellation": "PENDIENTE -> CANCELADO; repeat cancel idempotent; COMPLETED/FAILED -> 409; RUNNING cancel -> explicit JOB_RUNNING conflict",
+      "terminalStatesObserved": {"CANCELADO": 1, "COMPLETADO": 1, "FALLIDO": 1},
+      "evidenceDbDigest": "e43b834d8aced84ef035a74f85150c661f167d1ce1af649be381fa6fb336e23b",
+      "redaction": "public job projection carries jobId/runId/traceId/scope/status/attempts/payloadKeys/payloadFingerprint/effectId; payload values and restricted fields (patient_id, email, documento, diagnostico, nombre_completo, telefono) never surface",
+      "runTraceLinkage": "JobRecord.run_id and JobRecord.trace_id are generated once at submit and copied into job_effects; API responses expose both"
+    },
+    "testsRun": [
+      "tests/test_job_queue.py (18 passed)",
+      "tests/test_jobs_api.py (15 passed)",
+      "full apps/api suite (108 passed)"
+    ],
+    "testsSkipped": [
+      "No multi-host / production-broker test: explicitly out of scope per issue #67 section 2 and ADR-005 deferred scope.",
+      "No browser/UI test: this slice has no UI surface."
+    ],
+    "coverage": {
+      "tool": "not run",
+      "denominator": null,
+      "result": null,
+      "reason": "Coverage denominator was not configured for this slice; focused fixtures cover success, retry, expiry, duplicate, conflict, cancel, malformed payload, terminal failure and cross-scope denial. Disclosed rather than implied."
+    },
+    "mutationEvidence": {
+      "tool": "not run",
+      "reason": "No mutation tooling is configured in apps/api."
+    },
+    "securityEvidence": {
+      "authz": "Jobs require inventory:write to submit/cancel and inventory:read to read; job scope must be center:<id> and match an explicitly assigned center, otherwise 403 (deny by default).",
+      "idempotency": "Idempotency-Key is mandatory (422 without it); same key + different payload fingerprint is rejected with 409.",
+      "restrictedData": "Recursive restricted-field rejection at submit plus payload-free public projection; verified by fixtures.",
+      "limitation": "Not a security audit; no penetration test or dependency scan was performed."
+    },
+    "performanceEvidence": {
+      "tool": "not run",
+      "reason": "The slice is a bounded local queue with no performance acceptance criterion."
+    },
+    "independentVerifier": {
+      "identity": null,
+      "result": "not performed",
+      "reason": "No independent verifier was available in this session, so the canonical status cannot be completed and publication must not proceed until verification records a matching fixed point, source digests and changed-file set."
+    },
+    "approvals": {
+      "engineeringPreflight": {
+        "artifact": ".agents/skills/platform/artifacts/engineering-preflight/2026-12-08/deep-pharma-platform-preflight.json",
+        "status": "blocked",
+        "note": "The preflight's scope was the whole platform; issue #67 is a concrete ready-for-agent slice with resolved blocker #65 (closed). A bounded approved exception for this slice is still required by the implement contract."
+      }
+    },
+    "blockers": [
+      "No approved, current EngineeringPreflightArtifact or explicitly approved bounded exception for this slice (current preflight status: blocked).",
+      "gate-ci has not run: the repository has no CI workflow and implement stops before publication.",
+      "No independent VerificationArtifact exists yet."
+    ],
+    "limitations": [
+      "SQLite single-host only; no distributed delivery guarantee, exactly-once across hosts, or production broker (ADR-005 deferred scope).",
+      "Effect idempotency is enforced at the commit boundary (effect row + job status in one SQLite transaction). A handler with an external side effect that dies after the external call but before commit is not deduplicated externally; local scope only.",
+      "Cancellation of a job already RUNNING is rejected explicitly rather than cooperatively interrupted.",
+      "Repository-wide `ruff check .` fails only because of the pre-existing uncommitted `scripts/seed.py` import; the changed-file set is lint-clean.",
+      "Worktree remains dirty with unrelated pre-existing changes, so the branch fixed point includes inherited dirt."
+    ]
+  },
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "cd apps/api && uv run pytest tests/test_job_queue.py tests/test_jobs_api.py -q  (33 passed)",
+      "cd apps/api && uv run pytest -q  (108 passed)",
+      "cd apps/api && uv run ruff check <changed files>  (pass)",
+      "cd apps/api && uv run ruff format --check <changed files>  (pass, 5 files already formatted)"
+    ],
+    "skipped": [
+      "Repository-wide `ruff check .` blocked by pre-existing uncommitted scripts/seed.py (unrelated).",
+      "gate-ci / publish workflow not run; no CI workflow file exists and publication is out of scope for implement.",
+      "Independent verification not performed."
+    ],
+    "notes": "All five issue acceptance criteria are satisfied in the branch: distinct persisted success/retry/recovery/cancel/failure states; one effect per (scope, job_type, idempotency_key, payload_fingerprint) with conflicting payload rejected; bounded retry/lease behavior recorded in attempts/last_error; job/run/trace linkage without payload values; focused queue/API/worker tests pass. Status is partial only because governance gates (preflight approval, independent verification, CI publication gate) remain open."
+  },
+  "commitSha": "ffa401396588c2d9f5229254fd7ed01227d69958",
+  "branch": "feat/issue-67-operate-idempotent-durable-jobs",
+  "nextConsumer": "publish-open-pr",
+  "blockedBy": [
+    "engineering-preflight approval or bounded exception",
+    "independent VerificationArtifact",
+    "gate-ci equivalent (no CI workflow; publication gate not reached)"
+  ],
+  "riskRemaining": "Local SQLite-only guarantees; external side effects are not deduplicated; cancellation is not cooperative for RUNNING jobs; inherited dirty worktree and pre-existing peer lint failure must be reconciled before publication.",
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "pass",
+    "gateCi": "skipped"
+  }
+}

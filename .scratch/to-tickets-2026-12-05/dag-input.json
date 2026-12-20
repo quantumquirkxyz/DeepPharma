@@ -1,0 +1,366 @@
+[
+  {
+    "id": "T01",
+    "title": "Freeze the evidence-pinned baseline",
+    "parent": 49,
+    "milestone": "M0 Baseline",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [],
+    "delivers": "Reproducible baseline manifest and rollback boundary, without implementation claims.",
+    "acceptanceCriteria": [
+      "Declared sources have SHA-256 digests and links resolve.",
+      "Evidence is classified by implementation/design/proposal/partial/unexecuted state.",
+      "Validation results and git diff-check are recorded."
+    ],
+    "validation": "Run source-link/digest validation, documented repository gates and git diff-check.",
+    "risks": [
+      "PDFs are design evidence only."
+    ],
+    "evidence": [
+      "requirements-m0-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T02",
+    "title": "Enforce governance metadata and Skills parity",
+    "parent": 50,
+    "milestone": "M1 Setup y gobernanza",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T01"
+    ],
+    "delivers": "Governance check rejecting incomplete work-item metadata and proving canonical/compatibility Skills provenance.",
+    "acceptanceCriteria": [
+      "Owner, source, criteria, evidence, labels, milestone, project and phase are required.",
+      "Project #32 mappings are represented.",
+      "Canonical Skills, compatibility symlinks and lockfile pass parity checks."
+    ],
+    "validation": "Run governance validation, validate-skills, compatibility dry-run and missing-field fixtures.",
+    "risks": [
+      "Project mutation is excluded from dryRun."
+    ],
+    "evidence": [
+      "requirements-m1-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T03",
+    "title": "Close requirements traceability for continuity states",
+    "parent": 51,
+    "milestone": "M2 Requisitos y grill",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T02"
+    ],
+    "delivers": "Traceability matrix connecting requirements, scenarios, ADRs, tests and continuity states.",
+    "acceptanceCriteria": [
+      "Every requirement has stable ID, owner, actor, source, criterion and evidence plan.",
+      "CU-03/CU-04 preserve stale, indeterminate, fallback and audit states.",
+      "Clarifications name owner, decision and release impact."
+    ],
+    "validation": "Run traceability validation including missing-evidence negative fixtures.",
+    "risks": [
+      "Institutional decisions remain visible and unresolved."
+    ],
+    "evidence": [
+      "requirements-m2-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T04",
+    "title": "Expose the layered execution-plane seam",
+    "parent": 52,
+    "milestone": "M3 Spec y arquitectura",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T03"
+    ],
+    "delivers": "Verified layered modular-monolith seams with explicit execution semantics.",
+    "acceptanceCriteria": [
+      "Each boundary has owner, contract, direction and test seam.",
+      "Worker/job, idempotency and failure semantics are explicit.",
+      "Alternatives and rejected complexity are recorded."
+    ],
+    "validation": "Validate design artifact and forbidden-dependency-direction fixtures.",
+    "risks": [
+      "Planning baseline awaits implementation seam evidence."
+    ],
+    "evidence": [
+      "requirements-m3-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T05",
+    "title": "Publish versioned API and domain-state contracts",
+    "parent": 53,
+    "milestone": "M4 Contratos",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T04"
+    ],
+    "delivers": "/api/v1 contract slice with structured errors, limits, idempotency and typed domain states.",
+    "acceptanceCriteria": [
+      "Operations have request/response/error schemas with traceId, authorization and limits.",
+      "Same idempotency key yields one deterministic effect.",
+      "INDETERMINADO, DESACTUALIZADO, ERROR, VACIO, fallback and failure are distinct."
+    ],
+    "validation": "Run OpenAPI/contract tests for valid, invalid, unauthorized, stale and duplicate-retry paths.",
+    "risks": [
+      "Incompatible changes require controlled cutover and restore rollback."
+    ],
+    "evidence": [
+      "requirements-m4-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T06",
+    "title": "Deliver scoped inventory through the modular backend",
+    "parent": 54,
+    "milestone": "M5 Backend modular",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T05"
+    ],
+    "delivers": "Authorized inventory read path from persistence through /api/v1 with provenance and audit evidence.",
+    "acceptanceCriteria": [
+      "In-scope pharmacist can read synthetic inventory.",
+      "Out-of-scope reads are deny-by-default with redacted errors.",
+      "Rows preserve provenance, version, status, timestamps and evidence references."
+    ],
+    "validation": "Run API integration and security-negative tests with two scopes and verify audit traceId.",
+    "risks": [
+      "Institutional source/unit contract remains deferred."
+    ],
+    "evidence": [
+      "requirements-m5-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T07",
+    "title": "Run an auditable risk and alert lifecycle",
+    "parent": 54,
+    "milestone": "M5 Backend modular",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T06"
+    ],
+    "delivers": "Deterministic fallback risk run and auditable alert lifecycle in authorized scope.",
+    "acceptanceCriteria": [
+      "Risk run identifies fallback, input version and limitations.",
+      "Alert transitions preserve actor, reason and state delta.",
+      "Report distinguishes operational baseline from clinical/institutional claims."
+    ],
+    "validation": "Execute synthetic low-stock scenario through API and persistence and assert immutable audit records.",
+    "risks": [
+      "Model evidence remains separate from fallback evidence."
+    ],
+    "evidence": [
+      "requirements-m5-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T08",
+    "title": "Render transparent inventory and alert review states",
+    "parent": 55,
+    "milestone": "M6 Frontend",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T07"
+    ],
+    "delivers": "Accessible Next.js inventory/risk/alert review screens with explicit non-color states.",
+    "acceptanceCriteria": [
+      "Details show origin, freshness, version, coverage, limitations and transitions.",
+      "Loading, empty, error, stale and indeterminate states are actionable.",
+      "Keyboard, semantic, contrast and non-color checks pass."
+    ],
+    "validation": "Run component, browser and accessibility tests for each state fixture.",
+    "risks": [
+      "No clinical certainty or live institutional integration implication."
+    ],
+    "evidence": [
+      "requirements-m6-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T09",
+    "title": "Reproduce a validated data and ML run",
+    "parent": 56,
+    "milestone": "M7 Datos ML y Jobs",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T05"
+    ],
+    "delivers": "Synthetic/public/authorized run with immutable provenance, temporal validation, leakage checks and reproducible metrics.",
+    "acceptanceCriteria": [
+      "Evidence records dataset, schema, configuration, seed, environment, digest and metrics.",
+      "Temporal and leakage violations fail deterministically.",
+      "Fallback, model metrics and availability claims stay separate."
+    ],
+    "validation": "Run fixture twice and compare digests; run invalid temporal/leakage fixtures.",
+    "risks": [
+      "No institutional generalization or clinical validity claim."
+    ],
+    "evidence": [
+      "requirements-m7-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T10",
+    "title": "Operate idempotent durable jobs",
+    "parent": 56,
+    "milestone": "M7 Datos ML y Jobs",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T09"
+    ],
+    "delivers": "Submit/status/result/cancel behavior with leases, retries, recovery and idempotent identity.",
+    "acceptanceCriteria": [
+      "Lease recovery or retry yields one auditable effect.",
+      "Cancellation and terminal failure are observable and bounded.",
+      "Job evidence links to run and traceId."
+    ],
+    "validation": "Run worker tests for success, transient failure, lease expiry, duplicate submit and cancellation.",
+    "risks": [
+      "Local worker is the MVP adapter."
+    ],
+    "evidence": [
+      "requirements-m7-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T11",
+    "title": "Enforce deny-by-default security and audit",
+    "parent": 57,
+    "milestone": "M8 Seguridad y operación",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T06",
+      "T10"
+    ],
+    "delivers": "Authentication, scope authorization, redaction and append-only audit across data and jobs.",
+    "acceptanceCriteria": [
+      "Every endpoint denies missing/out-of-scope authorization.",
+      "Secrets/restricted data are absent from code, logs, reports and fixtures.",
+      "Audit captures actor, time, reason, state delta and trace."
+    ],
+    "validation": "Run security-negative, secret-scan and audit-integrity tests over inventory, risk and jobs.",
+    "risks": [
+      "Retention approval remains an institutional decision."
+    ],
+    "evidence": [
+      "requirements-m8-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T12",
+    "title": "Prove backup, restore and rollback safety",
+    "parent": 57,
+    "milestone": "M8 Seguridad y operación",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T11"
+    ],
+    "delivers": "Recorded rehearsal for backup, incompatible migration, kill switch, post-checks and restoration rollback.",
+    "acceptanceCriteria": [
+      "Verified backup precedes rehearsal.",
+      "Failed post-checks trigger restoration and preserve evidence.",
+      "Readiness, metrics, redacted logs and degradation are observable."
+    ],
+    "validation": "Execute migration/restore drill and inspect evidence bundle including failure path.",
+    "risks": [
+      "RPO/RTO, downtime and rollback authority are not invented."
+    ],
+    "evidence": [
+      "requirements-m8-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  },
+  {
+    "id": "T13",
+    "title": "Gate the release candidate with complete evidence",
+    "parent": 58,
+    "milestone": "M9 Validación y release",
+    "labels": [
+      "ready-for-agent",
+      "enhancement"
+    ],
+    "project": 32,
+    "blockedBy": [
+      "T08",
+      "T12"
+    ],
+    "delivers": "Deterministic release gate and package distinguishing verified local/academic evidence from deferred institutional approval.",
+    "acceptanceCriteria": [
+      "Requirements map to evidence, tests and residual risks.",
+      "SC-01..SC-14 and technical/security/accessibility/reproducibility/restore gates pass or remain explicitly unresolved.",
+      "Decision names owner, evidence status, open blockers and rollback authority."
+    ],
+    "validation": "Run full gate set, traceability closure, rehearsal evidence review and git diff-check.",
+    "risks": [
+      "No automatic production release or institutional decision closure."
+    ],
+    "evidence": [
+      "requirements-m9-2026-12-05",
+      "design-deep-pharma-platform-skills-2026-12-05"
+    ]
+  }
+]

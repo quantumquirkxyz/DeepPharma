@@ -1,0 +1,50 @@
+{
+  "artifactType": "ReleaseManagementArtifact",
+  "artifactId": "release-management-73-2026-12-06",
+  "operationId": "release-management-pr-73-2026-12-06",
+  "status": "blocked",
+  "source": {
+    "pullRequest": "https://github.com/quantumquirkxyz/DeepPharma/pull/73",
+    "issue": "https://github.com/quantumquirkxyz/DeepPharma/issues/60",
+    "reviewedCommit": "e098ec1ac1f078eba4551039fa88318ac2e71df2",
+    "fixedPoint": "main@94dc4ceaaafbf10c012835c8508401a85c9239d8"
+  },
+  "releaseDecision": {
+    "decision": "blocked",
+    "reason": "ReleaseCandidateArtifact evidence is incomplete",
+    "approvalRequired": true,
+    "approved": false
+  },
+  "ciHandoff": {
+    "npmTest": {"status": "pass", "result": "839 passed"},
+    "checkAll": {"status": "pass", "result": "exit 0"},
+    "reportOnlyFailures": ["generate-adapters.mjs", "trajectory-eval.mjs"],
+    "skipped": ["memory check: .agents/memory absent"]
+  },
+  "requiredEvidence": {
+    "sbom": {"status": "present", "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/sbom.spdx.json", "format": "SPDX"},
+    "vex": {"status": "present", "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/vex.json", "scope": "changed files only"},
+    "signedProvenanceAttestation": {"status": "present", "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/attestation.json", "signatureVerified": true, "signer": "local-controlled-rehearsal"},
+    "verificationArtifact": {"status": "present", "reference": ".agents/skills/platform/artifacts/verification/60.json"},
+    "rollback": {"status": "verified-local-rehearsal", "planPresent": true, "verificationPresent": true, "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/rollback.json"},
+    "canary": {"status": "passed-local-controlled", "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/canary.json", "production": false},
+    "releaseMetadata": {"status": "blocked", "missing": ["VERSION", "CHANGELOG.md"]}
+  },
+  "rollbackPosture": {
+    "authority": "release owner",
+    "plan": "Revert the reviewed merge commit after preserving evidence; verify repository and downstream health before retrying.",
+    "verified": false,
+    "targetEnvironment": null
+  },
+  "nextConsumer": "release-management",
+  "blockers": [
+    "Evidence is limited to a local controlled rehearsal; no staging or production canary was run.",
+    "No release approval with separation of duties.",
+    "VERSION and CHANGELOG.md are absent from the PR diff."
+  ],
+  "risks": [
+    "Merging this repository-governance PR would not establish production release readiness.",
+    "Report-only gate failures remain unresolved risk even though the structural gate passes."
+  ],
+  "createdAt": "2026-12-06T01:30:00Z"
+}

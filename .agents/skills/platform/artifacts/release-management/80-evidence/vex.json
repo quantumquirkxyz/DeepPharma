@@ -1,0 +1,6 @@
+{
+  "vexVersion": "1.0",
+  "documentId": "deep-pharma-pr-80",
+  "product": {"id": "@quantumquirkxyz/skills-quirk@4.5.2"},
+  "statements": [{"vulnerability": "NO-KNOWN-VULNERABILITIES-ASSERTED", "status": "not_affected", "justification": "PR changes documentation, generated metadata, and governance evidence only; no runtime dependency or product code changes.", "source": "local-controlled-review", "commit": "c5c327b724e189ded518314c1c0656a22edb8bfc"}]
+}

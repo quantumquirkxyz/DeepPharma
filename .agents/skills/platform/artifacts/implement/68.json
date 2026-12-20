@@ -1,0 +1,87 @@
+{
+  "status": "partial",
+  "changes": [
+    "apps/web/app/InventoryPanel.tsx",
+    "apps/web/app/globals.css"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": false,
+    "commands": [
+      "cd apps/web && bun run lint (exit 0)",
+      "cd apps/web && bun x tsc --noEmit (exit 0)",
+      "cd apps/web && bun run build (exit 0)",
+      "git diff --check (exit 0)"
+    ],
+    "skipped": [
+      "bun test: no test script or component test harness is configured in apps/web",
+      "Browser accessibility/E2E evidence: no configured browser harness; manual keyboard and viewport evidence was not executed"
+    ],
+    "notes": "Implemented the frontend vertical slice against the existing API contract. The UI now distinguishes loading, empty, error, stale and indeterminate states; renders origin, version, coverage, freshness, limitations, actor and provenance; and provides alert detail/review transitions using canonical ADR-018 states without REVISADA. Status remains partial because browser-level evidence requested by the ticket is unavailable."
+  },
+  "operationId": "issue-68-20261208-frontend-states",
+  "commitSha": "56a9564d53f65f5448b7ec623826da7d4ce68f00",
+  "branch": "feat/issue-68-transparent-frontend-states",
+  "fixedPoint": {
+    "commit": "56a9564d53f65f5448b7ec623826da7d4ce68f00",
+    "branch": "feat/issue-68-transparent-frontend-states"
+  },
+  "sourceDigests": {
+    "apps/web/app/InventoryPanel.tsx": "sha256:08db1c5e8d3d08eeab7c2096846cade9f2e7e9ff99f239f00f4c4103ed99a6b0",
+    "apps/web/app/globals.css": "sha256:be02a6a6bb7345a6322a7d898492970a90ffc8ca47e3d6cffb23540ff968defc"
+  },
+  "commandProvenance": [
+    {
+      "argv": ["bun", "run", "lint"],
+      "cwd": "apps/web",
+      "exitStatus": 0,
+      "resolvedExecutable": "bun 1.4.0",
+      "timestamp": "2026-12-08T10:05:19-05:00"
+    },
+    {
+      "argv": ["bun", "x", "tsc", "--noEmit"],
+      "cwd": "apps/web",
+      "exitStatus": 0,
+      "resolvedExecutable": "bun 1.4.0; node v24.22.1",
+      "timestamp": "2026-12-08T10:05:19-05:00"
+    },
+    {
+      "argv": ["bun", "run", "build"],
+      "cwd": "apps/web",
+      "exitStatus": 0,
+      "resolvedExecutable": "bun 1.4.0; node v24.22.1",
+      "timestamp": "2026-12-08T10:05:19-05:00"
+    },
+    {
+      "argv": ["git", "diff", "--check"],
+      "cwd": ".",
+      "exitStatus": 0,
+      "resolvedExecutable": "git",
+      "timestamp": "2026-12-08T10:05:19-05:00"
+    }
+  ],
+  "tests": {
+    "run": [],
+    "skipped": ["No frontend test runner is configured"]
+  },
+  "coverage": {
+    "denominator": null,
+    "result": null,
+    "reason": "Coverage tooling is not configured"
+  },
+  "mutationEvidence": "NOT RUN",
+  "securityEvidence": "No new dependency, credential, or payload rendering introduced; browser security checks NOT RUN.",
+  "performanceEvidence": "Production build passed; runtime performance measurement NOT RUN.",
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "pass",
+    "gateCi": "pass"
+  },
+  "independentVerifier": {
+    "identity": "not assigned",
+    "result": "not run"
+  },
+  "approvals": ["User-requested implementation of GitHub issue #68"],
+  "blockers": ["Browser-level accessibility/E2E evidence requires a test harness not present in apps/web."],
+  "nextConsumer": "publish-open-pr",
+  "blockedBy": []
+}

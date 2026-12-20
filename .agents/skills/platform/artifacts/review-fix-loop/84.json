@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "operationId": "review-fix-loop-pr84-issue66-main",
+  "loopId": "review-fix-loop-pr84-issue66",
+  "ledgerRef": "github-pr-84-comments-and-reviews",
+  "budget": {
+    "maxRepairPasses": 3,
+    "repairPassesUsed": 2,
+    "reviewPasses": 3,
+    "effects": { "planComments": 1, "implementationComments": 1, "reviewComments": 2, "commits": 2, "pushes": 2 }
+  },
+  "checkpoint": {
+    "state": "reconciled",
+    "pr": 84,
+    "branch": "feat/issue-66-run-auditable-risk-and-alert-lifecycle",
+    "head": "77481c750d509d0fe8d3b341ec688994a0ba674f",
+    "fixedPoint": "afaee69eb6bdf09cd1bd77d02783160c8a5343a7",
+    "lastReview": "clean",
+    "reviewUrl": "https://github.com/quantumquirkxyz/DeepPharma/pull/84"
+  },
+  "fixedPoint": "main@afaee69eb6bdf09cd1bd77d02783160c8a5343a7",
+  "revisionFence": "PR#84 head 77481c750d509d0fe8d3b341ec688994a0ba674f",
+  "checkpoints": [
+    { "state": "review", "pass": 1, "head": "dd93f0c0747e45045767e28520edabdac9390449", "standardsFindings": 1, "specFindings": 5 },
+    { "state": "plan-fixes", "status": "posted", "comment": "https://github.com/quantumquirkxyz/DeepPharma/pull/84#issuecomment-7509372866" },
+    { "state": "implement-fixes", "pass": 1, "commit": "412149909c7b184815a11e3d7c347014749e0a9d", "validation": "8 focused tests, 62 full API tests, Ruff, web lint/build passed" },
+    { "state": "verify", "pass": 2, "head": "412149909c7b184815a11e3d7c347014749e0a9d", "standardsFindings": 1, "specFindings": 1 },
+    { "state": "implement-fixes", "pass": 2, "commit": "77481c750d509d0fe8d3b341ec688994a0ba674f", "validation": "62 full API tests, 5 migration tests, Ruff, web lint/build passed" },
+    { "state": "verify", "pass": 3, "head": "77481c750d509d0fe8d3b341ec688994a0ba674f", "standardsFindings": 0, "specFindings": 0 },
+    { "state": "completed", "nextConsumer": "ship-subissue" }
+  ],
+  "validation": {
+    "passed": true,
+    "commands": [
+      "cd apps/api && uv run pytest tests/test_risk_cu03_cu04.py tests/test_health.py -q: 49 passed",
+      "cd apps/api && uv run pytest tests/test_migrations.py -q: 5 passed",
+      "cd apps/api && uv run pytest -q: 62 passed",
+      "cd apps/api && uv run ruff check app/models.py app/risk.py app/schemas.py tests/conftest.py tests/test_health.py tests/test_risk_cu03_cu04.py migrations/versions/017_prediction_limitations.py: passed",
+      "cd apps/web && bun run lint: passed",
+      "cd apps/web && bun run build: passed"
+    ],
+    "skipped": [
+      "Browser E2E: apps/web has no test script or configured browser harness",
+      "Coverage/mutation testing: not configured in repository"
+    ]
+  },
+  "blockers": [],
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "progressEvidence": [
+    "Review pass 1 published findings on PR #84",
+    "One Review Fix Plan posted and reconciled by heading/digest",
+    "Two scoped repair commits applied and pushed",
+    "Final independent Standards and Spec reviews both returned no findings"
+  ],
+  "reconciliationEvidence": [
+    { "effect": "plan-comment", "status": "reconciled", "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/84#issuecomment-7509372866" },
+    { "effect": "implementation-comment", "status": "reconciled", "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/84#issuecomment-7509429332" },
+    { "effect": "push", "status": "reconciled", "head": "77481c750d509d0fe8d3b341ec688994a0ba674f" },
+    { "effect": "final-review", "status": "reconciled", "statusAxes": { "standards": 0, "spec": 0 } }
+  ],
+  "recoveryPolicy": "bounded to three repair passes; no repeated blocker remained",
+  "saga": {
+    "dryRun": false,
+    "fixedPoint": "afaee69eb6bdf09cd1bd77d02783160c8a5343a7",
+    "revisionFence": "77481c750d509d0fe8d3b341ec688994a0ba674f",
+    "checkpoints": ["review-1", "plan", "implement-1", "review-2", "implement-2", "review-3-clean"],
+    "rollbackEvidence": "none required; all operation-owned effects reconciled"
+  },
+  "nextConsumer": "ship-subissue"
+}

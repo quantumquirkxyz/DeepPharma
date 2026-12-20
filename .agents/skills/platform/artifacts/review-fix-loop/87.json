@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "ReviewFixLoopArtifact",
+  "artifactId": "review-fix-loop-issue-87-2026-12-08",
+  "loopId": "review-fix-loop-87-2026-12-08T20:10Z",
+  "operationId": "review-fix-loop-87-2026-12-08T20:10Z",
+  "status": "completed",
+  "prNumber": 87,
+  "prUrl": "https://github.com/quantumquirkxyz/DeepPharma/pull/87",
+  "branch": "feat/issue-67-operate-idempotent-durable-jobs",
+  "fixedPoint": "main@d8ccd81a4b2b3692cfbb81c78ef15a82b2d5d50b",
+  "revisionFence": {
+    "reviewedHead": "ffa401396588c2d9f5229254fd7ed01227d69958",
+    "repairedHeads": [
+      "82b0cdc12e6584b5bff8b0ca04777026d5fc0bfb",
+      "6897a5ed8257d622908678ac2acf3e1e3809754d",
+      "e25d94e7dea181091401f35c08b2780928d95528",
+      "a8062f5d724962622367200d2457179cf99eb6c2"
+    ],
+    "finalHead": "a8062f5d724962622367200d2457179cf99eb6c2",
+    "remoteHeadVerified": "a8062f5d724962622367200d2457179cf99eb6c2",
+    "fenceHeld": true
+  },
+  "budget": {
+    "passes": 2,
+    "maxPasses": 6,
+    "repairs": 1,
+    "commits": 4,
+    "pushes": 2,
+    "prComments": 1,
+    "prReviews": 2,
+    "budgetExceeded": false
+  },
+  "progressEvidence": [
+    {
+      "state": "review",
+      "pass": 1,
+      "detail": "review-pr against main@d8ccd81 on ffa4013 produced 4 Standards findings (1 hard, 3 judgement) and 4 Spec findings; review published to PR #87.",
+      "evidence": "https://github.com/quantumquirkxyz/DeepPharma/pull/87 reviews[0] (COMMENTED, 6800 chars)"
+    },
+    {
+      "state": "plan-fixes",
+      "pass": 1,
+      "detail": "Single '## Review Fix Plan' posted with all 8 findings mapped to fixes, no deferrals.",
+      "evidence": "https://github.com/quantumquirkxyz/DeepPharma/pull/87#issuecomment-7529475651"
+    },
+    {
+      "state": "implement-fixes",
+      "pass": 1,
+      "detail": "Applied S1-S4 and P1-P4; added lease renewal, lost-lease tolerance, trace default, effect-digest preservation, ADR update, release metadata bump to 4.6.0.",
+      "evidence": "commits 82b0cdc, 6897a5e, e25d94e, a8062f5"
+    },
+    {
+      "state": "verify",
+      "pass": 2,
+      "detail": "Review-pr re-run on a8062f5 against the same fixed point: Standards 0, Spec 0; clean review published.",
+      "evidence": "https://github.com/quantumquirkxyz/DeepPharma/pull/87 reviews[1] (COMMENTED, 2854 chars)"
+    }
+  ],
+  "ledgerRef": "https://github.com/quantumquirkxyz/DeepPharma/pull/87#issuecomment-7529475651",
+  "validation": {
+    "summary": "All gates passed on an exported tree of a8062f5",
+    "commands": [
+      {"argv": "python -m pytest -q", "cwd": "apps/api (exported a8062f5)", "exitStatus": 0, "output": "114 passed"},
+      {"argv": "uvx ruff@0.16.5 check .", "cwd": "apps/api (exported a8062f5)", "exitStatus": 0, "output": "All checks passed!"},
+      {"argv": "uvx ruff@0.16.5 format --check .", "cwd": "apps/api (exported a8062f5)", "exitStatus": 0, "output": "49 files already formatted"},
+      {"argv": "RELEASE_METADATA_BASE=main node scripts/check-release-metadata.mjs", "cwd": ".", "exitStatus": 0, "output": "required update present for 26 changed paths"},
+      {"argv": "node --test tests/version-consistency.test.mjs tests/release-metadata-update.test.mjs", "cwd": ".", "exitStatus": 0, "output": "pass 4 fail 0"}
+    ],
+    "skipped": [
+      "No CI workflow exists; gate-ci equivalent executed locally on the exact commit.",
+      "No mutation, coverage, or performance audit configured.",
+      "Independent verifier not available; final clean state is a self-review by the loop, disclosed."
+    ]
+  },
+  "findingsResolution": {
+    "standards": [
+      {"id": "S1", "finding": "failure-injection doubles in the public job registry", "status": "resolved", "evidence": "worker.py registers only sample.echo; doubles moved to tests; new UNKNOWN_JOB_TYPE test."},
+      {"id": "S2", "finding": "retry bound 10 duplicated", "status": "resolved", "evidence": "MAX_ATTEMPTS constant reused in job_queue.py and jobs_api.py."},
+      {"id": "S3", "finding": "unreachable drain branch", "status": "resolved", "evidence": "dead condition removed."},
+      {"id": "S4", "finding": "release metadata not updated", "status": "resolved", "evidence": "VERSION 4.6.0, CHANGELOG bullet, six version surfaces, regenerated projections; metadata gate passes."}
+    ],
+    "spec": [
+      {"id": "P1", "finding": "lease expiry re-runs handler and stale completion crashes the worker", "status": "resolved", "evidence": "renew_lease/JobContext.renew heartbeat; JobStateError tolerated in complete and renew paths; regression tests."},
+      {"id": "P2", "finding": "job trace not linked to request trace", "status": "resolved", "evidence": "request.state.trace_id default; equality test without header."},
+      {"id": "P3", "finding": "recovery overwrote effect digest", "status": "resolved", "evidence": "job adopts committed effect digest; equality test."},
+      {"id": "P4", "finding": "ADR-005 stale", "status": "resolved", "evidence": "ADR-005 records accepted local extension and deferred broker."}
+    ]
+  },
+  "deferredFindings": [],
+  "maintenanceHandoff": {
+    "closureState": "resolved-with-evidence",
+    "sourceDigest": "review-87-pass1: 6800-char review at ffa4013",
+    "owner": "quantumquirkxyz",
+    "impact": "Durable local job queue could re-execute slow handlers on lease expiry, crash the worker on lost leases, and publish inconsistent evidence digests.",
+    "rollbackOrMitigation": "Revert commits 82b0cdc..a8062f5 and restore isolated SQLite DB; production broker remains deferred.",
+    "verificationEvidence": "114 tests, lint, release metadata and version tests on a8062f5; clean re-review published.",
+    "nextCorrectiveConsumer": "ship-subissue"
+  },
+  "sourceDigests": {
+    "job_queue.py": "bcb520b41011ebde",
+    "worker.py": "52ea9552d07d4822",
+    "jobs_api.py": "7edacee46031f4a7",
+    "test_job_queue.py": "c00c78aefb7473e6",
+    "test_jobs_api.py": "9bad69c6a736127e",
+    "ADR-005": "daf521eb64762756",
+    "VERSION": "656cd3a27fe3b734"
+  },
+  "saga": {
+    "dryRun": false,
+    "fixedPoint": "main@d8ccd81a4b2b3692cfbb81c78ef15a82b2d5d50b",
+    "revisionFence": "a8062f5d724962622367200d2457179cf99eb6c2",
+    "checkpoints": [
+      {"name": "planned", "detail": "plan comment issuecomment-7529475651"},
+      {"name": "before-effect", "detail": "head ffa4013, plan digest recorded"},
+      {"name": "after-code", "detail": "82b0cdc, 6897a5e, e25d94e"},
+      {"name": "after-effect", "detail": "a8062f5 pushed; PR head verified"},
+      {"name": "reconciled", "detail": "clean re-review published; no duplicate comments or commits"}
+    ],
+    "rollbackEvidence": "Not applied; revert scope 82b0cdc..a8062f5 recorded above."
+  },
+  "recoveryPolicy": {
+    "unknownEffectHandling": "Reconcile by PR head SHA and comment body prefix before retry; no duplicated reviews or comments observed.",
+    "repeatedActionSafeguard": "Single plan comment; plan is not reposted because both axes reached zero."
+  },
+  "nextConsumer": "ship-subissue"
+}

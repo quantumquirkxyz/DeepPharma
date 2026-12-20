@@ -1,0 +1,20 @@
+{
+  "artifactType": "LoopBudgetVerdict",
+  "schemaVersion": "1.0",
+  "loopId": "deepharma-doc-code-architecture-2026-12-15",
+  "ledgerRef": ".scratch/loop-ledger-hardening.jsonl",
+  "status": "budget-exceeded",
+  "exitStatus": "limits-exceeded",
+  "submission": {
+    "documentation": "updated and npm run docs:check reports 0 findings",
+    "code": "hardening implemented; API 162 tests and web contract 2 tests pass",
+    "architecture": "docs/reference/architecture.md added and indexed",
+    "boundaries": "Kiri PostgreSQL verified; Playwright environment blocked; concurrency regression test remains pending"
+  },
+  "budget": {"stepLimit":3,"costLimit":3,"wallTimeLimitMs":180000,"maxConsecutiveFormatErrors":1,"repeatThreshold":2,"repeatWindow":6,"pingPongWindow":6},
+  "budgetSpent": {"steps":3,"cost":3,"wallTimeMs":176},
+  "progressEvidence": [".scratch/loop-ledger-hardening.jsonl",".scratch/loop-ledger-hardening-final.jsonl"],
+  "recoveryPolicy": "Do not restart unchanged. Add the missing concurrency regression test in a new bounded loop, then rerun focused API validation.",
+  "nudges": [],
+  "operationId": "deepharma-hardening-2026-12-15"
+}

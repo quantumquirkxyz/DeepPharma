@@ -1,0 +1,59 @@
+{
+  "artifactId": "deepharma-documentation-extreme-refinement-2026-12-15",
+  "artifactType": "grill-with-docs",
+  "operationId": "grill-deepharma-documentation-extreme-refinement-2026-12-15",
+  "parentOperationId": "grill-deepharma-documentation-refinement-2026-12-14",
+  "objective": "Reducir de forma extrema la documentación activa de DeepPharma a un núcleo open source pequeño, útil y verificable, eliminando categorías redundantes, lenguaje académico y material sin consumidor.",
+  "context": "DeepPharma necesita documentación para contributors, no un archivo académico. La documentación actual contiene múltiples categorías que pueden duplicar contexto, requisitos, arquitectura, diseño, análisis y decisiones. El refinamiento busca dejar sólo las superficies necesarias para entender, usar, verificar y operar el producto.",
+  "documents": [
+    "README.md",
+    "CONTEXT.md",
+    "docs/README.md",
+    "docs/decisions/",
+    "docs/reference/",
+    "docs/operations/",
+    "docs/quality/",
+    "docs/documentation-policy.md",
+    "docs/documentation-migration-inventory.md"
+  ],
+  "constraints": [
+    "El objetivo es un núcleo mínimo, no una reorganización cosmética.",
+    "Retirar del árbol activo docs/analysis, docs/design, docs/explanation, docs/requirements y docs/spec.",
+    "Migrar únicamente contenido vigente y útil hacia CONTEXT, decisions o reference.",
+    "No existe un límite numérico de ADRs.",
+    "Cada ADR debe representar una decisión irreversible con alternativas, consecuencias, estado y verificación.",
+    "El contenido que no cumple el criterio ADR se convierte en referencia o se elimina.",
+    "Eliminar del árbol Git activo históricos, académicos, drafts y artefactos sin consumidor.",
+    "No crear una carpeta archive pública para conservar material descartado.",
+    "Mantener enlaces, manifiesto e inventario coherentes durante la poda.",
+    "La documentación persistida continúa escrita en inglés según la política aceptada."
+  ],
+  "evidence": [
+    {"id": "EXT-001", "kind": "user-decision", "summary": "El usuario seleccionó un núcleo documental mínimo."},
+    {"id": "EXT-002", "kind": "user-decision", "summary": "El usuario confirmó retirar analysis, design, explanation, requirements y spec como categorías activas."},
+    {"id": "EXT-003", "kind": "user-decision", "summary": "El usuario rechazó un límite numérico de ADRs y aceptó un criterio basado en decisiones irreversibles."},
+    {"id": "EXT-004", "kind": "user-decision", "summary": "El usuario confirmó eliminar históricos, académicos, drafts y artefactos sin consumidor del árbol activo."},
+    {"id": "DOC-001", "kind": "policy", "summary": "La política documental exige ownership, estados, manifest y validación de enlaces."}
+  ],
+  "decisions": [
+    {"id": "EXT-DEC-01", "status": "confirmed", "decision": "El árbol activo se reduce a README, CONTEXT, índice, decisions, reference, operations y quality, más las políticas mínimas de documentación."},
+    {"id": "EXT-DEC-02", "status": "confirmed", "decision": "Las carpetas analysis, design, explanation, requirements y spec dejan de ser categorías documentales activas."},
+    {"id": "EXT-DEC-03", "status": "confirmed", "decision": "La cantidad de ADRs no tiene límite; su permanencia depende de representar decisiones irreversibles con alternativas, consecuencias, estado y verificación."},
+    {"id": "EXT-DEC-04", "status": "confirmed", "decision": "Los documentos históricos, académicos, drafts y artefactos sin consumidor se eliminan del árbol Git activo y no se trasladan a archive público."}
+  ],
+  "residualRisks": [
+    "La poda puede eliminar referencias todavía consumidas por scripts o enlaces no detectados.",
+    "La migración de requisitos debe preservar sólo contratos vigentes y no perder trazabilidad necesaria para gates.",
+    "La reescritura de ADRs requiere comparar decisiones aceptadas antes de eliminar sus documentos actuales.",
+    "El manifiesto documental puede requerir cambios de tooling además de cambios Markdown.",
+    "No se ha ejecutado todavía la poda ni npm run docs:check."
+  ],
+  "nextConsumer": "docs-management para realizar inventario completo, mapa de migración, poda controlada y validación documental.",
+  "sourceDigests": [
+    "sha256:eac755a13e9573fc2ff12c8285836cf9e9fbdd615be5bc3a86bd88a1677a87fa",
+    "sha256:24550e6c01424f23f4fec4e707fc2f64df29a19499204e748bdcd6927a1afd8d",
+    "sha256:75b65fa8f3db3bfc190695c9afeca13b17ef81caf1214d0c42f12f4a3c1a9189",
+    "sha256:ff3bc51e11d787ea79924d048062dcc09a1776a27c8792d36218ee3d0bcf22ae"
+  ],
+  "createdAt": "2026-12-15T04:45:00Z"
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "ticket-publication-artifact",
+  "operationId": "publish-tickets-2026-12-05-deep-pharma-m0-m9",
+  "idempotencyKey": "quantumquirkxyz/DeepPharma:tickets-deep-pharma-m0-m9:sha256:0e119c59fac39c3fde4a644ba60e7de99bfae946b43234aa6b7f433e0242e7e6",
+  "provider": "github",
+  "repository": "quantumquirkxyz/DeepPharma",
+  "sourceArtifact": ".scratch/to-tickets-2026-12-05/ticket-artifact.json",
+  "sourceArtifactId": "tickets-deep-pharma-m0-m9-2026-12-05",
+  "sourceDigest": "sha256:0e119c59fac39c3fde4a644ba60e7de99bfae946b43234aa6b7f433e0242e7e6",
+  "traceId": "trace-2026-12-05-deep-pharma-m0-m9",
+  "approval": {
+    "authority": "explicit user approval in publication request",
+    "scope": "exactly T01-T13 as subissues of specs #49-#58",
+    "sourceStatusObserved": "draft",
+    "note": "The publication request is the approval authority; the source artifact was not rewritten, preserving its digest."
+  },
+  "result": {
+    "status": "completed",
+    "mode": "idempotent-reconciliation",
+    "created": 0,
+    "adopted": 13,
+    "updated": 0,
+    "duplicates": 0,
+    "parentIssuesModified": 0,
+    "pullRequestsCreated": 0
+  },
+  "tickets": [
+    {"id":"T01","issue":59,"title":"Freeze the evidence-pinned baseline","parent":49,"milestone":"M0 Baseline","labels":["ready-for-agent","enhancement"],"blockedBy":[],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/59"},
+    {"id":"T02","issue":60,"title":"Enforce governance metadata and Skills parity","parent":50,"milestone":"M1 Setup y gobernanza","labels":["ready-for-agent","enhancement"],"blockedBy":[59],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/60"},
+    {"id":"T03","issue":61,"title":"Close requirements traceability for continuity states","parent":51,"milestone":"M2 Requisitos y grill","labels":["ready-for-agent","enhancement"],"blockedBy":[60],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/61"},
+    {"id":"T04","issue":62,"title":"Expose the layered execution-plane seam","parent":52,"milestone":"M3 Spec y arquitectura","labels":["ready-for-agent","enhancement"],"blockedBy":[61],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/62"},
+    {"id":"T05","issue":63,"title":"Publish versioned API and domain-state contracts","parent":53,"milestone":"M4 Contratos","labels":["ready-for-agent","enhancement"],"blockedBy":[62],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/63"},
+    {"id":"T06","issue":64,"title":"Deliver scoped inventory through the modular backend","parent":54,"milestone":"M5 Backend modular","labels":["ready-for-agent","enhancement"],"blockedBy":[63],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/64"},
+    {"id":"T07","issue":66,"title":"Run an auditable risk and alert lifecycle","parent":54,"milestone":"M5 Backend modular","labels":["ready-for-agent","enhancement"],"blockedBy":[64],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/66"},
+    {"id":"T08","issue":68,"title":"Render transparent inventory and alert review states","parent":55,"milestone":"M6 Frontend","labels":["ready-for-agent","enhancement"],"blockedBy":[66],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/68"},
+    {"id":"T09","issue":65,"title":"Reproduce a validated data and ML run","parent":56,"milestone":"M7 Datos ML y Jobs","labels":["ready-for-agent","enhancement"],"blockedBy":[63],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/65"},
+    {"id":"T10","issue":67,"title":"Operate idempotent durable jobs","parent":56,"milestone":"M7 Datos ML y Jobs","labels":["ready-for-agent","enhancement"],"blockedBy":[65],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/67"},
+    {"id":"T11","issue":69,"title":"Enforce deny-by-default security and audit","parent":57,"milestone":"M8 Seguridad y operación","labels":["ready-for-agent","enhancement"],"blockedBy":[64,67],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/69"},
+    {"id":"T12","issue":70,"title":"Prove backup, restore and rollback safety","parent":57,"milestone":"M8 Seguridad y operación","labels":["ready-for-agent","enhancement"],"blockedBy":[69],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/70"},
+    {"id":"T13","issue":71,"title":"Gate the release candidate with complete evidence","parent":58,"milestone":"M9 Validación y release","labels":["ready-for-agent","enhancement"],"blockedBy":[68,70],"url":"https://github.com/quantumquirkxyz/DeepPharma/issues/71"}
+  ],
+  "validation": {
+    "artifactSchema": "pass: schemaVersion 1.0, artifactType ticket-artifact, required envelope and payload present",
+    "sourceDigest": "pass: sha256 verified",
+    "titles": "pass: 13/13 exact titles, one remote issue per title",
+    "subIssueLinkage": "pass: 13/13 native parent links; parent specs #49-#58 unchanged",
+    "dependencies": "pass: 14/14 native blocked_by edges match artifact; blocking reverse edges verified",
+    "dag": "pass: 10 waves; over-coupling check clean",
+    "milestones": "pass: 13/13 exact M0-M9 mappings",
+    "labels": "pass: 13/13 contain ready-for-agent and enhancement",
+    "project": "pass: 13/13 in Project #32 with approved native and custom fields",
+    "traceability": "pass: sourceDigest, operationId, ticketId, parent, requirements, CU, ADR, screens and evidence markers present",
+    "gitDiffCheck": "pass: git diff --check",
+    "parentSafety": "pass: no parent closure, title, body, label, milestone, project or relationship mutation"
+  },
+  "waves": [["T01"],["T02"],["T03"],["T04"],["T05"],["T06","T09"],["T07","T10"],["T08","T11"],["T12"],["T13"]]
+}

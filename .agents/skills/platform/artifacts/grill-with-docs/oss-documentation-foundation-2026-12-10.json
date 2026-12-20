@@ -1,0 +1,132 @@
+{
+  "artifactId": "oss-documentation-foundation-2026-12-10",
+  "artifactType": "grill-with-docs",
+  "operationId": "grill-oss-documentation-2026-12-10",
+  "parentOperationId": null,
+  "objective": "Rebuild DeepPharma documentation from an Open Source software-engineering foundation, removing academic authority and reconstructing normative context, ADRs, documentation architecture, ownership, lifecycle, and validation rules.",
+  "context": "DeepPharma is an Open Source project for medicine inventory management and operational stockout-risk signals. The current documentation was partially purged of academic material, but the remaining technical documentation and ADRs must be rebuilt from zero. The project will use English for persisted artifacts and Spanish for user-facing grill questions.",
+  "documents": [
+    "CONTEXT.md",
+    "README.md",
+    "docs/README.md",
+    "docs/decisions/",
+    "docs/reference/",
+    "docs/architecture/",
+    "docs/operations/",
+    "docs/quality/",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "constraints": [
+    "The primary audience is Open Source developers and contributors.",
+    "CONTEXT.md, accepted ADRs, accepted contracts, accepted requirements, and accepted security or operations policies are normative.",
+    "Current ADRs will be deleted and new ADRs will be created from zero without public historical archives.",
+    "Academic authority, assignments, rubrics, institutional approval language, and historical academic data must not remain in the active documentation model.",
+    "Third-party software engineering books remain local-only under docs/_local-books/ and outside Git.",
+    "Persisted project artifacts must be written in English.",
+    "Technical domain safeguards such as privacy, authorization, synthetic or authorized data, non-clinical use, and simulated integrations remain valid product constraints.",
+    "Documentation changes require Pull Requests, explicit ownership, impact analysis for incompatible changes, and automated CI validation.",
+    "The first deliverable is the Documentation Foundation Package before rebuilding ADRs or area documentation."
+  ],
+  "evidence": [
+    {
+      "type": "source",
+      "path": "CONTEXT.md",
+      "summary": "Current product boundary and repository identity."
+    },
+    {
+      "type": "source",
+      "path": "README.md",
+      "summary": "Current public project overview and development entry points."
+    },
+    {
+      "type": "source",
+      "path": "docs/README.md",
+      "summary": "Current documentation navigation and category model."
+    },
+    {
+      "type": "research",
+      "source": "https://diataxis.fr/",
+      "summary": "Diataxis separates tutorials, how-to guides, reference, and explanation according to reader needs."
+    },
+    {
+      "type": "research",
+      "source": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
+      "summary": "GitHub recommends discoverable contribution guidelines for repository contributors."
+    },
+    {
+      "type": "research",
+      "source": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-code-of-conduct-to-your-project",
+      "summary": "GitHub documents the role and discoverability of a project code of conduct."
+    },
+    {
+      "type": "research",
+      "source": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
+      "summary": "GitHub recommends a security policy describing supported versions and vulnerability reporting."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D01",
+      "decision": "Use Open Source developers and contributors as the primary documentation audience.",
+      "status": "accepted"
+    },
+    {
+      "id": "D02",
+      "decision": "Use Diataxis as the documentation information architecture, supplemented by community, context, architecture, decisions, operations, and quality documentation.",
+      "status": "accepted"
+    },
+    {
+      "id": "D03",
+      "decision": "Use English as the normative documentation language.",
+      "status": "accepted"
+    },
+    {
+      "id": "D04",
+      "decision": "Rebuild ADRs from zero; delete current ADR files and do not preserve public historical ADR archives.",
+      "status": "accepted"
+    },
+    {
+      "id": "D05",
+      "decision": "Classify existing technical documents individually as rewrite, keep, remove, or replace rather than copying them automatically.",
+      "status": "accepted"
+    },
+    {
+      "id": "D06",
+      "decision": "Treat normative documentation as authoritative over implementation; implementation contradictions become defects unless documentation is changed first.",
+      "status": "accepted"
+    },
+    {
+      "id": "D07",
+      "decision": "Use Draft, Proposed, Accepted, Deprecated, Superseded, and Rejected document states, with only Accepted documents being normative.",
+      "status": "accepted"
+    },
+    {
+      "id": "D08",
+      "decision": "Keep third-party books local-only under docs/_local-books/ and outside Git.",
+      "status": "accepted"
+    },
+    {
+      "id": "D09",
+      "decision": "Start implementation with a Documentation Foundation Package containing refined context, documentation policy, navigation, ADR policy, ownership and lifecycle rules, validator specification, and migration inventory.",
+      "status": "accepted"
+    }
+  ],
+  "residualRisks": [
+    "Deleting current ADRs may discard technical constraints that are still required by the running implementation.",
+    "Rebuilding documentation from zero can temporarily leave the code and normative documentation inconsistent.",
+    "The repository contains existing technical documents whose validity and ownership have not yet been classified.",
+    "The current validation script reports many informational historical tokens and missing indexes that require policy refinement.",
+    "Moving local books requires verifying ignore rules and ensuring no third-party files are committed."
+  ],
+  "nextConsumer": "The documentation architecture and implementation workflow must use this artifact to create the Documentation Foundation Package, then obtain review before rebuilding ADRs and area documentation.",
+  "sourceDigests": [
+    "sha256:4af2b9ef1abd9e20038656c1c2b3c5916d614409b0be6809a8581bf789b805c1",
+    "sha256:89d90d7d9bb91a4d036e8a5babbc21e611f8b6eaa9c323f3a1e08b68b264f48b",
+    "sha256:a744165dd3a9bf5a24d230ae65cc87de5070ebe9e305ceb1eb5bc9ca3106a0af",
+    "sha256:b40dbcc962054b615be99bab59f6594bfd0c4cbfade192be4057f60292ec67ac"
+  ],
+  "createdAt": "2026-12-10T00:00:00Z"
+}

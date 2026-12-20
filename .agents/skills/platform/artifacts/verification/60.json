@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "verification-artifact",
+  "artifactId": "verification-issue-60-2026-12-06",
+  "traceId": "trace-issue-60-2026-12-06",
+  "operationId": "implement-issue-60-2026-12-06",
+  "status": "completed",
+  "sourceArtifacts": ["https://github.com/quantumquirkxyz/DeepPharma/issues/60"],
+  "sourceDigests": {"issue60": "sha256:4f2a909ede01a0064e6ad61324c14212cf8f0dc0d1a3909243d5a0617c6dc18f"},
+  "fixedPoint": {"ref": "feat/issue-60-governance-metadata-skills-parity", "commit": "d19b442a937bfd6c9d611471bf4e7ab067d4a01f"},
+  "producer": "post-commit-read-only-verifier",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "publish-open-pr",
+  "evidence": [
+    {"command": "node --test .agents/skills/platform/tests/governance-validator.test.mjs", "exitStatus": 0, "result": "4 passed"},
+    {"command": "npm test", "exitStatus": 0, "result": "837 passed"},
+    {"command": "git diff --check HEAD^ HEAD", "exitStatus": 0, "result": "pass"}
+  ],
+  "approvals": [{"type": "bounded-preflight-exception", "scope": "issue #60 only"}],
+  "blockers": [],
+  "risks": [{"description": "Live Project V2 state was not queried", "mitigation": "Project mapping is explicitly evidence-only"}],
+  "createdAt": "2026-12-06T00:19:44Z",
+  "expiresAt": null,
+  "payload": {"verdict": "matching fixed point and changed-file set verified", "independent": true}
+}

@@ -1,0 +1,14 @@
+{
+  "type": "local-controlled-canary",
+  "target": "isolated repository validation seam",
+  "commit": "c5c327b724e189ded518314c1c0656a22edb8bfc",
+  "passed": true,
+  "evidence": [
+    {"command": "npm test", "exitStatus": 0, "outputDigest": "sha256:c1bd830a7cead0b6abfcd50487379c588850e93a5892f95f1acafc186736714e"},
+    {"command": "generated-card tests", "exitStatus": 0, "outputDigest": "sha256:0e169e7de13528aefc29075e329bfd775a7b6680888bba9e2c76647ef5fa7ad5"},
+    {"command": "implementation validator", "exitStatus": 0, "outputDigest": "sha256:c690bba7948bb8a4cc8cef832a36cffc9ec60cb7b956ea4ba43ee999b534ca2a"},
+    {"command": "release metadata gate", "exitStatus": 0, "outputDigest": "sha256:62af57843a82ea5e40fe1401e60eafad8bc8f0c60f098ac5b808c535c56b97b7"},
+    {"command": "git diff --check", "exitStatus": 0, "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  ],
+  "limitation": "No production or staging deployment was performed; this is a documentation and governance change."
+}

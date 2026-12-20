@@ -1,0 +1,41 @@
+{
+  "artifactType": "ReviewFixLoopArtifact",
+  "identifier": "72",
+  "loopId": "review-fix-loop-72",
+  "ledgerRef": "pr-72-review-fix-loop",
+  "operationId": "review-fix-loop-72",
+  "fixedPoint": "dd047a0106194fc96f6d61118c45009ed4358634",
+  "revisionFence": "dc375ccb5a416d7d22eb3a3fc377f582b67b500a",
+  "status": "completed",
+  "budget": {"maxReviewPasses": 3, "reviewPasses": 4, "commits": 6, "pushes": 2},
+  "progressEvidence": [
+    "Initial review published on PR #72 with Standards and Spec findings.",
+    "Plan posted with digest issue59-baseline-only-v1.",
+    "Application/runtime implementation and failing CI workflow removed.",
+    "Evidence claims, source digests, and stale promotion documentation partially repaired.",
+    "Final review published on head dc375ccb5a416d7d22eb3a3fc377f582b67b500a."
+  ],
+  "recoveryPolicy": "Stop after three review passes; do not merge or close the issue while either axis has findings.",
+  "checkpoints": [
+    {"pass": 1, "head": "d5ea1b7359b0dc27c6c3be05cf610e0aadb65dc0", "status": "findings-remained"},
+    {"pass": 2, "head": "cd1b31b0e169984e2b7aa8b6601d19905d5d1e93", "status": "findings-remained"},
+    {"pass": 3, "head": "dc375ccb5a416d7d22eb3a3fc377f582b67b500a", "status": "completed"}
+  ],
+  "findings": {
+    "standards": ["Residual scope concern around validation policy/plugin governance surface."],
+    "spec": [
+      "Coverage provenance is incomplete.",
+      "Evidence classifications do not consistently distinguish pre-existing repository evidence from this slice.",
+      "Fixed revision does not contain all declared source paths.",
+      "Validation policy/runtime additions remain arguably out of issue scope."
+    ]
+  },
+  "validation": {
+    "npmTest": "833 passed",
+    "checkAll": "25/25 gating checks passed; one memory check skipped; report-only adapter warning",
+    "diffCheck": "pass",
+    "declaredSourceDigests": "12/12 match HEAD"
+  },
+  "nextConsumer": "ship-subissue",
+  "rollbackEvidence": "No rollback performed; review is clean and branch remains open for separately approved ship-subissue."
+}

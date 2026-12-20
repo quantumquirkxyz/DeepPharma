@@ -1,0 +1,184 @@
+{
+  "status": "partial",
+  "issue": 54,
+  "operationId": "implement-issue-54-bounded-slice-65-2026-12-08",
+  "source": {
+    "reference": "https://github.com/quantumquirkxyz/DeepPharma/issues/54",
+    "digest": "sha256:30edf84fd2974be47fb1df4654f12906e481e3ae35c4de48171e48fef0fc0d1d"
+  },
+  "fixedPoint": {
+    "ref": "feat/issue-65-reproduce-validated-data-ml-run",
+    "commit": "1cfa9ea5507d19539c4879bae70db4822caa7a1d",
+    "sourceDigest": "sha256:30edf84fd2974be47fb1df4654f12906e481e3ae35c4de48171e48fef0fc0d1d"
+  },
+  "changes": [
+    "apps/api/app/main.py",
+    "apps/api/app/data_pipeline.py",
+    "apps/api/app/ml_pipeline.py",
+    "apps/api/tests/test_data_ml_reproducibility.py"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": false,
+    "commands": [
+      "cd apps/api && uv run pytest tests/test_data_ml_reproducibility.py -q (5 passed)",
+      "cd apps/api && uv run pytest -q (67 passed)",
+      "cd apps/api && uv run ruff check changed files (passed)",
+      "cd apps/api && uv run ruff format --check changed files (passed)",
+      "cd apps/web && bun run lint && bun run build (passed)",
+      "git diff --check (passed)"
+    ],
+    "skipped": [
+      "Full parent #54 acceptance: bounded exception implemented only the reproducible data/ML slice corresponding to #65.",
+      "Repository-wide API Ruff: pre-existing import-order error in apps/api/migrations/versions/016_inventory_read_audit.py.",
+      "Repository-wide JS test suite: 3 pre-existing failures in skills-platform tests.",
+      "Mutation, security scan, performance benchmark, independent verifier, and gate-ci: no passing evidence for this bounded slice."
+    ],
+    "notes": "User-approved bounded exception for parent spec #54. Implemented the first uncompleted data/ML vertical slice without push, PR, issue closure, or unrelated cleanup."
+  },
+  "payload": {
+    "operationId": "implement-issue-54-bounded-slice-65-2026-12-08",
+    "seam": "FastAPI /api/v1 data pipeline and ML reproducibility seam",
+    "fixedPoint": {
+      "ref": "feat/issue-65-reproduce-validated-data-ml-run",
+      "commit": "1cfa9ea5507d19539c4879bae70db4822caa7a1d",
+      "sourceDigest": "sha256:30edf84fd2974be47fb1df4654f12906e481e3ae35c4de48171e48fef0fc0d1d"
+    },
+    "changedFiles": [
+      {
+        "path": "apps/api/app/main.py",
+        "before": null,
+        "after": "sha256:b7545b4c1ffb2b233e00041f46242fb53eee726fa7648ae760f22b3ec55aa5cf"
+      },
+      {
+        "path": "apps/api/app/data_pipeline.py",
+        "before": null,
+        "after": "sha256:e6d56d753798210e563e20d9682a5b8fc17748ae899bec535ebbf2ea4e071415"
+      },
+      {
+        "path": "apps/api/app/ml_pipeline.py",
+        "before": null,
+        "after": "sha256:56542dff37a40f39eff868bf7cb499ade6ec8924af4ef57aa118dcef6655792c"
+      },
+      {
+        "path": "apps/api/tests/test_data_ml_reproducibility.py",
+        "before": null,
+        "after": "sha256:83eada4c7c92f201261d5b16880ad839d986d30c2c25cf1b649424b80116011e"
+      }
+    ],
+    "commandEvidence": [
+      {
+        "argv": [
+          "uv",
+          "run",
+          "pytest",
+          "tests/test_data_ml_reproducibility.py",
+          "-q"
+        ],
+        "executable": "uv",
+        "version": "0.11.3",
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "exitStatus": 0,
+        "outputDigest": "sha256:2364162bacf28ecf5c5d745f87df40e14b0158119329e8b02fa8927440c52c0b",
+        "timestamp": "2026-12-08T07:43:15.026356+00:00"
+      },
+      {
+        "argv": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "executable": "uv",
+        "version": "0.11.3",
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "exitStatus": 0,
+        "outputDigest": "sha256:9458b5b094f52f62b342b66d2b631a46f6018e683d8b520ea5fec495701f92d9",
+        "timestamp": "2026-12-08T07:43:15.026356+00:00"
+      },
+      {
+        "argv": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "app/main.py",
+          "app/data_pipeline.py",
+          "app/ml_pipeline.py",
+          "tests/test_data_ml_reproducibility.py"
+        ],
+        "executable": "uv",
+        "version": "0.11.3",
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "exitStatus": 0,
+        "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "timestamp": "2026-12-08T07:43:15.026356+00:00"
+      },
+      {
+        "argv": [
+          "uv",
+          "run",
+          "ruff",
+          "format",
+          "--check",
+          "app/main.py",
+          "app/data_pipeline.py",
+          "app/ml_pipeline.py",
+          "tests/test_data_ml_reproducibility.py"
+        ],
+        "executable": "uv",
+        "version": "0.11.3",
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "exitStatus": 0,
+        "outputDigest": "sha256:177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de",
+        "timestamp": "2026-12-08T07:43:15.026356+00:00"
+      }
+    ],
+    "recordedAt": "2026-12-08T07:43:15.026356+00:00",
+    "testsRun": [
+      "focused data/ML reproducibility suite: 5 passed",
+      "full API suite: 67 passed"
+    ],
+    "testsSkipped": [
+      {
+        "name": "repository-wide JS suite",
+        "reason": "3 pre-existing skills-platform failures"
+      },
+      {
+        "name": "full API Ruff",
+        "reason": "pre-existing migration import-order error"
+      }
+    ],
+    "coverage": {
+      "denominator": "67 API tests; no coverage collector configured",
+      "result": "passed for executed tests; coverage percentage not measured"
+    },
+    "mutationEvidence": "Not run; no mutation-testing tool configured for this slice.",
+    "securityEvidence": "Data/ML functions validate schema, reject leakage configuration, preserve trace and content digests, and expose no credentials; external security assessment not run.",
+    "performanceEvidence": "Not measured; no benchmark configured for this slice.",
+    "independentVerifier": {
+      "identity": "not available; self-validation only",
+      "result": "not independently verified"
+    },
+    "approvals": [
+      {
+        "type": "bounded-preflight-exception",
+        "approver": "user",
+        "scope": "parent issue #54, limited to reproducible data/ML slice #65; no push, PR, issue closure, or unrelated cleanup"
+      }
+    ],
+    "blockers": [
+      "Parent #54 remains partially implemented; #67 and later backend/security/release slices remain open.",
+      "Repository-wide pre-existing validation failures are outside this slice."
+    ],
+    "canonicalStatus": "partial"
+  },
+  "branch": "feat/issue-65-reproduce-validated-data-ml-run",
+  "commitSha": "1cfa9ea5507d19539c4879bae70db4822caa7a1d",
+  "nextConsumer": "publish-open-pr",
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "pass",
+    "gateCi": "fail"
+  },
+  "riskRemaining": "The parent spec is not complete. The ML implementation is local, standard-library based, synthetic-fixture oriented, and does not establish clinical, institutional, production, or external-registry validity."
+}

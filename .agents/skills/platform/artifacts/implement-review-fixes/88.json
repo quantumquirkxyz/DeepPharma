@@ -1,0 +1,200 @@
+{
+  "planIdentity": {
+    "pr": 88,
+    "paperTrail": "https://github.com/quantumquirkxyz/DeepPharma/pull/88",
+    "planCommentUrl": "https://github.com/quantumquirkxyz/DeepPharma/pull/88#issuecomment-7531125589",
+    "completionCommentUrl": "https://github.com/quantumquirkxyz/DeepPharma/pull/88#issuecomment-7531601145",
+    "fixedPoint": "6f10b47e318349b6ebeb10cb441410abc01ccb5c",
+    "reviewedHead": "9e79e4dcf649213554fb80502e75b796980498f9",
+    "localHead": "43ae03614f3b65d6532fbde6412b7ba06eef27c4"
+  },
+  "planDigest": "acacf03e4c0b5a203b7c0d88aad25025e92c75a9d4037d3ebbdd79fa74b27b84",
+  "findingResults": [
+    {
+      "id": "S1",
+      "axis": "Standards",
+      "result": "applied",
+      "commit": "43ae036",
+      "evidence": "node scripts/check-release-metadata.mjs exits 0; version-consistency and release-metadata-update tests pass; VERSION 4.7.0 synchronized across all hand-maintained surfaces."
+    },
+    {
+      "id": "S2",
+      "axis": "Standards",
+      "result": "applied",
+      "commit": "9a44100",
+      "evidence": "ModelState uses ADR-009 values; test_lifecycle_vocabulary_matches_experiment_lifecycle asserts equality with ExperimentState."
+    },
+    {
+      "id": "S3",
+      "axis": "Standards",
+      "result": "applied",
+      "commit": "f375b7f",
+      "evidence": "ModelRegistryEvent.created_at is DateTime(timezone=True); _canonical_timestamp normalizes SQLite and PostgreSQL hashing."
+    },
+    {
+      "id": "SP1",
+      "axis": "Spec",
+      "result": "applied",
+      "commit": "9a44100",
+      "evidence": "ADR-009 states and ordering enforced; TRAINED->RETIRED rejected; approval requires evaluation and an approval reference; is_operational requires APROBADO plus clear kill switch."
+    },
+    {
+      "id": "SP2",
+      "axis": "Spec",
+      "result": "applied",
+      "commit": "9a44100",
+      "evidence": "REQUIRED_MODEL_CARD_FIELDS validated; parametrized tests cover each missing field and malformed values."
+    },
+    {
+      "id": "SP3",
+      "axis": "Spec",
+      "result": "applied",
+      "commit": "f375b7f",
+      "evidence": "trace_id persisted and hashed; test_lifecycle_follows_adr_009_and_is_hash_linked asserts persisted trace ids and verify_history True."
+    },
+    {
+      "id": "SP4",
+      "axis": "Spec",
+      "result": "applied",
+      "commit": "f375b7f",
+      "evidence": "Tail anchor and event count detect newest-event deletion; kill-switch attribution validation tested; PostgreSQL trigger added to migration 018 (not executed on SQLite)."
+    },
+    {
+      "id": "SP5",
+      "axis": "Spec",
+      "result": "applied",
+      "commit": "e976e9d",
+      "evidence": "alert_reference/alert_state persisted; drifted-without-alert is pending_handoff, drifted-with-alert is linked, stable is not_required."
+    }
+  ],
+  "changedFiles": [
+    {"path": "apps/api/app/model_registry.py", "beforeSha256": "0075271865da00d8fa959a5374c1eb71cfbbae1342c8caaa363ca2ba779dacbe", "afterSha256": "dd6c7cc7eae2636ca162bc6d01aa7ecc46ba01b183c9a1e8b912ddc9dbbd8bec"},
+    {"path": "apps/api/app/drift_monitoring.py", "beforeSha256": "27bb90a3b067027698cdc7fb347fd679bd061cdd788bd13c310d21b96e34d0bd", "afterSha256": "549c87af884446556600d7da9d92d26c2197d946285be20e8b3276fc29d6eac4"},
+    {"path": "apps/api/migrations/versions/018_model_registry.py", "beforeSha256": "82229e1443f7357d2fdf07ebf54eb755ea90d65400923fed86ef68adbbb9834a", "afterSha256": "7ba7cffc348925e1441d00eab8ee8687771fbfac2b8672e37ac4ef6a369231b1"},
+    {"path": "apps/api/migrations/versions/019_drift_observations.py", "beforeSha256": "730fa30d00811f64140572d1023522c41259be54aa545ec5645f470cb5db36f7", "afterSha256": "a8717d6d12437888b974d4815dafbb1bfe6fc07e1baf0fe853c8a8f349fcc366"},
+    {"path": "apps/api/tests/test_model_registry.py", "beforeSha256": "03ab2356b67fe013c677265ec74e2b02173cd13455d134be4cd8388d6013fb70", "afterSha256": "38e67528e39c527650357416e0443f90d6fa072937ed7c11f2c616a694840f38"},
+    {"path": "apps/api/tests/test_drift_monitoring.py", "beforeSha256": "f975c47c629bc81778cd686abb38f45c5c7358eb91405e3a87e0d62966335917", "afterSha256": "c7aaea3d6375f3199e9ddcb9a7a4d183f6f23b18f57d85aa6924f057d9086022"},
+    {"path": "apps/api/tests/test_migrations.py", "beforeSha256": "69497cdafd062ac90c2d8c345664ee2257c3cbd7c53c7db8d7c1239ca54ee0e9", "afterSha256": "e3039165e43bb3e6665d659fbbee2c8b44447cebe313a04a37538e699520d5f4"},
+    {"path": "docs/requirements/traceability-matrix.md", "beforeSha256": "1aabc9d93fd2318021373af36b82105a670dca9e4f3c74dc0ae3f8e0c6ab9139", "afterSha256": "db6ae8dcc3c2379680ca1e5c4843c085de702cf3c9564e9dad05b816f8884f59"},
+    {"path": "VERSION", "beforeSha256": "656cd3a27fe3b73475a1fc9becaf4a4d06d25b482904d8dab14429787a23657d", "afterSha256": "ef3193df6d68bc7ef70fda62056eba15f0ef668fc9c21b487ae7fd56a562bfd6"},
+    {"path": "CHANGELOG.md", "beforeSha256": "0f2bea81a2370e5806a9d2a7877974cd2a5ab1d3db75b3887785ef679e422f23", "afterSha256": "99798d6ac172321f85d3cbcddb923cd85511bd4ba4f221cc7f398db46784ec80"},
+    {"path": "package.json", "beforeSha256": "61c319b3af121ae8bf9be32e746f691b5a850af1d481a22c50a08cf42b07e9fe", "afterSha256": "ddd60d4165868db3244962047034532725ffe269f92673254c5d921c192ed3da"},
+    {"path": "registry.yaml", "beforeSha256": "283c7e346abb811593a9672b2cde4b2e1af175e4bb9f8cc8b3f1a395090b23e7", "afterSha256": "81952e6ed1cb24ede4ca5db99525b47db42b2bfe3f5933273a9bb9ee879d66da"},
+    {"path": "skills.json", "beforeSha256": "d7af2115715423a14b8d2e7d1e3e54546e9a5898b46aff6a2915d20914e8c234", "afterSha256": "224bb3acdfcd111b1e2b18ebc1b862066fc2ea8d0463ba39c5ce143d6c5ac504"},
+    {"path": ".claude-plugin/plugin.json", "beforeSha256": "ddbbcc13b889919b30d52810817a4efe9827d0700c6a6a7eb5093078feef3d20", "afterSha256": "b5e479e92dbbbc66b9298be088298e7e2e607d95979b11b886af254d6121516f"},
+    {"path": ".claude-plugin/marketplace.json", "beforeSha256": "c6a41fc3aaf244575ab53f3a2eacada10adab8ea257949c371286f0a1c1c7c3b", "afterSha256": "e6e044f25b263741f63bbade7d6d83b9df670dcd2685055ba178101b8a6b5d46"},
+    {"path": "CATALOG.md", "beforeSha256": "c9656305b1bf9e349fb18751a5ca371942e7d22913536fa16c5e7cd26c52ac3c", "afterSha256": "28ebd1eeb37298ea3113574e2427dc71bca8db90540a120309d9c5f4a63b8ef1"},
+    {"path": "README.md", "beforeSha256": "7cc9f357907006d0e88fe9bdd94f9dce23ca8540ae887109fa051a848573cc7b", "afterSha256": "3521a19e595789f7bb5fe17eae6884def46691ee16382db54ca14a350ce90513"}
+  ],
+  "validation": {
+    "passed": true,
+    "commands": [
+      {"argv": ["uv", "run", "pytest", "-q"], "cwd": "apps/api (clean worktree 43ae036)", "exitStatus": 0, "summary": "139 passed"},
+      {"argv": ["uv", "run", "ruff", "check", "."], "cwd": "apps/api (clean worktree 43ae036)", "exitStatus": 0, "summary": "All checks passed"},
+      {"argv": ["uv", "run", "ruff", "format", "--check", "."], "cwd": "apps/api (clean worktree 43ae036)", "exitStatus": 0, "summary": "55 files already formatted"},
+      {"argv": ["node", "scripts/check-release-metadata.mjs"], "cwd": "repo (clean worktree 43ae036)", "exitStatus": 0, "summary": "required update present for 9 changed paths"},
+      {"argv": ["node", "--test", "tests/version-consistency.test.mjs", "tests/release-metadata-update.test.mjs"], "cwd": "repo (clean worktree 43ae036)", "exitStatus": 0, "summary": "4 passed"},
+      {"argv": ["node", "scripts/generate-site-data.mjs", "--check"], "cwd": "repo (clean worktree 43ae036)", "exitStatus": 0, "summary": "drift check passed"}
+    ],
+    "skipped": [
+      "PostgreSQL append-only trigger execution: no PostgreSQL instance; trigger is dialect-guarded and not exercised by SQLite tests.",
+      "Independent verifier: not run.",
+      "Mutation, coverage denominator, security and performance evidence: not configured.",
+      "Full bundle check-all.mjs: not run; the changed surface is the API plus release metadata."
+    ]
+  },
+  "deferredFindings": [],
+  "status": "completed",
+  "blockers": [
+    {
+      "kind": "publication",
+      "description": "Commits are branch-local and were not pushed; publish-open-pr owns the push and PR head update."
+    }
+  ],
+  "nextConsumer": "publish-open-pr",
+  "operationId": "implement-review-fixes-88-2026-12-08",
+  "fixedPoint": "6f10b47e318349b6ebeb10cb441410abc01ccb5c",
+  "commits": [
+    {"sha": "9a44100", "subject": "fix(api): align model lifecycle with ADR-009 and require model evidence"},
+    {"sha": "f375b7f", "subject": "fix(api): anchor registry audit chain and persist trace ids"},
+    {"sha": "e976e9d", "subject": "feat(api): record drift alert handoff state"},
+    {"sha": "43ae036", "subject": "chore(release): bump bundle version to 4.7.0"}
+  ],
+  "implementArtifact": {
+    "status": "completed",
+    "changes": [
+      "apps/api/app/model_registry.py",
+      "apps/api/app/drift_monitoring.py",
+      "apps/api/migrations/versions/018_model_registry.py",
+      "apps/api/migrations/versions/019_drift_observations.py",
+      "apps/api/tests/test_model_registry.py",
+      "apps/api/tests/test_drift_monitoring.py",
+      "apps/api/tests/test_migrations.py",
+      "docs/requirements/traceability-matrix.md"
+    ],
+    "validation": {
+      "acceptanceCriteriaMet": true,
+      "commands": [
+        "cd apps/api && uv run pytest -q -> 139 passed",
+        "cd apps/api && uv run ruff check . -> pass",
+        "node scripts/check-release-metadata.mjs -> pass"
+      ],
+      "skipped": [
+        "PostgreSQL trigger execution (no PostgreSQL instance)",
+        "independent verification",
+        "mutation/coverage/security/performance"
+      ],
+      "notes": "All eight review-fix findings are applied and validated at the seam named in the plan. Publication is out of scope for this skill."
+    },
+    "commitSha": "43ae03614f3b65d6532fbde6412b7ba06eef27c4",
+    "branch": "feat/issue-56-model-lifecycle-and-drift-evidence",
+    "nextConsumer": "publish-open-pr",
+    "blockedBy": [],
+    "riskRemaining": "PostgreSQL append-only trigger is defined but unexecuted; no independent verifier or mutation/coverage evidence.",
+    "qualityGateResults": {
+      "gateIde": "pass",
+      "gatePreCommit": "pass",
+      "gateCi": "pass"
+    }
+  },
+  "verificationArtifact": {
+    "schemaVersion": "1.0",
+    "artifactType": "verification-artifact",
+    "artifactId": "verify-implement-review-fixes-88-2026-12-08",
+    "traceId": "implement-review-fixes-88-43ae036",
+    "operationId": "implement-review-fixes-88-2026-12-08",
+    "status": "completed",
+    "sourceArtifacts": [
+      "https://github.com/quantumquirkxyz/DeepPharma/pull/88",
+      ".agents/skills/platform/artifacts/implement-review-fixes/88.json"
+    ],
+    "sourceDigests": {
+      "plan": "sha256:acacf03e4c0b5a203b7c0d88aad25025e92c75a9d4037d3ebbdd79fa74b27b84",
+      "model_registry.py": "sha256:dd6c7cc7eae2636ca162bc6d01aa7ecc46ba01b183c9a1e8b912ddc9dbbd8bec"
+    },
+    "fixedPoint": {
+      "ref": "origin/main",
+      "commit": "6f10b47e318349b6ebeb10cb441410abc01ccb5c",
+      "localHead": "43ae03614f3b65d6532fbde6412b7ba06eef27c4"
+    },
+    "producer": "buffy/implement-review-fixes",
+    "owner": "quantumquirkxyz",
+    "nextConsumer": "publish-open-pr",
+    "evidence": [
+      {"kind": "command", "command": "cd apps/api && uv run pytest -q", "exitStatus": 0, "result": "139 passed"},
+      {"kind": "command", "command": "node scripts/check-release-metadata.mjs", "exitStatus": 0, "result": "pass"},
+      {"kind": "publication", "target": "https://github.com/quantumquirkxyz/DeepPharma/pull/88#issuecomment-7531601145", "result": "completion comment posted"}
+    ],
+    "approvals": [{"scope": "apply the Review Fix Plan on the branch", "by": "user request 'Execute the PR 88 Review Fix Plan on the branch and re-run the gates'"}],
+    "blockers": [],
+    "risks": [{"description": "PostgreSQL trigger unexecuted.", "severity": "low"}],
+    "createdAt": "2026-12-08T00:00:00Z",
+    "expiresAt": null,
+    "payload": {
+      "findingCount": 8,
+      "applied": 8,
+      "deferred": 0,
+      "deferredFindings": []
+    }
+  }
+}

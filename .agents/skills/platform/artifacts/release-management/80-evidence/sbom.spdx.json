@@ -1,0 +1,9 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "deep-pharma-pr-80",
+  "documentNamespace": "https://skills-quirk.dev/spdx/deep-pharma-pr-80-c5c327b724e189ded518314c1c0656a22edb8bfc",
+  "creationInfo": {"created": "2026-12-07T01:35:47Z", "creators": ["Tool: local-controlled-release-evidence"]},
+  "packages": [{"SPDXID": "SPDXRef-Package-deep-pharma", "name": "@quantumquirkxyz/skills-quirk", "versionInfo": "4.5.2", "downloadLocation": "NOASSERTION", "filesAnalyzed": false, "licenseConcluded": "MIT", "licenseDeclared": "MIT"}],
+  "relationships": [{"spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES", "relatedSpdxElement": "SPDXRef-Package-deep-pharma"}]
+}

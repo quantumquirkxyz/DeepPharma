@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "EngineeringPreflightArtifact",
+  "artifactId": "engineering-preflight-deep-pharma-platform-2026-12-08",
+  "status": "blocked",
+  "scope": "Implement the previously planned DeepPharma web platform in governed vertical slices: public landing and synthetic demo; authenticated, scope-aware application; inventory, risk and alert journeys; data validation; ML/risk runs; reports and administration only where current requirements, contracts and authorization permit. Excludes the canonical Skills bundle, institutional production approval, real SALMI integration, clinical claims, unapproved risk thresholds, and any functionality not supported by an approved requirement.",
+  "traceability": [
+    {
+      "stage": "requirement",
+      "evidence": [
+        ".agents/skills/platform/artifacts/to-spec/2026-12-05/m0-requirements-artifact.json",
+        ".agents/skills/platform/artifacts/to-spec/2026-12-05/m6-requirements-artifact.json",
+        "docs/requirements/traceability-matrix.md",
+        "docs/requirements/clarifications.md",
+        "docs/engineering/reorganization-refined-plan.md (explicitly says it does not authorize implementation)"
+      ],
+      "owner": "Product owner and requirements owner",
+      "status": "blocked"
+    },
+    {
+      "stage": "architecture-design",
+      "evidence": [
+        ".agents/skills/platform/artifacts/codebase-design/2026-12-05/deep-pharma-architecture-design-handoff.json",
+        ".agents/skills/platform/artifacts/codebase-design/2026-12-05/validation-report.json",
+        "docs/adr/ADR-001-monolito-modular-en-capas.md",
+        "docs/adr/ADR-062-reorganizacion-deep-pharma-y-bundle.md"
+      ],
+      "owner": "Architecture owner",
+      "status": "blocked"
+    },
+    {
+      "stage": "qa-security-operations",
+      "evidence": [
+        "docs/requirements/acceptance-traceability-mvp.md",
+        "docs/architecture/quality-scenarios.md",
+        "docs/adr/ADR-006-autorizacion-por-ambito.md",
+        "docs/adr/ADR-010-estrategia-de-pruebas.md",
+        "Browser acceptance was previously blocked by missing local libnspr4.so"
+      ],
+      "owner": "QA, security, operations and accessibility owners",
+      "status": "blocked"
+    },
+    {
+      "stage": "implementation",
+      "evidence": [
+        "No current approved implementation ticket for the requested whole-platform scope was verified.",
+        "The proposed read-only inventory-risk-summary slice overlaps the existing uncommitted web/API changes."
+      ],
+      "owner": "Implementation owner",
+      "status": "blocked"
+    },
+    {
+      "stage": "gates",
+      "evidence": [
+        "Current worktree is dirty on main; exact clean fixed point has not been established.",
+        "Previously reported local test evidence has not been replayed against an isolated current fixed point."
+      ],
+      "owner": "Quality-gate owner",
+      "status": "blocked"
+    },
+    {
+      "stage": "review",
+      "evidence": [
+        "No implementation branch, changed-file set, or independently verified commit exists for this request."
+      ],
+      "owner": "Independent reviewer",
+      "status": "blocked"
+    },
+    {
+      "stage": "release",
+      "evidence": [
+        "No release candidate, release approval, or deployment authorization exists for this request.",
+        "Institutional production readiness remains explicitly separate from local/academic validation."
+      ],
+      "owner": "Release owner",
+      "status": "blocked"
+    }
+  ],
+  "verificationAfter": "Before software changes: reconcile and preserve the existing dirty worktree; establish an isolated, immutable fixed point; revalidate or reissue the applicable RequirementsArtifact and Architecture/DesignArtifact against that fixed point; obtain an approved, current preflight and claimable ready-for-agent vertical-slice tickets; then implement one slice at a time with TDD, frontend/accessibility checks, API/security checks, and independent verification. Revalidate this preflight at every handoff.",
+  "exception": null,
+  "sourceDigests": {
+    "CONTEXT.md": "sha256:a9642e1c3c8593b669e9bf874a5d7ab667f7584a765b645d1faae7069c425dd6",
+    "docs/engineering/reorganization-refined-plan.md": "sha256:7fc073985021c753a9167a85b7c74a9bdd886eb086d40fed33eb39f170b8ccbe",
+    "docs/requirements/traceability-matrix.md": "sha256:8eb8b8cd0a7cd860904a2aead249086ed8bc0bc494b7763cc63b6a97d0220384",
+    "docs/requirements/clarifications.md": "sha256:2eb9c93dcc9e8f5f7699e9b2eee0dc63941ed61529e992c1ecaf5e2fe42cddda",
+    "schemas/software-engineering/engineering-preflight-artifact.schema.json": "sha256:a3f92a0af46b42aaaf38863fceb653e8e1061f7811a3f293eb41f8cbf9516b2d",
+    ".agents/skills/engineering/engineering-preflight/SKILL.md": "sha256:df30d900709944c79bc3f248e48071c22a56cd5fd87f56adcf7286624dd77dda",
+    ".agents/skills/platform/artifacts/to-spec/2026-12-05/m6-requirements-artifact.json": "sha256:3c2890ede56bec71d6f8658712b0e56793296a04bea38edec64da054f44b5828",
+    ".agents/skills/platform/artifacts/codebase-design/2026-12-05/deep-pharma-architecture-design-handoff.json": "sha256:5811cef72575664924ea5755565a3037a8a5d81d89dd49b194d62adad42c8378"
+  },
+  "fixedPoint": {
+    "repository": "quantumquirkxyz/DeepPharma",
+    "baseCommit": "d8ccd81a4b2b3692cfbb81c78ef15a82b2d5d50b",
+    "branch": "main",
+    "workingTreeState": "dirty; user changes preserved",
+    "trackedDiffSha256": "77c6ea753b85e6f744d837e948686f827fcee14f078d419b559c0cb264e8490d",
+    "statusManifestSha256": "a85ae95f363a3658fb9840efea6eecc6652078af2fbe715b48aa3798865cf62f",
+    "approvedDesignFixedPoint": "working-tree-fixed-point-2026-12-05",
+    "approvedDesignScope": "combined DeepPharma platform and canonical Skills bundle; no implementation",
+    "capturedAt": "2026-12-08"
+  }
+}

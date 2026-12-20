@@ -1,0 +1,24 @@
+{
+  "id": "extra-fixture",
+  "level": "ticket",
+  "labels": [
+    "type:maintenance",
+    "area:requirements",
+    "status:ready",
+    "priority:high",
+    "risk:medium"
+  ],
+  "body": {
+    "requirements": "r",
+    "seam": "s",
+    "tests": "t",
+    "evidence": "e",
+    "blockedBy": "None"
+  },
+  "parent": {
+    "level": "sub-spec",
+    "status": "ready",
+    "hierarchy": true
+  },
+  "hierarchy": true
+}

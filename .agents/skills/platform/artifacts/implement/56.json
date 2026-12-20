@@ -1,0 +1,197 @@
+{
+  "status": "partial",
+  "changes": [
+    "apps/api/app/model_registry.py",
+    "apps/api/migrations/versions/018_model_registry.py",
+    "apps/api/tests/test_model_registry.py",
+    "apps/api/app/drift_monitoring.py",
+    "apps/api/migrations/versions/019_drift_observations.py",
+    "apps/api/tests/test_drift_monitoring.py",
+    "apps/api/migrations/env.py",
+    "apps/api/tests/conftest.py",
+    "apps/api/tests/test_migrations.py",
+    "docs/requirements/traceability-matrix.md"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "cd apps/api && uv run pytest -q  -> 123 passed, exit 0",
+      "cd apps/api && uv run pytest tests/test_model_registry.py tests/test_migrations.py -q  -> 11 passed, exit 0",
+      "cd apps/api && uv run pytest tests/test_data_ml_reproducibility.py tests/test_migrations.py -q  -> 18 passed, exit 0 (baseline before change)",
+      "cd apps/api && uv run ruff check <changed files>  -> All checks passed, exit 0",
+      "cd apps/api && uv run ruff format --check <changed files>  -> 9 files already formatted, exit 0"
+    ],
+    "skipped": [
+      "gate-ci: the repository has no configured CI workflow, so the full-suite result comes from the local uv/pytest run only.",
+      "Independent verifier: no separate verifier session recorded a matching fixed point for this branch.",
+      "Mutation, coverage-denominator, security and performance evidence: not configured in apps/api and not run.",
+      "Repository-wide `uv run ruff check .` is not green because the pre-existing uncommitted apps/api/scripts/seed.py change has an unused import; that file is unrelated and was not touched or staged."
+    ],
+    "notes": "Epic acceptance criteria 3 and 5 were the missing implementation in the tree; criteria 1, 2 and 4 are already delivered by closed tickets #65 and #67 and were re-verified by the full suite. The working tree already contained unrelated dirty files (apps/api/app/main.py, apps/api/scripts/seed.py, apps/web/*); they were preserved and never staged. The current EngineeringPreflightArtifact is status=blocked for whole-platform scope, so an approved current preflight does not exist for this slice; that is disclosed rather than claimed."
+  },
+  "commitSha": "9e79e4dcf649213554fb80502e75b796980498f9",
+  "branch": "feat/issue-56-model-lifecycle-and-drift-evidence",
+  "nextConsumer": "publish-open-pr",
+  "blockedBy": [
+    "No approved, current EngineeringPreflightArtifact exists for this slice; the stored preflight is status=blocked for whole-platform scope.",
+    "gate-ci cannot pass because no CI workflow is configured."
+  ],
+  "riskRemaining": "The model registry and drift monitoring are local service seams with no HTTP surface, external registry, alerting or production monitor. SQLite-only evidence does not prove distributed guarantees. Unrelated pre-existing worktree dirt remains outside the committed fixed point.",
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "pass",
+    "gateCi": "skipped"
+  },
+  "payload": {
+    "issue": 56,
+    "issueTitle": "M7 Data, ML and Jobs",
+    "operationId": "implement-issue-56-2026-12-08",
+    "fixedPoint": {
+      "repository": "quantumquirkxyz/DeepPharma",
+      "baseCommit": "a8062f5d724962622367200d2457179cf99eb6c2",
+      "branch": "feat/issue-56-model-lifecycle-and-drift-evidence",
+      "headCommit": "9e79e4dcf649213554fb80502e75b796980498f9",
+      "workingTreeState": "pre-existing unrelated dirt preserved and not staged",
+      "capturedAt": "2026-12-08"
+    },
+    "commits": [
+      {
+        "sha": "70152a3",
+        "subject": "feat(api): add approval-gated hash-linked model registry",
+        "unit": "model lifecycle registry"
+      },
+      {
+        "sha": "9e79e4d",
+        "subject": "feat(api): record drift evidence with explicit claim boundaries",
+        "unit": "drift evidence and claim boundaries"
+      }
+    ],
+    "acceptanceCriteria": [
+      {
+        "criterion": "A run records dataset, schema, configuration, seed, environment, artifact digest and metrics.",
+        "status": "met-preexisting",
+        "evidence": "apps/api/app/ml_pipeline.py ExperimentResult.as_dict plus tests/test_data_ml_reproducibility.py (ticket #65)."
+      },
+      {
+        "criterion": "Temporal validation and leakage checks reject invalid training/evaluation inputs.",
+        "status": "met-preexisting",
+        "evidence": "temporal_split / run_experiment INFORMATION_LEAKAGE and TEMPORAL_OVERLAP tests (ticket #65)."
+      },
+      {
+        "criterion": "Model lifecycle events are approval-gated, hash-linked and auditable.",
+        "status": "met",
+        "evidence": "ModelRegistryService transition table, mandatory approval_ref for APPROVED, append-only ModelRegistryEvent with previous_hash/event_hash and verify_history; tests/test_model_registry.py."
+      },
+      {
+        "criterion": "Jobs support bounded retries, lease recovery, cancellation and idempotency.",
+        "status": "met-preexisting",
+        "evidence": "apps/api/app/job_queue.py, jobs_api.py, worker.py and tests/test_job_queue.py, tests/test_jobs_api.py (ticket #67)."
+      },
+      {
+        "criterion": "Drift and performance evidence remains distinct from production availability or clinical validity.",
+        "status": "met",
+        "evidence": "DriftObservation stores evidence_scope and claim_boundaries; serialize_observation exposes claims_distinct; tests/test_drift_monitoring.py."
+      }
+    ],
+    "changedFiles": [
+      {
+        "path": "apps/api/app/model_registry.py",
+        "beforeSha256": null,
+        "afterSha256": "0075271865da00d8fa959a5374c1eb71cfbbae1342c8caaa363ca2ba779dacbe"
+      },
+      {
+        "path": "apps/api/app/drift_monitoring.py",
+        "beforeSha256": null,
+        "afterSha256": "27bb90a3b067027698cdc7fb347fd679bd061cdd788bd13c310d21b96e34d0bd"
+      },
+      {
+        "path": "apps/api/migrations/versions/018_model_registry.py",
+        "beforeSha256": null,
+        "afterSha256": "82229e1443f7357d2fdf07ebf54eb755ea90d65400923fed86ef68adbbb9834a"
+      },
+      {
+        "path": "apps/api/migrations/versions/019_drift_observations.py",
+        "beforeSha256": null,
+        "afterSha256": "730fa30d00811f64140572d1023522c41259be54aa545ec5645f470cb5db36f7"
+      },
+      {
+        "path": "apps/api/tests/test_model_registry.py",
+        "beforeSha256": null,
+        "afterSha256": "03ab2356b67fe013c677265ec74e2b02173cd13455d134be4cd8388d6013fb70"
+      },
+      {
+        "path": "apps/api/tests/test_drift_monitoring.py",
+        "beforeSha256": null,
+        "afterSha256": "f975c47c629bc81778cd686abb38f45c5c7358eb91405e3a87e0d62966335917"
+      },
+      {
+        "path": "apps/api/tests/test_migrations.py",
+        "beforeSha256": "fc53bd87fa49ff2056c66df7c7281312d0c86257dbecdd4601f4ffc43157ba22",
+        "afterSha256": "69497cdafd062ac90c2d8c345664ee2257c3cbd7c53c7db8d7c1239ca54ee0e9"
+      },
+      {
+        "path": "apps/api/tests/conftest.py",
+        "beforeSha256": "47552e85ceed1661fe53a55bc7bf560781c777abb0dce2752e4f8c58a08f0d8b",
+        "afterSha256": "29556632ccc0a87ebf4217b0d487281d24ddda0665a4c76380058bc2dc7f7fea"
+      },
+      {
+        "path": "apps/api/migrations/env.py",
+        "beforeSha256": "83cb96cc7b9b61dc1378aa2fb7dd9c5dfb2ca41efff91bbebc794bc7400f8b6f",
+        "afterSha256": "acd89111c00334533b512972b3a4a9bf9b85330975c096e5a7c4ed8f0c6875c4"
+      },
+      {
+        "path": "docs/requirements/traceability-matrix.md",
+        "beforeSha256": "8eb8b8cd0a7cd860904a2aead249086ed8bc0bc494b7763cc63b6a97d0220384",
+        "afterSha256": "1aabc9d93fd2318021373af36b82105a670dca9e4f3c74dc0ae3f8e0c6ab9139"
+      }
+    ],
+    "commandProvenance": [
+      {
+        "argv": ["uv", "run", "pytest", "-q"],
+        "cwd": "apps/api",
+        "exitStatus": 0,
+        "summary": "123 passed",
+        "timestamp": "2026-12-08"
+      },
+      {
+        "argv": ["uv", "run", "ruff", "check", "..."],
+        "cwd": "apps/api",
+        "exitStatus": 0,
+        "summary": "All checks passed",
+        "timestamp": "2026-12-08"
+      },
+      {
+        "argv": ["uv", "run", "ruff", "format", "--check", "..."],
+        "cwd": "apps/api",
+        "exitStatus": 0,
+        "summary": "9 files already formatted",
+        "timestamp": "2026-12-08"
+      }
+    ],
+    "tests": {
+      "added": 1,
+      "addedModules": [
+        "tests/test_model_registry.py (6 tests)",
+        "tests/test_drift_monitoring.py (3 tests)"
+      ],
+      "fullSuite": {
+        "passed": 123,
+        "failed": 0
+      },
+      "notes": "Baseline before change was 18/18 for the data-ML and migration tests; no pre-existing failure was hidden."
+    },
+    "featureFlags": [],
+    "approvals": {
+      "implementation": "user requested implementation of issue #56",
+      "publication": "not granted; publication is out of scope for this skill"
+    },
+    "independentVerifier": {
+      "identity": null,
+      "result": "not-run"
+    },
+    "assumptions": [
+      "Issue #56 is an epic; criteria 1, 2 and 4 are delivered by closed tickets #65 and #67, so this slice implements the remaining criteria 3 and 5.",
+      "Reusing the repository's prior service-only registry/drift seam keeps the API composition unchanged and avoids inventing an unapproved HTTP surface."
+    ]
+  }
+}

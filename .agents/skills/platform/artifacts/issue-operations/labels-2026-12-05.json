@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "operationId": "github-label-taxonomy-2026-12-05",
+  "idempotencyKey": "quantumquirkxyz/DeepPharma:labels:approved-taxonomy:v1",
+  "provider": "github",
+  "repository": "quantumquirkxyz/DeepPharma",
+  "scope": "repository labels only; no issue or pull-request creation",
+  "result": {
+    "status": "completed",
+    "created": 16,
+    "updated": 34,
+    "deleted": 0,
+    "issuesCreated": 0,
+    "finalLabelCount": 66
+  },
+  "families": {
+    "canonical": ["bug", "enhancement", "needs-triage", "needs-info", "ready-for-agent", "ready-for-human", "wontfix"],
+    "marker": ["spec"],
+    "type": ["type:spec", "type:sub-spec", "type:maintenance", "type:feature", "type:bug", "type:architecture", "type:documentation", "type:research", "type:security"],
+    "area": ["area:architecture", "area:requirements", "area:implementation", "area:testing", "area:quality", "area:observability", "area:operations", "area:documentation", "area:security", "area:skills-platform"],
+    "priority": ["priority:P0", "priority:P1", "priority:P2", "priority:P3"],
+    "risk": ["risk:R0", "risk:R1", "risk:R2", "risk:R3", "risk:R4"],
+    "evidence": ["evidence:not-started", "evidence:draft", "evidence:partial", "evidence:verified", "evidence:accepted", "evidence:superseded"],
+    "status": ["status:triage", "status:needs-info", "status:ready", "status:in-progress", "status:review", "status:done", "status:blocked", "status:out-of-scope"]
+  },
+  "palette": {
+    "red": "#D1242F",
+    "orange": "#BC4C00",
+    "yellow": "#9A6700",
+    "blue": "#0969DA",
+    "purple": "#8250DF",
+    "green": "#1A7F37",
+    "gray": "#57606A"
+  },
+  "verification": {
+    "repositoryUrl": "https://github.com/quantumquirkxyz/DeepPharma",
+    "labelsUrl": "https://github.com/quantumquirkxyz/DeepPharma/labels",
+    "apiEndpoint": "https://api.github.com/repos/quantumquirkxyz/DeepPharma/labels",
+    "verifiedAt": "2026-12-05",
+    "notes": [
+      "Existing labels outside the requested taxonomy were preserved.",
+      "Existing taxonomy labels were reconciled by exact name; no duplicate labels were created.",
+      "GitHub Project native Status was not changed; status:* labels remain the repository synchronization vocabulary."
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "review-fix-loop",
+  "artifactId": "review-fix-loop-88-2026-12-08",
+  "loopId": "review-fix-loop-88-2026-12-08",
+  "traceId": "review-fix-loop-88-74b444e",
+  "operationId": "review-fix-loop-88-2026-12-08",
+  "status": "completed",
+  "exitState": "clean-local-head-awaiting-publication",
+  "ledgerRef": "https://github.com/quantumquirkxyz/DeepPharma/pull/88",
+  "dryRun": false,
+  "fixedPoint": {
+    "ref": "origin/main",
+    "commit": "6f10b47e318349b6ebeb10cb441410abc01ccb5c",
+    "inference": "derived from the PR base branch (main); the user did not restate it in the loop invocation"
+  },
+  "revisionFence": {
+    "base": "6f10b47e318349b6ebeb10cb441410abc01ccb5c",
+    "reviewedHead": "74b444e53e185ccedc7181bbc7093bb978121399",
+    "prHead": "9e79e4dcf649213554fb80502e75b796980498f9",
+    "headMatchesPr": false,
+    "note": "The clean review applies to the branch-local head; the PR head must be updated by publish-open-pr before shipping."
+  },
+  "budget": {
+    "maxIterations": 6,
+    "iterationsUsed": 3,
+    "reviewPasses": 3,
+    "planComments": 2,
+    "reviewsPublished": 3,
+    "commitsCreated": 8,
+    "pushes": 0,
+    "wallClockMinutes": 46,
+    "exhausted": false,
+    "precedence": "caller > loop > retry policy"
+  },
+  "approvals": [
+    {"scope": "review PR 88 against its fixed point", "by": "user request"},
+    {"scope": "turn findings into a plan and post it", "by": "user request"},
+    {"scope": "execute the review fix plan and re-run gates", "by": "user request"},
+    {"scope": "run the review-fix loop", "by": "user request (this invocation)"}
+  ],
+  "progressEvidence": [
+    {
+      "pass": 1,
+      "state": "review",
+      "head": "9e79e4dcf649213554fb80502e75b796980498f9",
+      "result": "8 findings (3 Standards, 5 Spec)",
+      "artifact": "https://github.com/quantumquirkxyz/DeepPharma/pull/88"
+    },
+    {
+      "pass": 1,
+      "state": "plan-fixes",
+      "planDigest": "sha256:acacf03e4c0b5a203b7c0d88aad25025e92c75a9d4037d3ebbdd79fa74b27b84",
+      "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/88#issuecomment-7531125589"
+    },
+    {
+      "pass": 1,
+      "state": "implement-fixes",
+      "result": "4 commits; 139 pytest passed, ruff pass, release metadata pass",
+      "head": "43ae03614f3b65d6532fbde6412b7ba06eef27c4",
+      "artifact": ".agents/skills/platform/artifacts/implement-review-fixes/88.json"
+    },
+    {
+      "pass": 2,
+      "state": "review",
+      "head": "43ae03614f3b65d6532fbde6412b7ba06eef27c4",
+      "result": "2 findings (S4 Standards judgement, SP6 Spec partial); 8 prior findings resolved"
+    },
+    {
+      "pass": 2,
+      "state": "plan-fixes",
+      "planDigest": "sha256:1a72ee9b87bc44c63756837f0d929c4f2b7c46ef1625d149e80420b90c286fb2",
+      "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/88#issuecomment-7531940453"
+    },
+    {
+      "pass": 2,
+      "state": "implement-fixes",
+      "result": "2 commits (a0db454, 74b444e); 139 pytest passed, ruff/format pass, release metadata pass at 74b444e",
+      "head": "74b444e53e185ccedc7181bbc7093bb978121399"
+    },
+    {
+      "pass": 3,
+      "state": "review",
+      "head": "74b444e53e185ccedc7181bbc7093bb978121399",
+      "result": "0 Standards, 0 Spec; clean for the branch-local head",
+      "published": true
+    }
+  ],
+  "recoveryPolicy": {
+    "retryBounded": true,
+    "maxConsecutiveRepeats": 3,
+    "reconcileBy": ["operationId", "planDigest", "prHead", "commitSha"],
+    "staleInputAction": "reconcile head and plan, re-review",
+    "unknownEffectAction": "adopt matching effect by operationId; retry once within budget"
+  },
+  "checkpoints": [
+    {"at": "2026-12-08T00:00:00Z", "head": "43ae036", "prHead": "9e79e4d", "state": "pass-2 review published"},
+    {"at": "2026-12-08T00:00:00Z", "head": "74b444e", "prHead": "9e79e4d", "state": "pass-2 implementation complete and gates green"},
+    {"at": "2026-12-08T00:00:00Z", "head": "74b444e", "prHead": "9e79e4d", "state": "pass-3 review clean and published"}
+  ],
+  "rollbackEvidence": {
+    "strategy": "revert the owning commit on the branch",
+    "commits": ["a0db454", "74b444e"],
+    "remoteEffects": "none; no push or merge was performed",
+    "performed": false
+  },
+  "findings": {
+    "standards": [
+      {
+        "id": "S4",
+        "smellName": "Duplicated Code",
+        "status": "resolved",
+        "file": "apps/api/app/model_registry.py",
+        "line": 242,
+        "resolution": "register_candidate normalizes once and calls _is_sha256"
+      }
+    ],
+    "spec": [
+      {
+        "id": "SP6",
+        "requirement": "ADR-009: EVALUADO -> APROBADO requires metrics, fallback comparison, temporal validation, limitations and explicit human review",
+        "status": "resolved",
+        "file": "apps/api/app/model_registry.py",
+        "line": 318,
+        "resolution": "approval_evidence with non-empty string baseline_comparison and temporal_validation is required and stored in the hashed event scope"
+      }
+    ]
+  },
+  "deferredFindings": [],
+  "effects": [
+    {"kind": "review-comment", "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/88", "count": 3},
+    {"kind": "plan-comment", "url": "https://github.com/quantumquirkxyz/DeepPharma/pull/88#issuecomment-7531940453"},
+    {"kind": "commit", "shas": ["a0db454", "74b444e"], "pushed": false}
+  ],
+  "validation": {
+    "passed": true,
+    "head": "74b444e53e185ccedc7181bbc7093bb978121399",
+    "commands": [
+      {"argv": ["uv", "run", "pytest", "-q"], "cwd": "apps/api (clean worktree)", "exitStatus": 0, "result": "139 passed"},
+      {"argv": ["uv", "run", "ruff", "check", "."], "cwd": "apps/api (clean worktree)", "exitStatus": 0, "result": "All checks passed"},
+      {"argv": ["uv", "run", "ruff", "format", "--check", "."], "cwd": "apps/api (clean worktree)", "exitStatus": 0, "result": "55 files already formatted"},
+      {"argv": ["node", "scripts/check-release-metadata.mjs"], "cwd": "repo (RELEASE_METADATA_BASE=origin/main)", "exitStatus": 0, "result": "required update present for 19 changed paths"}
+    ],
+    "skipped": [
+      "PostgreSQL trigger execution (no PostgreSQL instance)",
+      "independent verifier",
+      "mutation, coverage, security and performance evidence"
+    ]
+  },
+  "blockers": [],
+  "risks": [
+    {"description": "PR head is 7 commits behind the reviewed head; the clean state is not visible on GitHub until publish-open-pr pushes.", "severity": "medium"},
+    {"description": "PostgreSQL append-only trigger remains unexecuted locally.", "severity": "low"}
+  ],
+  "sourceArtifacts": [
+    "https://github.com/quantumquirkxyz/DeepPharma/pull/88",
+    ".agents/skills/platform/artifacts/implement-review-fixes/88.json",
+    "docs/adr/ADR-009-ciclo-de-vida-ml.md"
+  ],
+  "sourceDigests": {
+    "apps/api/app/model_registry.py": "sha256:bfa0ab5ab4d1ad7d2b4b5dc9ae8d723595edd3b84777ff89634fd43d8c66b59d",
+    "apps/api/tests/test_model_registry.py": "sha256:41f263b87056651b5b5cb2af0708e97f302cbfdc6e0a2ebc82529f0003fbb7ff",
+    "docs/requirements/traceability-matrix.md": "sha256:15ef6efe3d3677ef75c0c70fb2e2dd530c7e9554603b5ad73cb177a5d23b48cb"
+  },
+  "producer": "buffy/review-fix-loop",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "publish-open-pr",
+  "createdAt": "2026-12-08T00:00:00Z",
+  "expiresAt": null,
+  "workItemMetadata": {
+    "pr": 88,
+    "issue": 56,
+    "labels": ["enhancement", "ready-for-agent"],
+    "milestone": "M7 (#10)",
+    "assignee": "quantumquirkxyz"
+  },
+  "maintenanceHandoff": {
+    "schemaVersion": "1.0",
+    "artifactType": "maintenance-artifact",
+    "artifactId": "maintenance-88-s4-sp6-2026-12-08",
+    "traceId": "review-fix-loop-88-74b444e",
+    "operationId": "review-fix-loop-88-2026-12-08",
+    "status": "completed",
+    "sourceArtifacts": [
+      "https://github.com/quantumquirkxyz/DeepPharma/pull/88",
+      ".agents/skills/platform/artifacts/review-fix-loop/88.json"
+    ],
+    "sourceDigests": {
+      "apps/api/app/model_registry.py": "sha256:bfa0ab5ab4d1ad7d2b4b5dc9ae8d723595edd3b84777ff89634fd43d8c66b59d",
+      "apps/api/tests/test_model_registry.py": "sha256:41f263b87056651b5b5cb2af0708e97f302cbfdc6e0a2ebc82529f0003fbb7ff"
+    },
+    "fixedPoint": {
+      "ref": "origin/main",
+      "commit": "6f10b47e318349b6ebeb10cb441410abc01ccb5c",
+      "reviewedHead": "74b444e53e185ccedc7181bbc7093bb978121399",
+      "revisionFence": "74b444e53e185ccedc7181bbc7093bb978121399"
+    },
+    "producer": "buffy/review-fix-loop",
+    "owner": "quantumquirkxyz",
+    "nextConsumer": "publish-open-pr",
+    "evidence": [
+      {"kind": "command", "command": "cd apps/api && uv run pytest -q", "exitStatus": 0, "result": "139 passed"},
+      {"kind": "command", "command": "cd apps/api && uv run ruff check .", "exitStatus": 0, "result": "pass"},
+      {"kind": "review", "target": "https://github.com/quantumquirkxyz/DeepPharma/pull/88", "result": "0 Standards / 0 Spec at 74b444e"}
+    ],
+    "approvals": [{"scope": "repair S4 and SP6 on the branch", "by": "review-fix-loop invocation"}],
+    "blockers": [],
+    "risks": [{"description": "Fix is unpushed; remote PR head still 9e79e4d.", "severity": "medium"}],
+    "createdAt": "2026-12-08T00:00:00Z",
+    "expiresAt": null,
+    "payload": {
+      "closureState": "resolved-with-evidence",
+      "defectDigest": "sha256:1a72ee9b87bc44c63756837f0d929c4f2b7c46ef1625d149e80420b90c286fb2",
+      "owner": "quantumquirkxyz",
+      "impact": "Artifact digest validation was duplicated, and a model could be approved without the fallback-comparison and temporal-validation evidence ADR-009 requires.",
+      "rollback": "Revert a0db454 and 74b444e; no migration or stored-data change and no remote effect.",
+      "verification": "139 API tests, ruff check/format, release metadata gate, and a clean pass-3 review at 74b444e.",
+      "documentationRefresh": "docs/requirements/traceability-matrix.md approval-gate row updated.",
+      "nextCorrectiveConsumer": "publish-open-pr"
+    }
+  }
+}

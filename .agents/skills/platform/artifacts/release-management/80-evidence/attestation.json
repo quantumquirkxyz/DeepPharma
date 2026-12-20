@@ -1,0 +1,17 @@
+{
+  "commit": "c5c327b724e189ded518314c1c0656a22edb8bfc",
+  "createdAt": "2026-12-07T01:36:23Z",
+  "evidenceDigests": {
+    "canary.json": "sha256:a78e50422d53f0978fcac673c2f07b2fc2078e3a705ef9410c50f6449bbb845b",
+    "rollback.json": "sha256:d5eaaa45236c6d6455148ab1da84451a7eff7de03a42fc902995e7966ef70904",
+    "sbom.spdx.json": "sha256:ec95c2e07061ac4a09069e488cc99e379a37f5ac7ae313846316e945414fcad7",
+    "vex.json": "sha256:e26e71acefa6da65a7887cf3d2de79fa4f7376148fb0de090c5af3397b1cc767"
+  },
+  "fixedPoint": "c5c327b724e189ded518314c1c0656a22edb8bfc",
+  "trustBoundary": "ephemeral local rehearsal key",
+  "type": "local-controlled-provenance-attestation",
+  "signatureVerified": true,
+  "signature": ".agents/skills/platform/artifacts/release-management/80-evidence/attestation.sig",
+  "publicKey": ".agents/skills/platform/artifacts/release-management/80-evidence/attestation.pub",
+  "payload": ".agents/skills/platform/artifacts/release-management/80-evidence/attestation-payload.json"
+}

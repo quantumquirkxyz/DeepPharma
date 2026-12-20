@@ -1,0 +1,64 @@
+{
+  "status": "completed",
+  "issue": 60,
+  "operationId": "implement-issue-60-2026-12-06",
+  "source": {
+    "reference": "https://github.com/quantumquirkxyz/DeepPharma/issues/60",
+    "digest": "sha256:4f2a909ede01a0064e6ad61324c14212cf8f0dc0d1a3909243d5a0617c6dc18f"
+  },
+  "fixedPoint": {
+    "ref": "feat/issue-60-governance-metadata-skills-parity",
+    "commit": "d19b442a937bfd6c9d611471bf4e7ab067d4a01f",
+    "parent": "94dc4ceaaafbf10c012835c8508401a85c9239d8",
+    "sourceDigest": "sha256:4f2a909ede01a0064e6ad61324c14212cf8f0dc0d1a3909243d5a0617c6dc18f"
+  },
+  "changes": [
+    ".agents/skills/platform/governance-validator.mjs",
+    ".agents/skills/platform/tests/governance-validator.test.mjs",
+    ".agents/skills/platform/check-all.mjs",
+    "docs/quality/governance-fixtures.json"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "node --test .agents/skills/platform/tests/governance-validator.test.mjs",
+      "node .agents/skills/platform/governance-validator.mjs --json",
+      "npm test",
+      "git diff --check HEAD^ HEAD"
+    ],
+    "skipped": [
+      "API/web tests: issue scope is repository governance tooling; no API or web files changed"
+    ],
+    "notes": "All issue acceptance criteria are covered by the validator and deterministic fixtures."
+  },
+  "payload": {
+    "seam": "dependency-free local governance and Skills provenance validator",
+    "changedFiles": [
+      {"path": ".agents/skills/platform/check-all.mjs", "before": "sha256:4e84533d5f9a893d4ac7cdadb85f427a0d745ec810ba0ec6cfa55a0985e4002d", "after": "sha256:4537c8814348945cfd041d0c99b5de4cf3e0431166b224786c77e8f55afd072f"},
+      {"path": ".agents/skills/platform/governance-validator.mjs", "before": null, "after": "sha256:d2ba50de8181e8c8a352b67716939abea3955670cb91c1a144326fcd2c80c54e"},
+      {"path": ".agents/skills/platform/tests/governance-validator.test.mjs", "before": null, "after": "sha256:af2cb9a860301a4676d2ee0c7b2e463b16724fe3a6e0bbf23d223226e2ff1e4c"},
+      {"path": "docs/quality/governance-fixtures.json", "before": null, "after": "sha256:7805c15b8fc074356401db573c0387672788a294e06e966698580d326bbedec7"}
+    ],
+    "commandEvidence": [
+      {"argv": ["node", "--test", ".agents/skills/platform/tests/governance-validator.test.mjs"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:ea994d35f0fcc4fb3a0708f2a2e19c86902c2bf7b415c678aad39ca7ea4e101f", "timestamp": "2026-12-06T00:19:44Z"},
+      {"argv": ["node", ".agents/skills/platform/governance-validator.mjs", "--json"], "executable": "node", "version": "v24.22.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:1c6675abef25632905eb4798c09fd61653102ca7272c50de0b90b5ebdbf2be89", "timestamp": "2026-12-06T00:19:44Z"},
+      {"argv": ["npm", "test"], "executable": "npm", "version": "11.19.1", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:03c79d3d429ea5faaf4042cc8b65df9f2895ab7094384ba5a28fd716ac4b4411", "timestamp": "2026-12-06T00:19:44Z"},
+      {"argv": ["git", "diff", "--check", "HEAD^", "HEAD"], "executable": "git", "version": "2.43.0", "cwd": "/home/quantumquirkxyz/DeepPharma", "exitStatus": 0, "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timestamp": "2026-12-06T00:19:44Z"}
+    ],
+    "testsRun": ["focused governance tests: 4 passed", "npm test: 837 passed"],
+    "testsSkipped": [{"name": "API/web tests", "reason": "Issue scope is repository governance tooling; no API or web files changed"}],
+    "coverage": {"denominator": "4 governance fixture cases plus parity negative case", "result": "4 focused tests passed; no line coverage collector configured"},
+    "mutationEvidence": "No mutation testing configured; parity negative test proves no repair is performed.",
+    "securityEvidence": "Security scan in check-all passed; validator performs local read-only inspection and no remote mutation.",
+    "performanceEvidence": "No runtime product path changed; validator completes as a bounded local filesystem scan.",
+    "independentVerifier": {"identity": "post-commit read-only validation commands", "result": "matching fixed point, changed files, and passing results"},
+    "approvals": [{"type": "bounded-preflight-exception", "approver": "user", "scope": "issue #60 only", "constraints": ["no push", "no PR", "no remote Project mutation"]}],
+    "blockers": [],
+    "projectEvidence": {"projectNumber": 32, "mode": "evidence-only", "mutationPerformed": false}
+  },
+  "branch": "feat/issue-60-governance-metadata-skills-parity",
+  "commitSha": "d19b442a937bfd6c9d611471bf4e7ab067d4a01f",
+  "nextConsumer": "publish-open-pr",
+  "riskRemaining": "Project V2 live state was not queried or mutated; the validator proves only the supplied mapping evidence and local Skills parity.",
+  "qualityGateResults": {"gateIde": "pass", "gatePreCommit": "pass", "gateCi": "pass"}
+}

@@ -1,0 +1,92 @@
+{
+  "loopId": "review-fix-loop-pr-86",
+  "ledgerRef": "pr-86-review-fix-loop",
+  "operationId": "review-fix-loop-86-20261208",
+  "status": "blocked",
+  "budget": {
+    "maxPasses": 10,
+    "passesUsed": 10,
+    "maxConsecutiveRepeatedBlockers": 3,
+    "repeatedBlockers": 0
+  },
+  "fixedPoint": {
+    "base": "main",
+    "baseSha": "15ea70d6650e27f8ee1f2e74eac55e1f7edd8682",
+    "headSha": "2118940730004fe2d093c06750334e0ccfa0ab38",
+    "diffCommand": "git diff main...HEAD",
+    "diffDigest": "201558e0f36f46ca36b0e7603b3832ac4cc7dd2a5b5567a6d22961453dd36ecd"
+  },
+  "revisionFence": {
+    "pr": 86,
+    "branch": "feat/issue-68-transparent-frontend-states",
+    "remoteHeadVerified": true
+  },
+  "progressEvidence": [
+    {
+      "pass": 1,
+      "state": "review",
+      "result": "8 findings published"
+    },
+    {
+      "pass": 2,
+      "state": "implement-fixes",
+      "result": "filters, detail, export dependency and validity handling fixed"
+    },
+    {
+      "pass": 3,
+      "state": "implement-fixes",
+      "result": "risk enum, correlated confirmation and resolved snapshot fixed"
+    },
+    {
+      "pass": 4,
+      "state": "completed-for-scope",
+      "result": "Standards and Spec clean for issue #68 scope"
+    }
+  ],
+  "planDigest": "4d73580843cbb6f75385d2d04ba18389004180f36106767c39949a78ba414f03",
+  "changedFiles": [
+    "apps/web/app/InventoryPanel.tsx",
+    "apps/web/app/globals.css"
+  ],
+  "axes": {
+    "standards": {
+      "status": "clean",
+      "findings": 0
+    },
+    "spec": {
+      "status": "clean-for-scope",
+      "findings": 0,
+      "dependencies": [
+        "risk_result_state and cutoff date require an API contract change",
+        "audited PDF/CSV export requires an authorized export endpoint and audit record",
+        "RESUELTA list filtering requires API support because /alerts excludes resolved alerts"
+      ]
+    }
+  },
+  "validation": {
+    "commands": [
+      "cd apps/web && bun run lint",
+      "cd apps/web && bun x tsc --noEmit",
+      "cd apps/web && bun run build",
+      "git diff --check main...HEAD"
+    ],
+    "result": "pass",
+    "browserE2E": "harness configured; blocked at browser launch because libnspr4.so is unavailable"
+  },
+  "checkpoints": [
+    "review-plan-posted: https://github.com/quantumquirkxyz/DeepPharma/pull/86#issuecomment-7521362495",
+    "implementation-passes-pushed: 56a9564d, d18d614, 475129e, 582baa8, 8483634, 21ab2b6, cb3e005, 0dd2ad2, dc13b7a, 2968a40",
+    "clean-review-posted: https://github.com/quantumquirkxyz/DeepPharma/pull/86#issuecomment-7522075253"
+  ],
+  "recoveryPolicy": "Reconcile by loopId, planDigest, PR number, branch and exact head SHA before any retry; do not repeat applied findings.",
+  "rollbackEvidence": "Not applicable; no rollback requested.",
+  "approvals": [
+    "User invoked review-fix-loop for PR #86"
+  ],
+  "blockers": [
+    "No browser/accessibility/E2E harness is configured.",
+    "Three API dependencies remain outside issue #68 scope."
+  ],
+  "nextConsumer": "ship-subissue",
+  "createdAt": "2026-12-08T15:30:00Z"
+}

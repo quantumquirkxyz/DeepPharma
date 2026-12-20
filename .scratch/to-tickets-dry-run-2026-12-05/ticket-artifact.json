@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "ticket-artifact",
+  "artifactId": "ticket-artifact-dry-run-2026-12-05",
+  "traceId": "trace-to-tickets-dry-run-2026-12-05",
+  "operationId": "to-tickets-dry-run-2026-12-05",
+  "status": "blocked",
+  "sourceArtifacts": [".agents/skills/platform/artifacts/to-spec/2026-12-05/m0-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m1-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m2-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m3-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m4-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m5-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m6-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m7-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m8-requirements-artifact.json", ".agents/skills/platform/artifacts/to-spec/2026-12-05/m9-requirements-artifact.json", "docs/engineering/reorganization-refined-plan.md", ".agents/skills/platform/artifacts/grill-with-docs/reorganization-deep-pharma-bundle-2026-12-05.json"],
+  "sourceDigests": {"docs/engineering/reorganization-refined-plan.md": "sha256:7fc073985021c753a9167a85b7c74a9bdd886eb086d40fed33eb39f170b8ccbe", "CONTEXT.md": "sha256:a9642e1c3c8593b669e9bf874a5d7ab667f7584a765b645d1faae7069c425dd6", ".agents/skills/platform/artifacts/grill-with-docs/reorganization-deep-pharma-bundle-2026-12-05.json": "sha256:8292142f626e56ad624c9a13500aac392ce1bdedf73dd716514527d0269b3439"},
+  "fixedPoint": {"repository": "quantumquirkxyz/DeepPharma", "commit": "working-tree-fixed-point-2026-12-05", "scope": "dryRun only; issues #49-#58; no tracker mutations"},
+  "producer": "to-tickets",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "implement",
+  "evidence": [{"kind": "requirements-gate", "status": "passed", "issues": [49, 50, 51, 52, 53, 54, 55, 56, 57, 58], "allApproved": true, "allNonStale": true}, {"kind": "plan-gate", "status": "blocked", "path": "docs/engineering/reorganization-refined-plan.md", "reason": "Plan explicitly says it does not authorize tickets and names spec-driven-development as next consumer."}, {"kind": "architecture-design-gate", "status": "blocked", "reason": "No approved ArchitectureArtifact or DesignArtifact, and no approved not-applicable rationale was found."}, {"kind": "tracker-side-effects", "status": "not-run", "dryRun": true, "issuesCreated": 0, "issuesModified": 0}],
+  "approvals": [],
+  "blockers": [{"id": "missing-approved-architecture-design-handoff", "status": "blocked", "required": "approved non-stale ArchitectureArtifact or DesignArtifact with matching provenance, or approved not-applicable rationale"}, {"id": "plan-next-consumer-mismatch", "status": "blocked", "required": "approved handoff authorizing to-tickets after the refined plan/spec-driven-development gate"}],
+  "risks": [{"id": "dag-not-computed", "status": "not-run", "description": "DAG levels/check were not run because strict preconditions failed; no edges or waves were invented."}],
+  "createdAt": "2026-12-05T06:45:00Z",
+  "expiresAt": null,
+  "payload": {"dryRun": true, "recoveryStatus": "blocked", "tickets": [], "waves": [], "dag": {"levels": "not-run", "check": "not-run", "redundantEdges": [], "warnings": []}, "preconditions": {"requirementsArtifactsApprovedNonStale": true, "requirementsArtifactIssues": [49, 50, 51, 52, 53, 54, 55, 56, 57, 58], "refinedPlanCurrent": true, "refinedPlanAuthorizesToTickets": false, "architectureOrDesignArtifactApprovedMatching": false, "approvedNotApplicableRationale": false}, "publication": {"performed": false, "reason": "dryRun and blocked preconditions"}}
+}

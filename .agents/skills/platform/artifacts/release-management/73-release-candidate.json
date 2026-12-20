@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "release-candidate-artifact",
+  "artifactId": "release-candidate-pr-73-2026-12-06",
+  "traceId": "release-management-pr-73-2026-12-06",
+  "operationId": "release-management-pr-73-2026-12-06",
+  "status": "blocked",
+  "sourceArtifacts": [
+    "https://github.com/quantumquirkxyz/DeepPharma/pull/73",
+    "https://github.com/quantumquirkxyz/DeepPharma/issues/60"
+  ],
+  "sourceDigests": {
+    "reviewedCommit": "sha256:e098ec1ac1f078eba4551039fa88318ac2e71df2",
+    "baseCommit": "sha256:94dc4ceaaafbf10c012835c8508401a85c9239d8"
+  },
+  "fixedPoint": {
+    "base": "main",
+    "baseCommit": "94dc4ceaaafbf10c012835c8508401a85c9239d8",
+    "commitSha": "e098ec1ac1f078eba4551039fa88318ac2e71df2"
+  },
+  "producer": "release-management",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "deployment",
+  "evidence": [
+    {"kind": "verification", "reference": ".agents/skills/platform/artifacts/verification/60.json", "status": "present"},
+    {"kind": "ci", "command": "npm test", "status": "pass", "result": "839 passed"},
+    {"kind": "ci", "command": "node .agents/skills/platform/check-all.mjs", "status": "pass", "result": "exit 0"},
+    {"kind": "sbom", "status": "present", "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/sbom.spdx.json"},
+    {"kind": "vex", "status": "present", "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/vex.json"},
+    {"kind": "signed-attestation", "status": "present-local", "signatureVerified": true, "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/attestation.sig"},
+    {"kind": "canary", "status": "passed-local-controlled", "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/canary.json"},
+    {"kind": "rollback-verification", "status": "passed-local-controlled", "reference": ".agents/skills/platform/artifacts/release-management/73-evidence/rollback.json"}
+  ],
+  "approvals": [],
+  "blockers": [
+    {"id": "RC-STAGING-CANARY", "description": "No staging or production canary was run; only local controlled evidence exists"},
+    {"id": "RC-APPROVAL", "description": "Release approval is missing"}
+  ],
+  "risks": [
+    {"description": "Candidate cannot advance to deployment without the listed evidence", "owner": "quantumquirkxyz"}
+  ],
+  "createdAt": "2026-12-06T01:30:00Z",
+  "expiresAt": null,
+  "payload": {
+    "provenance": {
+      "commitSha": "e098ec1ac1f078eba4551039fa88318ac2e71df2",
+      "sourceDigests": {
+        "reviewedCommit": "sha256:e098ec1ac1f078eba4551039fa88318ac2e71df2"
+      },
+      "attestation": {"status": "present-local", "signatureVerified": true, "trustBoundary": "ephemeral local rehearsal key"}
+    },
+    "owner": "quantumquirkxyz",
+    "rollback": {
+      "plan": "Revert the reviewed merge commit and verify repository/downstream health.",
+      "verified": true,
+      "evidence": ".agents/skills/platform/artifacts/release-management/73-evidence/rollback.json",
+      "limitation": "Local reverse-patch rehearsal only; no target environment."
+    },
+    "canary": {
+      "evidence": ".agents/skills/platform/artifacts/release-management/73-evidence/canary.json",
+      "passed": true,
+      "environment": "local-controlled-rehearsal"
+    },
+    "ciGates": [
+      {"name": "npm test", "status": "pass", "result": "839 passed"},
+      {"name": "check-all", "status": "pass", "result": "exit 0"}
+    ],
+    "approval": {
+      "approved": false,
+      "approver": null,
+      "approvedAt": null
+    },
+    "nextConsumer": "deployment"
+  }
+}

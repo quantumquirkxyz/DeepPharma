@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "EngineeringPreflightArtifact",
+  "artifactId": "deepharma-hardening-preflight-2026-12-15",
+  "status": "approved",
+  "scope": "P0/P1 hardening of DeepPharma: web inventory optimistic concurrency, atomic risk idempotency, SQL inventory filtering and limits, public-route matching, and reproducible PostgreSQL integration evidence.",
+  "traceability": [
+    {"stage":"requirement","evidence":["DP-001 through DP-005 from repository code review","docs/quality/evidence-register.md","CONTEXT.md"],"owner":"Project maintainer","status":"ready"},
+    {"stage":"architecture-design","evidence":["CONTEXT.md modular-monolith boundary","docs/decisions/DEC-004-modular-architecture.md","docs/decisions/DEC-005-api-versioning.md","docs/decisions/DEC-006-authorization.md"],"owner":"Project maintainer","status":"ready"},
+    {"stage":"qa-security-operations","evidence":["apps/api/tests/","apps/web/test/","docs/quality/evidence-register.md","docs/operations/"],"owner":"Project maintainer","status":"ready"},
+    {"stage":"implementation","evidence":["apps/web/app/InventoryPanel.tsx","apps/api/app/inventory.py","apps/api/app/risk.py","apps/api/app/security_hardening.py"],"owner":"Assigned implementation worker","status":"ready"},
+    {"stage":"gates","evidence":["npm run docs:check: PASS after documentation consolidation","Required code gates are defined in verificationAfter"],"owner":"Project maintainer","status":"ready"},
+    {"stage":"review","evidence":["User approval in current task message"],"owner":"Project maintainer; independent review follows implementation","status":"ready"},
+    {"stage":"release","evidence":["No release authorization included; release remains a later gate"],"owner":"Project maintainer","status":"not-applicable"}
+  ],
+  "verificationAfter": "Run API regression and concurrency tests, web component/E2E tests, PostgreSQL Compose integration, security tests, full documentation validation, and an independent code review before any release or production claim.",
+  "exception": null,
+  "sourceDigests": {
+    "CONTEXT.md": "sha256:54c9a12-working-tree",
+    "docs/documentation-migration-inventory.md": "sha256:working-tree-after-consolidation",
+    "review": "DP-001..DP-005"
+  },
+  "fixedPoint": {
+    "branch": "main",
+    "gitState": "dirty",
+    "note": "Documentation consolidation is uncommitted and unrelated pre-existing artifacts remain in the worktree; no software implementation may start from this fixed point."
+  }
+}

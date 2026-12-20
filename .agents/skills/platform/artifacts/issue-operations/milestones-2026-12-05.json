@@ -1,0 +1,23 @@
+{
+  "operationId": "github-milestones-2026-12-05T06:20:30Z",
+  "idempotencyKey": "quantumquirkxyz/DeepPharma:milestones:M0-M9-exact-title",
+  "provider": "GitHub Issues/Milestones API",
+  "repository": "quantumquirkxyz/DeepPharma",
+  "request": "Crear y verificar los 10 milestones acordados sin crear issues.",
+  "duplicatePolicy": "exact title match; existing exact titles are skipped",
+  "preflight": {"existingMilestonesRead": true, "existingExactTitlesBeforeMutation": [], "existingSimilarTitlesUnmodified": [1, 2, 3, 4, 5]},
+  "actions": [
+    {"title": "M0 Baseline", "number": 11, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/11", "result": "created-and-verified"},
+    {"title": "M1 Setup y gobernanza", "number": 9, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/9", "result": "created-and-verified"},
+    {"title": "M2 Requisitos y grill", "number": 7, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/7", "result": "created-and-verified"},
+    {"title": "M3 Spec y arquitectura", "number": 13, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/13", "result": "created-and-verified"},
+    {"title": "M4 Contratos", "number": 8, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/8", "result": "created-and-verified"},
+    {"title": "M5 Backend modular", "number": 6, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/6", "result": "created-and-verified"},
+    {"title": "M6 Frontend", "number": 12, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/12", "result": "created-and-verified"},
+    {"title": "M7 Datos ML y Jobs", "number": 10, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/10", "result": "created-and-verified"},
+    {"title": "M8 Seguridad y operación", "number": 14, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/14", "result": "created-and-verified"},
+    {"title": "M9 Validación y release", "number": 15, "url": "https://github.com/quantumquirkxyz/DeepPharma/milestone/15", "result": "created-and-verified"}
+  ],
+  "verification": {"exactTitleCount": 10, "allOpen": true, "allDescriptionsContainObjectiveAndGate": true, "issuesCreated": 0, "verificationQuery": "GET /repos/quantumquirkxyz/DeepPharma/milestones?state=all&per_page=100"},
+  "failures": [{"attempt": "M9 initial request", "result": "not-mutated", "reason": "client typo in repository owner; corrected with one safe retry"}]
+}

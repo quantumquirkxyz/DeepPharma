@@ -1,0 +1,39 @@
+{
+  "status": "partial",
+  "changes": [
+    "Rebuilt CONTEXT.md as the Open Source product and documentation authority.",
+    "Replaced docs/README.md with a Diataxis-based navigation model.",
+    "Added documentation policy, migration inventory, decision policy, and validation policy.",
+    "Deleted the previous ADR corpus and created an empty docs/decisions surface.",
+    "Moved local third-party books from docs/academic_docs/books/ to docs/_local-books/ and updated ignore rules.",
+    "Updated the documentation manifest and documentation validator for the new local-books and decisions paths."
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": false,
+    "commands": [
+      "git diff --check",
+      "node --check scripts/check-docs.mjs",
+      "npm run docs:check",
+      "npm test"
+    ],
+    "skipped": [
+      "Full documentation migration and reconstruction of new technical decisions were not completed in this slice."
+    ],
+    "notes": "The foundation package is committed and the documentation gate passes. The full repository test suite has three failures because existing semantic-audit and requirements-traceability checks still reference the deleted ADR surface and historical ADR identifiers. Those checks require the next migration slice."
+  },
+  "commitSha": "bede40d70de10d9740c5c501acb7690839bc3a5a",
+  "branch": "docs/oss-documentation-foundation",
+  "nextConsumer": "documentation-migration-and-decision-rebuild",
+  "blockedBy": [
+    "Rebuild accepted technical decisions under docs/decisions/.",
+    "Migrate requirements traceability away from deleted historical ADR identifiers.",
+    "Remove or rewrite remaining academic and legacy documentation references.",
+    "Update semantic audit expectations for docs/decisions/."
+  ],
+  "riskRemaining": "The implementation and remaining technical documents still reference the deleted ADR corpus. The branch is intentionally partial until requirements, architecture, and validation contracts are rebuilt against the new decision surface.",
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "skipped",
+    "gateCi": "fail"
+  }
+}

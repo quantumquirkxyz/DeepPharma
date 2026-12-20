@@ -1,0 +1,211 @@
+{
+  "status": "partial",
+  "issue": 63,
+  "operationId": "implement-issue-63-2026-12-06",
+  "source": {
+    "reference": "https://github.com/quantumquirkxyz/DeepPharma/issues/63",
+    "digest": "sha256:f7df5a647d219e96f1ee6fc97fde8db0cc0c1175cac123c59ad6332fd1139c80"
+  },
+  "fixedPoint": {
+    "ref": "feat/issue-63-publish-api-domain-state-contracts",
+    "commit": "6ae41de9edf077af956d0dd329200585512f478c",
+    "sourceDigest": "sha256:f7df5a647d219e96f1ee6fc97fde8db0cc0c1175cac123c59ad6332fd1139c80"
+  },
+  "changes": [
+    "apps/api/app/contracts.py",
+    "apps/api/app/main.py",
+    "apps/api/app/schemas.py",
+    "apps/api/app/catalog.py",
+    "apps/api/app/datasets.py",
+    "apps/api/app/inventory.py",
+    "apps/api/app/risk.py",
+    "apps/api/tests/test_contracts.py",
+    "apps/api/tests/test_health.py"
+  ],
+  "validation": {
+    "acceptanceCriteriaMet": true,
+    "commands": [
+      "uv run pytest",
+      "npm test",
+      "uv run ruff check app/contracts.py tests/test_contracts.py",
+      "uv run ruff check .",
+      "git diff --check HEAD^ HEAD",
+      "SECRET_KEY=... uv run python -c openapi digest"
+    ],
+    "skipped": [
+      "Post-commit npm test could not complete because the filesystem exhausted available space; the same root suite passed before commit with 861 tests.",
+      "Repository-wide Ruff remains blocked by pre-existing B008/import/migration findings; focused new-contract Ruff passes."
+    ],
+    "notes": "API tests passed at fixed point (43 passed). Root suite passed before commit (861 passed); post-commit rerun was environment-blocked by no space. OpenAPI exposes 14 paths and the implementation remains partial until gate-ci is rerun in a workspace with capacity."
+  },
+  "payload": {
+    "seam": "FastAPI /api/v1 versioned contract and domain-state boundary",
+    "changedFiles": [
+      {
+        "path": "apps/api/app/contracts.py",
+        "before": null,
+        "after": "sha256:1fd31873a80df4ae1ec0903af47e9368c0772750c7b7bc27433e96d744948a93"
+      },
+      {
+        "path": "apps/api/app/main.py",
+        "before": "sha256:1b532486218ddb8d9f94e0857eda6d07ec72aee623abbf66d59b575efd4e8c9f",
+        "after": "sha256:abf2fcbc376180725687a1c10c92fdd2437091c0fe1fc7d709ad40fa5997d374"
+      },
+      {
+        "path": "apps/api/app/schemas.py",
+        "before": "sha256:b10c16b9fcf36da2378e5fdf3e589284f1f58ad60aaa6a87448473cb2b23d0d6",
+        "after": "sha256:8653296c76415cb69dcb0084af57dfb25f8f9f0a99c8c50e2647da3891eb808c"
+      },
+      {
+        "path": "apps/api/app/catalog.py",
+        "before": "sha256:560df4ba91341bcde63e4e3f90dd2b082036bd8d685fa900430653d6c883add7",
+        "after": "sha256:442e7d1be5ab492c9008788c26d9060c36fffb15dead2b8bc123a4f64d0adb9a"
+      },
+      {
+        "path": "apps/api/app/datasets.py",
+        "before": "sha256:a8292464d191afc7f56a44989b5378f089db782c240d4539969377907d030c3c",
+        "after": "sha256:93fef6cf29f3c52dcef2084399e839edd3e44fa068e62359609457b811ea15ff"
+      },
+      {
+        "path": "apps/api/app/inventory.py",
+        "before": "sha256:ea315eccc2e56bb868a642f99723e5afba9f85f2c1846afdb9d99e5fb327cb2e",
+        "after": "sha256:648ce74e069ac92588a07b4d6edd7366ede66c7748999af0044cf468116c9161"
+      },
+      {
+        "path": "apps/api/app/risk.py",
+        "before": "sha256:799f4a7369079bf0e5a001a46856f551919e0e04a7bcec992684c6b8fedc2a5c",
+        "after": "sha256:1444f4f96eb82008ae998488414310c4fe19a72b40e80f640d4b236ce14bfda5"
+      },
+      {
+        "path": "apps/api/tests/test_contracts.py",
+        "before": null,
+        "after": "sha256:88e79a485eb57a940a3859d6c5c9501494427f31678ac3bfb3764e217b33c4e5"
+      },
+      {
+        "path": "apps/api/tests/test_health.py",
+        "before": "sha256:c6f12f666833b87a620ff56f3d4c9cd3b5ef434a410b7374b7e0511e235f335f",
+        "after": "sha256:7f056aa761cbe70dbdc0474b9453d38299f637a49b0fa2423a95858153f42f32"
+      }
+    ],
+    "commandEvidence": [
+      {
+        "argv": [
+          "uv",
+          "run",
+          "pytest"
+        ],
+        "executable": "uv",
+        "version": "0.8.22",
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "exitStatus": 0,
+        "outputDigest": "sha256:406a343d4b6d41048e1e3c0193b8ce0e662e74dfdadfe82cec662e247a059e37",
+        "timestamp": "2026-12-07T01:58:26.424405+00:00"
+      },
+      {
+        "argv": [
+          "npm",
+          "test"
+        ],
+        "executable": "npm",
+        "version": "11.19.1",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 7,
+        "outputDigest": "sha256:7ca87e9353443d71f38af09268314c8f9e0c2fbc78a41642349e77c2d0f9061b",
+        "timestamp": "2026-12-07T01:58:26.424405+00:00"
+      },
+      {
+        "argv": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "app/contracts.py",
+          "tests/test_contracts.py"
+        ],
+        "executable": "uv",
+        "version": "0.8.22",
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "exitStatus": 0,
+        "outputDigest": "sha256:82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "timestamp": "2026-12-07T01:58:26.424405+00:00"
+      },
+      {
+        "argv": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "."
+        ],
+        "executable": "uv",
+        "version": "0.8.22",
+        "cwd": "/home/quantumquirkxyz/DeepPharma/apps/api",
+        "exitStatus": 2,
+        "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timestamp": "2026-12-07T01:58:26.424405+00:00"
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check",
+          "HEAD^",
+          "HEAD"
+        ],
+        "executable": "git",
+        "version": "2.43.0",
+        "cwd": "/home/quantumquirkxyz/DeepPharma",
+        "exitStatus": 0,
+        "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timestamp": "2026-12-07T01:58:26.424405+00:00"
+      }
+    ],
+    "testsRun": [
+      "API suite: 43 passed",
+      "Root suite before commit: 861 passed",
+      "Focused contract Ruff: passed"
+    ],
+    "testsSkipped": [
+      {
+        "name": "post-commit root suite",
+        "reason": "filesystem exhausted available space during npm test"
+      }
+    ],
+    "coverage": {
+      "denominator": "43 API tests plus 861 root tests before commit",
+      "result": "all available API tests passed; no line coverage collector configured"
+    },
+    "mutationEvidence": "No mutation testing configured; idempotency replay/conflict tests and negative contract fixtures pass.",
+    "securityEvidence": "Error envelopes redact unexpected failures and retain traceId; authorization and scope tests pass.",
+    "performanceEvidence": "Collection queries apply a maximum page size of 100; no benchmark configured.",
+    "independentVerifier": {
+      "identity": "post-commit repository command gates",
+      "result": "API fixed-point verification passed; full CI verification is partial due filesystem capacity."
+    },
+    "approvals": [
+      {
+        "type": "bounded-preflight-exception",
+        "approver": "user",
+        "scope": "issue #63",
+        "constraints": [
+          "no unrelated cleanup",
+          "no push",
+          "no PR",
+          "no issue closure"
+        ]
+      }
+    ],
+    "blockers": [
+      "Insufficient filesystem capacity for post-commit root npm test rerun."
+    ],
+    "riskRemaining": "Repository-wide Ruff baseline findings remain; full post-commit root gate must be rerun after freeing workspace capacity."
+  },
+  "branch": "feat/issue-63-publish-api-domain-state-contracts",
+  "commitSha": "6ae41de9edf077af956d0dd329200585512f478c",
+  "nextConsumer": "publish-open-pr",
+  "qualityGateResults": {
+    "gateIde": "pass",
+    "gatePreCommit": "pass",
+    "gateCi": "fail"
+  }
+}

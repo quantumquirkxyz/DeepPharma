@@ -1,0 +1,49 @@
+{
+  "type": "local-controlled-canary",
+  "target": "isolated repository validation seam",
+  "commit": "a3be2bb45d245563a21cb77bbec708005020a89e",
+  "passed": true,
+  "evidence": [
+    {
+      "command": "npm test",
+      "exitStatus": 0,
+      "outputDigest": "sha256:f1ceee5693ed9a83a796470b5d7fdab0d491947ea58e7a13211aeb6d19d39385"
+    },
+    {
+      "command": "npm run traceability:requirements",
+      "exitStatus": 0,
+      "outputDigest": "sha256:a631fcd488426234db0791cc0f75b577a6511660f70768896fa0b644969947a2"
+    },
+    {
+      "command": "node .agents/skills/platform/validate-skills.mjs",
+      "exitStatus": 0,
+      "outputDigest": "sha256:8b54cf6ed394ed6d7b68ea6abb5280d7cf5e865a8383340a099e59e56ce8944b"
+    },
+    {
+      "command": "node .agents/skills/platform/audit-semantics.mjs",
+      "exitStatus": 0,
+      "outputDigest": "sha256:ec775006e6e4114e73e3b5399f842563dfd9016a2f09146be8f950278d343109"
+    },
+    {
+      "command": "implementation validator",
+      "exitStatus": 0,
+      "outputDigest": "sha256:dd98d7848ea742b001ddc1b9b21acf913009131b3d08fdf6156f2130fed3fd5a"
+    },
+    {
+      "command": "verification schema validation",
+      "exitStatus": 0,
+      "outputDigest": "sha256:d4c07b98eec0237f130f529bcd2abbae6450d145572d3f9b5db51cae735ecc58"
+    },
+    {
+      "command": "git diff --check",
+      "exitStatus": 0,
+      "outputDigest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "git apply --reverse --check",
+      "exitStatus": 0,
+      "outputDigest": "sha256:e0a970185a2de2c3f3fc653b5efd9d1f66467dff813b43e98a453d124698d5a2"
+    }
+  ],
+  "limitation": "No production or staging deployment was performed."
+}

@@ -1,0 +1,133 @@
+{
+  "source": ".scratch/to-tickets-2026-12-05/dag-input.json",
+  "tool": "dag-scheduler",
+  "formulas": {
+    "level": "level = 0 when a ticket has no blockers, else 1 + max(level of blockers)",
+    "parallelismScore": "(tickets - (waves - 1)) / tickets - share of tickets that add no sequential layer; 1.0 = one parallel wave",
+    "dependencyComplexity": "declared blocking edges / tickets",
+    "redundantEdge": "an edge whose blocker still reaches the ticket through another blocker, so removal changes no level"
+  },
+  "ticketCount": 13,
+  "edgeCount": 14,
+  "waves": 10,
+  "widestWave": 2,
+  "levels": [
+    {
+      "level": 0,
+      "count": 1,
+      "tickets": [
+        {
+          "id": "T01",
+          "title": "Freeze the evidence-pinned baseline"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "count": 1,
+      "tickets": [
+        {
+          "id": "T02",
+          "title": "Enforce governance metadata and Skills parity"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "count": 1,
+      "tickets": [
+        {
+          "id": "T03",
+          "title": "Close requirements traceability for continuity states"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "count": 1,
+      "tickets": [
+        {
+          "id": "T04",
+          "title": "Expose the layered execution-plane seam"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "count": 1,
+      "tickets": [
+        {
+          "id": "T05",
+          "title": "Publish versioned API and domain-state contracts"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "count": 2,
+      "tickets": [
+        {
+          "id": "T06",
+          "title": "Deliver scoped inventory through the modular backend"
+        },
+        {
+          "id": "T09",
+          "title": "Reproduce a validated data and ML run"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "count": 2,
+      "tickets": [
+        {
+          "id": "T07",
+          "title": "Run an auditable risk and alert lifecycle"
+        },
+        {
+          "id": "T10",
+          "title": "Operate idempotent durable jobs"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "count": 2,
+      "tickets": [
+        {
+          "id": "T08",
+          "title": "Render transparent inventory and alert review states"
+        },
+        {
+          "id": "T11",
+          "title": "Enforce deny-by-default security and audit"
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "count": 1,
+      "tickets": [
+        {
+          "id": "T12",
+          "title": "Prove backup, restore and rollback safety"
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "count": 1,
+      "tickets": [
+        {
+          "id": "T13",
+          "title": "Gate the release candidate with complete evidence"
+        }
+      ]
+    }
+  ],
+  "parallelismScore": 0.3077,
+  "dependencyComplexity": 1.0769,
+  "warnings": [],
+  "errors": [],
+  "status": "pass"
+}

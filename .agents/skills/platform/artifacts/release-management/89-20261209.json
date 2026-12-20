@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "release-candidate-artifact",
+  "artifactId": "release-candidate-pr-89-20261209",
+  "traceId": "release-pr-89-20261209",
+  "operationId": "release-management-pr-89-20261209",
+  "status": "blocked",
+  "sourceArtifacts": [
+    ".agents/skills/platform/artifacts/review-fix-loop/89.json",
+    ".agents/skills/platform/artifacts/maintenance/89.json"
+  ],
+  "sourceDigests": {
+    "reviewedMergeCommit": "sha256:9dd4fb1e536eae1674348eb7a97bd2b8fad82f8a",
+    "pullRequest": "github:quantumquirkxyz/DeepPharma/pull/89",
+    "issue": "github:quantumquirkxyz/DeepPharma/issues/69"
+  },
+  "fixedPoint": {
+    "base": "00d06a586ad0fdbc0fc87dc69bf0fab04fba9b94",
+    "reviewedHead": "54a718b9d68e210e62d72175cd24bcb5bf0d8b53",
+    "mergeCommit": "9dd4fb1e536eae1674348eb7a97bd2b8fad82f8a",
+    "reviewStatus": "clean",
+    "issueStatus": "closed/completed"
+  },
+  "producer": "release-management",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "deployment",
+  "evidence": [
+    {"kind": "verification", "result": "161 API tests passed; Ruff passed; review pass clean"},
+    {"kind": "merge", "result": "PR #89 merged with verified SHA 9dd4fb1e536eae1674348eb7a97bd2b8fad82f8a"},
+    {"kind": "sbom", "result": "missing"},
+    {"kind": "attestation", "result": "missing"},
+    {"kind": "canary", "result": "not run"},
+    {"kind": "rollback-rehearsal", "result": "not run"}
+  ],
+  "approvals": [
+    {"kind": "merge", "approved": true, "approver": "quantumquirkxyz", "evidence": "User approval in session"},
+    {"kind": "release", "approved": false, "approver": null, "approvedAt": null, "reason": "Release approval is still required"}
+  ],
+  "blockers": [
+    {"code": "MISSING_SBOM", "message": "No immutable SBOM is attached to the release candidate."},
+    {"code": "MISSING_ATTESTATION", "message": "No signed artifact attestation or reproducible build provenance is attached."},
+    {"code": "MISSING_CANARY", "message": "No target-environment canary or rollout evidence exists."},
+    {"code": "MISSING_ROLLBACK_VERIFICATION", "message": "Rollback plan and controlled rollback verification are not evidenced."},
+    {"code": "RELEASE_APPROVAL_REQUIRED", "message": "Production/release approval has not been granted."}
+  ],
+  "risks": [
+    {"code": "NO_DEPLOYMENT_EFFECT", "message": "This workflow intentionally performed no deployment."},
+    {"code": "LOCAL_VALIDATION_ONLY", "message": "Tests and lint were run locally; no production-equivalent canary was run."}
+  ],
+  "createdAt": "2026-12-09T01:20:00Z",
+  "expiresAt": null,
+  "payload": {
+    "provenance": {
+      "commitSha": "9dd4fb1e536eae1674348eb7a97bd2b8fad82f8a",
+      "sourceDigests": {"mergeCommit": "sha256:9dd4fb1e536eae1674348eb7a97bd2b8fad82f8a"},
+      "buildInputs": "not captured"
+    },
+    "owner": "quantumquirkxyz",
+    "rollback": {
+      "plan": "Revert or deploy the previous known-good main artifact after preserving audit evidence; verify health and auth denial behavior before reopening traffic.",
+      "verified": false,
+      "verification": "not run"
+    },
+    "canary": {
+      "evidence": "not run",
+      "passed": false,
+      "environment": "not specified"
+    },
+    "ciGates": [
+      {"name": "focused-api-tests", "status": "passed", "evidence": "73 passed"},
+      {"name": "full-api-tests", "status": "passed", "evidence": "161 passed"},
+      {"name": "ruff", "status": "passed", "evidence": "All checks passed"},
+      {"name": "sbom", "status": "blocked", "evidence": "not produced"},
+      {"name": "signed-attestation", "status": "blocked", "evidence": "not produced"}
+    ],
+    "approval": {
+      "approved": false,
+      "approver": null,
+      "approvedAt": null,
+      "requiredFor": "release/deployment"
+    },
+    "nextConsumer": "deployment"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "release-candidate-artifact",
+  "artifactId": "release-candidate-pr-76-2026-12-06",
+  "traceId": "release-management-pr-76-2026-12-06",
+  "operationId": "release-management-pr-76-2026-12-06",
+  "status": "approved",
+  "sourceArtifacts": [
+    "https://github.com/quantumquirkxyz/DeepPharma/pull/76",
+    "https://github.com/quantumquirkxyz/DeepPharma/issues/51"
+  ],
+  "sourceDigests": {
+    "reviewedCommit": "sha256:a3be2bb45d245563a21cb77bbec708005020a89e",
+    "implementArtifact": "sha256:4e014e596676f9c3f6f6f7975ee58141e6f37a0c224c104c1ffa66355115c367",
+    "verificationArtifact": "sha256:e9a9fd41ebe4e8672881d44a2bff82a62c13ca6154830eabe3a2994d25bde321"
+  },
+  "fixedPoint": {
+    "base": "main",
+    "baseCommit": "332f84e97765e20ddbcd512a4495544b31e2f106",
+    "commitSha": "a3be2bb45d245563a21cb77bbec708005020a89e"
+  },
+  "producer": "release-management",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "deployment",
+  "evidence": [
+    {
+      "kind": "verification",
+      "reference": ".agents/skills/platform/artifacts/verification/51.json",
+      "status": "present"
+    },
+    {
+      "kind": "ci",
+      "command": "npm test",
+      "status": "pass",
+      "result": "859 passed, 0 failed, 0 skipped"
+    },
+    {
+      "kind": "ci",
+      "command": "npm run traceability:requirements",
+      "status": "pass",
+      "result": "40 requirements, 87 scenarios, 87 tests"
+    },
+    {
+      "kind": "sbom",
+      "status": "present",
+      "reference": ".agents/skills/platform/artifacts/release-management/76-evidence/sbom.spdx.json"
+    },
+    {
+      "kind": "vex",
+      "status": "present",
+      "reference": ".agents/skills/platform/artifacts/release-management/76-evidence/vex.json"
+    },
+    {
+      "kind": "signed-attestation",
+      "status": "present-local",
+      "signatureVerified": true,
+      "reference": ".agents/skills/platform/artifacts/release-management/76-evidence/attestation.sig"
+    },
+    {
+      "kind": "canary",
+      "status": "passed-local-controlled",
+      "reference": ".agents/skills/platform/artifacts/release-management/76-evidence/canary.json"
+    },
+    {
+      "kind": "rollback-verification",
+      "status": "passed-local-controlled",
+      "reference": ".agents/skills/platform/artifacts/release-management/76-evidence/rollback.json"
+    }
+  ],
+  "approvals": [
+    {
+      "type": "release",
+      "approved": true,
+      "approver": "quantumquirkxyz",
+      "approvedAt": "2026-12-06T18:22:00Z",
+      "scope": "PR #76 release candidate; local-controlled evidence limitation accepted"
+    },
+    {
+      "type": "merge",
+      "approved": true,
+      "approver": "quantumquirkxyz",
+      "approvedAt": "2026-12-06T18:22:00Z"
+    },
+    {
+      "type": "project-update",
+      "approved": true,
+      "approver": "quantumquirkxyz",
+      "approvedAt": "2026-12-06T18:22:00Z"
+    },
+    {
+      "type": "issue-closure",
+      "approved": true,
+      "approver": "quantumquirkxyz",
+      "approvedAt": "2026-12-06T18:22:00Z"
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "description": "Evidence is limited to a local controlled rehearsal; no staging or production canary was run.",
+      "owner": "quantumquirkxyz"
+    }
+  ],
+  "createdAt": "2026-12-06T18:20:00Z",
+  "expiresAt": null,
+  "payload": {
+    "provenance": {
+      "commitSha": "a3be2bb45d245563a21cb77bbec708005020a89e",
+      "sourceDigests": {
+        "implement": "sha256:4e014e596676f9c3f6f6f7975ee58141e6f37a0c224c104c1ffa66355115c367",
+        "verification": "sha256:e9a9fd41ebe4e8672881d44a2bff82a62c13ca6154830eabe3a2994d25bde321"
+      },
+      "attestation": {
+        "status": "present-local",
+        "signatureVerified": true,
+        "trustBoundary": "ephemeral local rehearsal key"
+      }
+    },
+    "owner": "quantumquirkxyz",
+    "rollback": {
+      "plan": "Revert the verified merge commit and verify repository/downstream health.",
+      "verified": true,
+      "evidence": ".agents/skills/platform/artifacts/release-management/76-evidence/rollback.json",
+      "limitation": "Local controlled rehearsal only; no target environment."
+    },
+    "canary": {
+      "evidence": ".agents/skills/platform/artifacts/release-management/76-evidence/canary.json",
+      "passed": true,
+      "environment": "local-controlled-rehearsal"
+    },
+    "ciGates": [
+      {
+        "name": "npm test",
+        "status": "pass",
+        "result": "859 passed"
+      },
+      {
+        "name": "requirements traceability",
+        "status": "pass",
+        "result": "40 requirements, 87 scenarios, 87 tests"
+      },
+      {
+        "name": "validate-skills",
+        "status": "pass"
+      },
+      {
+        "name": "audit-semantics",
+        "status": "pass"
+      }
+    ],
+    "approval": {
+      "approved": true,
+      "approver": "quantumquirkxyz",
+      "approvedAt": "2026-12-06T18:22:00Z"
+    },
+    "nextConsumer": "deployment"
+  }
+}

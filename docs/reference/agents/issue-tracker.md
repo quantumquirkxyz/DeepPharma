@@ -19,6 +19,9 @@ checkout.
 Preserve these canonical labels exactly: `bug`, `enhancement`, `needs-triage`,
 `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`.
 
+The repository also uses these custom labels when applicable: `security`,
+`documentation`, `priority-high`, `priority-low`, `testing`, and `performance`.
+
 ## Defaults
 
 - Specs use `spec` and `ready-for-agent` when required by the publishing skill.

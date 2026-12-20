@@ -1,0 +1,11 @@
+{
+  "type": "local-controlled-canary",
+  "target": "isolated repository validation seam",
+  "commit": "e098ec1ac1f078eba4551039fa88318ac2e71df2",
+  "passed": true,
+  "evidence": [
+    {"command": "node .agents/skills/platform/governance-validator.mjs --json", "exitStatus": 0, "outputDigest": "sha256:eb59d072e894ba82dcbcd13b6d394c07af860ec75716b36d64a6b86c481a8b03"},
+    {"command": "node .agents/skills/platform/fix-compatibility-view.mjs --dry-run --json", "exitStatus": 0, "outputDigest": "sha256:2e628cd178614a8a1d6c4e31c289904cf2d34a7996d1772047360438a8bb5fc9"}
+  ],
+  "limitation": "No production or staging deployment was performed."
+}

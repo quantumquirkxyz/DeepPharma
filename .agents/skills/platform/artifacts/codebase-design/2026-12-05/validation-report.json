@@ -1,0 +1,14 @@
+{
+  "artifact": "deep-pharma-architecture-design-handoff.json",
+  "schema": "schemas/software-engineering/design-artifact.schema.json",
+  "schemaValidation": {"validator": "python-jsonschema-Draft202012Validator", "status": "passed"},
+  "jsonParse": "passed",
+  "sourceLinks": {"status": "passed", "checked": 16, "missing": []},
+  "sourceDigests": {"status": "passed", "checked": 16, "mismatches": []},
+  "requirements": {"status": "passed", "checked": 10, "allApproved": true, "allCurrent": true, "allNextConsumerToTickets": true},
+  "markdown": {"status": "present", "path": "deep-pharma-architecture-design-handoff.md"},
+  "gitDiffCheck": "passed",
+  "trackerMutation": "not-run",
+  "implementation": "not-run",
+  "generatedAt": "2026-12-05T06:55:00Z"
+}

@@ -1,0 +1,19 @@
+{
+  "format": "VEX-scope-record",
+  "version": "1.0",
+  "subject": {
+    "name": "DeepPharma PR #73 governance tooling",
+    "commit": "e098ec1ac1f078eba4551039fa88318ac2e71df2",
+    "scope": [
+      ".agents/skills/platform/",
+      "docs/quality/governance-fixtures.json",
+      "docs/quality/project-32-mapping.json"
+    ]
+  },
+  "assessment": {
+    "status": "not_affected",
+    "justification": "vulnerability-bearing site dependency is outside the changed-file and execution scope",
+    "evidence": "npm audit --package-lock-only output retained as dependency-audit.json",
+    "limitations": "This is not a claim that all repository dependencies are vulnerability-free."
+  }
+}

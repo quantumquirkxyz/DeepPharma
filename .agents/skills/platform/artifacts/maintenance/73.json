@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "maintenance-artifact",
+  "artifactId": "maintenance-review-findings-73-2026-12-06",
+  "traceId": "fb939cbd-17d2-4c60-b480-2929d92155e6",
+  "operationId": "review-fix-loop-pr-73-2026-12-06",
+  "status": "completed",
+  "sourceArtifacts": [
+    "https://github.com/quantumquirkxyz/DeepPharma/pull/73",
+    "https://github.com/quantumquirkxyz/DeepPharma/issues/60"
+  ],
+  "sourceDigests": {
+    "issue60": "sha256:4f2a909ede01a0064e6ad61324c14212cf8f0dc0d1a3909243d5a0617c6dc18f",
+    "finalReviewCommit": "sha256:e098ec1ac1f078eba4551039fa88318ac2e71df2"
+  },
+  "fixedPoint": {
+    "base": "main",
+    "baseCommit": "94dc4ceaaafbf10c012835c8508401a85c9239d8",
+    "revisionFence": "e098ec1ac1f078eba4551039fa88318ac2e71df2"
+  },
+  "producer": "review-fix-loop",
+  "owner": "quantumquirkxyz",
+  "nextConsumer": "ship-subissue",
+  "evidence": [
+    {"kind": "review", "standardsFindings": 0, "specFindings": 0, "pr": 73},
+    {"kind": "validation", "command": "npm test", "result": "839 passed"},
+    {"kind": "validation", "command": "node .agents/skills/platform/check-all.mjs", "result": "exit 0"},
+    {"kind": "validation", "command": "node .agents/skills/platform/fix-compatibility-view.mjs --dry-run", "result": "exit 0, no actions"}
+  ],
+  "approvals": [],
+  "blockers": [],
+  "risks": [
+    {"description": "Two report-only checks remain non-gating failures", "owner": "quantumquirkxyz", "mitigation": "Preserved in review-fix-loop artifact; not a PR gate failure"}
+  ],
+  "createdAt": "2026-12-06T01:16:26Z",
+  "expiresAt": null,
+  "payload": {
+    "impact": "Governance validator correctness and provenance enforcement",
+    "rollback": "Revert the three review-fix commits on the issue branch",
+    "verification": "Final review clean at b4417c2",
+    "closureState": "resolved-with-evidence"
+  }
+}
