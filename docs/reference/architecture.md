@@ -27,10 +27,9 @@ are versioned under `/api/v1`.
 
 Risk evaluation claims are inserted inside a SQLAlchemy savepoint and replayed
 from the committed claim after a uniqueness race. The API test suite exercises
-this behavior with concurrent SQLite sessions, which verifies the repository's
-database-independent transaction path. There is no PostgreSQL integration
-fixture in this repository, so these tests do not constitute PostgreSQL
-runtime evidence.
+this behavior with concurrent SQLite sessions, exercising the transaction path
+on SQLite. PostgreSQL behavior remains unverified because this repository has
+no PostgreSQL integration fixture.
 
 ## Data flow
 
