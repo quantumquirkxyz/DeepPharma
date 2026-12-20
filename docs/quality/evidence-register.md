@@ -90,15 +90,12 @@ external security, ML model approval, the approved performance benchmark of DEC-
 human review remain **Not executed** (see the table above), and no external production readiness exists. Detailed commands and the open-source boundary are recorded in
 [`release-evidence-2026-12-09.md`](release-evidence-2026-12-09.md).
 
-## Kiri PostgreSQL validation — 2026-12-15
+## PostgreSQL validation boundary
 
-A disposable PostgreSQL 16 Alpine container was started with Kiri and removed after
-validation. Alembic migrations `001` through `019` completed successfully. The
-resulting database reported head `019_drift_observations` and exposed the expected
-append-only triggers for inventory, alert revisions, and inventory-read auditing.
-This validates migration execution and selected schema invariants only; it does
-not establish production readiness, load behavior, backup objectives, or external
-security assurance.
+PostgreSQL-compatible configuration is supported by the API, but this checkout
+contains no reproducible PostgreSQL integration fixture. Migration and schema
+claims therefore remain limited to the static migration tests and the documented
+SQLite validation; no named external runtime is treated as evidence.
 
 ## Promotion-slice boundary
 

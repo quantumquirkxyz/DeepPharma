@@ -1,6 +1,6 @@
 # Documentation Migration Inventory
 
-- Status: In progress
+- Status: Reconciled
 - Date: 2026-12-15
 - Owner: Project maintainer
 - Scope: Reduce active documentation to the DeepPharma product core
@@ -8,20 +8,17 @@
 
 ## Target tree
 
-The active product documentation contains only:
+The contributor-facing index prioritizes the product core:
 
-- `README.md`
-- `CONTEXT.md`
-- `docs/README.md`
-- `docs/decisions/`
-- `docs/reference/`
-- `docs/operations/`
-- `docs/quality/`
-- `docs/documentation-policy.md`
-- this inventory
+- `README.md` and `CONTEXT.md`;
+- `docs/decisions/`, `docs/reference/`, `docs/operations/`, and `docs/quality/`;
+- the canonical requirements, architecture, specification, and how-to documents
+  retained below because repository tests, skills, and contributor references
+  consume them;
+- `docs/documentation-policy.md` and this inventory.
 
-Tooling documentation is not part of the DeepPharma product documentation
-surface. The tooling itself remains outside this tree.
+Tooling documentation remains outside `docs/`; retained compatibility references
+are not evidence of product capability.
 
 ## Classification rules
 
@@ -32,32 +29,20 @@ surface. The tooling itself remains outside this tree.
 
 ## Migration map
 
+The previous compaction proposal removed canonical files still consumed by the
+repository. Those files are restored and indexed; no deletion is pending in this
+inventory. Future consolidation must first update every inbound link, test, and
+skill reference in the same change.
+
 | Area | Action | Destination | State |
 |---|---|---|---|
-| `CONTEXT.md` | rewrite | `CONTEXT.md` | complete |
-| `README.md` | rewrite | `README.md` | complete |
-| `docs/README.md` | rewrite | `docs/README.md` | complete |
-| `docs/documentation-policy.md` | rewrite | same file | complete |
-| `docs/decisions/` | consolidate | same directory | pending |
-| `docs/reference/api/` | retain and compact | same directory | pending |
-| `docs/reference/agents/` | remove | none | pending |
-| `docs/reference/software-engineering/` | remove | none | pending |
-| `docs/reference/adr/` | remove | `docs/decisions/README.md` | pending |
-| `docs/architecture/` | merge/remove | `CONTEXT.md` and `docs/reference/` | pending |
-| `docs/requirements/` | merge/remove | `docs/reference/` and `docs/quality/` | pending |
-| `docs/implementation/` | merge/remove | `docs/reference/` | pending |
-| `docs/security/` | merge/remove | `docs/decisions/` and `docs/operations/` | pending |
-| `docs/operations/` | retain and compact | same directory | pending |
-| `docs/quality/` | retain and consolidate | same directory | pending |
-| `docs/engineering/` | remove/merge | `docs/quality/` only where current | pending |
-| `docs/design/` | remove | none | pending |
-| `docs/analysis/` | remove | none | pending |
-| `docs/explanation/` | remove | none | pending |
-| `docs/spec/` | remove | `CONTEXT.md`, decisions, or reference where verified | pending |
-| `docs/how-to/` | remove tooling docs; merge product procedures | `README.md` or `docs/operations/` | pending |
-| `docs/guides/` | remove | `README.md` or `docs/operations/` | pending |
-| `docs/tutorials/` | remove unless a live contributor path requires it | `README.md` | pending |
-| `docs/glossary.md` | merge | `CONTEXT.md` | pending |
+| `CONTEXT.md`, `README.md`, `docs/README.md` | retain and reconcile | same files | complete |
+| `docs/decisions/`, `docs/reference/`, `docs/operations/`, `docs/quality/` | retain | same directories | complete |
+| `docs/architecture/` and `docs/requirements/` | restore and retain | same directories | complete |
+| `docs/how-to/`, `docs/spec/`, `docs/implementation/`, `docs/security/` | restore and retain | same directories | complete |
+| `docs/reference/agents/` and `docs/reference/software-engineering/` | restore and retain | same directories | complete |
+| `docs/analysis/`, `docs/design/`, `docs/engineering/`, `docs/explanation/`, `docs/guides/`, `docs/tutorials/` | restore and index | same directories | complete |
+| `docs/documentation-manifest.json` | regenerate | same file | complete |
 
 ## Required checks before removal
 

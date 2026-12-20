@@ -1,27 +1,49 @@
 {
   "manifest_version": "2.0",
-  "generated": "2026-12-15",
+  "generated": "2026-12-20",
   "root": "docs/",
   "canonical_index": "docs/README.md",
   "source_register": "docs/README.md",
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the DeepPharma product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 35,
+    "files": 191,
     "by_format": {
-      "json": 5,
-      "md": 30
+      "md": 151,
+      "puml": 17,
+      "svg": 14,
+      "json": 7,
+      "html": 1,
+      "mjs": 1
     },
     "by_area": {
       "README.md": 1,
+      "analysis": 8,
+      "analysis/vopc": 1,
+      "architecture": 11,
       "decisions": 9,
+      "design": 26,
       "documentation-manifest.json": 1,
       "documentation-migration-inventory.md": 1,
       "documentation-policy.md": 1,
+      "engineering": 9,
+      "explanation": 4,
+      "glossary.md": 1,
+      "guides": 2,
+      "how-to": 11,
+      "implementation": 2,
       "operations": 5,
       "quality": 9,
-      "reference": 7,
-      "reference/api": 1
+      "reference": 40,
+      "reference/agents": 1,
+      "reference/agents/examples": 1,
+      "reference/api": 1,
+      "reference/software-engineering": 2,
+      "requirements": 35,
+      "requirements/use-cases": 1,
+      "security": 2,
+      "spec": 5,
+      "tutorials": 1
     }
   },
   "entries": [
@@ -29,6 +51,126 @@
       "path": "docs/README.md",
       "area": "README.md",
       "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/README.md",
+      "area": "analysis",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/use-case-catalog-review.md",
+      "area": "analysis",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/vopc/README.md",
+      "area": "analysis/vopc",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.md",
+      "area": "analysis",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.puml",
+      "area": "analysis",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.svg",
+      "area": "analysis",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.md",
+      "area": "analysis",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.puml",
+      "area": "analysis",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.svg",
+      "area": "analysis",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/data-model.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/execution.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/fixtures/layered-execution-plane.json",
+      "area": "architecture",
+      "format": "json",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/promotion-platform.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/quality-scenarios.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/system-overview.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/views/README.md",
+      "area": "architecture",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/views/data-model.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/views/execution.puml",
+      "area": "architecture",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/architecture/views/system-overview.puml",
+      "area": "architecture",
+      "format": "puml",
       "kind": "document"
     },
     {
@@ -86,6 +228,162 @@
       "kind": "document"
     },
     {
+      "path": "docs/design/class-diagrams/DCD-CU04-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU04-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU05-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU05-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-02.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-02.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU05-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU05-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/prototypes/README.md",
+      "area": "design",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/prototypes/dashboard-prototype.html",
+      "area": "design",
+      "format": "html",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-02.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-02.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU05-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU05-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-02.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-02.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-01.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-01.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-02.puml",
+      "area": "design",
+      "format": "puml",
+      "kind": "document"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-02.svg",
+      "area": "design",
+      "format": "svg",
+      "kind": "document"
+    },
+    {
       "path": "docs/documentation-manifest.json",
       "area": "documentation-manifest.json",
       "format": "json",
@@ -100,6 +398,180 @@
     {
       "path": "docs/documentation-policy.md",
       "area": "documentation-policy.md",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/README.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/baseline-closure-checklist.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/document-control.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/documentation-audit.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/final-consistency-review.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/governance-evidence-baseline-provenance.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/refinement-baseline.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/refinement-reconciliation-20261126.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/engineering/tracker-design.md",
+      "area": "engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/explanation/README.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/explanation/agent-engineering-methodologies-2026.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/explanation/provenance.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/explanation/quirk-method.md",
+      "area": "explanation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/glossary.md",
+      "area": "glossary.md",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/guides/README.md",
+      "area": "guides",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/guides/how-to.md",
+      "area": "guides",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/README.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/adoption.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/generated-views.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/installation-options.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/installation-prompts.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/installation.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/release.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/repository-code-audits.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/skill-lab.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/skill-style.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/how-to/workflows.md",
+      "area": "how-to",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/implementation/README.md",
+      "area": "implementation",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/implementation/api-contracts.md",
+      "area": "implementation",
       "format": "md",
       "kind": "document"
     },
@@ -194,6 +666,186 @@
       "kind": "document"
     },
     {
+      "path": "docs/reference/adr/README.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/README.md",
+      "area": "reference/agents",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/artifact-alias-matrix.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/conflict-matrix.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/domain.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/engineering-evolution-2026.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/examples/README.md",
+      "area": "reference/agents/examples",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/examples/pr-body-good.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/examples/review-fix-plan-good.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/examples/spec-good.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/examples/ticket-good.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/implementation-status-2026.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/index.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/issue-tracker.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/label-readiness-validator.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/label-readiness-validator.mjs",
+      "area": "reference",
+      "format": "mjs",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/multi-agent-protocol.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/project-product-applicability.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/provenance-inventory.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/skill-contract-overrides.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/skill-inventory.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/skill-output-integration.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/skill-output-modernization-plan.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/skill-templates.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/skills-map.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/slash-command-map.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/stack-matrix.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/strategic-implementation-plan-2026.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/triage-labels.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/work-item-format.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/reference/api/README.md",
       "area": "reference/api",
       "format": "md",
@@ -212,26 +864,332 @@
       "kind": "document"
     },
     {
-      "path": "docs/reference/agents/README.md",
+      "path": "docs/reference/software-engineering/README.md",
+      "area": "reference/software-engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/artifact-contracts.md",
       "area": "reference",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/reference/agents/domain.md",
+      "path": "docs/reference/software-engineering/domain-contract-tokens.md",
+      "area": "reference/software-engineering",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/edge-contract.md",
       "area": "reference",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/reference/agents/issue-tracker.md",
+      "path": "docs/reference/software-engineering/evidence-policy.md",
       "area": "reference",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/reference/agents/triage-labels.md",
+      "path": "docs/reference/software-engineering/ka-matrix.md",
       "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/lifecycle-graph.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/migration-policy.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/risk-profiles.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/standards-registry.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/software-engineering/workflow-state-model.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/README.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/acceptance-traceability-mvp.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/actors-and-goals.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/artifact-provenance.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/business-rules.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/clarifications.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/decision-log.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/functional-requirements.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/non-functional-requirements.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/rbac-matrix.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/requirements-review.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/requirements-traceability.json",
+      "area": "requirements",
+      "format": "json",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/scenario-catalog.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/traceability-matrix.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-case-catalog.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-case-review.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-01.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-02.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-03.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-04.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-05.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-06.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-07.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-08.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-09.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-10.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-11.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-12.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-13.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-14.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-15.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-16.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-17.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-18.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-19.md",
+      "area": "requirements",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/requirements/use-cases/README.md",
+      "area": "requirements/use-cases",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/security/README.md",
+      "area": "security",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/security/security-model.md",
+      "area": "security",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/spec/README.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/spec/constitution.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/spec/mvp-inventory-risk.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/spec/plan-mvp-inventory-risk.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/spec/tasks-mvp-inventory-risk.md",
+      "area": "spec",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/tutorials/README.md",
+      "area": "tutorials",
       "format": "md",
       "kind": "document"
     }
