@@ -4,12 +4,14 @@ and append-only access-denied recording."""
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
 import jwt
 from fastapi.responses import JSONResponse
 from jwt.exceptions import InvalidTokenError
+from sqlalchemy.exc import SQLAlchemyError
 
 from .auth import ALGORITHM, SECRET_KEY
 
@@ -98,8 +100,9 @@ class AccessDeniedRecorder:
     deleted outside of explicit test cleanup.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, session_factory: Callable[[], object] | None = None) -> None:
         self._events: list[AccessDeniedEvent] = []
+        self._session_factory = session_factory
 
     def record(
         self,
@@ -117,7 +120,36 @@ class AccessDeniedRecorder:
             trace_id=trace_id,
         )
         self._events.append(event)
+        if self._session_factory is not None:
+            self._persist(event)
         return event
+
+    def _persist(self, event: AccessDeniedEvent) -> None:
+        # Recording the denial must not turn an authentication failure into a
+        # server error. The in-memory event remains available if persistence is
+        # temporarily unavailable.
+        from .models import AccessDeniedAudit
+
+        session = None
+        try:
+            session = self._session_factory()
+            session.add(
+                AccessDeniedAudit(
+                    actor=event.actor,
+                    path=event.path,
+                    method=event.method,
+                    reason=event.reason,
+                    trace_id=event.trace_id,
+                    occurred_at=datetime.fromisoformat(event.occurred_at),
+                )
+            )
+            session.commit()
+        except SQLAlchemyError:
+            if session is not None:
+                session.rollback()
+        finally:
+            if session is not None:
+                session.close()
 
     @property
     def events(self) -> list[AccessDeniedEvent]:
@@ -164,7 +196,10 @@ class SecurityHardeningMiddleware:
         return any(
             path == public_path
             or (public_path.endswith("/") and path.startswith(public_path))
-            or (public_path in {"/docs", "/redoc"} and path.startswith(public_path + "/"))
+            or (
+                public_path in {"/docs", "/redoc"}
+                and path.startswith(public_path + "/")
+            )
             for public_path in self.public_paths
         )
 

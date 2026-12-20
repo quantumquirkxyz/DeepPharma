@@ -125,6 +125,7 @@ def assert_head_schema(database: Path) -> None:
         "registered_models",
         "model_registry_events",
         "drift_observations",
+        "access_denied_events",
     } <= tables
     assert {"previous_hash", "integrity_hash"} <= columns["revision_alerta"]
     assert {"previous_hash", "integrity_hash"} <= columns["registro_inventario"]
@@ -187,6 +188,14 @@ def test_postgresql_enforcement_migration_is_defined_without_claiming_execution(
     assert "CREATE TRIGGER dp_revision_append_only_guard" in sql
     assert "previous_hash no coincide" in sql
     assert 'bind.dialect.name != "postgresql"' in sql
+
+
+def test_access_denied_migration_declares_append_only_enforcement() -> None:
+    sql = (MIGRATIONS / "020_access_denied_events.py").read_text()
+    assert 'op.create_table(\n        "access_denied_events"' in sql
+    assert "REVOKE UPDATE, DELETE" in sql
+    assert "CREATE TRIGGER dp_access_denied_events_append_only_guard" in sql
+    assert "append-only" in sql
 
 
 def test_alembic_upgrade_head_is_idempotent_on_sqlite(tmp_path: Path) -> None:
