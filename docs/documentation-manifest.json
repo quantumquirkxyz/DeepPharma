@@ -7,10 +7,10 @@
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the DeepPharma product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 31,
+    "files": 35,
     "by_format": {
       "json": 5,
-      "md": 26
+      "md": 30
     },
     "by_area": {
       "README.md": 1,
@@ -20,7 +20,7 @@
       "documentation-policy.md": 1,
       "operations": 5,
       "quality": 9,
-      "reference": 3,
+      "reference": 7,
       "reference/api": 1
     }
   },
@@ -207,6 +207,30 @@
     },
     {
       "path": "docs/reference/documentation-validation.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/README.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/domain.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/issue-tracker.md",
+      "area": "reference",
+      "format": "md",
+      "kind": "document"
+    },
+    {
+      "path": "docs/reference/agents/triage-labels.md",
       "area": "reference",
       "format": "md",
       "kind": "document"

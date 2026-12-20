@@ -10,6 +10,7 @@ decisions.
 | --- | --- |
 | API resources, errors, and runtime boundaries | [API reference](api/README.md) |
 | Documentation validation rules | [Documentation validation](documentation-validation.md) |
+| Agent and issue workflow conventions | [Agent references](agents/README.md) |
 
 ## Authority and status
 

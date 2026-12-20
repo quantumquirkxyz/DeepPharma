@@ -19,8 +19,18 @@ are versioned under `/api/v1`.
 - Risk evaluation persists provenance, limitations, and idempotency claims.
 - Local jobs and simulated adapters are development seams, not distributed
   delivery guarantees.
-- SQLite supports local development. PostgreSQL validation runs use Kiri with a
-  disposable database; production availability is not claimed.
+- SQLite supports local development. PostgreSQL-compatible configuration is
+  supported by the API but is not validated by an integration service in this
+  repository; production availability is not claimed.
+
+## Idempotency concurrency evidence
+
+Risk evaluation claims are inserted inside a SQLAlchemy savepoint and replayed
+from the committed claim after a uniqueness race. The API test suite exercises
+this behavior with concurrent SQLite sessions, which verifies the repository's
+database-independent transaction path. There is no PostgreSQL integration
+fixture in this repository, so these tests do not constitute PostgreSQL
+runtime evidence.
 
 ## Data flow
 
