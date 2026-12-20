@@ -7,10 +7,10 @@
   "books_policy": "Third-party books remain local-only under docs/_local-books/ and are not redistributed.",
   "implementation_boundary": "Documentation defines the DeepPharma product boundary; implementation must conform to accepted documentation.",
   "counts": {
-    "files": 30,
+    "files": 31,
     "by_format": {
       "json": 5,
-      "md": 25
+      "md": 26
     },
     "by_area": {
       "README.md": 1,
@@ -20,11 +20,17 @@
       "documentation-policy.md": 1,
       "operations": 5,
       "quality": 9,
-      "reference": 2,
+      "reference": 3,
       "reference/api": 1
     }
   },
   "entries": [
+    {
+      "path": "docs/README.md",
+      "area": "README.md",
+      "format": "md",
+      "kind": "document"
+    },
     {
       "path": "docs/decisions/DEC-001-documentation-authority.md",
       "area": "decisions",
@@ -98,6 +104,12 @@
       "kind": "document"
     },
     {
+      "path": "docs/operations/README.md",
+      "area": "operations",
+      "format": "md",
+      "kind": "document"
+    },
+    {
       "path": "docs/operations/backup-recovery.md",
       "area": "operations",
       "format": "md",
@@ -122,8 +134,8 @@
       "kind": "document"
     },
     {
-      "path": "docs/operations/README.md",
-      "area": "operations",
+      "path": "docs/quality/README.md",
+      "area": "quality",
       "format": "md",
       "kind": "document"
     },
@@ -152,12 +164,6 @@
       "kind": "document"
     },
     {
-      "path": "docs/quality/README.md",
-      "area": "quality",
-      "format": "md",
-      "kind": "document"
-    },
-    {
       "path": "docs/quality/release-evidence-2026-12-09.md",
       "area": "quality",
       "format": "md",
@@ -182,8 +188,8 @@
       "kind": "document"
     },
     {
-      "path": "docs/README.md",
-      "area": "README.md",
+      "path": "docs/reference/README.md",
+      "area": "reference",
       "format": "md",
       "kind": "document"
     },
@@ -194,13 +200,13 @@
       "kind": "document"
     },
     {
-      "path": "docs/reference/documentation-validation.md",
+      "path": "docs/reference/architecture.md",
       "area": "reference",
       "format": "md",
       "kind": "document"
     },
     {
-      "path": "docs/reference/README.md",
+      "path": "docs/reference/documentation-validation.md",
       "area": "reference",
       "format": "md",
       "kind": "document"
