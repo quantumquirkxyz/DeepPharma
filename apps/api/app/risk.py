@@ -1,5 +1,7 @@
 import hashlib
 import json
+from functools import wraps
+from threading import Lock
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Security
@@ -22,6 +24,25 @@ from .notifications import SimulatedNotificationAdapter
 from .schemas import AlertManagementRead, AlertRead, AlertUpdate, PredictionRead
 
 router = APIRouter(prefix="/api/v1", tags=["risk"])
+
+_risk_key_locks: dict[str, Lock] = {}
+_risk_key_locks_guard = Lock()
+
+
+def _risk_evaluation_lock(key: str | None) -> Lock:
+    lock_key = key or "__derived__"
+    with _risk_key_locks_guard:
+        return _risk_key_locks.setdefault(lock_key, Lock())
+
+
+def serialize_risk_evaluation(fn):
+    @wraps(fn)
+    def wrapped(*args, **kwargs):
+        with _risk_evaluation_lock(kwargs.get("idempotency_key")):
+            return fn(*args, **kwargs)
+
+    return wrapped
+
 
 TRANSITIONS = {
     "NUEVA": {"RECONOCIDA", "EN_REVISION", "DESCARTADA"},
@@ -139,6 +160,7 @@ def evaluate_inventory(
 
 
 @router.post("/risk/evaluate", response_model=list[PredictionRead])
+@serialize_risk_evaluation
 def evaluate_risk(
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
@@ -186,13 +208,39 @@ def evaluate_risk(
             raise HTTPException(status_code=409, detail="Idempotency-Key ya usado")
         return list(
             db.scalars(
-                select(PrediccionRiesgo).where(
-                    PrediccionRiesgo.id.in_(existing_claim.resource_ids)
-                )
+                select(PrediccionRiesgo)
+                .where(PrediccionRiesgo.id.in_(existing_claim.resource_ids))
+                .order_by(PrediccionRiesgo.id)
             )
         )
     if medium_threshold < critical_threshold:
         raise HTTPException(status_code=422, detail="Umbrales de riesgo inconsistentes")
+    claim = ApiIdempotency(
+        key=idempotency_key,
+        fingerprint=request_fingerprint,
+        user_id=user.id,
+        operation="risk-evaluate",
+        resource_ids=[],
+    )
+    db.add(claim)
+    try:
+        # Claim the key before creating any rows; a concurrent replay cannot do
+        # duplicate work or observe a partially committed evaluation.
+        db.flush()
+    except IntegrityError as error:
+        db.rollback()
+        existing_claim = db.scalar(
+            select(ApiIdempotency).where(ApiIdempotency.key == idempotency_key)
+        )
+        if existing_claim is None or existing_claim.fingerprint != request_fingerprint:
+            raise HTTPException(status_code=409, detail="Idempotency-Key ya usado") from error
+        return list(
+            db.scalars(
+                select(PrediccionRiesgo)
+                .where(PrediccionRiesgo.id.in_(existing_claim.resource_ids))
+                .order_by(PrediccionRiesgo.id)
+            )
+        )
     inventories = db.scalars(
         _scoped_inventory(db, user).order_by(InventarioActual.id).limit(limit)
     ).all()
@@ -223,16 +271,7 @@ def evaluate_risk(
                 outcome=adapter_outcome,
             )
             prediction.adapter_outcome = notification.resultado
-    db.commit()
-    db.add(
-        ApiIdempotency(
-            key=idempotency_key,
-            fingerprint=request_fingerprint,
-            user_id=user.id,
-            operation="risk-evaluate",
-            resource_ids=[prediction.id for prediction, _ in results],
-        )
-    )
+    claim.resource_ids = [prediction.id for prediction, _ in results]
     try:
         db.commit()
     except IntegrityError as error:

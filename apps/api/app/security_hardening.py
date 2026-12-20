@@ -161,7 +161,12 @@ class SecurityHardeningMiddleware:
         return self.recorder
 
     def _is_public_path(self, path: str) -> bool:
-        return any(path.startswith(prefix) for prefix in self.public_paths)
+        return any(
+            path == public_path
+            or (public_path.endswith("/") and path.startswith(public_path))
+            or (public_path in {"/docs", "/redoc"} and path.startswith(public_path + "/"))
+            for public_path in self.public_paths
+        )
 
     def _extract_actor(self, headers: dict[str, str]) -> str | None:
         auth = headers.get("authorization")
