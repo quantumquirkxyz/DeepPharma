@@ -48,6 +48,8 @@ _SENSITIVE_RE = re.compile(
 PUBLIC_PATH_PREFIXES = frozenset(
     {
         "/health",
+        "/health/readiness",
+        "/ready",
         "/api/v1/health",
         "/token",
         "/api/v1/token",

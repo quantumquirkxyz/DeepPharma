@@ -16,6 +16,7 @@ from .inventory import router as inventory_router
 from .jobs_api import router as jobs_router
 from .ml_pipeline import ml_pipeline_router
 from .observability import SecurityObserver
+from .readiness import database_is_usable
 from .risk import router as risk_router
 from .schemas import ErrorResponse
 from .security_hardening import AccessDeniedRecorder, SecurityHardeningMiddleware
@@ -142,6 +143,19 @@ def health() -> dict[str, str]:
     return {"status": "ok", "service": "deeppharma-api"}
 
 
+def readiness(request: Request, response: Response) -> dict[str, object]:
+    """Report whether the API can reach its configured database."""
+    if not database_is_usable():
+        response.status_code = 503
+        return {
+            "code": "READINESS_FAILED",
+            "message": "Service dependencies unavailable",
+            "details": [],
+            "traceId": request.state.trace_id,
+        }
+    return {"status": "ok", "service": "deeppharma-api"}
+
+
 def legacy_login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     db=Depends(get_db),
@@ -166,6 +180,20 @@ app.add_api_route(
 )
 app.add_api_route(
     "/health", legacy_health, methods=["GET"], tags=["system"], include_in_schema=False
+)
+app.add_api_route(
+    "/ready",
+    readiness,
+    methods=["GET"],
+    tags=["system"],
+    responses={503: {"model": ErrorResponse}},
+)
+app.add_api_route(
+    "/health/readiness",
+    readiness,
+    methods=["GET"],
+    tags=["system"],
+    responses={503: {"model": ErrorResponse}},
 )
 
 _base_openapi = app.openapi

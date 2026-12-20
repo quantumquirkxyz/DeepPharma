@@ -34,4 +34,11 @@ def test_openapi_exposes_named_catalog_and_contract_headers() -> None:
     assert "/api/v1/datasets" in document["paths"]
     assert "Idempotency-Key" in str(document["paths"]["/api/v1/datasets"]["post"])
     assert "/api/v1/health" in document["paths"]
+    assert "/ready" in document["paths"]
+    assert "/health/readiness" in document["paths"]
+    for path in ("/ready", "/health/readiness"):
+        readiness_responses = document["paths"][path]["get"]["responses"]
+        assert readiness_responses["503"]["content"]["application/json"]["schema"] == {
+            "$ref": "#/components/schemas/ErrorResponse"
+        }
     assert "ErrorResponse" in document["components"]["schemas"]

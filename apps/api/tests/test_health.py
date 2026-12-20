@@ -83,6 +83,40 @@ def test_health_endpoint() -> None:
     assert response.json() == {"status": "ok", "service": "deeppharma-api"}
 
 
+def test_readiness_endpoints_check_database(monkeypatch) -> None:
+    monkeypatch.setattr("app.main.database_is_usable", lambda: True)
+
+    for path in ("/ready", "/health/readiness"):
+        response = client.get(path)
+
+        assert response.status_code == 200
+        assert response.json() == {"status": "ok", "service": "deeppharma-api"}
+
+
+def test_readiness_endpoints_return_stable_redacted_failure(monkeypatch) -> None:
+    monkeypatch.setattr("app.main.database_is_usable", lambda: False)
+
+    for path in ("/ready", "/health/readiness"):
+        response = client.get(path, headers={"X-Trace-Id": "readiness-failure"})
+
+        assert response.status_code == 503
+        assert response.json() == {
+            "code": "READINESS_FAILED",
+            "message": "Service dependencies unavailable",
+            "details": [],
+            "traceId": "readiness-failure",
+        }
+
+
+def test_health_endpoint_is_liveness_only(monkeypatch) -> None:
+    monkeypatch.setattr("app.main.database_is_usable", lambda: False)
+
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "service": "deeppharma-api"}
+
+
 def test_inventory_starts_with_explicit_empty_state() -> None:
     seed_reference_data()
     response = client.get("/api/v1/inventory", headers=auth_headers())
