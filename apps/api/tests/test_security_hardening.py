@@ -142,6 +142,26 @@ def test_persisted_access_denied_events_are_append_only():
     session.close()
 
 
+def test_persisted_access_denied_events_reject_bulk_mutations():
+    engine = create_engine("sqlite://")
+    from app.database import Base
+
+    Base.metadata.create_all(engine)
+    sessions = sessionmaker(bind=engine)
+    recorder = AccessDeniedRecorder(session_factory=sessions)
+    recorder.record(None, "/protected/inventory", "GET", "missing_token")
+
+    session = sessions()
+    with pytest.raises(ValueError, match="append-only"):
+        session.query(AccessDeniedAudit).update({"reason": "changed"})
+    session.rollback()
+    with pytest.raises(ValueError, match="append-only"):
+        session.query(AccessDeniedAudit).delete()
+    session.rollback()
+    assert session.query(AccessDeniedAudit).count() == 1
+    session.close()
+
+
 def test_security_middleware_denies_missing_token():
     recorder = AccessDeniedRecorder()
     client = TestClient(_app_with_middleware(recorder))

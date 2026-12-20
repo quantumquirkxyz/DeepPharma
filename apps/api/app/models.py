@@ -501,6 +501,7 @@ def _reject_revision_bulk_mutation(state) -> None:
             RevisionAlerta.__tablename__,
             RegistroInventario.__tablename__,
             AuditoriaLecturaInventario.__tablename__,
+            AccessDeniedAudit.__tablename__,
         }
         and (state.is_update or state.is_delete)
     ):
