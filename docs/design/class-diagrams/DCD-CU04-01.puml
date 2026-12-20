@@ -11,7 +11,7 @@ class ControladorAlertas <<control>> {
 class ServicioAlertas <<service>> {
   +registrarRevision(datos: DatosRevision, contexto: ActorContexto): ConfirmacionRevision
   -validarAutorizacionPorAmbito(alertaId: UUID, contexto: ActorContexto): boolean
-  -validarTransicionDEC006(anterior: EstadoAlerta, nuevo: EstadoAlerta, contexto: ActorContexto): boolean
+  -validarTransicionADR006(anterior: EstadoAlerta, nuevo: EstadoAlerta, contexto: ActorContexto): boolean
 }
 class ServicioPriorizacionAlertas <<service>>
 class RepositorioAlertas <<repository>> {

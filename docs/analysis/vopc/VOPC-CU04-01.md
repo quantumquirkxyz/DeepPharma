@@ -37,8 +37,8 @@
 variants of the same contract; their permissions apply only to the received
 scope, without assuming equivalent privileges.
 
-During review, `ServicioAlertas` executes `validarAutorizacionDEC006` and
-`validarTransicionDEC006` before
+During review, `ServicioAlertas` executes `validarAutorizacionADR006` and
+`validarTransicionADR006` before
 `RepositorioRevision.guardarRevision(RevisionAlerta, ActorContexto)`. The
 authorized branch returns `PersistenciaRevision[confirmada]` and confirmation;
 the invalid or unauthorized branch returns an error and does not persist.

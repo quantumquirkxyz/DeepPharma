@@ -32,7 +32,7 @@ Detalle -> Control : 4.1 registrarRevision(DatosRevision, ActorContexto)
 Control -> Servicio : 4.1.1 registrarRevision(DatosRevision, ActorContexto)
 Servicio -> RepoRevision : 4.1.1.1 obtenerEstadoActual(UUID)
 RepoRevision --> Servicio : 4.1.1.2 estadoAnterior
-Servicio -> Servicio : 4.1.2 validarTransicionDEC006(...)
+Servicio -> Servicio : 4.1.2 validarTransicionADR006(...)
 alt valid and authorized for scope
   Servicio -> RepoRevision : 4.1.3 guardarRevision(RevisionAlerta)
   RepoRevision --> Servicio : 4.1.4 PersistenciaRevision[confirmada]
