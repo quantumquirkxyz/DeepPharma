@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import RiskSummaryChart from "./RiskSummaryChart";
 
 type InventoryItem = {
@@ -152,6 +152,16 @@ async function readResponse<T>(response: Response): Promise<T> {
   throw error;
 }
 
+function isIntentionalAbort(error: unknown): boolean {
+  return (
+    (error instanceof DOMException && error.name === "AbortError") ||
+    (typeof error === "object" &&
+      error !== null &&
+      "name" in error &&
+      error.name === "AbortError")
+  );
+}
+
 type FilterBarProps = {
   filters: DashboardFilters;
   medicines: CatalogItem[];
@@ -235,6 +245,9 @@ export function InventoryPanel() {
   const [reviewMessage, setReviewMessage] = useState("");
   const [reviewConfirmation, setReviewConfirmation] = useState<Revision | null>(null);
   const [exportMessage, setExportMessage] = useState("");
+  const dashboardAbortController = useRef<AbortController | null>(null);
+  const historyAbortController = useRef<AbortController | null>(null);
+  const alertHistoryAbortController = useRef<AbortController | null>(null);
 
   const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
   const visibleInventoryIds = useMemo(
@@ -320,6 +333,9 @@ export function InventoryPanel() {
 
   const loadDashboard = useCallback(async () => {
     if (!token) return;
+    dashboardAbortController.current?.abort();
+    const controller = new AbortController();
+    dashboardAbortController.current = controller;
     setState("loading");
     setRequestError(null);
     try {
@@ -336,15 +352,15 @@ export function InventoryPanel() {
           ...(appliedFilters.inventoryState
             ? { estado: appliedFilters.inventoryState }
             : {}),
-        })}`, { headers }).then(readResponse<InventoryItem[]>),
-        fetch(`${apiUrl}/api/v1/catalog/medicamentos`, { headers }).then(
+        })}`, { headers, signal: controller.signal }).then(readResponse<InventoryItem[]>),
+        fetch(`${apiUrl}/api/v1/catalog/medicamentos`, { headers, signal: controller.signal }).then(
           readResponse<CatalogItem[]>,
         ),
-        fetch(`${apiUrl}/api/v1/catalog/centros-salud`, { headers }).then(
+        fetch(`${apiUrl}/api/v1/catalog/centros-salud`, { headers, signal: controller.signal }).then(
           readResponse<CatalogItem[]>,
         ),
-        fetch(`${apiUrl}/api/v1/alerts`, { headers }).then(readResponse<AlertItem[]>),
-        fetch(`${apiUrl}/api/v1/predictions`, { headers }).then(readResponse<PredictionItem[]>),
+        fetch(`${apiUrl}/api/v1/alerts`, { headers, signal: controller.signal }).then(readResponse<AlertItem[]>),
+        fetch(`${apiUrl}/api/v1/predictions`, { headers, signal: controller.signal }).then(readResponse<PredictionItem[]>),
       ]);
       setItems(inventory);
       setMedicamentos(medicine);
@@ -355,8 +371,13 @@ export function InventoryPanel() {
       setCentroSaludId((current) => current || String(center[0]?.id ?? ""));
       setState("ready");
     } catch (error) {
+      if (isIntentionalAbort(error)) return;
       setRequestError(error as RequestError);
       setState("error");
+    } finally {
+      if (dashboardAbortController.current === controller) {
+        dashboardAbortController.current = null;
+      }
     }
   }, [appliedFilters, headers, token]);
 
@@ -378,6 +399,12 @@ export function InventoryPanel() {
   }, [
     appliedFilters,
   ]);
+
+  useEffect(() => () => {
+    dashboardAbortController.current?.abort();
+    historyAbortController.current?.abort();
+    alertHistoryAbortController.current?.abort();
+  }, []);
 
   async function login(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -470,13 +497,24 @@ export function InventoryPanel() {
   }
 
   async function loadHistory(inventoryId: number) {
+    historyAbortController.current?.abort();
+    const controller = new AbortController();
+    historyAbortController.current = controller;
     setSelectedInventoryId(inventoryId);
     setHistoryState("loading");
     try {
-      setHistory(await readResponse(await fetch(`${apiUrl}/api/v1/inventory/${inventoryId}/history`, { headers })));
+      setHistory(await readResponse(await fetch(`${apiUrl}/api/v1/inventory/${inventoryId}/history`, {
+        headers,
+        signal: controller.signal,
+      })));
       setHistoryState("ready");
-    } catch {
+    } catch (error) {
+      if (isIntentionalAbort(error)) return;
       setHistoryState("error");
+    } finally {
+      if (historyAbortController.current === controller) {
+        historyAbortController.current = null;
+      }
     }
   }
 
@@ -491,14 +529,25 @@ export function InventoryPanel() {
     if (alert) {
       setReviewState(validTransitions[alert.estado]?.[0] ?? "RECONOCIDA");
     }
+    alertHistoryAbortController.current?.abort();
+    const controller = new AbortController();
+    alertHistoryAbortController.current = controller;
     setAlertHistoryState("loading");
     setReviewMessage("");
     setReviewConfirmation(null);
     try {
-      setAlertHistory(await readResponse(await fetch(`${apiUrl}/api/v1/alerts/${alertId}/history`, { headers })));
+      setAlertHistory(await readResponse(await fetch(`${apiUrl}/api/v1/alerts/${alertId}/history`, {
+        headers,
+        signal: controller.signal,
+      })));
       setAlertHistoryState("ready");
-    } catch {
+    } catch (error) {
+      if (isIntentionalAbort(error)) return;
       setAlertHistoryState("error");
+    } finally {
+      if (alertHistoryAbortController.current === controller) {
+        alertHistoryAbortController.current = null;
+      }
     }
   }
 
@@ -511,6 +560,7 @@ export function InventoryPanel() {
       ...alertHistory.map((revision) => revision.id),
     );
     const correlationId = crypto.randomUUID();
+    let verificationController: AbortController | null = null;
     try {
       const updatedAlert = await readResponse<AlertItem>(await fetch(`${apiUrl}/api/v1/alerts/${selectedAlertId}`, {
         method: "PATCH",
@@ -527,9 +577,12 @@ export function InventoryPanel() {
       setReviewNote("");
       await loadDashboard();
       await loadAlertHistory(selectedAlertId, updatedAlert);
+      verificationController = new AbortController();
+      alertHistoryAbortController.current?.abort();
+      alertHistoryAbortController.current = verificationController;
       const historyResponse = await fetch(
         `${apiUrl}/api/v1/alerts/${selectedAlertId}/history`,
-        { headers },
+        { headers, signal: verificationController.signal },
       );
       const persistedHistory = await readResponse<Revision[]>(historyResponse);
       const persistedRevision =
@@ -546,7 +599,12 @@ export function InventoryPanel() {
           : "La API aceptó la transición, pero no se pudo verificar una nueva revisión coincidente.",
       );
     } catch (error) {
+      if (isIntentionalAbort(error)) return;
       setReviewMessage(`La transición no se registró: ${(error as RequestError).message}`);
+    } finally {
+      if (alertHistoryAbortController.current === verificationController) {
+        alertHistoryAbortController.current = null;
+      }
     }
   }
 
