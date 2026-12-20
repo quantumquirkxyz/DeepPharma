@@ -34,10 +34,24 @@ def _openapi_errors() -> dict[int, dict[str, object]]:
     }
 
 
-allowed_origins = os.getenv(
-    "ALLOWED_ORIGINS",
-    "http://localhost:3000,http://127.0.0.1:3000",
-).split(",")
+def _parse_allowed_origins(value: str) -> list[str]:
+    """Return the explicitly configured CORS origins in stable order."""
+    origins: list[str] = []
+    seen: set[str] = set()
+    for origin in value.split(","):
+        normalized = origin.strip()
+        if normalized and normalized not in seen:
+            origins.append(normalized)
+            seen.add(normalized)
+    return origins
+
+
+allowed_origins = _parse_allowed_origins(
+    os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000",
+    )
+)
 
 
 def _error_code(status_code: int) -> str:
