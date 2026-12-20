@@ -1,4 +1,6 @@
 import os
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 
 import pytest
 
@@ -474,6 +476,101 @@ def test_risk_evaluation_creates_prediction_and_critical_alert() -> None:
     assert history.status_code == 200
     assert history.json()[0]["actor"] == "test.user"
     assert history.json()[0]["estado_anterior"] == "NUEVA"
+
+
+def test_risk_evaluation_same_key_is_concurrent_and_replay_idempotent(tmp_path) -> None:
+    from app.models import (
+        AlertaDesabastecimiento,
+        ApiIdempotency,
+        CentroSalud,
+        InventarioActual,
+        Medicamento,
+        NotificacionSimulada,
+        PrediccionRiesgo,
+        Usuario,
+    )
+
+    concurrent_engine = create_engine(
+        f"sqlite:///{tmp_path / 'risk-concurrency.db'}",
+        connect_args={"check_same_thread": False, "timeout": 30},
+    )
+    Base.metadata.create_all(concurrent_engine)
+    concurrent_session = sessionmaker(bind=concurrent_engine)
+    db = concurrent_session()
+    center = CentroSalud(id=1, nombre="Centro concurrente")
+    user = Usuario(
+        username="test.user",
+        hashed_password=password_hash.hash("test-password"),
+        rol="farmaceutico",
+        centros=[center],
+    )
+    db.add_all([Medicamento(id=1, nombre="Medicamento concurrente"), center, user])
+    db.flush()
+    db.add(InventarioActual(medicamento_id=1, centro_salud_id=1, stock_actual=5))
+    db.commit()
+    db.close()
+
+    def override_concurrent_db():
+        local_db = concurrent_session()
+        try:
+            yield local_db
+        finally:
+            local_db.close()
+
+    previous_override = app.dependency_overrides[get_db]
+    app.dependency_overrides[get_db] = override_concurrent_db
+    try:
+        headers = {
+            **auth_headers(),
+            "Idempotency-Key": "risk-concurrent-1",
+            "X-Trace-Id": "risk-concurrent-trace",
+        }
+        url = "/api/v1/risk/evaluate?unidades_consumidas=10&dias_validos=10"
+        start_latch = Barrier(8)
+
+        def evaluate() -> tuple[int, object]:
+            with TestClient(app) as concurrent_client:
+                start_latch.wait()
+                response = concurrent_client.post(url, headers=headers)
+                return response.status_code, response.json()
+
+        # SQLite temporal cubre esta regresión concurrente; PostgreSQL se valida aparte.
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            responses = list(executor.map(lambda _: evaluate(), range(8)))
+
+        assert {status for status, _ in responses} == {200}
+        results = [payload for _, payload in responses]
+        stable_fields = {
+            "id",
+            "inventario_id",
+            "probabilidad",
+            "nivel",
+            "horizonte_dias",
+            "modelo_version",
+            "adapterOutcome",
+        }
+        assert all(results)
+        assert all(payload == results[0] for payload in results)
+        assert all(
+            [{key: item[key] for key in stable_fields} for item in payload]
+            == [{key: item[key] for key in stable_fields} for item in results[0]]
+            for payload in results
+        )
+
+        db = concurrent_session()
+        assert db.query(PrediccionRiesgo).count() == 1
+        assert db.query(AlertaDesabastecimiento).count() == 1
+        assert db.query(NotificacionSimulada).count() == 1
+        assert db.query(ApiIdempotency).filter_by(key=headers["Idempotency-Key"]).count() == 1
+        db.close()
+
+        with TestClient(app) as concurrent_client:
+            replay = concurrent_client.post(url, headers=headers)
+        assert replay.status_code == 200
+        assert replay.json() == results[0]
+    finally:
+        app.dependency_overrides[get_db] = previous_override
+        concurrent_engine.dispose()
 
 
 def test_dataset_rejects_json_types_before_scope_check() -> None:
