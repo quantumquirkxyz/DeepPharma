@@ -13,7 +13,7 @@ current project context and approved product decisions.
 ## Required format
 
 ```markdown
-# DEC-NNN: Title
+# ADR-NNN: Title
 
 - Status: Proposed | Accepted | Superseded | Rejected
 - Date: YYYY-MM-DD

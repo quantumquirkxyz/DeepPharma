@@ -1,6 +1,6 @@
 @startuml VOPC-CU04-01
 allowmixing
-title VOPC-CU04-01 — BCE canónico para consulta compuesta
+title VOPC-CU04-01 — Canonical BCE for composite query
 actor "ACT-02\nFarmacéutico" as Farmaceutico
 actor "ACT-05\nAdministrador de farmacia" as Administrador
 class Contexto <<value object>>
@@ -21,7 +21,7 @@ Dashboard --> Control : consultar(FiltrosAlerta, ActorContexto)
 Control --> Servicio : consultar(FiltrosAlerta, ActorContexto)
 Servicio --> Servicio : validarAutorizacionDEC006(ActorContexto)
 Servicio --> Repo : obtenerPorFiltros(FiltrosAlerta, ActorContexto)
-Repo --> Alerta : carga alertas en ámbito
+Repo --> Alerta : load scoped alerts
 Servicio --> Priorizador : priorizarAlertas(...)
 Control --> Dashboard : mostrarAlertasPriorizadas(...)
 Dashboard --> Control : obtenerPorId(UUID, ActorContexto)
@@ -29,7 +29,7 @@ Control --> Servicio : obtenerPorId(UUID, ActorContexto)
 Servicio --> Servicio : validarAutorizacionDEC006(ActorContexto)
 Servicio --> Repo : obtenerPorId(UUID, ActorContexto)
 Repo --> Prediccion : carga evidencia
-Repo --> Inventario : carga cobertura/estado
+Repo --> Inventario : load coverage/state
 Control --> Detalle : mostrarDetalle(DetalleAlerta)
 Detalle --> Control : registrarRevision(DatosRevision, ActorContexto)
 Control --> Servicio : registrarRevision(DatosRevision, ActorContexto)
@@ -37,12 +37,12 @@ Servicio --> Servicio : validarAutorizacionDEC006(ActorContexto)
 Servicio --> RepoRevision : obtenerEstadoActual(UUID, ActorContexto)
 RepoRevision --> Servicio : estadoAnterior
 Servicio --> Servicio : validarTransicionDEC006(ActorContexto)
-' Rama válida y autorizada
+' Valid and authorized branch
   Servicio --> RepoRevision : guardarRevision(RevisionAlerta, ActorContexto)
   RepoRevision --> Servicio : PersistenciaRevision[confirmada]
   Servicio --> Control : ConfirmacionRevision[persistida]
   Control --> Detalle : mostrarConfirmacion(actor, fecha, estados, observacion, resultadoPersistencia)
-' Rama inválida o sin permiso
+' Invalid or unauthorized branch
   Servicio --> Control : ConfirmacionRevision[rechazada, error]
   Control --> Detalle : mostrarError(error)
   note right of RepoRevision
@@ -50,9 +50,9 @@ Servicio --> Servicio : validarTransicionDEC006(ActorContexto)
     no hay persistencia.
   end note
 note bottom
-  ActorContexto identifica actor, RolUsuario y ámbito autorizado.
-  ACT-02 y ACT-05 son variantes explícitas; no se asumen permisos equivalentes.
-  La flecha de repositorio a entidad representa carga/persistencia; ninguna
-  entidad coordina a otra.  ESC-CU04-03/04 son realizaciones independientes.
+  ActorContexto identifies the actor, RolUsuario, and authorized scope.
+  ACT-02 and ACT-05 are explicit variants; equivalent permissions are not assumed.
+  The repository-to-entity arrow represents loading/persistence; no entity
+  coordinates another. ESC-CU04-03/04 are independent realizations.
 end note
 @enduml

@@ -39,7 +39,7 @@
 | Public data | Data whose publication and reuse are authorized | License verification required |
 | Synthetic data | Artificially generated data for development or demonstration that does not represent identifiable real records | Conceptually confirmed |
 | Institutional data | Data provided by an institution and subject to authorization and use restrictions | Conceptually confirmed |
-| Single cutover / corte único | One coordinated contract transition in which incompatible contracts are replaced together rather than supported through a compatibility period | Accepted for reorganization; execution plan pending |
+| Single cutover | One coordinated contract transition in which incompatible contracts are replaced together rather than supported through a compatibility period | Accepted for reorganization; execution plan pending |
 | Technical gate | Reproducible validation with retained evidence for platform or bundle behavior | Accepted for reorganization; gate set pending |
 | Requirements validation gate | Evidence-backed validation of approved requirements and design deliverables | Accepted for reorganization; criteria pending |
 | Authorized production | Separately authorized and evidenced operational deployment; it is not inferred from local technical validation | Accepted separation; deployment criteria pending |

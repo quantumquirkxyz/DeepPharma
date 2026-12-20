@@ -1,8 +1,10 @@
-# Aplicaciones
+# Applications
 
-## Tracer bullet actual
+## Current tracer bullet
 
-- `api/`: FastAPI con `/health` y estado vacío explícito para `/api/v1/inventory`.
-- `web/`: Next.js App Router con una pantalla inicial del producto.
+- `api/`: FastAPI with `/health` and an explicit empty state for `/api/v1/inventory`.
+- `web/`: Next.js App Router with an initial product screen.
 
-Este vertical no afirma que exista persistencia, autenticación, SALMI ni ML implementados. Es la primera frontera ejecutable para conectar requisitos, arquitectura, código y pruebas.
+This vertical does not claim that persistence, authentication, SALMI, or ML are
+implemented. It is the first executable boundary connecting requirements,
+architecture, code, and tests.
