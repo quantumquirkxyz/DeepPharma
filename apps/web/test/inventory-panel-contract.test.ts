@@ -10,3 +10,9 @@ test("inventory panel preserves transparent state and provenance labels", () => 
   assert.ok(panel.includes("No se pudo consultar la información"));
   assert.ok(panel.includes("Registrar actualización"));
 });
+
+test("inventory updates use optimistic versions and refresh conflicts", () => {
+  assert.ok(panel.includes("expected_version"));
+  assert.ok(panel.includes("requestError.status === 409"));
+  assert.ok(panel.includes("Se recargó la versión actual"));
+});

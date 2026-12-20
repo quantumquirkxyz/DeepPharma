@@ -71,7 +71,7 @@ type Revision = {
   traceId?: string;
   correlationId?: string | null;
 };
-type RequestError = { message: string; traceId?: string };
+type RequestError = { message: string; traceId?: string; status?: number };
 type DashboardFilters = {
   medicineId: string;
   centerId: string;
@@ -147,6 +147,7 @@ async function readResponse<T>(response: Response): Promise<T> {
       body.message ??
       `La consulta no pudo completarse (${response.status}).`,
     traceId: body.traceId,
+    status: response.status,
   };
   throw error;
 }
@@ -439,6 +440,19 @@ export function InventoryPanel() {
           medicamento_id: Number(medicamentoId),
           centro_salud_id: Number(centroSaludId),
           stock_actual: Number(stockActual),
+          ...(items.find(
+            (item) =>
+              item.medicamento_id === Number(medicamentoId) &&
+              item.centro_salud_id === Number(centroSaludId),
+          )?.version !== undefined
+            ? {
+                expected_version: items.find(
+                  (item) =>
+                    item.medicamento_id === Number(medicamentoId) &&
+                    item.centro_salud_id === Number(centroSaludId),
+                )?.version,
+              }
+            : {}),
         }),
       }));
       setStockActual("");
@@ -446,7 +460,15 @@ export function InventoryPanel() {
       await readResponse(await fetch(`${apiUrl}/api/v1/risk/evaluate`, { method: "POST", headers }));
       await loadDashboard();
     } catch (error) {
-      setFormMessage(`No se pudo completar la actualización: ${(error as RequestError).message}`);
+      const requestError = error as RequestError;
+      if (requestError.status === 409) {
+        await loadDashboard();
+        setFormMessage(
+          "El inventario cambió antes de guardar. Se recargó la versión actual; revise el stock e inténtelo de nuevo.",
+        );
+      } else {
+        setFormMessage(`No se pudo completar la actualización: ${requestError.message}`);
+      }
     }
   }
 
