@@ -169,6 +169,22 @@ class AuditoriaLecturaInventario(Base):
     integrity_hash: Mapped[str] = mapped_column(String(64), default="")
 
 
+class AccessDeniedAudit(Base):
+    """Append-only evidence for rejected protected HTTP requests."""
+
+    __tablename__ = "access_denied_events"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    actor: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    path: Mapped[str] = mapped_column(String(500))
+    method: Mapped[str] = mapped_column(String(16))
+    reason: Mapped[str] = mapped_column(String(120))
+    trace_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    occurred_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
 class PrediccionRiesgo(Base):
     __tablename__ = "predicciones_riesgo"
 
@@ -384,6 +400,20 @@ def _inventory_read_audit_before_delete(
     raise ValueError("AuditoriaLecturaInventario es append-only; no se puede eliminar")
 
 
+@event.listens_for(AccessDeniedAudit, "before_update")
+def _access_denied_audit_before_update(
+    mapper, connection, target: AccessDeniedAudit
+) -> None:
+    raise ValueError("AccessDeniedAudit es append-only; no se puede modificar")
+
+
+@event.listens_for(AccessDeniedAudit, "before_delete")
+def _access_denied_audit_before_delete(
+    mapper, connection, target: AccessDeniedAudit
+) -> None:
+    raise ValueError("AccessDeniedAudit es append-only; no se puede eliminar")
+
+
 @event.listens_for(RegistroInventario, "before_insert")
 def _inventory_before_insert(mapper, connection, target: RegistroInventario) -> None:
     if not target.previous_hash:
@@ -471,6 +501,7 @@ def _reject_revision_bulk_mutation(state) -> None:
             RevisionAlerta.__tablename__,
             RegistroInventario.__tablename__,
             AuditoriaLecturaInventario.__tablename__,
+            AccessDeniedAudit.__tablename__,
         }
         and (state.is_update or state.is_delete)
     ):

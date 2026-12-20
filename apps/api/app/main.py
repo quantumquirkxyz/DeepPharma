@@ -10,7 +10,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from .auth import token_response
 from .catalog import router as catalog_router
 from .data_pipeline import pipeline_router
-from .database import get_db
+from .database import SessionLocal, get_db
 from .datasets import router as datasets_router
 from .inventory import router as inventory_router
 from .jobs_api import router as jobs_router
@@ -112,7 +112,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-_access_denied_recorder = AccessDeniedRecorder()
+_access_denied_recorder = AccessDeniedRecorder(session_factory=SessionLocal)
 security_observer = SecurityObserver()
 app.add_middleware(
     SecurityHardeningMiddleware,
