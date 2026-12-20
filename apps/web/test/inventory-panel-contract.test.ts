@@ -23,3 +23,19 @@ test("inventory updates look up the selected pair outside the filtered display l
   assert.ok(panel.includes("centro_salud_id: centroSaludId"));
   assert.ok(panel.includes("const selectedInventory = currentInventory[0]"));
 });
+
+test("superseded dashboard and history reads are aborted without user-facing errors", () => {
+  assert.ok(panel.includes("function isIntentionalAbort(error: unknown)"));
+  assert.ok(panel.includes("dashboardAbortController.current?.abort()"));
+  assert.ok(panel.includes("historyAbortController.current?.abort()"));
+  assert.ok(panel.includes("alertHistoryAbortController.current?.abort()"));
+  assert.ok(panel.includes("signal: controller.signal"));
+  assert.ok(panel.includes("if (isIntentionalAbort(error)) return;"));
+});
+
+test("mutation requests remain distinct from cancellable reads", () => {
+  assert.ok(panel.includes('method: "POST"'));
+  assert.ok(panel.includes('method: "PATCH"'));
+  assert.ok(panel.includes("await loadDashboard();"));
+  assert.ok(panel.includes("await loadAlertHistory(selectedAlertId, updatedAlert);"));
+});
