@@ -432,6 +432,11 @@ export function InventoryPanel() {
   async function submitUpdate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormMessage("");
+    const selectedInventory = items.find(
+      (item) =>
+        item.medicamento_id === Number(medicamentoId) &&
+        item.centro_salud_id === Number(centroSaludId),
+    );
     try {
       await readResponse(await fetch(`${apiUrl}/api/v1/inventory`, {
         method: "POST",
@@ -440,18 +445,8 @@ export function InventoryPanel() {
           medicamento_id: Number(medicamentoId),
           centro_salud_id: Number(centroSaludId),
           stock_actual: Number(stockActual),
-          ...(items.find(
-            (item) =>
-              item.medicamento_id === Number(medicamentoId) &&
-              item.centro_salud_id === Number(centroSaludId),
-          )?.version !== undefined
-            ? {
-                expected_version: items.find(
-                  (item) =>
-                    item.medicamento_id === Number(medicamentoId) &&
-                    item.centro_salud_id === Number(centroSaludId),
-                )?.version,
-              }
+          ...(selectedInventory?.version !== undefined
+            ? { expected_version: selectedInventory.version }
             : {}),
         }),
       }));
