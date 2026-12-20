@@ -143,15 +143,15 @@ def health() -> dict[str, str]:
     return {"status": "ok", "service": "deeppharma-api"}
 
 
-def readiness(response: Response) -> dict[str, str]:
+def readiness(request: Request, response: Response) -> dict[str, object]:
     """Report whether the API can reach its configured database."""
     if not database_is_usable():
         response.status_code = 503
         return {
-            "status": "not_ready",
-            "service": "deeppharma-api",
             "code": "READINESS_FAILED",
             "message": "Service dependencies unavailable",
+            "details": [],
+            "traceId": request.state.trace_id,
         }
     return {"status": "ok", "service": "deeppharma-api"}
 

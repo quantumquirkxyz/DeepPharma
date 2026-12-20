@@ -97,14 +97,14 @@ def test_readiness_endpoints_return_stable_redacted_failure(monkeypatch) -> None
     monkeypatch.setattr("app.main.database_is_usable", lambda: False)
 
     for path in ("/ready", "/health/readiness"):
-        response = client.get(path)
+        response = client.get(path, headers={"X-Trace-Id": "readiness-failure"})
 
         assert response.status_code == 503
         assert response.json() == {
-            "status": "not_ready",
-            "service": "deeppharma-api",
             "code": "READINESS_FAILED",
             "message": "Service dependencies unavailable",
+            "details": [],
+            "traceId": "readiness-failure",
         }
 
 
