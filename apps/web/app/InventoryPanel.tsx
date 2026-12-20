@@ -154,7 +154,6 @@ async function readResponse<T>(response: Response): Promise<T> {
 
 function isIntentionalAbort(error: unknown): boolean {
   return (
-    (error instanceof DOMException && error.name === "AbortError") ||
     (typeof error === "object" &&
       error !== null &&
       "name" in error &&
