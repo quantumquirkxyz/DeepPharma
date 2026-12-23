@@ -1,19 +1,143 @@
 :root {
-  --ink: #16324f;
-  --ink-soft: #526579;
-  --muted: #6f8193;
-  --page: #f4f7fb;
-  --surface: #ffffff;
-  --line: #c9d5e2;
-  --blue: #1f6f8b;
-  --blue-soft: #e9f3f8;
-  --critical: #d65343;
-  --critical-dark: #7d241c;
-  --critical-soft: #fff0ed;
-  --medium: #c8a833;
-  --medium-dark: #5d4d00;
-  --medium-soft: #fff8dc;
-  --success: #2f8f5b;
+  color-scheme: light;
+
+  /* Neutral scale: 1 is the quietest surface and 12 is the strongest text. */
+  --color-neutral-1: #fcfcfd;
+  --color-neutral-2: #f8f9fa;
+  --color-neutral-3: #f1f3f5;
+  --color-neutral-4: #e9ecef;
+  --color-neutral-5: #dee2e6;
+  --color-neutral-6: #ced4da;
+  --color-neutral-7: #adb5bd;
+  --color-neutral-8: #868e96;
+  --color-neutral-9: #495057;
+  --color-neutral-10: #343a40;
+  --color-neutral-11: #212529;
+  --color-neutral-12: #101214;
+
+  /* One accent family for primary actions and links. */
+  --color-accent-1: #f2f8ff;
+  --color-accent-2: #e6f2ff;
+  --color-accent-3: #cce5ff;
+  --color-accent-4: #add2ff;
+  --color-accent-5: #8dbdff;
+  --color-accent-6: #69a5f8;
+  --color-accent-7: #4d8fdf;
+  --color-accent-8: #3678c2;
+  --color-accent-9: #1f6f8b;
+  --color-accent-10: #185b75;
+  --color-accent-11: #104763;
+  --color-accent-12: #0b3044;
+
+  --color-success-bg: #edf9f1;
+  --color-success-border: #9ad4ad;
+  --color-success-text: #176b37;
+  --color-warning-bg: #fff8dc;
+  --color-warning-border: #dec76a;
+  --color-warning-text: #5d4d00;
+  --color-danger-bg: #fff0ed;
+  --color-danger-border: #e39a8f;
+  --color-danger-text: #7d241c;
+  --color-info-bg: #e9f3f8;
+  --color-info-border: #a9cfe0;
+  --color-info-text: #164e68;
+
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-display: 2.75rem;
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.55;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(16 18 20 / 10%);
+  --shadow-2: 0 8px 24px rgb(16 18 20 / 14%);
+  --control-height: 2.25rem;
+  --row-height: 3rem;
+  --row-padding-inline: var(--space-12);
+  --focus-ring: 0 0 0 3px var(--color-accent-4);
+  --focus-outline: var(--color-accent-12);
+  --color-primary-foreground: #ffffff;
+
+  /* Existing selectors consume these aliases; keeping them preserves behavior. */
+  --ink: var(--color-neutral-12);
+  --ink-soft: var(--color-neutral-9);
+  --muted: var(--color-neutral-8);
+  --page: var(--color-neutral-2);
+  --surface: var(--color-neutral-1);
+  --line: var(--color-neutral-6);
+  --blue: var(--color-accent-9);
+  --blue-soft: var(--color-info-bg);
+  --critical: var(--color-danger-border);
+  --critical-dark: var(--color-danger-text);
+  --critical-soft: var(--color-danger-bg);
+  --medium: var(--color-warning-border);
+  --medium-dark: var(--color-warning-text);
+  --medium-soft: var(--color-warning-bg);
+  --success: var(--color-success-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-neutral-1: #111315;
+    --color-neutral-2: #17191c;
+    --color-neutral-3: #1d2024;
+    --color-neutral-4: #25292e;
+    --color-neutral-5: #30353b;
+    --color-neutral-6: #3d444c;
+    --color-neutral-7: #505963;
+    --color-neutral-8: #69737d;
+    --color-neutral-9: #818b95;
+    --color-neutral-10: #a3abb3;
+    --color-neutral-11: #d0d5da;
+    --color-neutral-12: #f5f7f9;
+    --color-accent-1: #101b25;
+    --color-accent-2: #122536;
+    --color-accent-3: #153750;
+    --color-accent-4: #184b6c;
+    --color-accent-5: #1d618b;
+    --color-accent-6: #2778a7;
+    --color-accent-7: #3a91c1;
+    --color-accent-8: #58a9d5;
+    --color-accent-9: #72bde4;
+    --color-accent-10: #8acbe9;
+    --color-accent-11: #a9d9ef;
+    --color-accent-12: #d0effb;
+    --color-success-bg: #10251a;
+    --color-success-border: #397b4e;
+    --color-success-text: #9be2ac;
+    --color-warning-bg: #2a2410;
+    --color-warning-border: #8f7928;
+    --color-warning-text: #f2d96b;
+    --color-danger-bg: #2b1716;
+    --color-danger-border: #a64e46;
+    --color-danger-text: #ffaaa0;
+    --color-info-bg: #102531;
+    --color-info-border: #397b9a;
+    --color-info-text: #a9dff4;
+    --color-primary-foreground: #0b3044;
+    --focus-outline: #d0effb;
+  }
 }
 
 * {
@@ -28,7 +152,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
 }
 
 button,
@@ -349,7 +473,7 @@ h2 {
   color: var(--ink);
 }
 
-.button-secondary:hover {
+.button-secondary:hover:not(:disabled) {
   background: var(--blue-soft);
   border-color: var(--blue);
 }
@@ -511,11 +635,11 @@ button {
   align-self: end;
 }
 
-.inventory-form button:hover,
-.login-form button:hover,
-.export-row button:hover,
-.state-panel button:hover,
-.review-panel button:hover {
+.inventory-form button:hover:not(:disabled),
+.login-form button:hover:not(:disabled),
+.export-row button:hover:not(:disabled),
+.state-panel button:hover:not(:disabled),
+.review-panel button:hover:not(:disabled) {
   background: var(--ink);
 }
 
@@ -528,12 +652,131 @@ button {
   color: var(--ink);
 }
 
-.filter-actions .button-secondary:hover,
-.alert-row button.button-secondary:hover,
-.export-row button.button-secondary:hover,
-.section-heading button.button-secondary:hover {
+.filter-actions .button-secondary:hover:not(:disabled),
+.alert-row button.button-secondary:hover:not(:disabled),
+.export-row button.button-secondary:hover:not(:disabled),
+.section-heading button.button-secondary:hover:not(:disabled) {
   background: var(--blue-soft);
   border-color: var(--blue);
+}
+
+/* Keep state rules after button defaults so they win the cascade. */
+.inventory-form button:not(.button-secondary),
+.login-form button:not(.button-secondary),
+.export-row button:not(.button-secondary),
+.state-panel button:not(.button-secondary),
+.review-panel button:not(.button-secondary),
+button:not(.button-secondary) {
+  color: var(--color-primary-foreground);
+}
+
+button:disabled,
+.filter-actions .button-secondary:disabled,
+.alert-row button.button-secondary:disabled,
+.export-row button.button-secondary:disabled,
+.section-heading button.button-secondary:disabled {
+  background: var(--color-neutral-4);
+  border-color: var(--color-neutral-6);
+  color: var(--color-neutral-9);
+  cursor: not-allowed;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Existing controls have literal light surfaces; pair them with dark tokens. */
+  .inventory-filters input,
+  .inventory-filters select,
+  .inventory-form input,
+  .inventory-form select,
+  .review-panel input,
+  .review-panel select,
+  .review-panel textarea,
+  .login-form input {
+    background: var(--color-neutral-3);
+    border-color: var(--color-neutral-7);
+    color: var(--color-neutral-12);
+  }
+
+  .filter-actions .button-secondary,
+  .alert-row button.button-secondary,
+  .export-row button.button-secondary,
+  .section-heading button.button-secondary {
+    background: var(--color-neutral-3);
+    border-color: var(--color-neutral-6);
+    color: var(--color-neutral-12);
+  }
+
+.filter-actions .button-secondary:hover:not(:disabled),
+.alert-row button.button-secondary:hover:not(:disabled),
+.export-row button.button-secondary:hover:not(:disabled),
+.section-heading button.button-secondary:hover:not(:disabled) {
+    background: var(--color-neutral-4);
+    border-color: var(--color-neutral-7);
+  }
+
+  .inventory-form button:not(.button-secondary),
+  .login-form button:not(.button-secondary),
+  .export-row button:not(.button-secondary),
+  .state-panel button:not(.button-secondary),
+  .review-panel button:not(.button-secondary),
+  button:not(.button-secondary) {
+    background: var(--color-accent-9);
+    border-color: var(--color-accent-9);
+    color: var(--color-primary-foreground);
+  }
+
+  .inventory-form button:not(.button-secondary):hover:not(:disabled),
+  .login-form button:not(.button-secondary):hover:not(:disabled),
+  .export-row button:not(.button-secondary):hover:not(:disabled),
+  .state-panel button:not(.button-secondary):hover:not(:disabled),
+  .review-panel button:not(.button-secondary):hover:not(:disabled),
+  button:not(.button-secondary):hover:not(:disabled) {
+    background: var(--color-accent-8);
+    border-color: var(--color-accent-8);
+  }
+
+  .result-count,
+  .error-state {
+    background: var(--color-neutral-3);
+  }
+
+  .confirmation-grid {
+    background: var(--color-success-bg);
+    border-color: var(--color-success-border);
+  }
+
+  .app-header {
+    background: var(--color-neutral-12);
+    color: var(--color-neutral-1);
+  }
+
+  .app-header .brand,
+  .app-header .brand span,
+  .app-header .role {
+    color: var(--color-neutral-1);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Final, more-specific state rule covers primary and secondary buttons. */
+  button:disabled,
+  .filter-actions .button-secondary:disabled,
+  .alert-row button.button-secondary:disabled,
+  .export-row button.button-secondary:disabled,
+  .section-heading button.button-secondary:disabled {
+    background: var(--color-neutral-4);
+    border-color: var(--color-neutral-6);
+    color: var(--color-neutral-11);
+    cursor: not-allowed;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    background: var(--color-neutral-4);
+    border-color: var(--color-neutral-6);
+    color: var(--color-neutral-11);
+    cursor: not-allowed;
+  }
 }
 
 .export-row {
@@ -599,8 +842,41 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #143f64;
+  outline: 3px solid var(--focus-outline);
   outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .inventory-form button:not(.button-secondary):focus-visible,
+  .login-form button:not(.button-secondary):focus-visible,
+  .export-row button:not(.button-secondary):focus-visible,
+  .state-panel button:not(.button-secondary):focus-visible,
+  .review-panel button:not(.button-secondary):focus-visible,
+  button:not(.button-secondary):focus-visible {
+    box-shadow: inset 0 0 0 2px var(--color-primary-foreground);
+  }
+
+  .filter-actions .button-secondary:focus-visible,
+  .alert-row button.button-secondary:focus-visible,
+  .export-row button.button-secondary:focus-visible,
+  .section-heading button.button-secondary:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--color-neutral-12);
+  }
+}
+
+@media (forced-colors: active) {
+  * {
+    forced-color-adjust: auto;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
 }
 
 @media (max-width: 640px) {
