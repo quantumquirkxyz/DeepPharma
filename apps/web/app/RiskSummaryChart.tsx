@@ -5,10 +5,10 @@ import styles from "./RiskSummaryChart.module.css";
 
 const categories = ["CRITICA", "MEDIA", "BAJA", "INDETERMINADO"] as const;
 const colors: Record<(typeof categories)[number], string> = {
-  CRITICA: "#b42318",
-  MEDIA: "#b54708",
-  BAJA: "#027a48",
-  INDETERMINADO: "#667085",
+  CRITICA: "var(--color-danger-text)",
+  MEDIA: "var(--color-warning-text)",
+  BAJA: "var(--color-success-text)",
+  INDETERMINADO: "var(--color-neutral-9)",
 };
 
 type Props = {

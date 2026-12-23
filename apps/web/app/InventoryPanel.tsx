@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Badge, Card } from "./PresentationPrimitives";
 import RiskSummaryChart from "./RiskSummaryChart";
 
 type InventoryItem = {
@@ -615,14 +616,16 @@ export function InventoryPanel() {
 
   if (!token) {
     return (
-      <form className="login-form" onSubmit={login}>
-        <label htmlFor="username">Usuario</label>
-        <input id="username" required value={username} onChange={(event) => setUsername(event.target.value)} />
-        <label htmlFor="password">Contraseña</label>
-        <input id="password" required type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
-        <button type="submit">Iniciar sesión</button>
-        {authMessage && <p role="alert">{authMessage}</p>}
-      </form>
+      <Card className="login-card">
+        <form className="login-form" onSubmit={login}>
+          <label htmlFor="username">Usuario</label>
+          <input id="username" required value={username} onChange={(event) => setUsername(event.target.value)} />
+          <label htmlFor="password">Contraseña</label>
+          <input id="password" required type="password" value={password} onChange={(event) => setPassword(event.target.value)} />
+          <button type="submit">Iniciar sesión</button>
+          {authMessage && <p role="alert">{authMessage}</p>}
+        </form>
+      </Card>
     );
   }
   if (state === "loading") {
@@ -711,7 +714,7 @@ export function InventoryPanel() {
                 <span>Origen: {label(prediction?.origen)}</span>
                 <span>Cobertura: {prediction?.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`}</span>
                 <span>Estado: {label(alert.estado)}</span>
-                {inventory?.estado === "DESACTUALIZADO" && <span className="badge warning">DESACTUALIZADO</span>}
+                {inventory?.estado === "DESACTUALIZADO" && <Badge tone="warning">DESACTUALIZADO</Badge>}
               </div>
               <button className="button-secondary" type="button" onClick={() => void loadAlertHistory(alert.id)}>Ver detalle</button>
             </li>;
@@ -725,7 +728,7 @@ export function InventoryPanel() {
       <section className="risk-panel" aria-labelledby="risk-title">
         <h3 id="risk-title">Riesgo operativo</h3>
         <p className="risk-disclaimer">Baseline operativa para apoyar la revisión de inventario. No es una predicción clínica ni representa una verdad institucional.</p>
-        {visiblePredictions.length === 0 ? <p className="state-panel empty-state">No hay resultados de riesgo disponibles.</p> : <ul className="inventory-list">{visiblePredictions.map((prediction) => { const inventory = inventoryById.get(prediction.inventario_id); return <li key={prediction.id}><strong>{label(prediction.nivel)}</strong> · Origen: {label(prediction.origen)} · Modelo/versión: {prediction.modelo_version} · Cobertura: {prediction.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Generado: {prediction.generado_en} · Vigencia: {inventory?.estado ? label(inventory.estado) : "No declarada"}{inventory?.estado === "DESACTUALIZADO" && <span className="badge warning"> DESACTUALIZADO</span>}{prediction.nivel === "INDETERMINADO" && <p className="state-note">Resultado indeterminado: faltan datos suficientes para calcular un nivel.</p>}{prediction.limitaciones.length > 0 && <small>Limitaciones: {prediction.limitaciones.join("; ")}</small>}</li>; })}</ul>}
+        {visiblePredictions.length === 0 ? <p className="state-panel empty-state">No hay resultados de riesgo disponibles.</p> : <ul className="inventory-list">{visiblePredictions.map((prediction) => { const inventory = inventoryById.get(prediction.inventario_id); return <li key={prediction.id}><strong>{label(prediction.nivel)}</strong> · Origen: {label(prediction.origen)} · Modelo/versión: {prediction.modelo_version} · Cobertura: {prediction.dias_cobertura == null ? "Indeterminada" : `${prediction.dias_cobertura.toFixed(1)} días`} · Generado: {prediction.generado_en} · Vigencia: {inventory?.estado ? label(inventory.estado) : "No declarada"}{inventory?.estado === "DESACTUALIZADO" && <Badge tone="warning"> DESACTUALIZADO</Badge>}{prediction.nivel === "INDETERMINADO" && <p className="state-note">Resultado indeterminado: faltan datos suficientes para calcular un nivel.</p>}{prediction.limitaciones.length > 0 && <small>Limitaciones: {prediction.limitaciones.join("; ")}</small>}</li>; })}</ul>}
       </section>
       <section aria-labelledby="inventory-list-title">
         <h3 id="inventory-list-title">Inventario dentro del ámbito</h3>
@@ -773,7 +776,7 @@ export function InventoryPanel() {
               <dt>Fecha de corte</dt>
               <dd>No disponible en el contrato API</dd>
               <dt>Vigencia y edad</dt>
-              <dd><span className={selectedInventory.estado === "DESACTUALIZADO" ? "badge warning" : "badge"}>{label(selectedInventory.estado)}</span> · {ageLabel(selectedInventory.actualizado_en)}</dd>
+              <dd><Badge tone={selectedInventory.estado === "DESACTUALIZADO" ? "warning" : "neutral"}>{label(selectedInventory.estado)}</Badge> · {ageLabel(selectedInventory.actualizado_en)}</dd>
               <dt>Explicación</dt>
               <dd>No disponible en el contrato API; no se inventa una explicación.</dd>
               <dt>Limitaciones</dt>
