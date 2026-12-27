@@ -41,6 +41,18 @@ compatibility.
   only; they do not establish clinical validity, production readiness, or
   external API compatibility.
 
+### OBS-2026-12-27 — Host activity attribution note
+
+- **Observation:** `/var/log/auth.log` records a passwordless `sudo` failure
+  on 2026-12-23 at 00:44:44 for `apt-get update`, followed by successful
+  `apt-get update` and `apt-get install -y libnspr4 libnss3` commands from
+  `pts/2` about 36 seconds later.
+- **Attribution boundary:** the command sequence is consistent with routine
+  browser/setup dependency installation, but the available session records do
+  not prove that the failed attempt came from this OpenCode session. It is
+  therefore retained as a minor open host observation, not treated as evidence
+  of external interference or as a blocking issue.
+
 ### EV-2026-12-27-133 — Ticket #133 Auth frontend SDK migration
 
 - **Branch:** `issue/133-migrate-auth`
