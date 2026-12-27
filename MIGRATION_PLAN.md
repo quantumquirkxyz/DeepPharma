@@ -1,6 +1,6 @@
 # DeepPharma Migration Plan
 
-**Status:** Phase 2 closed functionally; TYPE-002 is resolving the 12 remaining TYPE-001 mypy findings
+**Status:** Phases 1 and 2 closed; TYPE-001/TYPE-002 mypy debt resolved in PR #128
 **Owner:** Orchestrator
 **Date:** 2026-12-27
 **Scope:** Refactoring and hardening directive supplied for this repository
@@ -81,8 +81,8 @@ an authorized contract and implementation Ticket exist.
 | 2 | `API-003` | Backend/API | Backend modular | Dataset, risk, alerts, jobs, and ML seams migrated incrementally; no router imports SQLAlchemy repositories directly. |
 | 2 | `API-004` | Backend/API + Security | Authorization/operations | One centrally enforced JWT scope policy, route inventory, mutation audit logging, rate-limit policy, and protection for `/api/v1/pipeline/load`. |
 | 2 | `API-005` | Backend/API + QA | Contracts/verification | Strict typing, Ruff, migration upgrade/downgrade/upgrade gate, and disposable live PostgreSQL evidence. |
-| 2 | `TYPE-001` → **#111** | Backend/API + QA | Backend layering | Resolve the 35-error mypy baseline with explicit dispositions for trivial, design-decision, and layering-resolved findings; no silent suppressions. |
-| 2 | `TYPE-002` → **#127** | Backend/API + QA | Backend layering | **In progress.** Resolve the 12 remaining TYPE-001 errors in worker, ML pipeline, jobs API, model registry, and security hardening; require zero-error mypy/typecheck gates. |
+| 2 | `TYPE-001` → **#111** | Backend/API + QA | Backend layering | **Complete and closed.** Reconciled the 35-error baseline and assigned the 12 residual findings to TYPE-002 without suppressions. |
+| 2 | `TYPE-002` → **#127** | Backend/API + QA | Backend layering | **Complete and closed in PR #128.** Resolved the 12 remaining TYPE-001 errors with zero-error mypy/typecheck gates and no new suppressions. |
 | 2 | `API-001-AUTH` → **#115** | Backend/API | Backend layering | **Complete in PR #120.** Layered auth into domain/application/infrastructure boundaries, preserved central scope enforcement, added application tests, and resolved `app/main.py:147,176`. |
 | 2 | `API-002-CATALOG` → **#116** | Backend/API | Backend layering | **Complete in PR #121.** Layered catalog into domain/application/infrastructure boundaries, preserved `/api/v1/catalog` behavior, added application tests, and resolved `app/catalog.py:16,28`. |
 | 2 | `API-003-INVENTORY` → **#117** | Backend/API | Backend layering | **Complete in PR #122.** Layered inventory into domain/application/infrastructure boundaries, preserved append-only history and `/api/v1/inventory` behavior, added application tests, and resolved the six owned mypy errors. |
@@ -337,4 +337,31 @@ Phase 2 backend layering Tickets #115–#119 and #123 are functionally complete:
   successfully.
 - Focused tests pass 61/61; the complete suite passes **195 API tests + 5 web
   tests** at **92% coverage**.
-- PR creation and TYPE-001 closure remain the final delivery steps.
+- **Status:** complete in PR #128; Issue #111 and Issue #127 are closed.
+
+
+## 21. Consolidated Phase 1 + Phase 2 closure summary
+
+Phases 1 and 2 are fully complete.
+
+### Phase 1 — monorepo foundation
+
+- Tickets #105–#108 were merged in PRs #110, #112, #113, and #114.
+- Root uv/Bun/Turbo/pre-commit foundations and the required compatibility gates
+  are in place.
+
+### Phase 2 — backend layering and typing
+
+- Tickets #115–#119 and #123 were merged in PRs #120, #121, #122, #125,
+  #126, and #124 respectively.
+- TYPE-001 (#111) was reconciled and closed after TYPE-002 (#127) resolved the
+  remaining 12 findings in PR #128.
+- Final verification: **195 API tests + 5 web tests**, **92% coverage**, and
+  **0 mypy errors**; `typecheck:all` exits successfully.
+- Security verification reports **0 security findings**: gitleaks found no
+  leaks and pip-audit found no known vulnerabilities.
+- `npm run docs:check` retains **58 deferred documentation findings**, tracked
+  explicitly in DOC-003 / #109; these are advisory and do not block the Phase 1
+  and Phase 2 closure.
+
+No Phase 3 work is included in this closure.
