@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import threading
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated, Any, NoReturn
 
 from fastapi import (
     APIRouter,
@@ -105,7 +105,7 @@ def _to_read(record: JobRecord) -> JobRead:
     return JobRead(**record.public_view())
 
 
-def _raise_for_job_error(error: JobError) -> None:
+def _raise_for_job_error(error: JobError) -> NoReturn:
     if isinstance(error, JobNotFoundError):
         raise HTTPException(404, detail=error.message) from error
     if isinstance(error, JobConflictError):

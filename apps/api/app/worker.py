@@ -57,7 +57,7 @@ class JobContext:
     run_id: str
     trace_id: str
     attempt: int
-    renew: Callable[[], None]
+    renew: Callable[[], JobRecord]
 
 
 JobHandler = Callable[[dict[str, Any], JobContext], dict[str, Any]]
