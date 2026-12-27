@@ -1,0 +1,22 @@
+# Changelog
+
+All notable repository changes are recorded here. Entries describe repository
+evidence only and do not imply clinical validity or production readiness.
+
+## [Unreleased] — 2026-12-27
+
+- Added the Phase 0 `MIGRATION_PLAN.md` with a dependency-ordered, provisional
+  Ticket map for the swarm refactor.
+- Added the missing `docs/quality/evidence-register.md` and recorded the audit
+  result, including the current documentation-gate failure and its limitations.
+- Confirmed that the current GitHub issue inventory does not match the tracker
+  counts documented in `README.md`; no Ticket or implementation status was
+  fabricated.
+- Created Phase 1–7 GitHub milestones `#16`–`#22` and Phase 1 Tickets `#105`–`#108`;
+  no implementation branch has been started.
+- Created deferred documentation Ticket `#109` (`DOC-003`) under Milestone #22;
+  its 58 advisory findings remain backlog-only.
+- Started Ticket #105 on `issue/105-root-uv-workspace`: added root uv workspace
+  scaffolding and lockfile while preserving the existing `apps/api` workflow.
+- Created Phase 2 backlog Ticket #111 (`TYPE-001`) covering all 35 pre-existing
+  mypy errors; no business-logic typing changes were added to PR #110.

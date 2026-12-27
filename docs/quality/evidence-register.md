@@ -1,0 +1,229 @@
+# Evidence Register
+
+**Status:** Active
+**Owner:** Project maintainer
+**Date:** 2026-12-27
+**Scope:** Reproducible repository evidence and limitations
+**Verification:** Every entry identifies the revision, command, inputs, result,
+and boundary of the claim.
+
+Evidence in this register is not evidence of clinical validity, production
+readiness, institutional approval, external security assurance, or SALMI
+compatibility.
+
+## Entries
+
+### EV-2026-12-27-001 — Phase 0 swarm audit
+
+- **Revision:** `e68086d` (`main`)
+- **Environment:** local Linux checkout; GitHub repository metadata queried as
+  `quantumquirkxyz`
+- **Data source:** repository source/docs and GitHub issue/milestone metadata;
+  no institutional data
+- **Commands/steps:** repository file inventory, Git status/history inspection,
+  GitHub open-issue and milestone inventory, and `npm run docs:check`
+- **Expected:** establish a traceable baseline before structural migration
+- **Actual:** modular monolith confirmed; no tracked CI/workspace/agents target
+  layout; GitHub returned zero open issues and deleted references for #25/#28;
+  `npm run docs:check` failed with 66 findings (12 broken links, one missing
+  manifest, 46 institutional-token findings, 2 academic-token findings, and 5
+  status-vocabulary findings)
+- **Status:** pass for audit completion; fail for the existing documentation gate
+- **Limitations:** this is an audit only. It does not verify PostgreSQL runtime
+  behavior, coverage, clinical validity, production readiness, or external
+  integrations.
+- **Related plan:** [`MIGRATION_PLAN.md`](../../MIGRATION_PLAN.md)
+
+### EV-BASELINE-UNVERIFIED — Historical local claims
+
+The README records 105 API tests and 7 web tests from an earlier local run, but
+the API coverage value was not recorded and the referenced historical evidence
+artifacts are absent from this checkout. These claims remain unverified here
+until a clean run records commands, revision, environment, result, and output.
+
+### EV-2026-12-27-002 — Current local quality commands
+
+- **Revision:** `e68086d` plus the Phase 0 documentation files in this working
+  tree
+- **Environment:** Linux, Python 3.12.3, pytest 8.4.2, Bun 1.4.0, Next.js
+  16.4.6
+- **Data source:** synthetic/local fixtures only
+- **Commands:** `uv run pytest --cov=app --cov-report=term-missing` from
+  `apps/api`; `bun test`; `bun run lint`; `bun typecheck`; `bun run build` from
+  `apps/web`; and `npm run docs:check` from the repository root
+- **Expected:** record a reproducible current baseline without overstating
+  readiness
+- **Actual:** API **179 passed**, total coverage **91%**. Web lint, TypeScript,
+  and production build **passed**. Web `bun test` **failed** because
+  `e2e/inventory-panel.spec.ts` loads Playwright hooks under Bun's unit-test
+  runner (`Playwright Test did not expect test.beforeEach() to be called here`);
+  5 unit tests passed before the failure. Documentation check **failed** with
+  70 findings, including the pre-existing missing links/manifest and findings
+  introduced by the register's intentionally explicit boundary language.
+- **Status:** partial pass; API and web static/build gates pass, web unit-test
+  command and documentation gate fail
+- **Limitations:** no live PostgreSQL execution, coverage threshold, CI, or
+  external security scan was run by this audit.
+
+### EV-2026-12-27-003 — Corrected web test-runner separation
+
+- **Correction date:** 2026-12-27
+- **Revision:** working tree after the Phase 0 audit
+- **Environment:** Linux, Bun 1.4.0
+- **Change:** added `apps/web/bunfig.toml` with `pathIgnorePatterns` for
+  `e2e/**`, `**/*.e2e.*`, and `playwright/**`; renamed the dedicated Playwright
+  script to `bun run e2e`. Bun unit tests remain `bun test test`.
+- **Command:** `bun test` from `apps/web`
+- **Expected:** Bun discovers unit tests only and never loads Playwright hooks.
+- **Actual:** **5 unit tests passed**; no Playwright E2E file was discovered.
+- **Status:** pass
+- **Correction scope:** this entry corrects the web-test failure recorded in
+  `EV-2026-12-27-002`; the original entry remains unchanged.
+
+### EV-2026-12-27-004 — Documentation finding triage and correctness fixes
+
+- **Scope:** triage of the original 70-finding `npm run docs:check` snapshot
+  recorded during Phase 0, plus stale-claim review against the tracked source
+  tree and current local test evidence.
+- **Before:** 11 broken relative links, one unreadable/missing
+  `docs/documentation-manifest.json`, 50 scope-token findings, 3 research-token
+  findings, and 5 status-vocabulary findings (**70 total**).
+- **After:** all 11 relative-link findings are fixed and the manifest now
+  contains 137 current documentation files. The checker reports **58 advisory
+  findings**: 50 scope-token, 3 research-token, and 5 status-vocabulary. No
+  advisory finding is marked resolved.
+- **Verification:** `npm run docs:check` now exits successfully because its
+  blocking categories are clear; the 58 advisory findings remain visible in
+  the output.
+
+#### A. Broken links, missing files, and deleted issue references
+
+Every resolved correctness finding has an explicit before/after below.
+
+| Finding | Before | After |
+|---|---|---|
+| `docs/README.md` foundation inventory | Link to missing `documentation-migration-inventory.md` | Link to the generated `documentation-manifest.json` |
+| `docs/engineering/README.md` governance artifact | Link to missing `governance-evidence-baseline-provenance.md` | Removed the unavailable artifact from the active index |
+| `docs/guides/README.md` task directory | Links to missing `../how-to/` and `how-to.md` | Link to existing `../tutorials/README.md` |
+| `docs/quality/README.md` test catalog | Link to missing `test-catalog.md` | Restored `test-catalog.md` from the requirements ledger and restored the active index link |
+| `docs/quality/README.md` release evidence | Link to missing `release-evidence-2026-12-09.md` | Link to existing `MIGRATION_PLAN.md`, which records current evidence and blockers |
+| `docs/reference/agents/README.md` issue tracker | Link to missing `issue-tracker.md` | Link to existing `docs/engineering/tracker-design.md` |
+| `docs/reference/agents/examples/README.md` PR body | Link to missing `pr-body-good.md` | Removed unavailable example from the active index |
+| `docs/reference/agents/examples/README.md` review plan | Link to missing `review-fix-plan-good.md` | Removed unavailable example from the active index |
+| `docs/reference/agents/examples/README.md` ticket example | Link to missing `ticket-good.md` | Removed unavailable example from the active index |
+| `docs/engineering/documentation-audit.md` manifest | Link to missing `../documentation-manifest.json` | Added `docs/documentation-manifest.json` with 137 current entries |
+| `README.md` tracker frontier | Links to deleted GitHub issues `#25` and `#28` | Replaced with an explicit note that the references were deleted and Ticket status must be restored |
+
+#### B. Stale implementation claims
+
+These were correctness issues found by comparing documentation with tracked
+files and current evidence. Each correction shows the before and after.
+
+| Document | Before | After |
+|---|---|---|
+| `README.md` | Claimed “dataset workspace and administrative users/roles panels” exist in the web product | States that reports/exports and administrative surfaces are API read surfaces; the web dashboard remains inventory/risk-focused, with full web route groups incomplete |
+| `README.md` | Listed model registry/drift as migration `012` | Identifies migrations `018`–`019` |
+| `README.md` | Listed assigned-center scope enforcement as incomplete | Keeps only retention/incident-response controls as incomplete; local scope enforcement remains documented as implemented |
+| `docs/requirements/traceability-matrix.md` | Referenced nonexistent `apps/web/app/WorkspacePanels.tsx` and claimed verified reports/datasets/users frontend panels with 7 tests | References tracked web files and states that full dataset/reports/alerts/admin web routes are not implemented; records 5 unit tests |
+| `docs/requirements/traceability-matrix.md` | Reported 105 API tests with no coverage recorded | Reports the current verified baseline: 179 API tests and 91% total coverage |
+| `docs/engineering/documentation-audit.md` | Claimed 189 files and 149 Markdown files | Reports the current manifest: 136 files and 100 Markdown files |
+| `docs/engineering/final-consistency-review.md` | Historical implementation-gap statements had no superseded marker | Adds a historical/superseded notice pointing to the current evidence register |
+
+#### C. Formatting/lint-only findings deferred
+
+The 58 remaining findings are not marked resolved:
+
+- 50 scope-token findings;
+- 3 research-token findings;
+- 5 `status-outside-vocabulary` findings.
+
+They are advisory under `scripts/check-docs.mjs` and do not block Phase 1.
+They are deferred to a dedicated documentation-vocabulary Ticket (`DOC-003`,
+  provisional only) because changing accepted domain vocabulary would alter
+  traceability and may damage the repository's scope boundaries.
+No wording was changed merely to make the checker count lower.
+
+### EV-2026-12-27-005 — GitHub Phase 1 tracker artifacts
+
+- **Revision:** working tree containing `MIGRATION_PLAN.md`
+- **Environment:** authenticated GitHub API as `quantumquirkxyz`
+- **Action:** created seven phase milestones and four Phase 1 Tickets from the
+  migration plan; GitHub-assigned numbers are recorded in the plan.
+- **Milestones:** #16–#22, Phase 1 through Phase 7.
+- **Tickets:** #105 root uv workspace, #106 root Bun workspace, #107 Turborepo
+  orchestration, and #108 pre-commit quality hooks.
+- **Expected:** real GitHub IDs, canonical labels, Phase 1 milestone placement,
+  and no branch or implementation before artifact reporting.
+- **Actual:** all four issues are open, assigned to `quantumquirkxyz`, labeled
+  `status:ready`, `type:architecture`, `area:architecture`, `priority:P1`, and
+  `risk:R1`; no branch or code change was started.
+- **Status:** pass
+- **Limitations:** the referenced canonical
+  `docs/reference/agents/work-item-format.md` is absent from the checkout; issue
+  bodies therefore follow the available `tracker-design.md`, README workflow,
+  and migration-plan Definition of Done.
+
+### EV-2026-12-27-006 — DOC-003 tracker artifact
+
+- **Environment:** authenticated GitHub API as `quantumquirkxyz`
+- **Action:** created DOC-003 under Milestone #22, Phase 7 — Documentation and
+  evidence sync.
+- **Issue:** #109 —
+  https://github.com/quantumquirkxyz/DeepPharma/issues/109
+- **Labels:** deferred backlog, `type:documentation`, `area:documentation`,
+  `priority:P3`, and `risk:unknown`; native issue type `Task`; planning status
+  `Backlog`.
+- **Required triage:** exactly **58 deferred advisory findings**: **50
+  scope-token**, **3 research-token**, and **5 status-vocabulary**.
+- **Status:** pass; the Ticket is explicitly deferred and no branch or code
+  change was started.
+
+### EV-2026-12-27-007 — Ticket #105 root uv workspace
+
+- **Branch:** `issue/105-root-uv-workspace`
+- **Scope:** Phase 1 scaffolding only; no Python business logic was moved.
+- **Change:** added root `pyproject.toml` with `apps/api` as the sole uv
+  workspace member and generated root `uv.lock`; retained the existing
+  `apps/api` project and lockfile as compatibility shims.
+- **Commands:** `uv lock`; `UV_PROJECT_ENVIRONMENT=/tmp/opencode/deeppharma-uv-workspace uv sync --frozen`.
+- **Expected:** root workspace resolves and synchronizes reproducibly without
+  changing the old application layout.
+- **Actual:** uv 0.11.3 resolved 48 packages; frozen root sync passed; no API
+  source, route, schema, or migration files moved.
+- **Verification:** root uv frozen sync passed; old `apps/api` frozen sync and
+  **179 tests passed at 91% coverage**; web **5 unit tests passed**, lint,
+  typecheck, and build passed; `npm run docs:check` passed its blocking gate
+  with the documented 58 advisory findings; `git diff --check` passed.
+- **Security checks:** gitleaks passed with no leaks; pip-audit reported no
+  known vulnerabilities in the compatibility environment. The available Bun
+  security scan could not run because no Bun scanner is configured. An
+  `npm audit` inspection of the existing web install reported one critical and
+  one low transitive development-tree vulnerability (`cross-spawn` and
+  `minimatch`); no dependency was changed in this scaffolding Ticket. The
+  finding is explicitly triaged to the Phase 6 security Ticket and is not a
+  production-readiness claim.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.
+
+### EV-2026-12-27-008 — Python static-analysis baseline for Ticket #105
+
+- **Commands:** `uv tool run ruff check app`; `UV_PROJECT_ENVIRONMENT=/tmp/opencode/deepharma-api-compat uv run --with mypy mypy app`.
+- **Actual:** Ruff passed with no findings. Mypy reported **35 pre-existing
+  errors in 10 files** against the existing API source; the root workspace
+  scaffolding introduced no Python source changes.
+- **Status:** Ruff pass; mypy baseline failure documented and deferred to the
+  backend quality/type-safety workstream. This Ticket does not suppress or
+  reinterpret those findings.
+
+### EV-2026-12-27-009 — TYPE-001 mypy triage
+
+- **Command:** `UV_PROJECT_ENVIRONMENT=/tmp/opencode/deepharma-api-compat uv run
+  --with mypy mypy app`
+- **Result:** **35 errors in 10 files**, unchanged from the PR #110 baseline.
+- **Classification:** 3 trivial candidates (all outside #105 configuration
+  scope), 9 design-decision findings, and 23 findings expected to resolve during
+  Phase 2 layering.
+- **Ticket:** #111 —
+  https://github.com/quantumquirkxyz/DeepPharma/issues/111
+- **Status:** all findings are listed in TYPE-001 acceptance criteria; no
+  \`# type: ignore\` suppression or business-logic fix was added to #105.

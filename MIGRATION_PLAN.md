@@ -1,0 +1,195 @@
+# DeepPharma Migration Plan
+
+**Status:** Phase 1 in progress — Ticket #105 only
+**Owner:** Orchestrator
+**Date:** 2026-12-27
+**Scope:** Refactoring and hardening directive supplied for this repository
+**Verification:** Repository audit, `npm run docs:check`, local Git history, and
+GitHub issue/milestone inventory
+
+## 1. Planning guardrails
+
+This plan is an execution map, not evidence that future work is implemented.
+Each implementation row requires a real GitHub Ticket before work begins. The
+provisional keys below are planning identifiers only; they are not GitHub issue
+numbers.
+
+Every implementation Ticket must:
+
+1. map to the existing hierarchy **Milestone → Parent Spec → Sub-Spec → Ticket
+   → `issue/<number>-<slug>` branch → one PR → evidence**;
+2. preserve `/api/v1` contracts, adding `/api/v2` only for an authorized
+   breaking change;
+3. contain tests, documentation, `CHANGELOG.md`, and an evidence-register
+   entry in the same PR;
+4. use synthetic, public, or explicitly authorized fixtures only;
+5. keep SALMI and external notifications simulated, disabled by default, and
+   behind an approved contract and Ticket;
+6. never claim clinical validity, production readiness, institutional approval,
+   or model accuracy.
+
+The orchestrator is the only role authorized to sequence or merge work. Agents
+may work in separate worktrees only after a Ticket and branch have been
+assigned.
+
+## 2. Phase 0 findings
+
+### Verified repository state
+
+- Current implementation is a modular monolith under `apps/api` and
+  `apps/web`.
+- API has 20 Alembic migrations and a documented local test baseline; its
+  modules are physically flat and commonly combine HTTP, authorization,
+  persistence, and domain logic.
+- Web is a small Next.js App Router application centered on
+  `apps/web/app/InventoryPanel.tsx`, with direct `fetch` calls and no shared
+  generated SDK.
+- Root uv workspace scaffolding now exists for `apps/api`; Turborepo/Nx,
+  tracked CI workflows, and root test/typecheck/lint orchestration remain
+  deferred to later Phase 1 Tickets.
+- No `apps/agents`, `packages/`, `infra/`, `tests/e2e`, or
+  `tests/contract` target layout exists yet.
+- `docs/quality/release-evidence-2026-12-09.md` and several linked tracker
+  documents remain absent; the evidence register and documentation manifest
+  were restored during Phase 0.
+- `npm run docs:check` now passes blocking checks with 58 deferred advisory
+  findings, tracked by DOC-003 (#109).
+- GitHub now contains Phase 1–7 milestones #16–#22 and open Phase 1 Tickets
+  #105–#108. Issues #25 and #28 referenced by the historical README were
+  deleted; the legacy duplicate milestones remain for maintainer disposition.
+
+### Explicitly preserved boundaries
+
+The plan does not add a real SALMI integration, real institutional data,
+clinical decision support, autonomous alert actions, or an external model
+promotion path. Any future adapter remains a fixture-only contract seam until
+an authorized contract and implementation Ticket exist.
+
+## 3. Ticket and phase map
+
+| Phase | Planning key | Role(s) | Parent scope | Deliverable and acceptance gate |
+|---|---|---|---|---|
+| 0 | `PLAN-001` | Orchestrator | M0 Baseline/governance | This plan, verified repository/tracker audit, explicit blockers, and no fabricated Ticket metadata. |
+| 1 | `FOUND-001-UV` → **#105** | Architecture/DevOps | Setup and governance | **In progress.** Root uv workspace members and lockfile policy, with compatibility preserved and no behavior change. |
+| 1 | `FOUND-001-BUN` → **#106** | Architecture/DevOps | Setup and governance | Root Bun workspace policy and compatibility delegation for the current web app. |
+| 1 | `FOUND-001-TURBO` → **#107** | Architecture/DevOps | Setup and governance | Root `turbo.json` task graph and compatibility scripts for current checks. |
+| 1 | `FOUND-001-PRECOMMIT` → **#108** | Architecture/DevOps | Setup and governance | Repository pre-commit configuration for applicable lint, format, type, and secret checks. |
+| 1 | `FOUND-002` | Architecture/DevOps + Docs | Contracts/governance | Reconcile missing documentation artifacts, restore evidence/catalog/manifest links, and make `npm run docs:check` pass without suppressing findings. |
+| 1 | `CI-001` | Architecture/DevOps + Security | Security/verification | Tracked `ci.yml`, `security.yml`, `e2e.yml`, release workflow skeleton, provenance checks, and documented branch-protection requirements. |
+| 2 | `API-001` | Backend/API | Backend modular | Typed settings/core and one dependency-injection boundary; route behavior and `/api/v1` remain compatible. |
+| 2 | `API-002` | Backend/API | Backend modular | Layer catalog and router/application/domain/infrastructure split for auth/catalog/inventory, with characterization and new layer tests. |
+| 2 | `API-003` | Backend/API | Backend modular | Dataset, risk, alerts, jobs, and ML seams migrated incrementally; no router imports SQLAlchemy repositories directly. |
+| 2 | `API-004` | Backend/API + Security | Authorization/operations | One centrally enforced JWT scope policy, route inventory, mutation audit logging, rate-limit policy, and protection for `/api/v1/pipeline/load`. |
+| 2 | `API-005` | Backend/API + QA | Contracts/verification | Strict typing, Ruff, migration upgrade/downgrade/upgrade gate, and disposable live PostgreSQL evidence. |
+| 2 | `TYPE-001` → **#111** | Backend/API + QA | Backend layering | Resolve the 35-error mypy baseline with explicit dispositions for trivial, design-decision, and layering-resolved findings; no silent suppressions. |
+| 3 | `WEB-001` | Frontend | Frontend/contracts | Playwright baseline against fixture API before legacy removal; preserve current login/inventory/history behavior. |
+| 3 | `WEB-002` | Frontend | Frontend/contracts | Feature-sliced App Router structure and decomposed dashboard components with explicit loading/error/empty states and accessibility tests. |
+| 3 | `SDK-001` | Frontend + API | Contracts | OpenAPI-generated/versioned `packages/ts-sdk`, runtime boundary validation, stale-codegen CI failure, and migrated domains with no hand-written fetch calls. |
+| 4 | `AGENT-001` | Agents service | Agent tooling/contracts | Independently managed `apps/agents` service, typed graph state, versioned `/api/v1/agents/...` OpenAPI, feature flags off by default, and fixture contract tests. |
+| 4 | `AGENT-002` | Agents service + API | Agent tooling/operations | Shared typed Python client, correlation/trace propagation, read-only validation/risk graphs, explicit allow-listed tools, and human confirmation for mutations. |
+| 4 | `AGENT-003` | Agents service + Docs | Agent tooling | Human-review-only release-notes/evidence draft graph; no automatic file or release mutation. |
+| 5 | `ML-001` | Data Science/ML | Data ML and jobs | `packages/py-ml` pipeline interfaces for ingest/features/train/evaluate/registry/drift with synthetic fixtures and model-card contracts. |
+| 5 | `ML-002` | Data Science/ML + API | Risk/fallback | 30-day consumption coverage and `INDETERMINATE` semantics implemented as a first-class tested behavior; deterministic fallback remains namespaced. |
+| 5 | `ML-003` | Data Science/ML + Security | Risk/fallback | Feature-flagged serving/canary/registry contract only; disabled until external registry and acceptance evidence exist. |
+| 6 | `QA-001` | QA/Testing | Verification | Explicit API/web coverage thresholds, contract tests, Hypothesis/property tests for validation/risk, and reproducible Playwright flows. |
+| 6 | `QA-002` | QA/Testing | Operations | Reproducible k6/Locust smoke tests for inventory and risk; results are performance evidence, not production SLOs. |
+| 6 | `SEC-001` | Security/Compliance | Security/operations | Extended gitleaks, dependency audit, SAST, CORS/JWT review, provenance gate, and threat model with explicit non-goals. |
+| 7 | `DOC-001` | Documentation/Spec | All parents | Synchronize CONTEXT, README status/API surface, specs, ADRs, architecture/design views, requirements traceability, changelog, and evidence register. |
+| 7 | `DOC-002` | Orchestrator + Docs | Governance/release | Final report of actual Tickets/PRs, coverage delta, security findings, verified evidence, and explicit incomplete items. |
+| 7 | `DOC-003` → **#109** | Documentation/Spec | Phase 7 — Documentation and evidence sync | Resolve the exactly 58 deferred advisory findings: 50 scope-token, 3 research-token, and 5 status-vocabulary; backlog-only until vocabulary review is authorized. |
+
+The actual GitHub issue number must replace each planning key in branch and PR
+metadata after the maintainer creates or restores the corresponding Ticket.
+
+## 4. Sequencing and dependencies
+
+```text
+PLAN-001
+  └─> FOUND-001-UV (#105) ─┐
+      FOUND-001-BUN (#106) ├─> FOUND-001-TURBO (#107) ─> FOUND-001-PRECOMMIT (#108)
+                           └─> FOUND-002 ─> CI-001
+                  ├─> API-001 ─> API-002 ─> API-003 ─> API-004 ─> API-005
+                  ├─> WEB-001 ─> WEB-002 ─> SDK-001
+                  └─> SEC-001
+API-005 + TYPE-001 + SDK-001 ─> AGENT-001 ─> AGENT-002 ─> AGENT-003
+API-003 ─> ML-001 ─> ML-002 ─> ML-003
+API-005 + WEB-002 + AGENT-001 ─> QA-001 ─> QA-002
+All landed work ─> DOC-001 ─> DOC-002
+```
+
+Parallel work is permitted only where the dependency graph allows it and only
+in isolated Ticket worktrees. Documentation and evidence updates remain part of
+each Ticket; `DOC-001` is the final consistency pass, not a substitute for
+per-PR updates.
+
+## 5. Definition-of-done checklist
+
+The orchestrator blocks a merge unless the Ticket has:
+
+- passing build, lint, format, typecheck, and tests for every affected package;
+- a recorded coverage value that does not regress from the established baseline;
+- migration and contract evidence where applicable;
+- security/dependency findings resolved or risk-accepted in the evidence
+  register;
+- same-PR updates to relevant docs, `CHANGELOG.md`, and
+  `docs/quality/evidence-register.md`;
+- no clinical claim, real SALMI connection, unauthorized data, or unapproved
+  autonomous action;
+- synchronized Ticket, branch, PR, labels, and evidence metadata.
+
+## 6. Phase 0 blockers requiring maintainer action
+
+1. Restore or create the GitHub Project hierarchy for the remaining phases. The
+   current API cannot verify the directive's claimed 5/5/18/18 structure.
+2. Decide whether the duplicate legacy open milestones are to be closed/renamed in
+   GitHub; do not delete historical repository documents.
+3. Approve the coverage baseline after a clean current run; the README's
+   previous API statement says coverage was not recorded.
+4. Create or restore the remaining Phase 1 documentation/CI Tickets before
+   working on those workstreams.
+
+## 7. Audit evidence
+
+- Revision audited: `e68086d` on branch `main`.
+- Date: 2026-12-27.
+- Commands: repository inventory, Git history/status inspection, GitHub issue and
+  milestone inventory, and `npm run docs:check`.
+- Result: local code baseline preserved; documentation gate failed with 66
+ findings; no implementation claim is made by this plan.
+
+## 8. GitHub artifacts created
+
+Created on 2026-12-27 using the authenticated GitHub API. Phase 0 is
+consolidated as complete; the seven active phase milestones are:
+
+| Phase | Milestone |
+|---|---|
+| Phase 1 — Monorepo foundation | #16 |
+| Phase 2 — Backend layering | #17 |
+| Phase 3 — Frontend restructuring | #18 |
+| Phase 4 — LangGraph agents service | #19 |
+| Phase 5 — ML/data pipeline hardening | #20 |
+| Phase 6 — Quality, security and observability | #21 |
+| Phase 7 — Documentation and evidence sync | #22 |
+
+Phase 1 workstream Tickets:
+
+| Planning key | Issue | URL |
+|---|---:|---|
+| `FOUND-001-UV` | #105 | https://github.com/quantumquirkxyz/DeepPharma/issues/105 |
+| `FOUND-001-BUN` | #106 | https://github.com/quantumquirkxyz/DeepPharma/issues/106 |
+| `FOUND-001-TURBO` | #107 | https://github.com/quantumquirkxyz/DeepPharma/issues/107 |
+| `FOUND-001-PRECOMMIT` | #108 | https://github.com/quantumquirkxyz/DeepPharma/issues/108 |
+| `DOC-003` | #109 | https://github.com/quantumquirkxyz/DeepPharma/issues/109 |
+
+Ticket #105 is active on branch `issue/105-root-uv-workspace`; no other Phase 1
+Ticket has started. The remaining Phase 1 Tickets must wait for #105 to merge
+and maintainer confirmation.
+
+## 9. Ticket #105 evidence
+
+- Root `pyproject.toml` declares the `apps/api` uv workspace member.
+- Root `uv.lock` is generated by uv and is used by `uv sync --frozen`.
+- `apps/api/pyproject.toml`, `apps/api/uv.lock`, and application source remain
+  in place as compatibility shims.
+- No API route, schema, migration, or business-logic file was moved.
