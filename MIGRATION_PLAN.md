@@ -1,6 +1,6 @@
 # DeepPharma Migration Plan
 
-**Status:** Phase 1 in progress — Ticket #107 only
+**Status:** Phase 1 in progress — Ticket #108 only
 **Owner:** Orchestrator
 **Date:** 2026-12-27
 **Scope:** Refactoring and hardening directive supplied for this repository
@@ -72,8 +72,8 @@ an authorized contract and implementation Ticket exist.
 | 0 | `PLAN-001` | Orchestrator | M0 Baseline/governance | This plan, verified repository/tracker audit, explicit blockers, and no fabricated Ticket metadata. |
 | 1 | `FOUND-001-UV` → **#105** | Architecture/DevOps | Setup and governance | Complete in PR #110: root uv workspace members and lockfile policy, with compatibility preserved and no behavior change. |
 | 1 | `FOUND-001-BUN` → **#106** | Architecture/DevOps | Setup and governance | Complete in PR #112: root Bun workspace policy and compatibility delegation for the current web app. |
-| 1 | `FOUND-001-TURBO` → **#107** | Architecture/DevOps | Setup and governance | **In progress.** Root `turbo.json` task graph and compatibility scripts for current checks. |
-| 1 | `FOUND-001-PRECOMMIT` → **#108** | Architecture/DevOps | Setup and governance | Repository pre-commit configuration for applicable lint, format, type, and secret checks. |
+| 1 | `FOUND-001-TURBO` → **#107** | Architecture/DevOps | Setup and governance | Complete in PR #113: root `turbo.json` task graph and compatibility scripts for current checks. |
+| 1 | `FOUND-001-PRECOMMIT` → **#108** | Architecture/DevOps | Setup and governance | **In progress.** Repository pre-commit configuration for applicable lint, format, type, and secret checks. |
 | 1 | `FOUND-002` | Architecture/DevOps + Docs | Contracts/governance | Reconcile missing documentation artifacts, restore evidence/catalog/manifest links, and make `npm run docs:check` pass without suppressing findings. |
 | 1 | `CI-001` | Architecture/DevOps + Security | Security/verification | Tracked `ci.yml`, `security.yml`, `e2e.yml`, release workflow skeleton, provenance checks, and documented branch-protection requirements. |
 | 2 | `API-001` | Backend/API | Backend modular | Typed settings/core and one dependency-injection boundary; route behavior and `/api/v1` remain compatible. |
@@ -182,9 +182,8 @@ Phase 1 workstream Tickets:
 | `FOUND-001-PRECOMMIT` | #108 | https://github.com/quantumquirkxyz/DeepPharma/issues/108 |
 | `DOC-003` | #109 | https://github.com/quantumquirkxyz/DeepPharma/issues/109 |
 
-Tickets #105 and #106 were merged in PRs #110 and #112. Ticket #107 is active
-on branch `issue/107-turborepo-orchestration`; #108 has not started and must
-wait for #107 to merge and maintainer confirmation.
+Tickets #105, #106, and #107 were merged in PRs #110, #112, and #113. Ticket
+#108 is active on branch `issue/108-precommit-quality-hooks`.
 
 ## 9. Ticket #105 evidence
 
@@ -209,4 +208,17 @@ wait for #107 to merge and maintainer confirmation.
   API commands.
 - `build:all`, `lint:all`, `test:all`, and `typecheck:all` are single-root
   compatibility commands that invoke both ecosystems.
-- No API or web business logic was moved, and Issue #108 remains untouched.
+- No API or web business logic was moved, and no pre-commit work was included
+  in that Ticket.
+
+
+## 12. Ticket #108 evidence
+
+- Root `.pre-commit-config.yaml` defines local blocking hooks for Ruff, mypy,
+  ESLint, Prettier, and gitleaks.
+- Ruff and mypy run the complete `apps/api` commands used by Turbo; mypy is not
+  made non-blocking and therefore surfaces the same 35 known TYPE-001 errors.
+- ESLint runs the complete `apps/web` lint command; Prettier checks staged
+  supported text files; gitleaks scans staged content.
+- No application business logic was moved, and Tickets #111 or #107 were not
+  modified.

@@ -32,6 +32,9 @@ member.
 - `turbo.json` coordinates the Bun web package tasks with explicit root tasks
   that invoke uv-managed API commands; the API is not silently omitted from
   combined checks merely because it is not a JavaScript workspace package.
+- `.pre-commit-config.yaml` invokes the same API Ruff/mypy and web ESLint
+  commands locally, adds Prettier for changed text files, and scans staged
+  content with gitleaks; failed hooks remain blocking.
 - SQLite supports local development. PostgreSQL-compatible configuration is
   supported by the API but is not validated by an integration service in this
   repository; production availability is not claimed.

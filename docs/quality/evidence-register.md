@@ -205,6 +205,32 @@ No wording was changed merely to make the checker count lower.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
 
+### EV-2026-12-27-012 — Ticket #108 pre-commit quality hooks
+
+- **Branch:** `issue/108-precommit-quality-hooks`
+- **Scope:** Phase 1 quality-hook wiring only; no business logic or TYPE-001
+  fixes were added.
+- **Change:** added `.pre-commit-config.yaml` with local blocking hooks for
+  full API Ruff, full API mypy, full web ESLint, staged-file Prettier, and
+  staged-content gitleaks.
+- **Expected:** local hooks are no laxer than the corresponding Turbo/quality
+  commands; in particular, mypy exits non-zero on the existing 35-error
+  baseline instead of being ignored.
+- **Hook verification:** `pre-commit validate-config` passed. A staged-file
+  `pre-commit run` passed Ruff, ESLint, Prettier, and gitleaks; mypy exited 1
+  with the unchanged 35 errors in 10 files. No hook uses an exit-code override,
+  `continue-on-error`, or `|| true`.
+- **Full gates:** Turbo build ran both web/API tasks successfully; Turbo lint
+  ran ESLint and Ruff successfully; Turbo test ran **5 web tests** and **179 API
+  tests at 91% coverage**; docs check passed with 58 deferred findings;
+  gitleaks and pip-audit passed; `git diff --check` passed.
+- **Formatting limitation:** `pre-commit run --all-files` reports the
+  repository's existing Prettier baseline in legacy files. The hook is blocking
+  and passed for all #108 staged files; no unrelated formatting sweep was
+  introduced.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.
+
 ### EV-2026-12-27-011 — Ticket #107 Turborepo orchestration
 
 - **Branch:** `issue/107-turborepo-orchestration`

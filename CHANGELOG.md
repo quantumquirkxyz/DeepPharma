@@ -26,3 +26,5 @@ evidence only and do not imply clinical validity or production readiness.
 - Started Ticket #107 on `issue/107-turborepo-orchestration`: added explicit
   Turbo tasks for the Bun web package and uv-managed API commands without
   touching TYPE-001 or pre-commit work.
+- Started Ticket #108 on `issue/108-precommit-quality-hooks`: added local
+  blocking hooks for Ruff, mypy, ESLint, Prettier, and gitleaks.
