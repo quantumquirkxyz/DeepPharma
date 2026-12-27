@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "build": {
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "lint": {},
+    "test": {},
+    "typecheck": {},
+    "//#api:build": {},
+    "//#api:lint": {},
+    "//#api:test": {},
+    "//#api:typecheck": {}
+  }
+}

@@ -14,6 +14,14 @@
     "lint": "cd apps/web && bun run lint",
     "typecheck": "cd apps/web && bun run typecheck",
     "e2e": "cd apps/web && bun run e2e",
+    "api:build": "cd apps/api && uv run python -m compileall -q app",
+    "api:test": "cd apps/api && uv run pytest --cov=app --cov-report=term-missing",
+    "api:lint": "cd apps/api && uv run ruff check app",
+    "api:typecheck": "cd apps/api && uv run --with mypy mypy app",
+    "build:all": "turbo run build //#api:build",
+    "test:all": "turbo run test //#api:test",
+    "lint:all": "turbo run lint //#api:lint",
+    "typecheck:all": "turbo run typecheck //#api:typecheck",
     "docs:check": "node scripts/check-docs.mjs enforce"
   },
   "author": "quantumquirkxyz",
@@ -24,5 +32,8 @@
   "dependencies": {
     "@neon/config": "^1.14.18",
     "@neon/env": "^2.1.21"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17"
   }
 }
