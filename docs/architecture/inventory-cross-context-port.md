@@ -1,0 +1,36 @@
+# Inventory cross-context port
+
+**Status:** Accepted for Ticket #123 planning and implementation
+**Date:** 2026-12-27
+**Scope:** Dataset ingestion and risk/alert consumers
+**Implementation:** `app/domain/inventory/ports.py` and
+`app/infrastructure/inventory/repository.py`
+
+## Contract
+
+The inventory domain exposes a `Protocol` with two consumer-facing shapes:
+
+- `InventoryWritePort.upsert_with_history(...)` accepts a caller-owned session,
+  performs an upsert with optimistic version checking, and appends a history
+  row using the caller-supplied `fuente`.
+- `InventoryReadPort.scoped_inventory(...)` returns stable
+  `InventoryReadModel` DTOs for authorized centers.
+- `InventoryReadPort.inventory_join_keys(...)` returns the same stable
+  identifiers and fields for predictions/alerts joins without exposing the
+  `InventarioActual` ORM entity.
+
+The SQLAlchemy adapter flushes changes but never commits or opens a transaction.
+The consuming application use case retains transaction ownership.
+
+## Consumer boundaries
+
+`datasets.py` is expected to use the write port for `DATASET` ingestion.
+`risk.py` is expected to use the read DTO and join-key contract for evaluation,
+predictions, and alerts. Those migrations are explicitly deferred to Tickets
+#118 and #119.
+
+## Evidence
+
+`tests/test_inventory_port.py` verifies structural port conformance, caller
+supplied `DATASET` history, version conflicts, session reuse, scoped DTOs, and
+join-capable identifiers.

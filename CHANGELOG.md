@@ -37,3 +37,6 @@ evidence only and do not imply clinical validity or production readiness.
 - Started Ticket #117 on `issue/117-inventory-bounded-context`: extracted
   inventory reads, writes, authorization context, and history routes into
   domain/application/infrastructure layers while preserving append-only history.
+- Started Ticket #123 on `issue/123-inventory-port-stabilization`: defined
+  inventory cross-context write/read/join ports and adapter contract tests without
+  modifying datasets.py or risk.py.
