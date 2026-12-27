@@ -46,3 +46,11 @@ evidence only and do not imply clinical validity or production readiness.
 - Started Ticket #119 on `issue/119-risk-alerts-bounded-context`: migrated risk
   evaluation, prediction, and alert inventory access through `InventoryReadPort`
   while preserving the deterministic baseline fallback.
+
+
+- Closed Phase 2 backend layering functionally after merging Tickets #115–#119
+  and #123 in PRs #120, #121, #122, #124, #125, and #126: **195 API tests +
+  5 web tests**, **92% coverage**, and mypy reduced from **35 to 12 errors**.
+  All 23 layering-deferred errors were resolved across the five Tickets with
+  **0 regressions introduced**; the remaining 12 TYPE-001 findings are the
+  original design-decision and trivial candidates.

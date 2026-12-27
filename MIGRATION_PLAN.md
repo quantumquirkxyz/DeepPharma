@@ -1,6 +1,6 @@
 # DeepPharma Migration Plan
 
-**Status:** Phase 2 in progress — Ticket #118 only
+**Status:** Phase 2 closed — Tickets #115–#119 and #123 functionally complete; TYPE-001 #111 remains open for the 12 non-layering findings
 **Owner:** Orchestrator
 **Date:** 2026-12-27
 **Scope:** Refactoring and hardening directive supplied for this repository
@@ -82,11 +82,12 @@ an authorized contract and implementation Ticket exist.
 | 2 | `API-004` | Backend/API + Security | Authorization/operations | One centrally enforced JWT scope policy, route inventory, mutation audit logging, rate-limit policy, and protection for `/api/v1/pipeline/load`. |
 | 2 | `API-005` | Backend/API + QA | Contracts/verification | Strict typing, Ruff, migration upgrade/downgrade/upgrade gate, and disposable live PostgreSQL evidence. |
 | 2 | `TYPE-001` → **#111** | Backend/API + QA | Backend layering | Resolve the 35-error mypy baseline with explicit dispositions for trivial, design-decision, and layering-resolved findings; no silent suppressions. |
-| 2 | `API-001-AUTH` → **#115** | Backend/API | Backend layering | **In progress.** Layer auth into domain/application/infrastructure boundaries, preserve central scope enforcement, add application tests, and resolve `app/main.py:147,176`. |
-| 2 | `API-002-CATALOG` → **#116** | Backend/API | Backend layering | **In progress.** Layer catalog into domain/application/infrastructure boundaries, preserve `/api/v1/catalog` behavior, add application tests, and resolve `app/catalog.py:16,28`. |
-| 2 | `API-003-INVENTORY` → **#117** | Backend/API | Backend layering | **In progress.** Layer inventory into domain/application/infrastructure boundaries, preserve append-only history and `/api/v1/inventory` behavior, add application tests, and resolve `app/inventory.py:72,270,322,359,371,435`. |
-| 2 | `API-006-INVENTORY-PORT` → **#123** | Backend/API | Backend layering | **In progress.** Define and test the inventory write/read/join ports and SQLAlchemy adapter for cross-context consumers; blocks #118 and #119. |
-| 2 | `API-004-DATASETS` → **#118** | Backend/API | Backend layering | **In progress.** Migrate dataset inventory writes through `InventoryWritePort`, preserve transactional append-only history, resolve the five owned TYPE-001 errors, and add real-path tests. |
+| 2 | `API-001-AUTH` → **#115** | Backend/API | Backend layering | **Complete in PR #120.** Layered auth into domain/application/infrastructure boundaries, preserved central scope enforcement, added application tests, and resolved `app/main.py:147,176`. |
+| 2 | `API-002-CATALOG` → **#116** | Backend/API | Backend layering | **Complete in PR #121.** Layered catalog into domain/application/infrastructure boundaries, preserved `/api/v1/catalog` behavior, added application tests, and resolved `app/catalog.py:16,28`. |
+| 2 | `API-003-INVENTORY` → **#117** | Backend/API | Backend layering | **Complete in PR #122.** Layered inventory into domain/application/infrastructure boundaries, preserved append-only history and `/api/v1/inventory` behavior, added application tests, and resolved the six owned mypy errors. |
+| 2 | `API-006-INVENTORY-PORT` → **#123** | Backend/API | Backend layering | **Complete in PR #124.** Defined and tested inventory write/read/join ports and the SQLAlchemy adapter for cross-context consumers. |
+| 2 | `API-004-DATASETS` → **#118** | Backend/API | Backend layering | **Complete in PR #125.** Migrated dataset inventory writes through `InventoryWritePort`, preserved transactional append-only history, resolved the five owned mypy errors, and added real-path tests. |
+| 2 | `API-005-RISK` → **#119** | Backend/API | Backend layering | **Complete in PR #126.** Migrated risk evaluation, prediction, and alert inventory access through `InventoryReadPort`, preserved `baseline-rules-1`, and resolved the eight owned mypy errors. |
 | 3 | `WEB-001` | Frontend | Frontend/contracts | Playwright baseline against fixture API before legacy removal; preserve current login/inventory/history behavior. |
 | 3 | `WEB-002` | Frontend | Frontend/contracts | Feature-sliced App Router structure and decomposed dashboard components with explicit loading/error/empty states and accessibility tests. |
 | 3 | `SDK-001` | Frontend + API | Contracts | OpenAPI-generated/versioned `packages/ts-sdk`, runtime boundary validation, stale-codegen CI failure, and migrated domains with no hand-written fetch calls. |
@@ -303,3 +304,19 @@ on branch `issue/119-risk-alerts-bounded-context`.
   API baseline is now 12 errors.
 - No inventory port addition was required; the existing read DTO and join-key
   contract was sufficient.
+
+
+## 19. Phase 2 closure summary
+
+Phase 2 backend layering Tickets #115–#119 and #123 are functionally complete:
+
+- PRs #120, #121, #122, #124, #125, and #126 merged the five bounded-context
+  migrations plus the inventory cross-context port.
+- Verification: **195 API tests + 5 web tests**, with **92% API coverage**.
+- Mypy decreased from the original **35 errors to 12**. All **23
+  layering-deferred errors** were resolved across the five owned Tickets, with
+  **0 regressions introduced**.
+- The remaining 12 errors are the nine original design-decision findings and
+  three original trivial candidates, tracked by TYPE-001 #111; they were not
+  introduced by Phase 2.
+- No Phase 3 or later work is included in this closure.
