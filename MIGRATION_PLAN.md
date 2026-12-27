@@ -1,6 +1,6 @@
 # DeepPharma Migration Plan
 
-**Status:** Phase 2 in progress — Ticket #123 only
+**Status:** Phase 2 in progress — Ticket #118 only
 **Owner:** Orchestrator
 **Date:** 2026-12-27
 **Scope:** Refactoring and hardening directive supplied for this repository
@@ -86,6 +86,7 @@ an authorized contract and implementation Ticket exist.
 | 2 | `API-002-CATALOG` → **#116** | Backend/API | Backend layering | **In progress.** Layer catalog into domain/application/infrastructure boundaries, preserve `/api/v1/catalog` behavior, add application tests, and resolve `app/catalog.py:16,28`. |
 | 2 | `API-003-INVENTORY` → **#117** | Backend/API | Backend layering | **In progress.** Layer inventory into domain/application/infrastructure boundaries, preserve append-only history and `/api/v1/inventory` behavior, add application tests, and resolve `app/inventory.py:72,270,322,359,371,435`. |
 | 2 | `API-006-INVENTORY-PORT` → **#123** | Backend/API | Backend layering | **In progress.** Define and test the inventory write/read/join ports and SQLAlchemy adapter for cross-context consumers; blocks #118 and #119. |
+| 2 | `API-004-DATASETS` → **#118** | Backend/API | Backend layering | **In progress.** Migrate dataset inventory writes through `InventoryWritePort`, preserve transactional append-only history, resolve the five owned TYPE-001 errors, and add real-path tests. |
 | 3 | `WEB-001` | Frontend | Frontend/contracts | Playwright baseline against fixture API before legacy removal; preserve current login/inventory/history behavior. |
 | 3 | `WEB-002` | Frontend | Frontend/contracts | Feature-sliced App Router structure and decomposed dashboard components with explicit loading/error/empty states and accessibility tests. |
 | 3 | `SDK-001` | Frontend + API | Contracts | OpenAPI-generated/versioned `packages/ts-sdk`, runtime boundary validation, stale-codegen CI failure, and migrated domains with no hand-written fetch calls. |
@@ -187,9 +188,9 @@ Phase 1 workstream Tickets:
 | `DOC-003` | #109 | https://github.com/quantumquirkxyz/DeepPharma/issues/109 |
 
 Tickets #105–#108 were merged in PRs #110, #112, #113, and #114. Tickets #115
-and #116 were merged in PRs #120 and #121. Ticket #117 remains active in PR
-#122. Ticket #123 is active on branch `issue/123-inventory-port-stabilization`
-and blocks Tickets #118–#119.
+and #116 were merged in PRs #120 and #121. Tickets #117 and #123 were merged
+in PRs #122 and #124. Ticket #118 is active on branch
+`issue/118-datasets-bounded-context`; Ticket #119 has not started.
 
 ## 9. Ticket #105 evidence
 
@@ -274,3 +275,17 @@ and blocks Tickets #118–#119.
   conflicts, session reuse, scoped DTOs, and join keys.
 - Datasets and risk remain unchanged; their migrations remain assigned to #118
   and #119 after #123.
+
+
+## 17. Ticket #118 evidence
+
+- Dataset inventory writes now use `InventoryWritePort`; direct inventory ORM
+  imports and the direct persistence implementation were removed from
+  `datasets.py`.
+- The port received one additive `#123 interface addition` to distinguish a
+  missing expected version from a stale version while preserving 422/409 API
+  behavior.
+- Real dataset-path tests verify `DATASET` append-only history and version
+  conflict behavior.
+- The five owned mypy errors are resolved; the full API baseline is now 20
+  errors.

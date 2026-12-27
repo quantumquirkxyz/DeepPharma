@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from ...domain.inventory.entities import inventory_state
 from ...domain.inventory.ports import (
+    InventoryExpectedVersionError,
     InventoryReadModel,
     InventoryVersionConflictError,
 )
@@ -60,7 +61,7 @@ class SqlAlchemyInventoryRepository:
             session.flush()
         else:
             if expected_version is None:
-                raise InventoryVersionConflictError(
+                raise InventoryExpectedVersionError(
                     "expected_version is required for inventory updates"
                 )
             result = session.execute(

@@ -20,6 +20,10 @@ class InventoryVersionConflictError(RuntimeError):
     """Raised when an inventory update does not match the expected version."""
 
 
+class InventoryExpectedVersionError(InventoryVersionConflictError):
+    """Raised when an existing row is updated without a valid expected version."""
+
+
 @runtime_checkable
 class InventoryWritePort(Protocol):
     """Transactional inventory write boundary for cross-context consumers."""
