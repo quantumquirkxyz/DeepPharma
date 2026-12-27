@@ -397,3 +397,23 @@ No wording was changed merely to make the checker count lower.
   errors** overall.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
+
+
+### EV-2026-12-27-018 — Ticket #119 risk and alerts bounded context
+
+- **Branch:** `issue/119-risk-alerts-bounded-context`
+- **Scope:** risk evaluation, prediction reads, alert reads, alert updates, and
+  alert history authorization through `InventoryReadPort`.
+- **Change:** removed the direct `InventarioActual` import and all inventory
+  joins from `risk.py`; risk queries now use stable inventory IDs returned by
+  the port.
+- **Port change:** none. The existing `InventoryReadModel` and
+  `inventory_join_keys()` contract expressed the joins without leaking
+  SQLAlchemy inventory semantics into `risk.py`.
+- **Isolation:** `baseline-rules-1` remains the deterministic fallback and was
+  not changed.
+- **Typing:** the eight owned risk/main errors are resolved; mypy reports **12
+  errors** overall.
+- **Datasets:** `datasets.py` was not modified.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.
