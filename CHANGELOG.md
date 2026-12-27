@@ -5,6 +5,10 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started Ticket #132 on `issue/132-migrate-catalog`: moved medicine and
+  health-center reads and catalog name resolution behind the generated
+  TypeScript SDK while preserving the existing filter-bar interface and
+  parent-owned auth/header sharing. Added mocked catalog SDK integration tests.
 - Started Ticket #133 on `issue/133-migrate-auth`: moved the login transport
   behind the generated TypeScript SDK while preserving the parent-owned token
   state and callback sharing boundary established by #137. Added mocked SDK

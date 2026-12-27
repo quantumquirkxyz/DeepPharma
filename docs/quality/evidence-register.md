@@ -13,6 +13,46 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-27-132 — Ticket #132 Catalog frontend SDK migration
+
+- **Branch:** `issue/132-migrate-catalog`
+- **Scope:** move medicine and health-center listing, applied catalog-name
+  resolution, and catalog transport behind `features/catalog/catalog-client.ts`;
+  no auth, inventory, or risk-alert feature implementation files were modified.
+- **Transport:** `loadCatalog` uses generated SDK `GET` operations for
+  `/api/v1/catalog/medicamentos` and `/api/v1/catalog/centros-salud`, preserving
+  the existing bearer token and abort signal supplied by `InventoryPanel`.
+- **Filter boundary:** `CatalogFilterBar` props and callbacks remain unchanged.
+  The parent still owns dashboard filter state and inventory query callbacks;
+  the catalog adapter only supplies catalog data and name resolution.
+- **Unit evidence:** mocked SDK integration tests verify both typed catalog
+  responses, both endpoint paths, bearer-header propagation, and selected-name
+  resolution; **9 web unit tests passed** across catalog, auth, and contract
+  suites.
+- **Integration evidence:** the unchanged #137 Playwright baseline passed
+  **8/8**, including the medicine/health-center filter workflow. API tests
+  passed **195 tests at 92% coverage**.
+- **Quality gates:** SDK drift check, web lint, full typecheck, production
+  build, and documentation check passed. The documentation check retained the
+  existing **58 advisory findings** with no correctness findings.
+- **Boundary:** inventory and risk-alert implementation folders were not
+  changed; their existing catalog data props and callbacks remain intact.
+- **Limitations:** local fixture-backed checks demonstrate repository behavior
+  only; they do not establish clinical validity, production readiness, or
+  external API compatibility.
+
+### OBS-2026-12-27 — Host activity attribution note
+
+- **Observation:** `/var/log/auth.log` records a passwordless `sudo` failure
+  on 2026-12-23 at 00:44:44 for `apt-get update`, followed by successful
+  `apt-get update` and `apt-get install -y libnspr4 libnss3` commands from
+  `pts/2` about 36 seconds later.
+- **Attribution boundary:** the command sequence is consistent with routine
+  browser/setup dependency installation, but the available session records do
+  not prove that the failed attempt came from this OpenCode session. It is
+  therefore retained as a minor open host observation, not treated as evidence
+  of external interference or as a blocking issue.
+
 ### EV-2026-12-27-133 — Ticket #133 Auth frontend SDK migration
 
 - **Branch:** `issue/133-migrate-auth`
