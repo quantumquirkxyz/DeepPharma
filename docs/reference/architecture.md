@@ -39,6 +39,10 @@ member.
   `application/auth`, and `infrastructure/auth`; `api/routers/auth.py` is the
   thin HTTP boundary. `app/auth.py` remains a compatibility export for
   existing non-auth routers until their own layering Tickets land.
+- Catalog is layered under `apps/api/app/domain/catalog`,
+  `application/catalog`, and `infrastructure/catalog`; `api/routers/catalog.py`
+  is the thin HTTP boundary. `app/catalog.py` remains a compatibility router
+  export while later bounded contexts are migrated.
 - SQLite supports local development. PostgreSQL-compatible configuration is
   supported by the API but is not validated by an integration service in this
   repository; production availability is not claimed.
