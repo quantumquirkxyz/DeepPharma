@@ -361,3 +361,20 @@ No wording was changed merely to make the checker count lower.
   dependency or source file changed.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
+
+
+### EV-2026-12-27-016 — Ticket #123 inventory cross-context port
+
+- **Branch:** `issue/123-inventory-port-stabilization`
+- **Base:** PR #122 inventory implementation branch; #123 is additive and does
+  not duplicate or modify #122's bounded-context extraction.
+- **Scope:** inventory port, SQLAlchemy adapter extension, contract tests, ADR,
+  and architecture documentation. `datasets.py` and `risk.py` were not modified.
+- **Contract:** caller-owned transactional write upsert with caller-supplied
+  `fuente`; scoped read DTO; and stable join identifiers for predictions/alerts.
+- **Tests:** contract tests cover DATASET history append, version conflict,
+  session reuse, scoped reads, DTO fields, and join keys.
+- **Typing:** mypy remains at **25 errors**; no regression or suppression was
+  introduced by the port.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.

@@ -14,12 +14,13 @@ real external-source delivery, or production deployment.
 
 ## Architecture map
 
-| Topic | Document | Evidence |
-|---|---|---|
-| System shape and boundaries | [System overview](system-overview.md) | [`system-overview.puml`](views/system-overview.puml) |
-| Stored entities and invariants | [Data model](data-model.md) | [`data-model.puml`](views/data-model.puml); SQLAlchemy models and Alembic migrations |
-| Jobs and local execution | [Execution plane](execution.md) | [`execution.puml`](views/execution.puml); `layered-execution-plane.json` |
-| First web-platform frontend | [Web platform frontend architecture](web-platform-frontend-architecture.md) | Route, module, interaction, accessibility and test handoff |
+| Topic                          | Document                                                                    | Evidence                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| System shape and boundaries    | [System overview](system-overview.md)                                       | [`system-overview.puml`](views/system-overview.puml)                                 |
+| Stored entities and invariants | [Data model](data-model.md)                                                 | [`data-model.puml`](views/data-model.puml); SQLAlchemy models and Alembic migrations |
+| Jobs and local execution       | [Execution plane](execution.md)                                             | [`execution.puml`](views/execution.puml); `layered-execution-plane.json`             |
+| First web-platform frontend    | [Web platform frontend architecture](web-platform-frontend-architecture.md) | Route, module, interaction, accessibility and test handoff                           |
+| Inventory cross-context port   | [Inventory cross-context port](inventory-cross-context-port.md)             | `app/domain/inventory/ports.py`; port contract tests                                 |
 
 ## Accepted decisions applied here
 
@@ -40,6 +41,8 @@ real external-source delivery, or production deployment.
   documented local setup and simulated seams.
 - [ADR-009](../decisions/ADR-009-web-platform-first-release.md) defines the
   first web-platform release boundary.
+- [ADR-010](ADR-010-inventory-cross-context-port.md) defines the transactional
+  inventory port for cross-context dataset and risk/alert consumers.
 
 The architecture is informative; accepted decisions and contracts remain
 normative. When this page conflicts with implementation or accepted decisions,
