@@ -42,6 +42,6 @@ quality policies are normative. Reports and drafts cannot override them.
 ## Foundation documents
 
 - [`documentation-policy.md`](documentation-policy.md)
-- [`documentation-migration-inventory.md`](documentation-migration-inventory.md)
+- [`documentation-manifest.json`](documentation-manifest.json)
 - [`decisions/README.md`](decisions/README.md)
 - [`reference/documentation-validation.md`](reference/documentation-validation.md)
