@@ -420,3 +420,23 @@ No wording was changed merely to make the checker count lower.
 - **Datasets:** `datasets.py` was not modified.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
+
+
+### EV-2026-12-27-019 — Ticket #127 / TYPE-002 mypy debt closure
+
+- **Issue:** #127 under Milestone #17; parent TYPE-001 is #111.
+- **Branch:** `issue/type-002-close-mypy-debt`, created fresh from `main`.
+- **Scope:** fixed the three trivial findings and nine design-decision findings
+  in the five owned modules: `worker.py`, `ml_pipeline.py`, `jobs_api.py`,
+  `model_registry.py`, and `security_hardening.py`.
+- **Registry typing:** replaced the untyped registry alias with a typed
+  SQLAlchemy `DeclarativeBase` sharing application metadata.
+- **Session typing:** `AccessDeniedRecorder` now uses a typed SQLAlchemy
+  `Session` factory with explicit optional-factory narrowing.
+- **Suppressions:** no new `type: ignore` suppressions were added.
+- **Typing:** mypy reports **0 errors**; `typecheck:all` exits successfully.
+- **Verification:** 195 API tests + 5 web tests pass at 92% coverage; Ruff,
+  build, gitleaks, pip-audit, and the documentation gate pass with the existing
+  58 advisory documentation findings.
+- **Status:** implementation evidence recorded; PR creation and TYPE-001 closure
+  are the remaining delivery steps.
