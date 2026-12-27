@@ -7,11 +7,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
 from .api.routers.auth import router as auth_router
+from .api.routers.inventory import router as inventory_router
 from .catalog import router as catalog_router
 from .data_pipeline import pipeline_router
 from .database import SessionLocal
 from .datasets import router as datasets_router
-from .inventory import router as inventory_router
 from .jobs_api import router as jobs_router
 from .ml_pipeline import ml_pipeline_router
 from .observability import SecurityObserver
