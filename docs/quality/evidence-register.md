@@ -205,6 +205,24 @@ No wording was changed merely to make the checker count lower.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
 
+### EV-2026-12-27-014 — Ticket #116 catalog bounded context
+
+- **Branch:** `issue/116-catalog-bounded-context`
+- **Scope:** catalog extraction only; auth, inventory, datasets, and risk
+  implementation files were not modified.
+- **Change:** added catalog domain entities, application list use cases,
+  infrastructure SQLAlchemy repository, and a thin `api/routers/catalog.py`;
+  retained `app/catalog.py` as a compatibility router export.
+- **Authorization boundary:** catalog routes continue to require the central
+  auth dependency with `inventory:read`; application use cases return no
+  entries without authorized center IDs.
+- **Tests:** **185 passed** including 3 new catalog application tests; total
+  coverage is **92%**.
+- **Typing:** Ruff passes. Mypy reports **31 errors**, down from 33; the owned
+  `app/catalog.py:16,28` errors are resolved without suppressions.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.
+
 ### EV-2026-12-27-013 — Ticket #115 auth bounded context
 
 - **Branch:** `issue/115-auth-bounded-context`

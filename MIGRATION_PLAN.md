@@ -1,6 +1,6 @@
 # DeepPharma Migration Plan
 
-**Status:** Phase 2 in progress — Ticket #115 only
+**Status:** Phase 2 in progress — Ticket #116 only
 **Owner:** Orchestrator
 **Date:** 2026-12-27
 **Scope:** Refactoring and hardening directive supplied for this repository
@@ -83,6 +83,7 @@ an authorized contract and implementation Ticket exist.
 | 2 | `API-005` | Backend/API + QA | Contracts/verification | Strict typing, Ruff, migration upgrade/downgrade/upgrade gate, and disposable live PostgreSQL evidence. |
 | 2 | `TYPE-001` → **#111** | Backend/API + QA | Backend layering | Resolve the 35-error mypy baseline with explicit dispositions for trivial, design-decision, and layering-resolved findings; no silent suppressions. |
 | 2 | `API-001-AUTH` → **#115** | Backend/API | Backend layering | **In progress.** Layer auth into domain/application/infrastructure boundaries, preserve central scope enforcement, add application tests, and resolve `app/main.py:147,176`. |
+| 2 | `API-002-CATALOG` → **#116** | Backend/API | Backend layering | **In progress.** Layer catalog into domain/application/infrastructure boundaries, preserve `/api/v1/catalog` behavior, add application tests, and resolve `app/catalog.py:16,28`. |
 | 3 | `WEB-001` | Frontend | Frontend/contracts | Playwright baseline against fixture API before legacy removal; preserve current login/inventory/history behavior. |
 | 3 | `WEB-002` | Frontend | Frontend/contracts | Feature-sliced App Router structure and decomposed dashboard components with explicit loading/error/empty states and accessibility tests. |
 | 3 | `SDK-001` | Frontend + API | Contracts | OpenAPI-generated/versioned `packages/ts-sdk`, runtime boundary validation, stale-codegen CI failure, and migrated domains with no hand-written fetch calls. |
@@ -183,9 +184,9 @@ Phase 1 workstream Tickets:
 | `FOUND-001-PRECOMMIT` | #108 | https://github.com/quantumquirkxyz/DeepPharma/issues/108 |
 | `DOC-003` | #109 | https://github.com/quantumquirkxyz/DeepPharma/issues/109 |
 
-Tickets #105–#108 were merged in PRs #110, #112, #113, and #114. Ticket #115 is
-active on branch `issue/115-auth-bounded-context`; Tickets #116–#119 have not
-started.
+Tickets #105–#108 were merged in PRs #110, #112, #113, and #114. Ticket #115
+was merged in PR #120. Ticket #116 is active on branch
+`issue/116-catalog-bounded-context`; Tickets #117–#119 have not started.
 
 ## 9. Ticket #105 evidence
 
@@ -235,3 +236,14 @@ started.
   errors, with the remaining errors owned by TYPE-001 and later Tickets.
 - Existing modules `catalog.py`, `inventory.py`, `datasets.py`, and `risk.py`
   were not modified.
+
+
+## 14. Ticket #116 evidence
+
+- Catalog logic now has domain entities, application list use cases,
+  infrastructure SQLAlchemy queries, and a thin catalog router.
+- `app/catalog.py` remains a compatibility export for the router.
+- The two owned mypy errors are resolved; the full API mypy baseline is now 31
+  errors.
+- Existing auth, inventory, datasets, and risk implementation files were not
+  modified.

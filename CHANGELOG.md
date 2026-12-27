@@ -31,3 +31,6 @@ evidence only and do not imply clinical validity or production readiness.
 - Started Ticket #115 on `issue/115-auth-bounded-context`: extracted auth into
   domain/application/infrastructure layers with a thin router and preserved
   compatibility exports for unchanged modules.
+- Started Ticket #116 on `issue/116-catalog-bounded-context`: extracted catalog
+  queries into domain/application/infrastructure layers with application tests
+  and preserved the existing `/api/v1/catalog` routes.
