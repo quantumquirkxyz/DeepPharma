@@ -37,3 +37,6 @@ SQLAlchemy repository implements these ports.
   ORM queries.
 - The port may evolve after real consumer migrations, but changes must preserve
   transaction ownership, version checks, and append-only history.
+- The distinct expected-version error added during #118 is an additive
+  `#123 interface addition` required to preserve the dataset API's 422 versus
+  409 behavior.

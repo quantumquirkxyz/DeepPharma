@@ -378,3 +378,22 @@ No wording was changed merely to make the checker count lower.
   introduced by the port.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
+
+
+### EV-2026-12-27-017 — Ticket #118 datasets bounded context
+
+- **Branch:** `issue/118-datasets-bounded-context`
+- **Scope:** datasets migration to `InventoryWritePort`; `risk.py` was not
+  modified.
+- **Change:** removed direct `InventarioActual`/`RegistroInventario` imports and
+  direct inventory persistence logic from `datasets.py`; dataset ingestion now
+  reuses the caller-owned transaction through the port.
+- **Port change:** added `InventoryExpectedVersionError` as an additive
+  `#123 interface addition` so datasets preserves its existing 422 missing-version
+  and 409 stale-version behavior.
+- **Tests:** real dataset API-path tests verify DATASET history append and
+  version conflict behavior.
+- **Typing:** the five owned dataset errors are resolved; mypy reports **20
+  errors** overall.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.

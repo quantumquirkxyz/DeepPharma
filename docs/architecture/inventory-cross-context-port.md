@@ -12,7 +12,9 @@ The inventory domain exposes a `Protocol` with two consumer-facing shapes:
 
 - `InventoryWritePort.upsert_with_history(...)` accepts a caller-owned session,
   performs an upsert with optimistic version checking, and appends a history
-  row using the caller-supplied `fuente`.
+  row using the caller-supplied `fuente`. It distinguishes a missing expected
+  version from a stale expected version so consumers can preserve their
+  endpoint-specific error contracts.
 - `InventoryReadPort.scoped_inventory(...)` returns stable
   `InventoryReadModel` DTOs for authorized centers.
 - `InventoryReadPort.inventory_join_keys(...)` returns the same stable

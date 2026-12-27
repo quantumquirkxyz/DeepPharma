@@ -40,3 +40,6 @@ evidence only and do not imply clinical validity or production readiness.
 - Started Ticket #123 on `issue/123-inventory-port-stabilization`: defined
   inventory cross-context write/read/join ports and adapter contract tests without
   modifying datasets.py or risk.py.
+- Started Ticket #118 on `issue/118-datasets-bounded-context`: migrated
+  dataset inventory writes through `InventoryWritePort` and added real-path
+  append-only/version-conflict tests.
