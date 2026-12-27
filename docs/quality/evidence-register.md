@@ -13,6 +13,37 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-27-133 — Ticket #133 Auth frontend SDK migration
+
+- **Branch:** `issue/133-migrate-auth`
+- **Scope:** replace the handwritten login request with the generated
+  `@deeppharma/ts-sdk` client; no catalog, inventory, or risk-alert feature
+  implementation files were modified.
+- **Transport:** `features/auth/auth-client.ts` calls the generated
+  `POST /api/v1/token` operation with the schema-required URL-encoded body and
+  returns only the access token to the existing parent callback.
+- **Sharing preserved:** `InventoryPanel.tsx` remains the owner of the local
+  React `token` state. Its derived bearer headers and callback closures remain
+  the existing sharing mechanism for all decomposed feature components; no
+  context, global store, persistence layer, JWT-claim decoder, or refresh
+  mechanism was introduced because none existed in the migrated scope.
+- **Unit evidence:** mocked SDK transport tests cover successful login,
+  URL-encoded request construction, and invalid credentials with a 401
+  rejection; **7 web unit tests passed** across the auth and existing contract
+  suites.
+- **Integration evidence:** the unchanged Playwright baseline passed **8/8**,
+  including the authorized login flow and authentication failure behavior.
+  API tests passed **195 tests at 92% coverage**.
+- **Quality gates:** SDK drift check, web lint, full typecheck, and production
+  build passed. Documentation check retained the existing **58 advisory
+  findings** with no correctness findings.
+- **Boundary:** the current API exposes no refresh operation and the previous
+  frontend had no token storage or JWT scope-derived gating; this Ticket did
+  not invent those behaviors or reach into SDK internals.
+- **Limitations:** local checks demonstrate repository and fixture-backed
+  behavioral compatibility only; they do not establish clinical validity,
+  production readiness, or external identity-provider compatibility.
+
 ### EV-2026-12-27-139 — Ticket #139 documentation correctness
 
 - **Branch:** `issue/139-fix-documentation-correctness`
@@ -76,6 +107,7 @@ compatibility.
 - **Limitations:** local fixture-backed browser evidence demonstrates
   equivalence of the current UI behavior only. It does not validate clinical
   interpretation, production readiness, or external API compatibility.
+
 ### EV-2026-12-27-134 — Ticket #134 TypeScript SDK generation
 
 - **Branch:** `issue/134-generate-ts-sdk`
@@ -90,7 +122,7 @@ compatibility.
   task and the `.github/workflows/sdk-drift.yml` job.
 - **Commands:** `bun run ts-sdk:check`; `bun run --cwd packages/ts-sdk typecheck`;
   `bun test packages/ts-sdk/test`; `uv run pytest --cov=app
-  --cov-report=term-missing` from `apps/api`; `bun test test`, `bun run lint`,
+--cov-report=term-missing` from `apps/api`; `bun test test`, `bun run lint`,
   `bun run typecheck`, and `bun run build` from `apps/web`.
 - **Actual:** SDK drift check passed; SDK typecheck passed; 2 SDK unit tests
   passed; API **195 passed** at **92% coverage**; web **5 unit tests passed**;

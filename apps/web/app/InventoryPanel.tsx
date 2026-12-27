@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "./PresentationPrimitives";
 import { AuthPanel } from "../features/auth/AuthPanel";
+import { login as loginWithApi } from "../features/auth/auth-client";
 import { CatalogFilterBar } from "../features/catalog/CatalogFilterBar";
 import { InventoryFeature } from "../features/inventory/InventoryFeature";
 import { RiskAlertsFeature } from "../features/risk-alerts/RiskAlertsFeature";
@@ -305,13 +306,12 @@ export function InventoryPanel() {
     event.preventDefault();
     setAuthMessage("");
     try {
-      const response = await fetch(`${apiUrl}/token`, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ username, password }),
+      const accessToken = await loginWithApi({
+        baseUrl: apiUrl,
+        username,
+        password,
       });
-      const data = await readResponse<{ access_token: string }>(response);
-      setToken(data.access_token);
+      setToken(accessToken);
     } catch {
       setAuthMessage("Credenciales inválidas o servicio no disponible.");
     }
