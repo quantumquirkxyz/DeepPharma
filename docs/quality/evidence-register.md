@@ -13,6 +13,32 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-27-137 — Ticket #137 InventoryPanel decomposition
+
+- **Branch:** `issue/137-decompose-inventory-panel`
+- **Scope:** Playwright equivalence coverage and structural extraction of auth,
+  catalog, inventory, and risk/alerts UI; no ts-sdk migration.
+- **Baseline:** the expanded Playwright suite was committed before component
+  changes and passed **8/8** against the original `InventoryPanel.tsx`.
+- **Change:** extracted `AuthPanel`, `CatalogFilterBar`, `InventoryFeature`,
+  `RiskAlertsFeature`, and `RiskSummaryChart` under `apps/web/features/`;
+  documented their props and residual composition coupling in
+  `docs/architecture/web-feature-boundaries.md`.
+- **Transport boundary:** existing fetch URLs, request methods, headers,
+  abort controllers, loading/error handling, and mutation behavior remain in
+  `InventoryPanel.tsx`; no `packages/ts-sdk` import was added.
+- **After extraction:** the same **8/8** Playwright tests passed without
+  behavior-specific assertion changes. Web unit tests, lint, typecheck, and
+  production build passed.
+- **Residual coupling:** parent-owned token, dashboard `Promise.all`, shared
+  loading/error state, filter state, abort controllers, page layout, and
+  catalog/inventory lookup maps passed to risk-alerts remain intentionally
+  shared to preserve current transport and observable behavior.
+- **Status:** implementation evidence recorded; PR review is pending.
+- **Limitations:** local fixture-backed browser evidence demonstrates
+  equivalence of the current UI behavior only. It does not validate clinical
+  interpretation, production readiness, or external API compatibility.
+
 ### EV-2026-12-27-001 — Phase 0 swarm audit
 
 - **Revision:** `e68086d` (`main`)
