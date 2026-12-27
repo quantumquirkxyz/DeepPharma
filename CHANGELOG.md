@@ -5,6 +5,10 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started Ticket #133 on `issue/133-migrate-auth`: moved the login transport
+  behind the generated TypeScript SDK while preserving the parent-owned token
+  state and callback sharing boundary established by #137. Added mocked SDK
+  integration tests for successful and rejected authentication.
 - Started Ticket #139 on `issue/139-fix-documentation-correctness` from a
   pre-existing uncommitted draft found in the `main` worktree. The draft was
   audited and completed: documentation navigation, manifest, test catalog, and
