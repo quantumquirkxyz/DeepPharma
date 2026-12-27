@@ -42,7 +42,6 @@ const STATUS_VOCABULARY = new Set([
 ]);
 const NORMATIVE_PATHS = new Set([
   "docs/documentation-policy.md",
-  "docs/documentation-migration-inventory.md",
   "docs/reference/documentation-validation.md",
   "docs/decisions/README.md",
 ]);

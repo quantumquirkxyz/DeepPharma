@@ -9,7 +9,6 @@ validation records for the repository.
 - [`document-control.md`](document-control.md)
 - [`documentation-audit.md`](documentation-audit.md)
 - [`final-consistency-review.md`](final-consistency-review.md)
-- [`governance-evidence-baseline-provenance.md`](governance-evidence-baseline-provenance.md)
 - [`refinement-baseline.md`](refinement-baseline.md)
 - [`refinement-reconciliation-20261126.md`](refinement-reconciliation-20261126.md)
 - [`tracker-design.md`](tracker-design.md)

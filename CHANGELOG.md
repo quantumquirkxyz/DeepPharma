@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started Ticket #139 on `issue/139-fix-documentation-correctness` from a
+  pre-existing uncommitted draft found in the `main` worktree. The draft was
+  audited and completed: documentation navigation, manifest, test catalog, and
+  stale current-state claims are now verified against the repository tree and
+  current test evidence. The 58 advisory DOC-003 findings remain unchanged.
 - Started Ticket #137 on `issue/137-decompose-inventory-panel`: added an
   8-test Playwright equivalence baseline before extracting auth, catalog,
   inventory, and risk/alerts components under `apps/web/features/`. Existing
@@ -51,14 +56,12 @@ evidence only and do not imply clinical validity or production readiness.
   evaluation, prediction, and alert inventory access through `InventoryReadPort`
   while preserving the deterministic baseline fallback.
 
-
 - Closed Phase 2 backend layering functionally after merging Tickets #115–#119
   and #123 in PRs #120, #121, #122, #124, #125, and #126: **195 API tests +
   5 web tests**, **92% coverage**, and mypy reduced from **35 to 12 errors**.
   All 23 layering-deferred errors were resolved across the five Tickets with
   **0 regressions introduced**; the remaining 12 TYPE-001 findings are the
   original design-decision and trivial candidates.
-
 
 - Started Ticket #127 / TYPE-002 on `issue/type-002-close-mypy-debt`: fixed
   the remaining 12 TYPE-001 mypy findings across worker, ML pipeline, jobs API,

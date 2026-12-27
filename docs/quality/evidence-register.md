@@ -13,6 +13,44 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-27-139 — Ticket #139 documentation correctness
+
+- **Branch:** `issue/139-fix-documentation-correctness`
+- **Origin:** the branch was created from `main` while `main` contained an
+  uncommitted documentation draft. The draft's origin could not be identified
+  from Git metadata; it is explicitly treated as candidate work, not prior
+  evidence.
+- **Scope:** complete and verify the 11 broken-link repairs, restore the
+  documentation manifest, validate the CP test catalog, and correct stale
+  current-state claims.
+- **History review:** the removed targets were deleted in the documentation
+  purge commit `e68086d` or were never recreated. Active replacements point to
+  maintained content: the manifest, tutorials index, tracker design, migration
+  plan, and the restored scenario-derived test catalog. Obsolete agent examples
+  and legacy governance/release artifacts remain removed rather than being
+  recreated as placeholders.
+- **Manifest:** regenerated from the current `docs/` tree excluding
+  `docs/_local-books/`; it contains **140 files**, including
+  `docs/architecture/web-feature-boundaries.md`.
+- **Test catalog:** contains **87 unique `CP-*` IDs**, exactly matching the
+  87 scenario references for `CU-01` through `CU-19` in
+  `docs/requirements/scenario-catalog.md`.
+- **Current-state verification:** migrations `018_model_registry.py`,
+  `019_drift_observations.py`, and the current head `020_access_denied_events.py`
+  exist; the current test run records **195 API tests at 92% coverage**, **5 web
+  unit tests**, and **8 Playwright tests**.
+- **Documentation gate:** `npm run docs:check` reports **0 broken-link or
+  manifest findings** and the unchanged **58 advisory findings**: 50 scope,
+  3 research, and 5 status-vocabulary findings.
+- **Test-runner review:** repository history shows #118 is the datasets
+  bounded-context Ticket and PR #114 is pre-commit quality hooks, not a
+  conflicting web test-runner implementation. The Bun config is therefore
+  retained as a targeted discovery guard, while `test:e2e` remains a
+  backwards-compatible alias for the root `e2e` command.
+- **Limitations:** local checks do not establish clinical validity, production
+  readiness, external security assurance, or compatibility with external
+  organizations.
+
 ### EV-2026-12-27-137 — Ticket #137 InventoryPanel decomposition
 
 - **Branch:** `issue/137-decompose-inventory-panel`
@@ -79,7 +117,7 @@ until a clean run records commands, revision, environment, result, and output.
   `apps/web`; and `npm run docs:check` from the repository root
 - **Expected:** record a reproducible current baseline without overstating
   readiness
-- **Actual:** API **179 passed**, total coverage **91%**. Web lint, TypeScript,
+- **Actual:** API **195 passed**, total coverage **92%**. Web lint, TypeScript,
   and production build **passed**. Web `bun test` **failed** because
   `e2e/inventory-panel.spec.ts` loads Playwright hooks under Bun's unit-test
   runner (`Playwright Test did not expect test.beforeEach() to be called here`);
@@ -115,7 +153,7 @@ until a clean run records commands, revision, environment, result, and output.
   `docs/documentation-manifest.json`, 50 scope-token findings, 3 research-token
   findings, and 5 status-vocabulary findings (**70 total**).
 - **After:** all 11 relative-link findings are fixed and the manifest now
-  contains 137 current documentation files. The checker reports **58 advisory
+  contains 140 current documentation files. The checker reports **58 advisory
   findings**: 50 scope-token, 3 research-token, and 5 status-vocabulary. No
   advisory finding is marked resolved.
 - **Verification:** `npm run docs:check` now exits successfully because its
@@ -126,34 +164,34 @@ until a clean run records commands, revision, environment, result, and output.
 
 Every resolved correctness finding has an explicit before/after below.
 
-| Finding | Before | After |
-|---|---|---|
-| `docs/README.md` foundation inventory | Link to missing `documentation-migration-inventory.md` | Link to the generated `documentation-manifest.json` |
-| `docs/engineering/README.md` governance artifact | Link to missing `governance-evidence-baseline-provenance.md` | Removed the unavailable artifact from the active index |
-| `docs/guides/README.md` task directory | Links to missing `../how-to/` and `how-to.md` | Link to existing `../tutorials/README.md` |
-| `docs/quality/README.md` test catalog | Link to missing `test-catalog.md` | Restored `test-catalog.md` from the requirements ledger and restored the active index link |
-| `docs/quality/README.md` release evidence | Link to missing `release-evidence-2026-12-09.md` | Link to existing `MIGRATION_PLAN.md`, which records current evidence and blockers |
-| `docs/reference/agents/README.md` issue tracker | Link to missing `issue-tracker.md` | Link to existing `docs/engineering/tracker-design.md` |
-| `docs/reference/agents/examples/README.md` PR body | Link to missing `pr-body-good.md` | Removed unavailable example from the active index |
-| `docs/reference/agents/examples/README.md` review plan | Link to missing `review-fix-plan-good.md` | Removed unavailable example from the active index |
-| `docs/reference/agents/examples/README.md` ticket example | Link to missing `ticket-good.md` | Removed unavailable example from the active index |
-| `docs/engineering/documentation-audit.md` manifest | Link to missing `../documentation-manifest.json` | Added `docs/documentation-manifest.json` with 137 current entries |
-| `README.md` tracker frontier | Links to deleted GitHub issues `#25` and `#28` | Replaced with an explicit note that the references were deleted and Ticket status must be restored |
+| Finding                                                   | Before                                                       | After                                                                                              |
+| --------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `docs/README.md` foundation inventory                     | Link to missing `documentation-migration-inventory.md`       | Link to the generated `documentation-manifest.json`                                                |
+| `docs/engineering/README.md` governance artifact          | Link to missing `governance-evidence-baseline-provenance.md` | Removed the unavailable artifact from the active index                                             |
+| `docs/guides/README.md` task directory                    | Links to missing `../how-to/` and `how-to.md`                | Link to existing `../tutorials/README.md`                                                          |
+| `docs/quality/README.md` test catalog                     | Link to missing `test-catalog.md`                            | Restored `test-catalog.md` from the requirements ledger and restored the active index link         |
+| `docs/quality/README.md` release evidence                 | Link to missing `release-evidence-2026-12-09.md`             | Link to existing `MIGRATION_PLAN.md`, which records current evidence and blockers                  |
+| `docs/reference/agents/README.md` issue tracker           | Link to missing `issue-tracker.md`                           | Link to existing `docs/engineering/tracker-design.md`                                              |
+| `docs/reference/agents/examples/README.md` PR body        | Link to missing `pr-body-good.md`                            | Removed unavailable example from the active index                                                  |
+| `docs/reference/agents/examples/README.md` review plan    | Link to missing `review-fix-plan-good.md`                    | Removed unavailable example from the active index                                                  |
+| `docs/reference/agents/examples/README.md` ticket example | Link to missing `ticket-good.md`                             | Removed unavailable example from the active index                                                  |
+| `docs/engineering/documentation-audit.md` manifest        | Link to missing `../documentation-manifest.json`             | Added `docs/documentation-manifest.json` with 140 current entries                                  |
+| `README.md` tracker frontier                              | Links to deleted GitHub issues `#25` and `#28`               | Replaced with an explicit note that the references were deleted and Ticket status must be restored |
 
 #### B. Stale implementation claims
 
 These were correctness issues found by comparing documentation with tracked
 files and current evidence. Each correction shows the before and after.
 
-| Document | Before | After |
-|---|---|---|
-| `README.md` | Claimed “dataset workspace and administrative users/roles panels” exist in the web product | States that reports/exports and administrative surfaces are API read surfaces; the web dashboard remains inventory/risk-focused, with full web route groups incomplete |
-| `README.md` | Listed model registry/drift as migration `012` | Identifies migrations `018`–`019` |
-| `README.md` | Listed assigned-center scope enforcement as incomplete | Keeps only retention/incident-response controls as incomplete; local scope enforcement remains documented as implemented |
-| `docs/requirements/traceability-matrix.md` | Referenced nonexistent `apps/web/app/WorkspacePanels.tsx` and claimed verified reports/datasets/users frontend panels with 7 tests | References tracked web files and states that full dataset/reports/alerts/admin web routes are not implemented; records 5 unit tests |
-| `docs/requirements/traceability-matrix.md` | Reported 105 API tests with no coverage recorded | Reports the current verified baseline: 179 API tests and 91% total coverage |
-| `docs/engineering/documentation-audit.md` | Claimed 189 files and 149 Markdown files | Reports the current manifest: 136 files and 100 Markdown files |
-| `docs/engineering/final-consistency-review.md` | Historical implementation-gap statements had no superseded marker | Adds a historical/superseded notice pointing to the current evidence register |
+| Document                                       | Before                                                                                                                             | After                                                                                                                                                                  |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `README.md`                                    | Claimed “dataset workspace and administrative users/roles panels” exist in the web product                                         | States that reports/exports and administrative surfaces are API read surfaces; the web dashboard remains inventory/risk-focused, with full web route groups incomplete |
+| `README.md`                                    | Listed model registry/drift as migration `012`                                                                                     | Identifies migrations `018`–`019`                                                                                                                                      |
+| `README.md`                                    | Listed assigned-center scope enforcement as incomplete                                                                             | Keeps only retention/incident-response controls as incomplete; local scope enforcement remains documented as implemented                                               |
+| `docs/requirements/traceability-matrix.md`     | Referenced nonexistent `apps/web/app/WorkspacePanels.tsx` and claimed verified reports/datasets/users frontend panels with 7 tests | References tracked web files and states that full dataset/reports/alerts/admin web routes are not implemented; records 5 unit tests                                    |
+| `docs/requirements/traceability-matrix.md`     | Reported 105 API tests with no coverage recorded                                                                                   | Reports the current verified baseline: 195 API tests and 92% total coverage                                                                                            |
+| `docs/engineering/documentation-audit.md`      | Claimed 189 files and 149 Markdown files                                                                                           | Reports the current manifest: 140 files and 104 Markdown files                                                                                                         |
+| `docs/engineering/final-consistency-review.md` | Historical implementation-gap statements had no superseded marker                                                                  | Adds a historical/superseded notice pointing to the current evidence register                                                                                          |
 
 #### C. Formatting/lint-only findings deferred
 
@@ -165,8 +203,8 @@ The 58 remaining findings are not marked resolved:
 
 They are advisory under `scripts/check-docs.mjs` and do not block Phase 1.
 They are deferred to a dedicated documentation-vocabulary Ticket (`DOC-003`,
-  provisional only) because changing accepted domain vocabulary would alter
-  traceability and may damage the repository's scope boundaries.
+provisional only) because changing accepted domain vocabulary would alter
+traceability and may damage the repository's scope boundaries.
 No wording was changed merely to make the checker count lower.
 
 ### EV-2026-12-27-005 — GitHub Phase 1 tracker artifacts
@@ -329,7 +367,7 @@ No wording was changed merely to make the checker count lower.
   only the JavaScript workspace discovered by Turbo.
 - **Verification:** `bun run build:all` ran two Turbo tasks
   (`deeppharma-web:build` and `//:api:build`) and both passed; `bun run
-  lint:all` ran both web ESLint and API Ruff and passed; `bun run test:all` ran
+lint:all` ran both web ESLint and API Ruff and passed; `bun run test:all` ran
   the web suite (**5 passed**) and API suite (**179 passed at 91% coverage**)
   and passed. `bun install --frozen` passed.
 - **Typecheck behavior:** `bun run typecheck:all` invoked both the web
@@ -356,7 +394,7 @@ No wording was changed merely to make the checker count lower.
 ### EV-2026-12-27-009 — TYPE-001 mypy triage
 
 - **Command:** `UV_PROJECT_ENVIRONMENT=/tmp/opencode/deepharma-api-compat uv run
-  --with mypy mypy app`
+--with mypy mypy app`
 - **Result:** **35 errors in 10 files**, unchanged from the PR #110 baseline.
 - **Classification:** 3 trivial candidates (all outside #105 configuration
   scope), 9 design-decision findings, and 23 findings expected to resolve during
@@ -388,7 +426,6 @@ No wording was changed merely to make the checker count lower.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
 
-
 ### EV-2026-12-27-016 — Ticket #123 inventory cross-context port
 
 - **Branch:** `issue/123-inventory-port-stabilization`
@@ -404,7 +441,6 @@ No wording was changed merely to make the checker count lower.
   introduced by the port.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
-
 
 ### EV-2026-12-27-017 — Ticket #118 datasets bounded context
 
@@ -423,7 +459,6 @@ No wording was changed merely to make the checker count lower.
   errors** overall.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
-
 
 ### EV-2026-12-27-018 — Ticket #119 risk and alerts bounded context
 
@@ -446,7 +481,6 @@ No wording was changed merely to make the checker count lower.
 - **Datasets:** `datasets.py` was not modified.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
-
 
 ### EV-2026-12-27-019 — Ticket #127 / TYPE-002 mypy debt closure
 

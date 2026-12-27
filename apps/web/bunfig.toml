@@ -1,0 +1,7 @@
+[test]
+# Playwright suites are owned by `bun run e2e`, never by `bun test`.
+pathIgnorePatterns = [
+  "e2e/**",
+  "**/*.e2e.*",
+  "playwright/**",
+]

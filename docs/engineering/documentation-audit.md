@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-10
 **Scope:** current `docs/` tree after the documentation purge
 **Method:** deterministic inventory, relative-link review, manifest reconciliation,
-and preservation check for the nine local-only books
+and preservation check for the six local-only books
 **Status:** completed with known non-blocking policy findings
 
 ## 1. Executive result
@@ -14,7 +14,7 @@ technical constraints remain in the current requirements, design, architecture,
 decisions, quality, and specification documents. CU-06, its rules, acceptance
 criteria, and scenario tests remain in the technical requirements tree.
 
-The nine third-party books remain preserved, unconverted, under
+The six third-party books remain preserved, unconverted, under
 `docs/_local-books/`. They are local reference material, are not project
 documentation, and are not runtime inputs.
 
@@ -23,34 +23,34 @@ documentation, and are not runtime inputs.
 The complete inventory is generated in
 [`../documentation-manifest.json`](../documentation-manifest.json).
 
-| Format | Count |
-|---|---:|
-| Markdown | 149 |
-| PDF books | local-only |
-| PlantUML | 17 |
-| SVG | 14 |
-| JSON | 7 |
-| HTML | 1 |
-| MJS | 1 |
-| **Tracked documentation files** | **189** |
+| Format                          |      Count |
+| ------------------------------- | ---------: |
+| Markdown                        |        104 |
+| PDF books                       | local-only |
+| PlantUML                        |         17 |
+| SVG                             |         14 |
+| JSON                            |          3 |
+| HTML                            |          1 |
+| MJS                             |          1 |
+| **Tracked documentation files** |    **140** |
 
 The manifest is the level-0 map and must change in the same revision as any
 document addition, removal, or rename.
 
 ## 3. Current areas
 
-| Area | Canonical content |
-|---|---|
-| `requirements/` | Actors, requirements, rules, use cases, scenarios, and traceability |
-| `analysis/` | Use-case review and VOPC analysis |
-| `design/` | UML diagrams, prototypes, and realizations |
-| `architecture/` | Local baseline, views, data, quality, and risks |
-| `decisions/` | Architectural decisions |
-| `quality/` | Test plan, catalog, and evidence |
-| `engineering/` | Governance, controls, and audits |
-| `_local-books/` | Local-only third-party reference books |
-| `spec/` | SDD constitution, specification, plan, and tasks |
-| `operations/`, `security/`, `implementation/` | Operational and technical boundaries |
+| Area                                          | Canonical content                                                   |
+| --------------------------------------------- | ------------------------------------------------------------------- |
+| `requirements/`                               | Actors, requirements, rules, use cases, scenarios, and traceability |
+| `analysis/`                                   | Use-case review and VOPC analysis                                   |
+| `design/`                                     | UML diagrams, prototypes, and realizations                          |
+| `architecture/`                               | Local baseline, views, data, quality, and risks                     |
+| `decisions/`                                  | Architectural decisions                                             |
+| `quality/`                                    | Test plan, catalog, and evidence                                    |
+| `engineering/`                                | Governance, controls, and audits                                    |
+| `_local-books/`                               | Local-only third-party reference books                              |
+| `spec/`                                       | SDD constitution, specification, plan, and tasks                    |
+| `operations/`, `security/`, `implementation/` | Operational and technical boundaries                                |
 
 ## 4. Purge reconciliation
 
@@ -76,16 +76,16 @@ node scripts/check-docs.mjs enforce
 
 Relevant results:
 
-| Check | Result |
-|---|---|
-| Relative Markdown links | PASS |
-| Manifest missing/stale entries | PASS |
-| Manifest file count | PASS (`189`) |
-| Nine books preserved locally | PASS |
-| Blocking documentation gate | PASS (no blocking findings) |
+| Check                          | Result                      |
+| ------------------------------ | --------------------------- |
+| Relative Markdown links        | PASS                        |
+| Manifest missing/stale entries | PASS                        |
+| Manifest file count            | PASS (`140`)                |
+| Six books preserved locally    | PASS                        |
+| Blocking documentation gate    | PASS (no blocking findings) |
 
-The validator reported 61 advisory findings: 50 institutional-token findings,
-5 academic-token findings, and 6 status-vocabulary findings. These are retained
+The validator reports 58 advisory findings: 50 institutional-token findings,
+3 academic-token findings, and 5 status-vocabulary findings. These are retained
 for follow-up vocabulary cleanup and are not claims that those findings passed.
 They do not block the documentation gate. The books remain intentionally
 local-only and are excluded from the active documentation tree.
@@ -96,6 +96,6 @@ local-only and are excluded from the active documentation tree.
 2. Update requirements, analysis, design, architecture, quality, and evidence
    together when a requirement changes.
 3. Keep editable `.puml` sources beside their generated `.svg` artifacts.
-4. Do not convert, overwrite, or delete the nine preserved books.
+4. Do not convert, overwrite, or delete the six preserved books.
 5. Mark historical evidence as historical and retain execution boundaries.
 6. Re-run the inventory validator after structural documentation changes.

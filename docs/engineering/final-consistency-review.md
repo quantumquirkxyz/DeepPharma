@@ -1,5 +1,10 @@
 # Final Documentation Consistency Review
 
+> **Historical/superseded:** this review predates the current API and web
+> baseline. Its implementation statements are preserved as historical review
+> context and must not be read as the current status; see
+> [`../quality/evidence-register.md`](../quality/evidence-register.md).
+
 **Status:** Review executed; documentation closure conditional on user approval
 **Date:** 2026-11-25
 
