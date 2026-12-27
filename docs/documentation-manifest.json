@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "generated": "2026-12-27",
+  "counts": {
+    "files": 140
+  },
+  "entries": [
+    {
+      "path": "docs/README.md"
+    },
+    {
+      "path": "docs/analysis/README.md"
+    },
+    {
+      "path": "docs/analysis/use-case-catalog-review.md"
+    },
+    {
+      "path": "docs/analysis/vopc/README.md"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.md"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.puml"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU04-01.svg"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.md"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.puml"
+    },
+    {
+      "path": "docs/analysis/vopc/VOPC-CU05-01.svg"
+    },
+    {
+      "path": "docs/architecture/ADR-010-inventory-cross-context-port.md"
+    },
+    {
+      "path": "docs/architecture/README.md"
+    },
+    {
+      "path": "docs/architecture/data-model.md"
+    },
+    {
+      "path": "docs/architecture/execution.md"
+    },
+    {
+      "path": "docs/architecture/fixtures/layered-execution-plane.json"
+    },
+    {
+      "path": "docs/architecture/inventory-cross-context-port.md"
+    },
+    {
+      "path": "docs/architecture/promotion-platform.md"
+    },
+    {
+      "path": "docs/architecture/quality-scenarios.md"
+    },
+    {
+      "path": "docs/architecture/system-overview.md"
+    },
+    {
+      "path": "docs/architecture/views/README.md"
+    },
+    {
+      "path": "docs/architecture/views/data-model.puml"
+    },
+    {
+      "path": "docs/architecture/views/execution.puml"
+    },
+    {
+      "path": "docs/architecture/views/system-overview.puml"
+    },
+    {
+      "path": "docs/architecture/web-feature-boundaries.md"
+    },
+    {
+      "path": "docs/architecture/web-platform-frontend-architecture.md"
+    },
+    {
+      "path": "docs/decisions/ADR-001-documentation-authority.md"
+    },
+    {
+      "path": "docs/decisions/ADR-002-product-boundary.md"
+    },
+    {
+      "path": "docs/decisions/ADR-003-data-policy.md"
+    },
+    {
+      "path": "docs/decisions/ADR-004-modular-architecture.md"
+    },
+    {
+      "path": "docs/decisions/ADR-005-api-versioning.md"
+    },
+    {
+      "path": "docs/decisions/ADR-006-authorization.md"
+    },
+    {
+      "path": "docs/decisions/ADR-007-testing.md"
+    },
+    {
+      "path": "docs/decisions/ADR-008-operations.md"
+    },
+    {
+      "path": "docs/decisions/ADR-009-web-platform-first-release.md"
+    },
+    {
+      "path": "docs/decisions/README.md"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU04-01.puml"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU04-01.svg"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU05-01.puml"
+    },
+    {
+      "path": "docs/design/class-diagrams/DCD-CU05-01.svg"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-01.puml"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-01.svg"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-02.puml"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU04-02.svg"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU05-01.puml"
+    },
+    {
+      "path": "docs/design/collaboration/DCOL-CU05-01.svg"
+    },
+    {
+      "path": "docs/design/prototypes/README.md"
+    },
+    {
+      "path": "docs/design/prototypes/dashboard-prototype.html"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-01.puml"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-01.svg"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-02.puml"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU04-02.svg"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU05-01.puml"
+    },
+    {
+      "path": "docs/design/sequence/DS-CU05-01.svg"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-01.puml"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-01.svg"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-02.puml"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-BUSINESS-CURRENT-02.svg"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-01.puml"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-01.svg"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-02.puml"
+    },
+    {
+      "path": "docs/design/use-case-diagrams/UC-SYSTEM-PROPOSED-02.svg"
+    },
+    {
+      "path": "docs/documentation-manifest.json"
+    },
+    {
+      "path": "docs/documentation-policy.md"
+    },
+    {
+      "path": "docs/engineering/README.md"
+    },
+    {
+      "path": "docs/engineering/baseline-closure-checklist.md"
+    },
+    {
+      "path": "docs/engineering/document-control.md"
+    },
+    {
+      "path": "docs/engineering/documentation-audit.md"
+    },
+    {
+      "path": "docs/engineering/final-consistency-review.md"
+    },
+    {
+      "path": "docs/engineering/refinement-baseline.md"
+    },
+    {
+      "path": "docs/engineering/refinement-reconciliation-20261126.md"
+    },
+    {
+      "path": "docs/engineering/tracker-design.md"
+    },
+    {
+      "path": "docs/glossary.md"
+    },
+    {
+      "path": "docs/guides/README.md"
+    },
+    {
+      "path": "docs/implementation/README.md"
+    },
+    {
+      "path": "docs/implementation/api-contracts.md"
+    },
+    {
+      "path": "docs/operations/README.md"
+    },
+    {
+      "path": "docs/operations/backup-recovery.md"
+    },
+    {
+      "path": "docs/operations/data-incident-runbook.md"
+    },
+    {
+      "path": "docs/operations/deployment-runbook.md"
+    },
+    {
+      "path": "docs/operations/observability.md"
+    },
+    {
+      "path": "docs/quality/README.md"
+    },
+    {
+      "path": "docs/quality/evidence-register.md"
+    },
+    {
+      "path": "docs/quality/test-catalog.md"
+    },
+    {
+      "path": "docs/quality/test-plan.md"
+    },
+    {
+      "path": "docs/reference/README.md"
+    },
+    {
+      "path": "docs/reference/agents/README.md"
+    },
+    {
+      "path": "docs/reference/agents/domain.md"
+    },
+    {
+      "path": "docs/reference/agents/examples/README.md"
+    },
+    {
+      "path": "docs/reference/agents/examples/spec-good.md"
+    },
+    {
+      "path": "docs/reference/agents/label-readiness-validator.md"
+    },
+    {
+      "path": "docs/reference/agents/label-readiness-validator.mjs"
+    },
+    {
+      "path": "docs/reference/agents/multi-agent-protocol.md"
+    },
+    {
+      "path": "docs/reference/agents/triage-labels.md"
+    },
+    {
+      "path": "docs/reference/api/README.md"
+    },
+    {
+      "path": "docs/reference/architecture.md"
+    },
+    {
+      "path": "docs/reference/documentation-validation.md"
+    },
+    {
+      "path": "docs/reference/product-glossary.md"
+    },
+    {
+      "path": "docs/requirements/README.md"
+    },
+    {
+      "path": "docs/requirements/acceptance-traceability-mvp.md"
+    },
+    {
+      "path": "docs/requirements/actors-and-goals.md"
+    },
+    {
+      "path": "docs/requirements/business-rules.md"
+    },
+    {
+      "path": "docs/requirements/clarifications.md"
+    },
+    {
+      "path": "docs/requirements/decision-log.md"
+    },
+    {
+      "path": "docs/requirements/functional-requirements.md"
+    },
+    {
+      "path": "docs/requirements/non-functional-requirements.md"
+    },
+    {
+      "path": "docs/requirements/rbac-matrix.md"
+    },
+    {
+      "path": "docs/requirements/requirements-review.md"
+    },
+    {
+      "path": "docs/requirements/requirements-traceability.json"
+    },
+    {
+      "path": "docs/requirements/scenario-catalog.md"
+    },
+    {
+      "path": "docs/requirements/traceability-matrix.md"
+    },
+    {
+      "path": "docs/requirements/use-case-catalog.md"
+    },
+    {
+      "path": "docs/requirements/use-case-review.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-01.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-02.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-03.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-04.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-05.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-06.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-07.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-08.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-09.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-10.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-11.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-12.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-13.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-14.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-15.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-16.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-17.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-18.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/CU-19.md"
+    },
+    {
+      "path": "docs/requirements/use-cases/README.md"
+    },
+    {
+      "path": "docs/security/README.md"
+    },
+    {
+      "path": "docs/security/security-model.md"
+    },
+    {
+      "path": "docs/spec/README.md"
+    },
+    {
+      "path": "docs/spec/constitution.md"
+    },
+    {
+      "path": "docs/spec/mvp-inventory-risk.md"
+    },
+    {
+      "path": "docs/spec/plan-mvp-inventory-risk.md"
+    },
+    {
+      "path": "docs/spec/tasks-mvp-inventory-risk.md"
+    },
+    {
+      "path": "docs/tutorials/README.md"
+    }
+  ]
+}
