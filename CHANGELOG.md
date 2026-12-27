@@ -14,6 +14,10 @@ evidence only and do not imply clinical validity or production readiness.
   8-test Playwright equivalence baseline before extracting auth, catalog,
   inventory, and risk/alerts components under `apps/web/features/`. Existing
   fetch/transport behavior remains in the parent orchestration and unchanged.
+- Started Ticket #134 on `issue/134-generate-ts-sdk`: added the canonical
+  FastAPI OpenAPI export, generated `packages/ts-sdk` with
+  `openapi-typescript`/`openapi-fetch`, and added a Turbo plus GitHub Actions
+  drift gate. `apps/web` fetch paths remain unchanged.
 - Added the Phase 0 `MIGRATION_PLAN.md` with a dependency-ordered, provisional
   Ticket map for the swarm refactor.
 - Added the missing `docs/quality/evidence-register.md` and recorded the audit

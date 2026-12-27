@@ -76,6 +76,29 @@ compatibility.
 - **Limitations:** local fixture-backed browser evidence demonstrates
   equivalence of the current UI behavior only. It does not validate clinical
   interpretation, production readiness, or external API compatibility.
+### EV-2026-12-27-134 — Ticket #134 TypeScript SDK generation
+
+- **Branch:** `issue/134-generate-ts-sdk`
+- **Scope:** OpenAPI export, generated TypeScript API types/runtime client, and
+  stale-codegen verification only; no `apps/web` fetch path was modified.
+- **Change:** added `apps/api/scripts/export_openapi.py`, checked in
+  `packages/ts-sdk/openapi.json` and generated `src/generated.ts`, exposed
+  `createApiClient`, and added `bun run ts-sdk:check`.
+- **Drift mechanism:** Turbo runs `//#api:openapi`, then the SDK `generate` task,
+  then executes `git diff --exit-code -- openapi.json src/generated.ts` from the
+  SDK package. A changed FastAPI schema or generated output therefore fails the
+  task and the `.github/workflows/sdk-drift.yml` job.
+- **Commands:** `bun run ts-sdk:check`; `bun run --cwd packages/ts-sdk typecheck`;
+  `bun test packages/ts-sdk/test`; `uv run pytest --cov=app
+  --cov-report=term-missing` from `apps/api`; `bun test test`, `bun run lint`,
+  `bun run typecheck`, and `bun run build` from `apps/web`.
+- **Actual:** SDK drift check passed; SDK typecheck passed; 2 SDK unit tests
+  passed; API **195 passed** at **92% coverage**; web **5 unit tests passed**;
+  web lint, typecheck, and production build passed.
+- **Status:** implementation evidence recorded; PR review is pending.
+- **Limitations:** generated contracts describe the current local FastAPI
+  schema; this Ticket does not migrate any frontend consumer or prove external
+  API compatibility, production readiness, or clinical validity.
 
 ### EV-2026-12-27-001 — Phase 0 swarm audit
 

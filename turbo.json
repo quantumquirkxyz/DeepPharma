@@ -7,9 +7,17 @@
     "lint": {},
     "test": {},
     "typecheck": {},
+    "generate": {
+      "dependsOn": ["//#api:openapi"],
+      "outputs": ["src/generated.ts"]
+    },
+    "drift-check": {
+      "dependsOn": ["generate", "//#api:openapi"]
+    },
     "//#api:build": {},
     "//#api:lint": {},
     "//#api:test": {},
-    "//#api:typecheck": {}
+    "//#api:typecheck": {},
+    "//#api:openapi": {}
   }
 }

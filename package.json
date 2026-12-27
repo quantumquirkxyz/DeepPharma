@@ -6,7 +6,8 @@
   "description": "DeepPharma medicine-inventory management and stockout-risk exploration",
   "packageManager": "bun@1.4.0",
   "workspaces": [
-    "apps/web"
+    "apps/web",
+    "packages/*"
   ],
   "scripts": {
     "build": "cd apps/web && bun run build",
@@ -18,6 +19,9 @@
     "api:test": "cd apps/api && uv run pytest --cov=app --cov-report=term-missing",
     "api:lint": "cd apps/api && uv run ruff check app",
     "api:typecheck": "cd apps/api && uv run --with mypy mypy app",
+    "api:openapi": "uv run --project apps/api python apps/api/scripts/export_openapi.py packages/ts-sdk/openapi.json",
+    "ts-sdk:generate": "turbo run generate --filter=@deeppharma/ts-sdk",
+    "ts-sdk:check": "turbo run drift-check --filter=@deeppharma/ts-sdk",
     "build:all": "turbo run build //#api:build",
     "test:all": "turbo run test //#api:test",
     "lint:all": "turbo run lint //#api:lint",

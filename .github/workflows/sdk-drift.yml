@@ -1,0 +1,35 @@
+name: TypeScript SDK drift
+
+on:
+  pull_request:
+    paths:
+      - "apps/api/**"
+      - "packages/ts-sdk/**"
+      - "package.json"
+      - "bun.lock"
+      - "turbo.json"
+      - ".github/workflows/sdk-drift.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/api/**"
+      - "packages/ts-sdk/**"
+      - "package.json"
+      - "bun.lock"
+      - "turbo.json"
+      - ".github/workflows/sdk-drift.yml"
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.0"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.3"
+      - run: bun install --frozen-lockfile
+      - run: uv sync --project apps/api --frozen
+      - run: bun run ts-sdk:check
