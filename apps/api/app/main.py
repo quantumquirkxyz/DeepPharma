@@ -1,4 +1,5 @@
 import os
+from typing import Any
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -27,7 +28,7 @@ app = FastAPI(
 )
 
 
-def _openapi_errors() -> dict[int, dict[str, object]]:
+def _openapi_errors() -> dict[int | str, dict[str, Any]]:
     return {
         code: {"model": ErrorResponse}
         for code in (400, 401, 403, 404, 409, 422, 429, 500)
@@ -190,7 +191,7 @@ app.add_api_route(
 _base_openapi = app.openapi
 
 
-def _contract_openapi():
+def _contract_openapi() -> dict[str, Any]:
     document = _base_openapi()
     error_schema = {"$ref": "#/components/schemas/ErrorResponse"}
     for path in document["paths"].values():
@@ -208,4 +209,4 @@ def _contract_openapi():
     return document
 
 
-app.openapi = _contract_openapi
+app.openapi = _contract_openapi  # type: ignore[method-assign]

@@ -12,12 +12,13 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .auth import authorized_center_ids, get_current_user
-from .contracts import AdapterOutcome, page_limit
+from .contracts import MAX_PAGE_SIZE, AdapterOutcome
 from .database import get_db
+from .domain.inventory.ports import InventoryReadModel, InventoryReadPort
+from .infrastructure.inventory.repository import SqlAlchemyInventoryRepository
 from .models import (
     AlertaDesabastecimiento,
     ApiIdempotency,
-    InventarioActual,
     PrediccionRiesgo,
     RevisionAlerta,
     Usuario,
@@ -104,16 +105,20 @@ def classify_stock(
     return "BAJA", 0.15
 
 
-def _scoped_inventory(db: Session, user: Usuario):
-    centers = authorized_center_ids(user)
-    if not centers:
-        return select(InventarioActual).where(False)
-    return select(InventarioActual).where(InventarioActual.centro_salud_id.in_(centers))
+def _inventory_port(db: Session) -> InventoryReadPort:
+    return SqlAlchemyInventoryRepository(db)
+
+
+def _scoped_inventory(
+    db: Session, user: Usuario, inventory_port: InventoryReadPort | None = None
+) -> list[InventoryReadModel]:
+    port = inventory_port or _inventory_port(db)
+    return port.scoped_inventory(db, authorized_center_ids(user))
 
 
 def evaluate_inventory(
     db: Session,
-    inventory: InventarioActual,
+    inventory: InventoryReadModel,
     trace_id: str,
     unidades_consumidas: int | None = None,
     dias_validos: int | None = None,
@@ -139,7 +144,7 @@ def evaluate_inventory(
             medium_threshold=medium_threshold,
         )
     prediction = PrediccionRiesgo(
-        inventario_id=inventory.id,
+        inventario_id=inventory.inventory_id,
         probabilidad=probability,
         nivel=level,
         horizonte_dias=ventana_dias,
@@ -162,13 +167,13 @@ def evaluate_inventory(
     if level == "CRITICA":
         active_alert = db.scalars(
             select(AlertaDesabastecimiento).where(
-                AlertaDesabastecimiento.inventario_id == inventory.id,
+                AlertaDesabastecimiento.inventario_id == inventory.inventory_id,
                 AlertaDesabastecimiento.estado.not_in(["RESUELTA", "DESCARTADA"]),
             )
         ).first()
         if active_alert is None:
             alert = AlertaDesabastecimiento(
-                inventario_id=inventory.id,
+                inventario_id=inventory.inventory_id,
                 prediccion_id=prediction.id,
                 nivel=level,
                 estado="NUEVA",
@@ -184,7 +189,7 @@ def evaluate_inventory(
 def evaluate_risk(
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
-    limit: int = page_limit(),
+    limit: int = Query(default=MAX_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE),
     trace_id: str | None = Header(default=None, alias="X-Trace-Id"),
     correlation_id: str | None = Header(default=None, alias="X-Correlation-Id"),
     idempotency_key: str | None = Header(
@@ -266,9 +271,7 @@ def evaluate_risk(
                 .order_by(PrediccionRiesgo.id)
             )
         )
-    inventories = db.scalars(
-        _scoped_inventory(db, user).order_by(InventarioActual.id).limit(limit)
-    ).all()
+    inventories = _scoped_inventory(db, user)[:limit]
     results = [
         evaluate_inventory(
             db,
@@ -295,7 +298,7 @@ def evaluate_risk(
                 correlation_id=correlation_id,
                 outcome=adapter_outcome,
             )
-            prediction.adapter_outcome = notification.resultado
+            prediction.adapter_outcome = AdapterOutcome(notification.resultado)
     claim.resource_ids = [prediction.id for prediction, _ in results]
     db.commit()
     return [prediction for prediction, _ in results]
@@ -303,18 +306,23 @@ def evaluate_risk(
 
 @router.get("/predictions", response_model=list[PredictionRead])
 def list_predictions(
-    limit: int = page_limit(),
+    limit: int = Query(default=MAX_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
 ) -> list[PrediccionRiesgo]:
     centers = authorized_center_ids(user)
     if not centers:
         return []
+    inventory_ids = {
+        item.inventory_id
+        for item in _inventory_port(db).inventory_join_keys(db, centers)
+    }
+    if not inventory_ids:
+        return []
     return list(
         db.scalars(
             select(PrediccionRiesgo)
-            .join(InventarioActual)
-            .where(InventarioActual.centro_salud_id.in_(centers))
+            .where(PrediccionRiesgo.inventario_id.in_(inventory_ids))
             .order_by(PrediccionRiesgo.id)
             .limit(limit)
         )
@@ -323,19 +331,24 @@ def list_predictions(
 
 @router.get("/alerts", response_model=list[AlertRead])
 def list_alerts(
-    limit: int = page_limit(),
+    limit: int = Query(default=MAX_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
 ) -> list[AlertaDesabastecimiento]:
     centers = authorized_center_ids(user)
     if not centers:
         return []
+    inventory_ids = {
+        item.inventory_id
+        for item in _inventory_port(db).inventory_join_keys(db, centers)
+    }
+    if not inventory_ids:
+        return []
     return list(
         db.scalars(
             select(AlertaDesabastecimiento)
-            .join(InventarioActual)
             .where(
-                InventarioActual.centro_salud_id.in_(centers),
+                AlertaDesabastecimiento.inventario_id.in_(inventory_ids),
                 AlertaDesabastecimiento.estado != "RESUELTA",
             )
             .order_by(AlertaDesabastecimiento.id)
@@ -354,14 +367,12 @@ def update_alert(
 ) -> AlertaDesabastecimiento:
     trace_id = trace_id or str(uuid4())
     alert = db.scalar(
-        select(AlertaDesabastecimiento)
-        .join(InventarioActual)
-        .where(
-            AlertaDesabastecimiento.id == alert_id,
-            InventarioActual.centro_salud_id.in_(authorized_center_ids(user)),
-        )
+        select(AlertaDesabastecimiento).where(AlertaDesabastecimiento.id == alert_id)
     )
-    if alert is None:
+    authorized_inventory_ids = {
+        item.inventory_id for item in _scoped_inventory(db, user)
+    }
+    if alert is None or alert.inventario_id not in authorized_inventory_ids:
         raise HTTPException(status_code=404, detail="Alerta no encontrada")
     if alert.estado in {"RESUELTA", "DESCARTADA"}:
         raise HTTPException(status_code=409, detail="La alerta ya está cerrada")
@@ -391,19 +402,17 @@ def update_alert(
 @router.get("/alerts/{alert_id}/revisions", response_model=list[AlertManagementRead])
 def alert_history(
     alert_id: int,
-    limit: int = page_limit(),
+    limit: int = Query(default=MAX_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
 ) -> list[RevisionAlerta]:
     alert = db.scalar(
-        select(AlertaDesabastecimiento)
-        .join(InventarioActual)
-        .where(
-            AlertaDesabastecimiento.id == alert_id,
-            InventarioActual.centro_salud_id.in_(authorized_center_ids(user)),
-        )
+        select(AlertaDesabastecimiento).where(AlertaDesabastecimiento.id == alert_id)
     )
-    if alert is None:
+    authorized_inventory_ids = {
+        item.inventory_id for item in _scoped_inventory(db, user)
+    }
+    if alert is None or alert.inventario_id not in authorized_inventory_ids:
         raise HTTPException(status_code=404, detail="Alerta no encontrada")
     return list(
         db.scalars(
