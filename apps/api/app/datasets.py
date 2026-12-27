@@ -3,21 +3,25 @@ import json
 from typing import Any
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Security
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Security
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select, update
+from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from .auth import authorized_center_ids, get_current_user
-from .contracts import DatasetState, page_limit
+from .contracts import DatasetState
 from .database import get_db
+from .domain.inventory.ports import (
+    InventoryExpectedVersionError,
+    InventoryPort,
+    InventoryVersionConflictError,
+)
+from .infrastructure.inventory.repository import SqlAlchemyInventoryRepository
 from .models import (
     CentroSalud,
     ConjuntoDatos,
-    InventarioActual,
     Medicamento,
-    RegistroInventario,
     Usuario,
 )
 
@@ -175,62 +179,33 @@ def _authorized_records(records: list[dict[str, Any]], centers: set[int]) -> Non
 
 
 def _apply_valid_records(
-    records: list[dict[str, Any]], db: Session, user: Usuario, trace_id: str
+    records: list[dict[str, Any]],
+    db: Session,
+    user: Usuario,
+    trace_id: str,
+    inventory_port: InventoryPort | None = None,
 ) -> None:
-    """Apply a validated, already-authorized dataset inside the active transaction."""
+    """Apply records through the caller-owned inventory transaction port."""
+    port = inventory_port or SqlAlchemyInventoryRepository(db)
     for record in records:
-        inventory = db.scalars(
-            select(InventarioActual).where(
-                InventarioActual.medicamento_id == record["medicamento_id"],
-                InventarioActual.centro_salud_id == record["centro_salud_id"],
-            )
-        ).one_or_none()
-        previous_stock = inventory.stock_actual if inventory else 0
-        if inventory is None:
-            inventory = InventarioActual(
+        try:
+            port.upsert_with_history(
+                db,
                 medicamento_id=record["medicamento_id"],
                 centro_salud_id=record["centro_salud_id"],
                 stock_actual=record["stock_actual"],
-            )
-            db.add(inventory)
-            db.flush()
-        else:
-            expected_version = record.get("expected_version")
-            if type(expected_version) is not int or expected_version < 1:
-                raise HTTPException(
-                    status_code=422,
-                    detail="expected_version es obligatorio para actualizar inventario",
-                )
-            result = db.execute(
-                update(InventarioActual)
-                .where(
-                    InventarioActual.id == inventory.id,
-                    InventarioActual.version == expected_version,
-                )
-                .values(
-                    stock_actual=record["stock_actual"],
-                    version=InventarioActual.version + 1,
-                    actualizado_en=func.now(),
-                )
-            )
-            if result.rowcount != 1:
-                raise SQLAlchemyError("conflicto de versión de inventario")
-            db.refresh(inventory)
-
-        db.add(
-            RegistroInventario(
-                inventario_id=inventory.id,
-                stock_anterior=previous_stock,
-                stock_nuevo=record["stock_actual"],
+                expected_version=record.get("expected_version"),
                 fuente="DATASET",
                 actor=user.username,
                 trace_id=trace_id,
-                periodo=inventory.periodo,
-                version=inventory.version,
-                estado="ACTUAL",
-                actualizado_en=inventory.actualizado_en,
             )
-        )
+        except InventoryExpectedVersionError as error:
+            raise HTTPException(
+                status_code=422,
+                detail="expected_version es obligatorio para actualizar inventario",
+            ) from error
+        except InventoryVersionConflictError as error:
+            raise SQLAlchemyError("conflicto de versión de inventario") from error
 
 
 def _payload_fingerprint(payload: DatasetPayload) -> str:
@@ -262,7 +237,7 @@ def _replay_dataset(
         )
     return DatasetValidationResult(
         dataset_id=existing.id,
-        estado=existing.estado,
+        estado=DatasetState(existing.estado),
         registros=existing.registros,
         errores=[
             ValidationIssue.model_validate(item)
@@ -343,7 +318,7 @@ def _persist_dataset(
     db.refresh(dataset)
     return DatasetValidationResult(
         dataset_id=dataset.id,
-        estado=dataset.estado,
+        estado=DatasetState(dataset.estado),
         registros=dataset.registros,
         errores=issues,
         limitaciones=dataset.limitaciones or [],
@@ -353,10 +328,10 @@ def _persist_dataset(
 
 @router.get("", response_model=list[DatasetRead])
 def list_datasets(
-    limit: int = page_limit(),
+    limit: int = Query(default=100, ge=1, le=100),
     db: Session = Depends(get_db),
     user: Usuario = Security(get_current_user, scopes=["inventory:read"]),
-) -> list[ConjuntoDatos]:
+) -> list[DatasetRead]:
     centers = authorized_center_ids(user)
     if not centers:
         return []
