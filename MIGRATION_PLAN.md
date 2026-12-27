@@ -1,6 +1,6 @@
 # DeepPharma Migration Plan
 
-**Status:** Phase 1 in progress — Ticket #105 only
+**Status:** Phase 1 in progress — Ticket #106 only
 **Owner:** Orchestrator
 **Date:** 2026-12-27
 **Scope:** Refactoring and hardening directive supplied for this repository
@@ -70,8 +70,8 @@ an authorized contract and implementation Ticket exist.
 | Phase | Planning key | Role(s) | Parent scope | Deliverable and acceptance gate |
 |---|---|---|---|---|
 | 0 | `PLAN-001` | Orchestrator | M0 Baseline/governance | This plan, verified repository/tracker audit, explicit blockers, and no fabricated Ticket metadata. |
-| 1 | `FOUND-001-UV` → **#105** | Architecture/DevOps | Setup and governance | **In progress.** Root uv workspace members and lockfile policy, with compatibility preserved and no behavior change. |
-| 1 | `FOUND-001-BUN` → **#106** | Architecture/DevOps | Setup and governance | Root Bun workspace policy and compatibility delegation for the current web app. |
+| 1 | `FOUND-001-UV` → **#105** | Architecture/DevOps | Setup and governance | Complete in PR #110: root uv workspace members and lockfile policy, with compatibility preserved and no behavior change. |
+| 1 | `FOUND-001-BUN` → **#106** | Architecture/DevOps | Setup and governance | **In progress.** Root Bun workspace policy and compatibility delegation for the current web app. |
 | 1 | `FOUND-001-TURBO` → **#107** | Architecture/DevOps | Setup and governance | Root `turbo.json` task graph and compatibility scripts for current checks. |
 | 1 | `FOUND-001-PRECOMMIT` → **#108** | Architecture/DevOps | Setup and governance | Repository pre-commit configuration for applicable lint, format, type, and secret checks. |
 | 1 | `FOUND-002` | Architecture/DevOps + Docs | Contracts/governance | Reconcile missing documentation artifacts, restore evidence/catalog/manifest links, and make `npm run docs:check` pass without suppressing findings. |
@@ -182,9 +182,9 @@ Phase 1 workstream Tickets:
 | `FOUND-001-PRECOMMIT` | #108 | https://github.com/quantumquirkxyz/DeepPharma/issues/108 |
 | `DOC-003` | #109 | https://github.com/quantumquirkxyz/DeepPharma/issues/109 |
 
-Ticket #105 is active on branch `issue/105-root-uv-workspace`; no other Phase 1
-Ticket has started. The remaining Phase 1 Tickets must wait for #105 to merge
-and maintainer confirmation.
+Ticket #105 was merged in PR #110. Ticket #106 is active on branch
+`issue/106-bun-workspace-root`; #107 and #108 have not started and must wait
+for #106 to merge and maintainer confirmation.
 
 ## 9. Ticket #105 evidence
 
@@ -193,3 +193,11 @@ and maintainer confirmation.
 - `apps/api/pyproject.toml`, `apps/api/uv.lock`, and application source remain
   in place as compatibility shims.
 - No API route, schema, migration, or business-logic file was moved.
+
+## 10. Ticket #106 evidence
+
+- Root `package.json` declares a private Bun workspace with `apps/web` as its
+  sole current JavaScript member.
+- Root scripts delegate build, test, lint, typecheck, and E2E commands to the
+  existing `apps/web` package.
+- No web application source, route, component, or package dependency was moved.
