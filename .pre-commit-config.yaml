@@ -1,0 +1,41 @@
+minimum_pre_commit_version: "4.0.1"
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (apps/api)
+        entry: bash -c 'cd apps/api && uv tool run ruff check app'
+        language: system
+        pass_filenames: false
+
+      - id: mypy
+        name: mypy (apps/api)
+        entry: bash -c 'cd apps/api && uv run --with mypy mypy app'
+        language: system
+        pass_filenames: false
+
+      - id: eslint
+        name: eslint (apps/web)
+        entry: bun run lint
+        language: system
+        pass_filenames: false
+
+      - id: prettier
+        name: prettier
+        entry: bun x prettier --check
+        language: system
+        types_or:
+          - javascript
+          - jsx
+          - json
+          - markdown
+          - ts
+          - tsx
+          - yaml
+
+      - id: gitleaks
+        name: gitleaks (staged files)
+        entry: gitleaks protect --staged --redact
+        language: system
+        pass_filenames: false

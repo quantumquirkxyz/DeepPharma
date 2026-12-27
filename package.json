@@ -34,6 +34,7 @@
     "@neon/env": "^2.1.21"
   },
   "devDependencies": {
+    "prettier": "^3.10.3",
     "turbo": "^2.11.17"
   }
 }
