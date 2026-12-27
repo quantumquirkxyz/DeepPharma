@@ -28,3 +28,6 @@ evidence only and do not imply clinical validity or production readiness.
   touching TYPE-001 or pre-commit work.
 - Started Ticket #108 on `issue/108-precommit-quality-hooks`: added local
   blocking hooks for Ruff, mypy, ESLint, Prettier, and gitleaks.
+- Started Ticket #115 on `issue/115-auth-bounded-context`: extracted auth into
+  domain/application/infrastructure layers with a thin router and preserved
+  compatibility exports for unchanged modules.
