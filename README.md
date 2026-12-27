@@ -22,10 +22,12 @@ clinical truth, or a production SALMI integration.
 - Inventory read/update flow with inventory history.
 - Dataset validation with row-level errors and immutable validation records.
 - Reproducible local ML pipeline with temporal validation, digests, metrics and operational explanations.
-- Local model registry/drift services with migration `012`, lifecycle audit events and kill-switch semantics.
+- Local model registry/drift services with migrations `018`–`019`, lifecycle
+  audit events and kill-switch semantics.
 - Durable local worker queue with leases, retries, idempotency and cancellation.
 - Structured redacted observability, correlation/trace IDs and `GET /ready`.
-- Reports/exports, dataset workspace and administrative users/roles panels.
+- Reports/exports and administrative API read surfaces; the web dashboard
+  remains focused on inventory and risk presentation.
 - Deterministic operational-risk baseline (`baseline-rules-1`).
 - Basic alert creation, acknowledgement and history.
 - Alembic migration chain through the current local schema.
@@ -39,9 +41,11 @@ The following capabilities are not provided by this baseline:
 - Production drift alerting, collector/dashboard ownership and operational SLOs.
 - Restricted audit queries with integrity verification.
 - Simulated notifications with idempotent retry.
-- Health-center scope enforcement, retention, incident controls and kill switch.
+- Retention and incident-response controls beyond the local authorization and
+  kill-switch seams.
 - External security assessment and release verification beyond the local checks
   listed below.
+- Full web dataset, reports, alerts and administrative route groups.
 
 A promotion workflow is documented as a future design only; it is not implemented
 in this baseline slice. Its proposed API contract, states, traceability, fallback,
@@ -117,8 +121,9 @@ The public GitHub Project is the delivery index for the current work:
 - [Repository](https://github.com/quantumquirkxyz/DeepPharma)
 - 5 milestones, 5 Parent Specs, 18 Sub-Specs and 18 Tickets.
 - All work items are assigned to `quantumquirkxyz`.
-- Current implementation frontier: Tickets [#25](https://github.com/quantumquirkxyz/DeepPharma/issues/25)
-  and [#28](https://github.com/quantumquirkxyz/DeepPharma/issues/28).
+- The previously documented issue references #25 and #28 were deleted from the
+  remote tracker; current Ticket status must be restored before implementation
+  work is assigned.
 
 ## Local development
 
@@ -161,23 +166,26 @@ The web app is available at `http://127.0.0.1:3000`.
 
 ## API surface
 
-The local API also exposes `GET /ready` for dependency readiness, reports/export routes under `/api/v1/reports`, dataset routes under `/api/v1/datasets` and admin read routes under `/api/v1/admin`. Registry/drift services and the worker queue are local service seams, not external production integrations.
+The local API also exposes `GET /ready` for dependency readiness, dataset
+routes under `/api/v1/datasets`, risk-evaluation routes, and local job/runtime
+seams. Registry/drift services and the worker queue are local service seams,
+not external production integrations.
 
-| Area | Endpoint | Purpose |
-|---|---|---|
-| System | `GET /health` | Service liveness |
-| System | `GET /ready` | Database-backed service readiness |
-| Auth | `POST /token` | Obtain a scoped bearer token |
-| Catalog | `GET /api/v1/catalog/medicamentos` | List medicines |
-| Catalog | `GET /api/v1/catalog/centros-salud` | List health centers |
-| Inventory | `GET/POST /api/v1/inventory` | Read or update current stock |
-| Inventory | `GET /api/v1/inventory/{id}/history` | Read inventory history |
-| Datasets | `POST /api/v1/datasets/validate` | Validate and persist dataset intake |
-| Risk | `POST /api/v1/risk/evaluate` | Evaluate the deterministic baseline |
-| Risk | `GET /api/v1/predictions` | List risk results |
-| Alerts | `GET /api/v1/alerts` | List active alerts |
-| Alerts | `PATCH /api/v1/alerts/{id}` | Manage an alert |
-| Alerts | `GET /api/v1/alerts/{id}/history` | Read alert history |
+| Area      | Endpoint                             | Purpose                             |
+| --------- | ------------------------------------ | ----------------------------------- |
+| System    | `GET /health`                        | Service liveness                    |
+| System    | `GET /ready`                         | Database-backed service readiness   |
+| Auth      | `POST /token`                        | Obtain a scoped bearer token        |
+| Catalog   | `GET /api/v1/catalog/medicamentos`   | List medicines                      |
+| Catalog   | `GET /api/v1/catalog/centros-salud`  | List health centers                 |
+| Inventory | `GET/POST /api/v1/inventory`         | Read or update current stock        |
+| Inventory | `GET /api/v1/inventory/{id}/history` | Read inventory history              |
+| Datasets  | `POST /api/v1/datasets/validate`     | Validate and persist dataset intake |
+| Risk      | `POST /api/v1/risk/evaluate`         | Evaluate the deterministic baseline |
+| Risk      | `GET /api/v1/predictions`            | List risk results                   |
+| Alerts    | `GET /api/v1/alerts`                 | List active alerts                  |
+| Alerts    | `PATCH /api/v1/alerts/{id}`          | Manage an alert                     |
+| Alerts    | `GET /api/v1/alerts/{id}/history`    | Read alert history                  |
 
 ## Verification
 
@@ -196,11 +204,16 @@ bun run build
 
 Latest local evidence:
 
-- API: **105 tests passed** in a clean isolated SQLite database; coverage was not recorded in this baseline; two advisory deprecation warnings are recorded in the evidence register.
-- Web: **7 tests passed**; lint, TypeScript check and production build passed.
+- API: **195 tests passed** in a clean isolated SQLite database at **92%
+  coverage**; one advisory deprecation warning is recorded in the evidence
+  register.
+- Web: **5 unit tests passed**; lint, TypeScript check and production build
+  passed.
 - Corrected HTTP benchmark: historical partial evidence only; not rerun in this
   validation and not a production SLO.
-- Alembic upgrade, downgrade and re-upgrade pass through migration `012_model_registry_and_drift` on clean isolated SQLite, and the PostgreSQL Compose staging run applied migrations `001`–`012`; the disposable staging run is local test evidence only.
+- Alembic upgrade, downgrade and re-upgrade pass through the current migration
+  head `020_access_denied_events` on clean isolated SQLite. PostgreSQL runtime
+  execution is not claimed by this local evidence.
 
 Evidence and limitations are tracked in
 [`docs/quality/evidence-register.md`](docs/quality/evidence-register.md).
@@ -237,4 +250,4 @@ security certification or external-system compatibility.
 6. Keep the Ticket, branch and Pull Request metadata synchronized.
 
 The canonical tracker format is documented in
-[`docs/reference/agents/work-item-format.md`](docs/reference/agents/work-item-format.md).
+[`docs/engineering/tracker-design.md`](docs/engineering/tracker-design.md).
