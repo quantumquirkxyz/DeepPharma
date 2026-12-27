@@ -7,8 +7,6 @@ management and operational stockout-risk exploration. It is a local,
 reproducible engineering baseline—not a clinical decision system, a source of
 clinical truth, or a production SALMI integration.
 
-**Versioning:** Quirk Skills bundle version: `4.8.0`.
-
 > **Current status:** the local implementation is available for development,
 > testing and experimentation. Production deployment, clinical use and
 > external-system integration are outside this repository's current scope.
@@ -203,8 +201,6 @@ Latest local evidence:
 - Corrected HTTP benchmark: historical partial evidence only; not rerun in this
   validation and not a production SLO.
 - Alembic upgrade, downgrade and re-upgrade pass through migration `012_model_registry_and_drift` on clean isolated SQLite, and the PostgreSQL Compose staging run applied migrations `001`–`012`; the disposable staging run is local test evidence only.
-- Skill-bundle quality gate: currently blocked by missing external fixture
-  files; this is separate from the API and web product gates.
 
 Evidence and limitations are tracked in
 [`docs/quality/evidence-register.md`](docs/quality/evidence-register.md).

@@ -42,3 +42,4 @@ technical choice and must not silently expand the product boundary in
 | [ADR-006](ADR-006-authorization.md) | Authorization |
 | [ADR-007](ADR-007-testing.md) | Testing |
 | [ADR-008](ADR-008-operations.md) | Operations |
+| [ADR-009](ADR-009-web-platform-first-release.md) | Web platform first-release boundary |

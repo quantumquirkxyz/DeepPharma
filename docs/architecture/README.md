@@ -19,6 +19,7 @@ real external-source delivery, or production deployment.
 | System shape and boundaries | [System overview](system-overview.md) | [`system-overview.puml`](views/system-overview.puml) |
 | Stored entities and invariants | [Data model](data-model.md) | [`data-model.puml`](views/data-model.puml); SQLAlchemy models and Alembic migrations |
 | Jobs and local execution | [Execution plane](execution.md) | [`execution.puml`](views/execution.puml); `layered-execution-plane.json` |
+| First web-platform frontend | [Web platform frontend architecture](web-platform-frontend-architecture.md) | Route, module, interaction, accessibility and test handoff |
 
 ## Accepted decisions applied here
 
@@ -37,6 +38,8 @@ real external-source delivery, or production deployment.
   contract, and documentation evidence at the relevant seams.
 - [ADR-008](../decisions/ADR-008-operations.md) limits operational claims to the
   documented local setup and simulated seams.
+- [ADR-009](../decisions/ADR-009-web-platform-first-release.md) defines the
+  first web-platform release boundary.
 
 The architecture is informative; accepted decisions and contracts remain
 normative. When this page conflicts with implementation or accepted decisions,

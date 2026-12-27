@@ -10,10 +10,8 @@ paths = [
 ]
 
 [[allowlists]]
-description = "quirk-install.json stores content-addressed SHA-256 file fingerprints"
 condition = "AND"
 paths = [
-  '''(?:^|/)\.agents/quirk-install\.json$''',
 ]
 regexTarget = "line"
 regexes = [
@@ -24,7 +22,6 @@ regexes = [
 description = "Synthetic idempotency key used only in the retry-backoff documentation example"
 condition = "AND"
 paths = [
-  '''(?:^|/)\.agents/skills/loop/retry-backoff/SKILL\.md$''',
 ]
 regexTarget = "match"
 regexes = [
@@ -46,8 +43,6 @@ regexes = [
 description = "Synthetic fixture value for embedded-secret behavior cases"
 condition = "AND"
 paths = [
-  '''(?:^|/)\.agents/skills/platform/configuration-management/fixtures/embedded-secret\.json$''',
-  '''(?:^|/)\.agents/skills/platform/fixtures/behavioral/configuration-management\.json$''',
 ]
 regexTarget = "match"
 regexes = [
