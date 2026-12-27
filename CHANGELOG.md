@@ -20,3 +20,6 @@ evidence only and do not imply clinical validity or production readiness.
   scaffolding and lockfile while preserving the existing `apps/api` workflow.
 - Created Phase 2 backlog Ticket #111 (`TYPE-001`) covering all 35 pre-existing
   mypy errors; no business-logic typing changes were added to PR #110.
+- Started Ticket #106 on `issue/106-bun-workspace-root`: added root Bun
+  workspace metadata and compatibility script delegation without moving web
+  application logic.

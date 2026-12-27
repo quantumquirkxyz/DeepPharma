@@ -11,7 +11,9 @@ DeepPharma is a modular monolith. The API is a FastAPI application using
 SQLAlchemy and Alembic. The web client is a Next.js application. API resources
 are versioned under `/api/v1`. The repository now has a root uv workspace whose
 current Python member is `apps/api`; this is Phase 1 scaffolding only and does
-not move business logic or change runtime ownership.
+not move business logic or change runtime ownership. The root `package.json`
+also declares the Bun workspace with `apps/web` as its current JavaScript
+member.
 
 ## Boundaries
 
@@ -24,6 +26,9 @@ not move business logic or change runtime ownership.
 - The root `pyproject.toml` owns workspace membership and the root `uv.lock`;
   `apps/api/pyproject.toml` and its existing lockfile remain available as
   compatibility shims until later migration Tickets land.
+- The root `package.json` owns Bun workspace membership and delegates web
+  checks to `apps/web`; the existing web package and lockfile remain the
+  compatibility runtime boundary.
 - SQLite supports local development. PostgreSQL-compatible configuration is
   supported by the API but is not validated by an integration service in this
   repository; production availability is not claimed.

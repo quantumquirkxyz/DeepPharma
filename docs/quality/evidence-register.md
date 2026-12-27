@@ -227,3 +227,25 @@ No wording was changed merely to make the checker count lower.
   https://github.com/quantumquirkxyz/DeepPharma/issues/111
 - **Status:** all findings are listed in TYPE-001 acceptance criteria; no
   \`# type: ignore\` suppression or business-logic fix was added to #105.
+
+### EV-2026-12-27-010 — Ticket #106 root Bun workspace
+
+- **Branch:** `issue/106-bun-workspace-root`
+- **Scope:** Phase 1 scaffolding only; no web business logic or package
+  dependency was moved.
+- **Change:** root `package.json` is private, declares `apps/web` as its Bun
+  workspace member, pins the repository package manager to Bun 1.4.0, and
+  delegates build, test, lint, typecheck, and E2E commands to the existing web
+  package.
+- **Expected:** the root workspace provides a reproducible entry point while
+  preserving the current `apps/web` package and lockfile boundary.
+- **Verification:** `bun install --frozen` passed; root `bun run test`
+  delegated to the web suite with **5 tests passed**; root lint, typecheck, and
+  build delegations passed; the API compatibility suite passed **179 tests at
+  91% coverage**; `npm run docs:check` passed with 58 deferred advisory
+  findings; `git diff --check` passed.
+- **Security checks:** gitleaks passed with no leaks; pip-audit reported no
+  known vulnerabilities in the API compatibility environment. No application
+  dependency or source file changed.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.
