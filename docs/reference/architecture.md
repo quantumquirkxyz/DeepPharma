@@ -43,6 +43,10 @@ member.
   `application/catalog`, and `infrastructure/catalog`; `api/routers/catalog.py`
   is the thin HTTP boundary. `app/catalog.py` remains a compatibility router
   export while later bounded contexts are migrated.
+- Inventory is layered under `apps/api/app/domain/inventory`,
+  `application/inventory`, and `infrastructure/inventory`;
+  `api/routers/inventory.py` is the thin HTTP boundary. `app/inventory.py`
+  remains a compatibility router export while downstream contexts are migrated.
 - SQLite supports local development. PostgreSQL-compatible configuration is
   supported by the API but is not validated by an integration service in this
   repository; production availability is not claimed.

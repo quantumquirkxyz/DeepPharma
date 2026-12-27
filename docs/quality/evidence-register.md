@@ -205,6 +205,28 @@ No wording was changed merely to make the checker count lower.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
 
+### EV-2026-12-27-015 — Ticket #117 inventory bounded context
+
+- **Branch:** `issue/117-inventory-bounded-context`
+- **Scope:** inventory extraction only; auth, catalog, datasets, and risk
+  implementation files were not modified.
+- **Change:** added inventory domain policy/entities, application use cases,
+  infrastructure persistence adapter, and a thin `api/routers/inventory.py`;
+  retained `app/inventory.py` as a compatibility router export.
+- **History verification:** application-boundary tests confirm that an update
+  appends a new `(stock_anterior, stock_nuevo)` record and preserves the prior
+  record rather than overwriting it.
+- **Coupling finding:** `datasets.py` directly reads/updates
+  `InventarioActual` and `RegistroInventario`; `risk.py` directly queries and
+  joins `InventarioActual` for evaluation, predictions, and alerts. Neither file
+  was changed; the cross-context coupling is surfaced for a later Ticket.
+- **Tests:** **188 passed** including 3 new inventory application tests; total
+  coverage remains **92%**.
+- **Typing:** Ruff passes. Mypy reports **25 errors**, down from 31; all six
+  owned `app/inventory.py` errors are resolved without suppressions.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.
+
 ### EV-2026-12-27-014 — Ticket #116 catalog bounded context
 
 - **Branch:** `issue/116-catalog-bounded-context`
