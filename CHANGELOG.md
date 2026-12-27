@@ -23,3 +23,6 @@ evidence only and do not imply clinical validity or production readiness.
 - Started Ticket #106 on `issue/106-bun-workspace-root`: added root Bun
   workspace metadata and compatibility script delegation without moving web
   application logic.
+- Started Ticket #107 on `issue/107-turborepo-orchestration`: added explicit
+  Turbo tasks for the Bun web package and uv-managed API commands without
+  touching TYPE-001 or pre-commit work.

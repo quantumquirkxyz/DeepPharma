@@ -205,6 +205,33 @@ No wording was changed merely to make the checker count lower.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
 
+### EV-2026-12-27-011 — Ticket #107 Turborepo orchestration
+
+- **Branch:** `issue/107-turborepo-orchestration`
+- **Scope:** Phase 1 orchestration only; no business logic, TYPE-001, or
+  pre-commit configuration was changed.
+- **Change:** added root `turbo.json` tasks for web `build`, `lint`, `test`, and
+  `typecheck`, plus explicit root tasks invoking uv-managed API commands.
+  Added `build:all`, `lint:all`, `test:all`, and `typecheck:all` compatibility
+  entry points.
+- **Expected:** combined commands execute both `apps/web` and `apps/api`, not
+  only the JavaScript workspace discovered by Turbo.
+- **Verification:** `bun run build:all` ran two Turbo tasks
+  (`deeppharma-web:build` and `//:api:build`) and both passed; `bun run
+  lint:all` ran both web ESLint and API Ruff and passed; `bun run test:all` ran
+  the web suite (**5 passed**) and API suite (**179 passed at 91% coverage**)
+  and passed. `bun install --frozen` passed.
+- **Typecheck behavior:** `bun run typecheck:all` invoked both the web
+  TypeScript task and uv-managed API mypy task. The web task passed; API mypy
+  reported the known **35 errors in 10 files** tracked by TYPE-001, with no
+  suppression or reclassification in this Ticket.
+- **Security checks:** gitleaks passed with no leaks; pip-audit reported no
+  known vulnerabilities in the uv compatibility environment.
+- **Documentation:** `npm run docs:check` passed its blocking gate with the
+  documented 58 deferred advisory findings; `git diff --check` passed.
+- **Status:** orchestration evidence recorded; PR creation is the remaining
+  delivery step.
+
 ### EV-2026-12-27-008 — Python static-analysis baseline for Ticket #105
 
 - **Commands:** `uv tool run ruff check app`; `UV_PROJECT_ENVIRONMENT=/tmp/opencode/deepharma-api-compat uv run --with mypy mypy app`.

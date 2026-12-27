@@ -30,6 +30,7 @@ htmlcov/
 *.db-shm
 .opencode/
 .reports/review/
+.turbo/
 
 # Local third-party reference material is not redistributed as part of the
 # repository.

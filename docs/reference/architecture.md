@@ -29,6 +29,9 @@ member.
 - The root `package.json` owns Bun workspace membership and delegates web
   checks to `apps/web`; the existing web package and lockfile remain the
   compatibility runtime boundary.
+- `turbo.json` coordinates the Bun web package tasks with explicit root tasks
+  that invoke uv-managed API commands; the API is not silently omitted from
+  combined checks merely because it is not a JavaScript workspace package.
 - SQLite supports local development. PostgreSQL-compatible configuration is
   supported by the API but is not validated by an integration service in this
   repository; production availability is not claimed.

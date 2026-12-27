@@ -1,6 +1,6 @@
 # DeepPharma Migration Plan
 
-**Status:** Phase 1 in progress — Ticket #106 only
+**Status:** Phase 1 in progress — Ticket #107 only
 **Owner:** Orchestrator
 **Date:** 2026-12-27
 **Scope:** Refactoring and hardening directive supplied for this repository
@@ -71,8 +71,8 @@ an authorized contract and implementation Ticket exist.
 |---|---|---|---|---|
 | 0 | `PLAN-001` | Orchestrator | M0 Baseline/governance | This plan, verified repository/tracker audit, explicit blockers, and no fabricated Ticket metadata. |
 | 1 | `FOUND-001-UV` → **#105** | Architecture/DevOps | Setup and governance | Complete in PR #110: root uv workspace members and lockfile policy, with compatibility preserved and no behavior change. |
-| 1 | `FOUND-001-BUN` → **#106** | Architecture/DevOps | Setup and governance | **In progress.** Root Bun workspace policy and compatibility delegation for the current web app. |
-| 1 | `FOUND-001-TURBO` → **#107** | Architecture/DevOps | Setup and governance | Root `turbo.json` task graph and compatibility scripts for current checks. |
+| 1 | `FOUND-001-BUN` → **#106** | Architecture/DevOps | Setup and governance | Complete in PR #112: root Bun workspace policy and compatibility delegation for the current web app. |
+| 1 | `FOUND-001-TURBO` → **#107** | Architecture/DevOps | Setup and governance | **In progress.** Root `turbo.json` task graph and compatibility scripts for current checks. |
 | 1 | `FOUND-001-PRECOMMIT` → **#108** | Architecture/DevOps | Setup and governance | Repository pre-commit configuration for applicable lint, format, type, and secret checks. |
 | 1 | `FOUND-002` | Architecture/DevOps + Docs | Contracts/governance | Reconcile missing documentation artifacts, restore evidence/catalog/manifest links, and make `npm run docs:check` pass without suppressing findings. |
 | 1 | `CI-001` | Architecture/DevOps + Security | Security/verification | Tracked `ci.yml`, `security.yml`, `e2e.yml`, release workflow skeleton, provenance checks, and documented branch-protection requirements. |
@@ -182,9 +182,9 @@ Phase 1 workstream Tickets:
 | `FOUND-001-PRECOMMIT` | #108 | https://github.com/quantumquirkxyz/DeepPharma/issues/108 |
 | `DOC-003` | #109 | https://github.com/quantumquirkxyz/DeepPharma/issues/109 |
 
-Ticket #105 was merged in PR #110. Ticket #106 is active on branch
-`issue/106-bun-workspace-root`; #107 and #108 have not started and must wait
-for #106 to merge and maintainer confirmation.
+Tickets #105 and #106 were merged in PRs #110 and #112. Ticket #107 is active
+on branch `issue/107-turborepo-orchestration`; #108 has not started and must
+wait for #107 to merge and maintainer confirmation.
 
 ## 9. Ticket #105 evidence
 
@@ -201,3 +201,12 @@ for #106 to merge and maintainer confirmation.
 - Root scripts delegate build, test, lint, typecheck, and E2E commands to the
   existing `apps/web` package.
 - No web application source, route, component, or package dependency was moved.
+
+## 11. Ticket #107 evidence
+
+- Root `turbo.json` defines `build`, `lint`, `test`, and `typecheck` tasks for
+  the Bun workspace package plus explicit `//#api:*` root tasks for uv-managed
+  API commands.
+- `build:all`, `lint:all`, `test:all`, and `typecheck:all` are single-root
+  compatibility commands that invoke both ecosystems.
+- No API or web business logic was moved, and Issue #108 remains untouched.
