@@ -28,16 +28,23 @@ export default function RiskSummaryChart({
   );
 
   return (
-    <section className={styles.container} aria-labelledby="risk-summary-heading">
+    <section
+      className={styles.container}
+      aria-labelledby="risk-summary-heading"
+    >
       <h2 id="risk-summary-heading">Alertas por nivel</h2>
       {status === "loading" ? (
         <p role="status">Cargando resumen de riesgos…</p>
       ) : status === "error" ? (
         <p role="alert">No se pudo cargar el resumen de riesgos.</p>
       ) : status === "stale" ? (
-        <p role="status">Resumen desactualizado; revise la fuente antes de usarlo.</p>
+        <p role="status">
+          Resumen desactualizado; revise la fuente antes de usarlo.
+        </p>
       ) : status === "indeterminate" ? (
-        <p role="status">Resumen indeterminado; no hay datos suficientes para interpretarlo.</p>
+        <p role="status">
+          Resumen indeterminado; no hay datos suficientes para interpretarlo.
+        </p>
       ) : total === 0 ? (
         <p>No hay categorías de riesgo para mostrar.</p>
       ) : (
@@ -65,7 +72,10 @@ export default function RiskSummaryChart({
         </div>
       )}
       {sourceStatus === "degraded" && (
-        <p role="status">La fuente externa está degradada; estos conteos pueden estar incompletos.</p>
+        <p role="status">
+          La fuente externa está degradada; estos conteos pueden estar
+          incompletos.
+        </p>
       )}
       <ul className={styles.list} aria-label="Conteo por categoría de riesgo">
         {categories.map((category) => (

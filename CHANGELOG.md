@@ -5,6 +5,10 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started Ticket #137 on `issue/137-decompose-inventory-panel`: added an
+  8-test Playwright equivalence baseline before extracting auth, catalog,
+  inventory, and risk/alerts components under `apps/web/features/`. Existing
+  fetch/transport behavior remains in the parent orchestration and unchanged.
 - Added the Phase 0 `MIGRATION_PLAN.md` with a dependency-ordered, provisional
   Ticket map for the swarm refactor.
 - Added the missing `docs/quality/evidence-register.md` and recorded the audit

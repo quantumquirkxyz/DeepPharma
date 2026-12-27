@@ -20,6 +20,7 @@ real external-source delivery, or production deployment.
 | Stored entities and invariants | [Data model](data-model.md)                                                 | [`data-model.puml`](views/data-model.puml); SQLAlchemy models and Alembic migrations |
 | Jobs and local execution       | [Execution plane](execution.md)                                             | [`execution.puml`](views/execution.puml); `layered-execution-plane.json`             |
 | First web-platform frontend    | [Web platform frontend architecture](web-platform-frontend-architecture.md) | Route, module, interaction, accessibility and test handoff                           |
+| Web feature boundaries         | [Web feature boundaries](web-feature-boundaries.md)                         | Ticket #137 component interfaces and residual coupling                               |
 | Inventory cross-context port   | [Inventory cross-context port](inventory-cross-context-port.md)             | `app/domain/inventory/ports.py`; port contract tests                                 |
 
 ## Accepted decisions applied here

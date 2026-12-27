@@ -2,13 +2,26 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 
-const panel = readFileSync(new URL("../app/InventoryPanel.tsx", import.meta.url), "utf8");
+const panel = readFileSync(
+  new URL("../app/InventoryPanel.tsx", import.meta.url),
+  "utf8",
+);
+const inventoryFeature = readFileSync(
+  new URL("../features/inventory/InventoryFeature.tsx", import.meta.url),
+  "utf8",
+);
+const riskAlertsFeature = readFileSync(
+  new URL("../features/risk-alerts/RiskAlertsFeature.tsx", import.meta.url),
+  "utf8",
+);
 
 test("inventory panel preserves transparent state and provenance labels", () => {
-  assert.ok(panel.includes("Origen:"));
-  assert.ok(panel.includes("Limitaciones:"));
+  assert.ok(panel.includes("RiskAlertsFeature"));
+  assert.ok(panel.includes("InventoryFeature"));
+  assert.ok(riskAlertsFeature.includes("Origen:"));
+  assert.ok(riskAlertsFeature.includes("Limitaciones:"));
   assert.ok(panel.includes("No se pudo consultar la información"));
-  assert.ok(panel.includes("Registrar actualización"));
+  assert.ok(inventoryFeature.includes("Registrar actualización"));
 });
 
 test("inventory updates use optimistic versions and refresh conflicts", () => {
@@ -18,7 +31,11 @@ test("inventory updates use optimistic versions and refresh conflicts", () => {
 });
 
 test("inventory updates look up the selected pair outside the filtered display list", () => {
-  assert.ok(panel.includes("const currentInventory = await readResponse<InventoryItem[]>"));
+  assert.ok(
+    panel.includes(
+      "const currentInventory = await readResponse<InventoryItem[]>",
+    ),
+  );
   assert.ok(panel.includes("medicamento_id: medicamentoId"));
   assert.ok(panel.includes("centro_salud_id: centroSaludId"));
   assert.ok(panel.includes("const selectedInventory = currentInventory[0]"));
@@ -37,5 +54,7 @@ test("mutation requests remain distinct from cancellable reads", () => {
   assert.ok(panel.includes('method: "POST"'));
   assert.ok(panel.includes('method: "PATCH"'));
   assert.ok(panel.includes("await loadDashboard();"));
-  assert.ok(panel.includes("await loadAlertHistory(selectedAlertId, updatedAlert);"));
+  assert.ok(
+    panel.includes("await loadAlertHistory(selectedAlertId, updatedAlert);"),
+  );
 });
