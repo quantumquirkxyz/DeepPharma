@@ -412,6 +412,9 @@ No wording was changed merely to make the checker count lower.
   SQLAlchemy inventory semantics into `risk.py`.
 - **Isolation:** `baseline-rules-1` remains the deterministic fallback and was
   not changed.
+- **Tests:** the real risk path covers evaluation plus prediction and alert
+  projections through the inventory port; the full API suite passes **195
+  tests at 92% coverage**.
 - **Typing:** the eight owned risk/main errors are resolved; mypy reports **12
   errors** overall.
 - **Datasets:** `datasets.py` was not modified.
