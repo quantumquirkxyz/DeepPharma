@@ -18,3 +18,5 @@ evidence only and do not imply clinical validity or production readiness.
   its 58 advisory findings remain backlog-only.
 - Started Ticket #105 on `issue/105-root-uv-workspace`: added root uv workspace
   scaffolding and lockfile while preserving the existing `apps/api` workflow.
+- Created Phase 2 backlog Ticket #111 (`TYPE-001`) covering all 35 pre-existing
+  mypy errors; no business-logic typing changes were added to PR #110.

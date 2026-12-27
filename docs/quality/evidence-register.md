@@ -214,3 +214,16 @@ No wording was changed merely to make the checker count lower.
 - **Status:** Ruff pass; mypy baseline failure documented and deferred to the
   backend quality/type-safety workstream. This Ticket does not suppress or
   reinterpret those findings.
+
+### EV-2026-12-27-009 — TYPE-001 mypy triage
+
+- **Command:** `UV_PROJECT_ENVIRONMENT=/tmp/opencode/deepharma-api-compat uv run
+  --with mypy mypy app`
+- **Result:** **35 errors in 10 files**, unchanged from the PR #110 baseline.
+- **Classification:** 3 trivial candidates (all outside #105 configuration
+  scope), 9 design-decision findings, and 23 findings expected to resolve during
+  Phase 2 layering.
+- **Ticket:** #111 —
+  https://github.com/quantumquirkxyz/DeepPharma/issues/111
+- **Status:** all findings are listed in TYPE-001 acceptance criteria; no
+  \`# type: ignore\` suppression or business-logic fix was added to #105.

@@ -81,6 +81,7 @@ an authorized contract and implementation Ticket exist.
 | 2 | `API-003` | Backend/API | Backend modular | Dataset, risk, alerts, jobs, and ML seams migrated incrementally; no router imports SQLAlchemy repositories directly. |
 | 2 | `API-004` | Backend/API + Security | Authorization/operations | One centrally enforced JWT scope policy, route inventory, mutation audit logging, rate-limit policy, and protection for `/api/v1/pipeline/load`. |
 | 2 | `API-005` | Backend/API + QA | Contracts/verification | Strict typing, Ruff, migration upgrade/downgrade/upgrade gate, and disposable live PostgreSQL evidence. |
+| 2 | `TYPE-001` → **#111** | Backend/API + QA | Backend layering | Resolve the 35-error mypy baseline with explicit dispositions for trivial, design-decision, and layering-resolved findings; no silent suppressions. |
 | 3 | `WEB-001` | Frontend | Frontend/contracts | Playwright baseline against fixture API before legacy removal; preserve current login/inventory/history behavior. |
 | 3 | `WEB-002` | Frontend | Frontend/contracts | Feature-sliced App Router structure and decomposed dashboard components with explicit loading/error/empty states and accessibility tests. |
 | 3 | `SDK-001` | Frontend + API | Contracts | OpenAPI-generated/versioned `packages/ts-sdk`, runtime boundary validation, stale-codegen CI failure, and migrated domains with no hand-written fetch calls. |
@@ -110,7 +111,7 @@ PLAN-001
                   ├─> API-001 ─> API-002 ─> API-003 ─> API-004 ─> API-005
                   ├─> WEB-001 ─> WEB-002 ─> SDK-001
                   └─> SEC-001
-API-005 + SDK-001 ─> AGENT-001 ─> AGENT-002 ─> AGENT-003
+API-005 + TYPE-001 + SDK-001 ─> AGENT-001 ─> AGENT-002 ─> AGENT-003
 API-003 ─> ML-001 ─> ML-002 ─> ML-003
 API-005 + WEB-002 + AGENT-001 ─> QA-001 ─> QA-002
 All landed work ─> DOC-001 ─> DOC-002
