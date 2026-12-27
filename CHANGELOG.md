@@ -34,3 +34,6 @@ evidence only and do not imply clinical validity or production readiness.
 - Started Ticket #116 on `issue/116-catalog-bounded-context`: extracted catalog
   queries into domain/application/infrastructure layers with application tests
   and preserved the existing `/api/v1/catalog` routes.
+- Started Ticket #117 on `issue/117-inventory-bounded-context`: extracted
+  inventory reads, writes, authorization context, and history routes into
+  domain/application/infrastructure layers while preserving append-only history.
