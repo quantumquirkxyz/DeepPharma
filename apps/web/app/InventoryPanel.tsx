@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "./PresentationPrimitives";
 import { AuthPanel } from "../features/auth/AuthPanel";
 import { login as loginWithApi } from "../features/auth/auth-client";
+import {
+  loadCatalog,
+  resolveCatalogName,
+} from "../features/catalog/catalog-client";
 import { CatalogFilterBar } from "../features/catalog/CatalogFilterBar";
 import { InventoryFeature } from "../features/inventory/InventoryFeature";
 import { RiskAlertsFeature } from "../features/risk-alerts/RiskAlertsFeature";
@@ -220,50 +224,50 @@ export function InventoryPanel() {
     setState("loading");
     setRequestError(null);
     try {
-      const [inventory, medicine, center, alert, prediction] =
-        await Promise.all([
-          fetch(
-            `${apiUrl}/api/v1/inventory${new URLSearchParams({
-              ...(appliedFilters.medicineId
-                ? { medicamento_id: appliedFilters.medicineId }
-                : {}),
-              ...(appliedFilters.centerId
-                ? { centro_salud_id: appliedFilters.centerId }
-                : {}),
-              ...(appliedFilters.period
-                ? { periodo: appliedFilters.period }
-                : {}),
-              ...(appliedFilters.date ? { fecha: appliedFilters.date } : {}),
-              ...(appliedFilters.inventoryState
-                ? { estado: appliedFilters.inventoryState }
-                : {}),
-            })}`,
-            { headers, signal: controller.signal },
-          ).then(readResponse<InventoryItem[]>),
-          fetch(`${apiUrl}/api/v1/catalog/medicamentos`, {
-            headers,
-            signal: controller.signal,
-          }).then(readResponse<CatalogItem[]>),
-          fetch(`${apiUrl}/api/v1/catalog/centros-salud`, {
-            headers,
-            signal: controller.signal,
-          }).then(readResponse<CatalogItem[]>),
-          fetch(`${apiUrl}/api/v1/alerts`, {
-            headers,
-            signal: controller.signal,
-          }).then(readResponse<AlertItem[]>),
-          fetch(`${apiUrl}/api/v1/predictions`, {
-            headers,
-            signal: controller.signal,
-          }).then(readResponse<PredictionItem[]>),
-        ]);
+      const [inventory, catalog, alert, prediction] = await Promise.all([
+        fetch(
+          `${apiUrl}/api/v1/inventory${new URLSearchParams({
+            ...(appliedFilters.medicineId
+              ? { medicamento_id: appliedFilters.medicineId }
+              : {}),
+            ...(appliedFilters.centerId
+              ? { centro_salud_id: appliedFilters.centerId }
+              : {}),
+            ...(appliedFilters.period
+              ? { periodo: appliedFilters.period }
+              : {}),
+            ...(appliedFilters.date ? { fecha: appliedFilters.date } : {}),
+            ...(appliedFilters.inventoryState
+              ? { estado: appliedFilters.inventoryState }
+              : {}),
+          })}`,
+          { headers, signal: controller.signal },
+        ).then(readResponse<InventoryItem[]>),
+        loadCatalog({
+          baseUrl: apiUrl,
+          token,
+          signal: controller.signal,
+        }),
+        fetch(`${apiUrl}/api/v1/alerts`, {
+          headers,
+          signal: controller.signal,
+        }).then(readResponse<AlertItem[]>),
+        fetch(`${apiUrl}/api/v1/predictions`, {
+          headers,
+          signal: controller.signal,
+        }).then(readResponse<PredictionItem[]>),
+      ]);
       setItems(inventory);
-      setMedicamentos(medicine);
-      setCentros(center);
+      setMedicamentos(catalog.medicines);
+      setCentros(catalog.centers);
       setAlerts(alert);
       setPredictions(prediction);
-      setMedicamentoId((current) => current || String(medicine[0]?.id ?? ""));
-      setCentroSaludId((current) => current || String(center[0]?.id ?? ""));
+      setMedicamentoId(
+        (current) => current || String(catalog.medicines[0]?.id ?? ""),
+      );
+      setCentroSaludId(
+        (current) => current || String(catalog.centers[0]?.id ?? ""),
+      );
       setState("ready");
     } catch (error) {
       if (isIntentionalAbort(error)) return;
@@ -651,11 +655,11 @@ export function InventoryPanel() {
       />
       <p className="applied-filter-summary">
         Consulta aplicada:{" "}
-        {appliedFilters.centerId
-          ? centros.find(
-              (center) => String(center.id) === appliedFilters.centerId,
-            )?.nombre
-          : "Todos los centros"}
+        {resolveCatalogName(
+          centros,
+          appliedFilters.centerId,
+          "Todos los centros",
+        )}
         {" · "}
         {appliedFilters.level
           ? label(appliedFilters.level)
