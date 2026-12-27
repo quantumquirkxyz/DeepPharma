@@ -43,3 +43,6 @@ evidence only and do not imply clinical validity or production readiness.
 - Started Ticket #118 on `issue/118-datasets-bounded-context`: migrated
   dataset inventory writes through `InventoryWritePort` and added real-path
   append-only/version-conflict tests.
+- Started Ticket #119 on `issue/119-risk-alerts-bounded-context`: migrated risk
+  evaluation, prediction, and alert inventory access through `InventoryReadPort`
+  while preserving the deterministic baseline fallback.

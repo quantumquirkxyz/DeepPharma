@@ -26,10 +26,10 @@ The consuming application use case retains transaction ownership.
 
 ## Consumer boundaries
 
-`datasets.py` is expected to use the write port for `DATASET` ingestion.
-`risk.py` is expected to use the read DTO and join-key contract for evaluation,
-predictions, and alerts. Those migrations are explicitly deferred to Tickets
-#118 and #119.
+`datasets.py` uses the write port for `DATASET` ingestion. `risk.py` uses the
+read DTO and join-key contract for evaluation, predictions, and alerts. Risk
+queries remain queries over risk-owned entities; the inventory port supplies
+only authorized stable IDs and fields.
 
 ## Evidence
 

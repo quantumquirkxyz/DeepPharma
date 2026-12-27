@@ -189,8 +189,8 @@ Phase 1 workstream Tickets:
 
 Tickets #105–#108 were merged in PRs #110, #112, #113, and #114. Tickets #115
 and #116 were merged in PRs #120 and #121. Tickets #117 and #123 were merged
-in PRs #122 and #124. Ticket #118 is active on branch
-`issue/118-datasets-bounded-context`; Ticket #119 has not started.
+in PRs #122 and #124. Ticket #118 was merged in PR #125. Ticket #119 is active
+on branch `issue/119-risk-alerts-bounded-context`.
 
 ## 9. Ticket #105 evidence
 
@@ -289,3 +289,17 @@ in PRs #122 and #124. Ticket #118 is active on branch
   conflict behavior.
 - The five owned mypy errors are resolved; the full API baseline is now 20
   errors.
+
+
+## 18. Ticket #119 evidence
+
+- Risk inventory evaluation now consumes `InventoryReadPort` DTOs; direct
+  `InventarioActual` imports and inventory joins were removed from `risk.py`.
+- Prediction and alert list, update, and history authorization resolve stable
+  inventory IDs through the port, while risk queries remain scoped to risk
+  entities.
+- The deterministic `baseline-rules-1` fallback remains unchanged.
+- The eight owned mypy errors in `risk.py` and `main.py` are resolved; the full
+  API baseline is now 12 errors.
+- No inventory port addition was required; the existing read DTO and join-key
+  contract was sufficient.
