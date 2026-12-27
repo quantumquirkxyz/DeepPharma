@@ -205,6 +205,25 @@ No wording was changed merely to make the checker count lower.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
 
+### EV-2026-12-27-013 — Ticket #115 auth bounded context
+
+- **Branch:** `issue/115-auth-bounded-context`
+- **Scope:** auth extraction only; `catalog.py`, `inventory.py`, `datasets.py`,
+  and `risk.py` were not modified.
+- **Change:** added auth domain entities/value objects, application
+  authentication/token/scope use cases, infrastructure JWT/password/repository
+  adapters, and a thin `api/routers/auth.py`; retained `app/auth.py` as a
+  compatibility shim.
+- **Security verification:** added application-boundary tests for role-derived
+  scopes and allow/deny scope validation. Existing central FastAPI security
+  dependency continues to enforce all required scopes.
+- **Tests:** **182 passed** including 3 new auth application tests; total
+  coverage is **92%** (above the 91% baseline).
+- **Typing:** Ruff passes. Mypy reports **33 errors**, down from 35; the owned
+  `app/main.py:147,176` errors are resolved and no suppression was added.
+- **Status:** implementation evidence recorded; PR creation is the remaining
+  delivery step.
+
 ### EV-2026-12-27-012 — Ticket #108 pre-commit quality hooks
 
 - **Branch:** `issue/108-precommit-quality-hooks`

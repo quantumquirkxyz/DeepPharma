@@ -1,16 +1,15 @@
 import os
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import FastAPI, Request
 from fastapi.exceptions import HTTPException, RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
-from fastapi.security import OAuth2PasswordRequestForm
 
-from .auth import token_response
+from .api.routers.auth import router as auth_router
 from .catalog import router as catalog_router
 from .data_pipeline import pipeline_router
-from .database import SessionLocal, get_db
+from .database import SessionLocal
 from .datasets import router as datasets_router
 from .inventory import router as inventory_router
 from .jobs_api import router as jobs_router
@@ -135,6 +134,7 @@ app.add_middleware(
     observer=security_observer,
 )
 
+app.include_router(auth_router)
 app.include_router(inventory_router)
 app.include_router(catalog_router)
 app.include_router(risk_router)
@@ -142,14 +142,6 @@ app.include_router(datasets_router)
 app.include_router(pipeline_router)
 app.include_router(ml_pipeline_router)
 app.include_router(jobs_router)
-
-
-@app.post("/api/v1/token", tags=["auth"], responses=_openapi_errors())
-def login(
-    form_data: OAuth2PasswordRequestForm = Depends(),
-    db=Depends(get_db),
-) -> dict[str, str]:
-    return token_response(form_data, db)
 
 
 @app.get("/api/v1/health", tags=["system"], responses=_openapi_errors())
@@ -170,18 +162,6 @@ def readiness(request: Request, response: Response) -> dict[str, object]:
     return {"status": "ok", "service": "deeppharma-api"}
 
 
-def legacy_login(
-    form_data: OAuth2PasswordRequestForm = Depends(),
-    db=Depends(get_db),
-    response: Response = None,
-) -> dict[str, str]:
-    """Compatibility alias; clients must migrate to /api/v1/token."""
-    if response is not None:
-        response.headers["Deprecation"] = "true"
-        response.headers["Link"] = "</api/v1/token>; rel=successor-version"
-    return token_response(form_data, db)
-
-
 def legacy_health(response: Response) -> dict[str, str]:
     """Compatibility alias; clients must migrate to /api/v1/health."""
     response.headers["Deprecation"] = "true"
@@ -189,9 +169,6 @@ def legacy_health(response: Response) -> dict[str, str]:
     return {"status": "ok", "service": "deeppharma-api"}
 
 
-app.add_api_route(
-    "/token", legacy_login, methods=["POST"], tags=["auth"], include_in_schema=False
-)
 app.add_api_route(
     "/health", legacy_health, methods=["GET"], tags=["system"], include_in_schema=False
 )

@@ -35,6 +35,10 @@ member.
 - `.pre-commit-config.yaml` invokes the same API Ruff/mypy and web ESLint
   commands locally, adds Prettier for changed text files, and scans staged
   content with gitleaks; failed hooks remain blocking.
+- Authentication is layered under `apps/api/app/domain/auth`,
+  `application/auth`, and `infrastructure/auth`; `api/routers/auth.py` is the
+  thin HTTP boundary. `app/auth.py` remains a compatibility export for
+  existing non-auth routers until their own layering Tickets land.
 - SQLite supports local development. PostgreSQL-compatible configuration is
   supported by the API but is not validated by an integration service in this
   repository; production availability is not claimed.
