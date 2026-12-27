@@ -18,13 +18,17 @@ from typing import Any
 from uuid import uuid4
 
 from sqlalchemy import JSON, DateTime, Index, String, UniqueConstraint, event, select
-from sqlalchemy.orm import Mapped, Session, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 from .database import Base
 
+
 # Registry tables share the application's metadata so Alembic and test fixtures
 # discover one coherent schema. The service remains independent from HTTP layers.
-RegistryBase = Base
+class RegistryBase(DeclarativeBase):
+    """Typed registry base sharing the application's Alembic metadata."""
+
+    metadata = Base.metadata
 
 
 def create_schema(engine) -> None:

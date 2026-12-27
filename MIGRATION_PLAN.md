@@ -1,6 +1,6 @@
 # DeepPharma Migration Plan
 
-**Status:** Phase 2 closed — Tickets #115–#119 and #123 functionally complete; TYPE-001 #111 remains open for the 12 non-layering findings
+**Status:** Phase 2 closed functionally; TYPE-002 is resolving the 12 remaining TYPE-001 mypy findings
 **Owner:** Orchestrator
 **Date:** 2026-12-27
 **Scope:** Refactoring and hardening directive supplied for this repository
@@ -82,6 +82,7 @@ an authorized contract and implementation Ticket exist.
 | 2 | `API-004` | Backend/API + Security | Authorization/operations | One centrally enforced JWT scope policy, route inventory, mutation audit logging, rate-limit policy, and protection for `/api/v1/pipeline/load`. |
 | 2 | `API-005` | Backend/API + QA | Contracts/verification | Strict typing, Ruff, migration upgrade/downgrade/upgrade gate, and disposable live PostgreSQL evidence. |
 | 2 | `TYPE-001` → **#111** | Backend/API + QA | Backend layering | Resolve the 35-error mypy baseline with explicit dispositions for trivial, design-decision, and layering-resolved findings; no silent suppressions. |
+| 2 | `TYPE-002` → **#127** | Backend/API + QA | Backend layering | **In progress.** Resolve the 12 remaining TYPE-001 errors in worker, ML pipeline, jobs API, model registry, and security hardening; require zero-error mypy/typecheck gates. |
 | 2 | `API-001-AUTH` → **#115** | Backend/API | Backend layering | **Complete in PR #120.** Layered auth into domain/application/infrastructure boundaries, preserved central scope enforcement, added application tests, and resolved `app/main.py:147,176`. |
 | 2 | `API-002-CATALOG` → **#116** | Backend/API | Backend layering | **Complete in PR #121.** Layered catalog into domain/application/infrastructure boundaries, preserved `/api/v1/catalog` behavior, added application tests, and resolved `app/catalog.py:16,28`. |
 | 2 | `API-003-INVENTORY` → **#117** | Backend/API | Backend layering | **Complete in PR #122.** Layered inventory into domain/application/infrastructure boundaries, preserved append-only history and `/api/v1/inventory` behavior, added application tests, and resolved the six owned mypy errors. |
@@ -320,3 +321,20 @@ Phase 2 backend layering Tickets #115–#119 and #123 are functionally complete:
   three original trivial candidates, tracked by TYPE-001 #111; they were not
   introduced by Phase 2.
 - No Phase 3 or later work is included in this closure.
+
+
+## 20. Ticket #127 / TYPE-002 evidence
+
+- Created Issue #127 under Milestone #17 and branch
+  `issue/type-002-close-mypy-debt` from `main`.
+- Fixed the three original trivial findings in `worker.py`, `ml_pipeline.py`,
+  and `jobs_api.py`.
+- Fixed the nine original design-decision findings in `model_registry.py` and
+  `security_hardening.py`.
+- SQLAlchemy's typed `DeclarativeBase` pattern is used for the registry base; no
+  `type: ignore` suppressions were added.
+- `uv run --with mypy mypy app` reports **0 errors** and `typecheck:all` exits
+  successfully.
+- Focused tests pass 61/61; the complete suite passes **195 API tests + 5 web
+  tests** at **92% coverage**.
+- PR creation and TYPE-001 closure remain the final delivery steps.

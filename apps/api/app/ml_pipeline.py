@@ -477,6 +477,7 @@ def run_experiment(
     model_id = f"{config.experiment_id}:{config.version}"
     labels = tuple(label == config.positive_label for label in test_labels)
     fallback = RulesBaseline(config.feature_fields, config.positive_label)
+    fallback_origin: str | None = None
     if not config.model_available:
         if not config.baseline_enabled:
             raise MLPipelineError(
@@ -520,7 +521,8 @@ def run_experiment(
             fallback.score(test, test_labels) if config.baseline_enabled else None
         )
         model_origin = "MODEL"
-        fallback_origin = "DETERMINISTIC_FALLBACK" if config.baseline_enabled else None
+        if config.baseline_enabled:
+            fallback_origin = "DETERMINISTIC_FALLBACK"
         state = ExperimentState.EVALUATED
         fallback_cause = None
         explanations = tuple(

@@ -54,3 +54,9 @@ evidence only and do not imply clinical validity or production readiness.
   All 23 layering-deferred errors were resolved across the five Tickets with
   **0 regressions introduced**; the remaining 12 TYPE-001 findings are the
   original design-decision and trivial candidates.
+
+
+- Started Ticket #127 / TYPE-002 on `issue/type-002-close-mypy-debt`: fixed
+  the remaining 12 TYPE-001 mypy findings across worker, ML pipeline, jobs API,
+  model registry, and security hardening; mypy and root typecheck now pass with
+  zero errors and no new suppressions.

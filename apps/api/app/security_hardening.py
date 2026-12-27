@@ -12,6 +12,7 @@ import jwt
 from fastapi.responses import JSONResponse
 from jwt.exceptions import InvalidTokenError
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from .auth import ALGORITHM, SECRET_KEY
 
@@ -102,7 +103,7 @@ class AccessDeniedRecorder:
     deleted outside of explicit test cleanup.
     """
 
-    def __init__(self, session_factory: Callable[[], object] | None = None) -> None:
+    def __init__(self, session_factory: Callable[[], Session] | None = None) -> None:
         self._events: list[AccessDeniedEvent] = []
         self._session_factory = session_factory
 
@@ -132,9 +133,12 @@ class AccessDeniedRecorder:
         # temporarily unavailable.
         from .models import AccessDeniedAudit
 
-        session = None
+        session: Session | None = None
         try:
-            session = self._session_factory()
+            session_factory = self._session_factory
+            if session_factory is None:
+                return
+            session = session_factory()
             session.add(
                 AccessDeniedAudit(
                     actor=event.actor,
