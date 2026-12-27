@@ -204,3 +204,13 @@ No wording was changed merely to make the checker count lower.
   production-readiness claim.
 - **Status:** implementation evidence recorded; PR creation is the remaining
   delivery step.
+
+### EV-2026-12-27-008 — Python static-analysis baseline for Ticket #105
+
+- **Commands:** `uv tool run ruff check app`; `UV_PROJECT_ENVIRONMENT=/tmp/opencode/deepharma-api-compat uv run --with mypy mypy app`.
+- **Actual:** Ruff passed with no findings. Mypy reported **35 pre-existing
+  errors in 10 files** against the existing API source; the root workspace
+  scaffolding introduced no Python source changes.
+- **Status:** Ruff pass; mypy baseline failure documented and deferred to the
+  backend quality/type-safety workstream. This Ticket does not suppress or
+  reinterpret those findings.
