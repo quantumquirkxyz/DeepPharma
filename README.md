@@ -26,8 +26,9 @@ clinical truth, or a production SALMI integration.
   audit events and kill-switch semantics.
 - Durable local worker queue with leases, retries, idempotency and cancellation.
 - Structured redacted observability, correlation/trace IDs and `GET /ready`.
-- Reports/exports and administrative API read surfaces; the web dashboard
-  remains focused on inventory and risk presentation.
+- No administrative users/roles management API or UI exists in this codebase.
+  Reports/exports are not exposed as a public web route group; any future admin
+  feature must be separately ticketed.
 - Deterministic operational-risk baseline (`baseline-rules-1`).
 - Basic alert creation, acknowledgement and history.
 - Alembic migration chain through the current local schema.
@@ -36,16 +37,22 @@ clinical truth, or a production SALMI integration.
 
 The following capabilities are not provided by this baseline:
 
-- 30-day consumption-based coverage and `INDETERMINATE` handling.
+- The API and web risk view implement 30-day consumption-based coverage and
+  explicit `INDETERMINATE` handling; this remains an operational baseline, not
+  a clinical decision system.
 - Real model serving, external registry publication and canary health evaluation.
 - Production drift alerting, collector/dashboard ownership and operational SLOs.
 - Restricted audit queries with integrity verification.
-- Simulated notifications with idempotent retry.
+- External notification delivery and retry. Critical notification intent is
+  recorded idempotently in the local database.
 - Retention and incident-response controls beyond the local authorization and
   kill-switch seams.
 - External security assessment and release verification beyond the local checks
   listed below.
-- Full web dataset, reports, alerts and administrative route groups.
+- The web feature folders currently provide auth, catalog, inventory, and
+  risk/alerts. No web dataset, reports/exports, or admin/users/roles management
+  UI exists; any future admin implementation is a new, separately-ticketed
+  feature rather than a migration.
 
 A promotion workflow is documented as a future design only; it is not implemented
 in this baseline slice. Its proposed API contract, states, traceability, fallback,
@@ -173,19 +180,30 @@ not external production integrations.
 
 | Area      | Endpoint                             | Purpose                             |
 | --------- | ------------------------------------ | ----------------------------------- |
-| System    | `GET /health`                        | Service liveness                    |
+| System    | `GET /api/v1/health`                 | Service liveness                    |
 | System    | `GET /ready`                         | Database-backed service readiness   |
-| Auth      | `POST /token`                        | Obtain a scoped bearer token        |
+| Auth      | `POST /api/v1/token`                 | Obtain a scoped bearer token        |
 | Catalog   | `GET /api/v1/catalog/medicamentos`   | List medicines                      |
 | Catalog   | `GET /api/v1/catalog/centros-salud`  | List health centers                 |
 | Inventory | `GET/POST /api/v1/inventory`         | Read or update current stock        |
+| Inventory | `GET /api/v1/inventory/{id}`         | Read one inventory record           |
 | Inventory | `GET /api/v1/inventory/{id}/history` | Read inventory history              |
-| Datasets  | `POST /api/v1/datasets/validate`     | Validate and persist dataset intake |
+| Datasets  | `GET/POST /api/v1/datasets`          | List or persist dataset intake      |
+| Datasets  | `POST /api/v1/datasets/validate`     | Validate dataset intake             |
 | Risk      | `POST /api/v1/risk/evaluate`         | Evaluate the deterministic baseline |
 | Risk      | `GET /api/v1/predictions`            | List risk results                   |
 | Alerts    | `GET /api/v1/alerts`                 | List active alerts                  |
 | Alerts    | `PATCH /api/v1/alerts/{id}`          | Manage an alert                     |
 | Alerts    | `GET /api/v1/alerts/{id}/history`    | Read alert history                  |
+| Alerts    | `GET /api/v1/alerts/{id}/revisions`  | Read alert revisions                |
+| Jobs      | `POST /api/v1/jobs`                  | Create a local job                  |
+| Jobs      | `GET /api/v1/jobs/{job_id}`          | Read a local job                    |
+| Jobs      | `POST /api/v1/jobs/{job_id}/cancel`  | Cancel a local job                  |
+| ML        | `GET /api/v1/ml/contract`            | Read the local ML contract          |
+| Pipeline  | `POST /api/v1/pipeline/load`         | Load a local pipeline payload       |
+
+The legacy `POST /token` and health aliases remain compatibility routes. There
+is no `/api/v1/admin` route group and no users/roles management endpoint.
 
 ## Verification
 
@@ -205,9 +223,8 @@ bun run build
 Latest local evidence:
 
 - API: **195 tests passed** in a clean isolated SQLite database at **92%
-  coverage**; one advisory deprecation warning is recorded in the evidence
-  register.
-- Web: **5 unit tests passed**; lint, TypeScript check and production build
+  coverage**; two known dependency warnings are recorded in the test evidence.
+- Web: **15 unit tests passed**; lint, TypeScript check and production build
   passed.
 - Corrected HTTP benchmark: historical partial evidence only; not rerun in this
   validation and not a production SLO.
