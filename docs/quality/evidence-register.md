@@ -17,22 +17,29 @@ compatibility.
 
 - **Branch:** `issue/154-dataset-validation-assistant`
 - **Graph:** a fresh typed LangGraph `StateGraph` per invocation with explicit
-  validation and summary nodes. The only graph operation is
-  `POST /api/v1/datasets/validate`, reached through `packages/py-core`.
+  proposal, validation, and summary nodes. The first invocation is
+  proposal-only and makes no transport call. The only graph write operation,
+  `POST /api/v1/datasets/validate`, is reached through `packages/py-core` only
+  after a separate invocation supplies the exact
+  `APPROVE_DATASET_VALIDATION` token.
 - **Idempotency:** the agent request requires `idempotency_key`; the API
   endpoint already requires the corresponding `Idempotency-Key` header. This
-  prevents an uncertain write retry from creating duplicate persisted dataset
+  prevents an approved write retry from creating duplicate persisted dataset
   records.
-- **Human-in-the-loop boundary:** validation persists an auditable dataset
-  result and row-level errors but does not mutate inventory on rejection. The
-  graph always requires human review, including valid results, because
+- **Human-in-the-loop boundary:** the first response has
+  `actionStatus=PROPOSED` and explicitly says that nothing was persisted. A
+  valid approval is required before validation persists an auditable dataset
+  result and row-level errors; it still does not mutate inventory on rejection.
+  The graph always requires human review, including valid results, because
   accepting source data is not an autonomous operational inventory decision.
 - **Tracing integration:** the API integration test invokes the real graph
   against the real API FastAPI application through `packages/py-core` and
   verifies the supplied trace and correlation IDs reach the API result.
-- **Verification:** dataset graph unit tests, the real API graph integration
-  test, and the checked agents OpenAPI artifact cover the route and typed
-  response.
+- **Verification:** mocked graph tests prove proposal and invalid approval make
+  zero calls and valid approval makes exactly one persisting call; the real API
+  graph integration test proves the same before/after behavior and correlated
+  tracing. The checked agents OpenAPI artifact covers the approval and
+  `actionStatus` contract.
 - **Boundary:** UI, #156, and Phase 5 were not changed.
 
 ### EV-2026-12-28-155 — #155 risk triage assistant pilot
