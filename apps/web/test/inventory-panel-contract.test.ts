@@ -18,6 +18,10 @@ const riskAlertsFeature = readFileSync(
   new URL("../features/risk-alerts/RiskAlertsFeature.tsx", import.meta.url),
   "utf8",
 );
+const riskAlertsClient = readFileSync(
+  new URL("../features/risk-alerts/risk-alerts-client.ts", import.meta.url),
+  "utf8",
+);
 
 test("inventory panel preserves transparent state and provenance labels", () => {
   assert.ok(panel.includes("RiskAlertsFeature"));
@@ -53,10 +57,19 @@ test("superseded dashboard and history reads are aborted without user-facing err
 });
 
 test("mutation requests remain distinct from cancellable reads", () => {
-  assert.ok(panel.includes('method: "POST"'));
-  assert.ok(panel.includes('method: "PATCH"'));
+  assert.ok(riskAlertsClient.includes('api.PATCH("/api/v1/alerts/{alert_id}"'));
+  assert.ok(riskAlertsClient.includes('api.POST("/api/v1/risk/evaluate"'));
+  assert.ok(panel.includes("transitionAlert"));
   assert.ok(panel.includes("await loadDashboard();"));
   assert.ok(
     panel.includes("await loadAlertHistory(selectedAlertId, updatedAlert);"),
   );
+});
+
+test("risk-alert transport and derived view stay behind the risk feature boundary", () => {
+  assert.ok(riskAlertsClient.includes('api.GET("/api/v1/alerts"'));
+  assert.ok(riskAlertsClient.includes('api.GET("/api/v1/predictions"'));
+  assert.ok(riskAlertsClient.includes("deriveRiskView"));
+  assert.ok(panel.includes("loadRiskData"));
+  assert.ok(panel.includes("inventoryById"));
 });

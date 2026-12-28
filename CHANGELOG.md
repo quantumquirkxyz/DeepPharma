@@ -5,6 +5,10 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started Ticket #130 on `issue/130-migrate-risk-alerts`: moved risk and alert
+  reads, counts, prioritization, history, transitions, and evaluation behind
+  the generated TypeScript SDK. Verified the migrated inventory adapter feeds
+  the existing risk-alert map shape and reran the #137 baseline.
 - Started Ticket #131 on `issue/131-migrate-inventory`: moved inventory
   listing, optimistic updates, conflict errors, and history/provenance reads
   behind the generated TypeScript SDK. Preserved the shared `InventoryItem`
