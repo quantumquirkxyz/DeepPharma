@@ -13,6 +13,28 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-154 — #154 dataset validation assistant pilot
+
+- **Branch:** `issue/154-dataset-validation-assistant`
+- **Graph:** a fresh typed LangGraph `StateGraph` per invocation with explicit
+  validation and summary nodes. The only graph operation is
+  `POST /api/v1/datasets/validate`, reached through `packages/py-core`.
+- **Idempotency:** the agent request requires `idempotency_key`; the API
+  endpoint already requires the corresponding `Idempotency-Key` header. This
+  prevents an uncertain write retry from creating duplicate persisted dataset
+  records.
+- **Human-in-the-loop boundary:** validation persists an auditable dataset
+  result and row-level errors but does not mutate inventory on rejection. The
+  graph always requires human review, including valid results, because
+  accepting source data is not an autonomous operational inventory decision.
+- **Tracing integration:** the API integration test invokes the real graph
+  against the real API FastAPI application through `packages/py-core` and
+  verifies the supplied trace and correlation IDs reach the API result.
+- **Verification:** dataset graph unit tests, the real API graph integration
+  test, and the checked agents OpenAPI artifact cover the route and typed
+  response.
+- **Boundary:** UI, #156, and Phase 5 were not changed.
+
 ### EV-2026-12-28-155 — #155 risk triage assistant pilot
 
 - **Branch:** `issue/155-risk-triage-assistant`
