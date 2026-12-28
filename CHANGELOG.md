@@ -7,10 +7,12 @@ evidence only and do not imply clinical validity or production readiness.
 
 - Started #154 on `issue/154-dataset-validation-assistant`: added a typed
   LangGraph dataset-validation assistant at
-  `POST /api/v1/agents/dataset-validation`. It writes only through
-  `packages/py-core`, requires idempotency, explains row-level errors, preserves
-  correlated tracing, and explicitly keeps inventory mutation behind human
-  review.
+  `POST /api/v1/agents/dataset-validation`. Its first invocation is a
+  proposal-only dry run with no transport or persistence; a separate follow-up
+  must carry the exact `APPROVE_DATASET_VALIDATION` token before it writes
+  through `packages/py-core`. It requires idempotency, explains row-level
+  errors, preserves correlated tracing, and explicitly keeps inventory mutation
+  behind human review.
 - Started #155 on `issue/155-risk-triage-assistant`: added a typed,
   deterministic LangGraph risk-triage pilot exposed at
   `POST /api/v1/agents/risk-triage`. It reads predictions and alerts only
