@@ -739,6 +739,12 @@ export interface components {
             inventario_id: number;
             /** Limitaciones */
             limitaciones?: string[];
+            /**
+             * Modelcardref
+             * @description Documentation reference for the emitted model version.
+             * @default docs/architecture/model-cards.md#baseline-rules-1
+             */
+            modelCardRef: string;
             /** Modelo Version */
             modelo_version: string;
             nivel: components["schemas"]["RiskLevel"];
