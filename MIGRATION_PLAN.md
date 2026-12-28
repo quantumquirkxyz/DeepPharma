@@ -98,7 +98,6 @@ an authorized contract and implementation Ticket exist.
 | 4 | `AGENT-002` | Agents service + API | Agent tooling/operations | Shared typed Python client, correlation/trace propagation, read-only validation/risk graphs, explicit allow-listed tools, and human confirmation for mutations. |
 | 4 | `AGENT-003` | Agents service + Docs | Agent tooling | Human-review-only release-notes/evidence draft graph; no automatic file or release mutation. |
 | 5 | `ML-001` | Data Science/ML | Data ML and jobs | `packages/py-ml` pipeline interfaces for ingest/features/train/evaluate/registry/drift with synthetic fixtures and model-card contracts. |
-| 5 | `ML-002` | Data Science/ML + API | Risk/fallback | **Already implemented before this directive and verified in Phase 3; closed as a Phase 5 deliverable.** See `risk.py` history (`5e4e6aa`), #145/#146, and #147 layering closure. |
 | 5 | `ML-003` | Data Science/ML + Security | Risk/fallback | Feature-flagged serving/canary/registry contract only; disabled until external registry and acceptance evidence exist. |
 | 6 | `QA-001` | QA/Testing | Verification | Explicit API/web coverage thresholds, contract tests, Hypothesis/property tests for validation/risk, and reproducible Playwright flows. |
 | 6 | `QA-002` | QA/Testing | Operations | Reproducible k6/Locust smoke tests for inventory and risk; results are performance evidence, not production SLOs. |
@@ -146,6 +145,14 @@ The remaining Phase 5 scope is:
 - define and maintain model cards; and
 - deliver the feature-flagged promotion-platform serving/canary/registry work,
   disabled until the required external contract and acceptance evidence exist.
+
+### Phase 5 scope correction: risk/fallback is pre-existing
+
+Phase 5 does **not** include new risk/fallback work. The risk/fallback scope
+was implemented and verified before this Phase 5 plan through #145, #146, and
+#147; it is not a new Phase 5 Ticket or dependency. New Phase 5 work begins
+with ML pipeline consolidation, model cards, and feature-flagged
+promotion-platform scaffolding.
 
 ## 5. Definition-of-done checklist
 
