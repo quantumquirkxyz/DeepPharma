@@ -40,7 +40,9 @@ The following capabilities are not provided by this baseline:
 - The API and web risk view implement 30-day consumption-based coverage and
   explicit `INDETERMINATE` handling; this remains an operational baseline, not
   a clinical decision system.
-- Real model serving, external registry publication and canary health evaluation.
+- Real model serving, external registry publication and canary health evaluation
+  remain **not implemented**. #170 provides only a disabled-by-default
+  contract scaffold; it does not make any of these capabilities live.
 - Production drift alerting, collector/dashboard ownership and operational SLOs.
 - Restricted audit queries with integrity verification.
 - External notification delivery and retry. Critical notification intent is
@@ -54,8 +56,9 @@ The following capabilities are not provided by this baseline:
   UI exists; any future admin implementation is a new, separately-ticketed
   feature rather than a migration.
 
-A promotion workflow is documented as a future design only; it is not implemented
-in this baseline slice. Its proposed API contract, states, traceability, fallback,
+A promotion workflow has a disabled-by-default contract scaffold for tests only;
+real serving, canary evaluation, external registry publication, and a promotion
+UI are not implemented. Its API contract, states, traceability, fallback,
 rollback and known UI gap are documented in
 [`docs/architecture/promotion-platform.md`](docs/architecture/promotion-platform.md).
 
