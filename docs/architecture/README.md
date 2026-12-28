@@ -29,6 +29,7 @@ real external-source delivery, or production deployment.
 | Release-notes agent            | [Release-notes agent](release-notes-agent.md)                               | Ticket #156 typed draft graph, sole text tool, and review-needed safety boundary     |
 | Model cards                    | [Model cards](model-cards.md)                                               | Ticket #172 format and `baseline-rules-1` non-clinical fallback card                 |
 | Threat model                   | [Threat model](threat-model.md)                                             | Ticket #168 authentication, data, trust-boundary, and residual-risk record           |
+| Release workflow               | [Release workflow](release-workflow.md)                                     | Ticket #166 GHCR publication, provenance, version identity, and #156 review boundary |
 
 ## Accepted decisions applied here
 
