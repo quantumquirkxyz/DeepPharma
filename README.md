@@ -7,13 +7,14 @@ management and operational stockout-risk exploration. It is a local,
 reproducible engineering baseline—not a clinical decision system, a source of
 clinical truth, or a production SALMI integration.
 
-> **Current status:** the local implementation is available for development,
-> testing and experimentation. Production deployment, clinical use and
-> external-system integration are outside this repository's current scope.
+> **Current status:** the refactor is complete: this repository is a layered
+> uv/Turborepo monorepo with an independently auditable agents service and
+> GitHub-enforced CI/security gates. It remains experimental software; clinical
+> use, production deployment and external-system integration are outside scope.
 
 ## What exists today
 
-### Executable tracer bullet
+### Layered monorepo baseline
 
 - FastAPI API with SQLite local development and PostgreSQL-compatible
   configuration.
