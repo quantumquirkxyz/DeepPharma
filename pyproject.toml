@@ -9,4 +9,4 @@ dependencies = []
 package = false
 
 [tool.uv.workspace]
-members = ["apps/api", "apps/agents", "packages/py-core"]
+members = ["apps/api", "apps/agents", "packages/py-core", "packages/py-ml"]

@@ -938,3 +938,24 @@ lint:all` ran both web ESLint and API Ruff and passed; `bun run test:all` ran
 - **Remediation:** changed all three workspace constraints from `pytest>=8.0,<9.0` to `pytest>=9.0.3,<10.0`; `uv.lock` now resolves `pytest 9.2.0`.
 - **Compatibility verification:** API **200 passed**, agents **23 passed**, py-core **8 passed** under pytest 9.2.0. `pytest-cov 6.3.0`, `langsmith 0.18.3`, and `pluggy 1.7.0` loaded successfully; no pytest 9 API-removal or collection changes were required.
 - **Audit result:** corrected `pip-audit` exports report **No known vulnerabilities found**; PYSEC-2026-1845 no longer appears.
+
+### EV-2026-12-28-003 — Ticket #171 staged synthetic ML pipeline
+
+- **Issue:** #171 under Milestone #20 "Phase 5 — ML/data pipeline hardening",
+  priority P2; branch `issue/171-consolidate-ml-pipeline`.
+- **Migration boundary:** the pure orchestration/classifier from
+  `apps/api/app/ml_pipeline.py` moved to `packages/py-ml/src/deeppharma_ml/pipeline.py`;
+  `apps/api/app/ml_pipeline.py` remains a compatibility API route. Existing
+  SQLAlchemy registry and drift persistence in `model_registry.py` and
+  `drift_monitoring.py` remain API-owned adapters.
+- **Stages:** independent package interfaces now cover ingestion, feature
+  engineering, training, evaluation, registry publication preparation, and
+  drift monitoring.
+- **Data policy:** all new package tests use synthetic fixtures only. No real,
+  institutional, patient, or SALMI data path was introduced.
+- **Fallback boundary:** `baseline-rules-1` remains explicitly deterministic,
+  approval-gated fallback behavior; no risk/fallback logic from #145/#146/#147
+  was moved or modified under `app/domain/risk/` or `app/application/risk/`.
+- **Verification:** package unit tests, API regression tests, Ruff, mypy, and
+  full CI gates are required before PR delivery; coverage is recorded in the
+  final PR evidence.
