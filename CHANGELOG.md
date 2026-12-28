@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Closed #147's Phase 2 layering gap: pure risk coverage and stock-classification
+  policies now live under `app/domain/risk/`, while
+  `evaluate_inventory()` lives under `app/application/risk/` and consumes
+  `InventoryReadModel` DTOs from the established `InventoryReadPort`. Public
+  risk contracts and the isolated `baseline-rules-1` fallback are unchanged.
 - Closed #129 as descoped: no `/api/v1/admin` surface, users/roles management
   API, or admin web panel exists to migrate. Corrected README claims after a
   full OpenAPI and `apps/web/features` inventory pass; the prior admin wording

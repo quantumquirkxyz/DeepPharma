@@ -26,10 +26,17 @@ The consuming application use case retains transaction ownership.
 
 ## Consumer boundaries
 
-`datasets.py` uses the write port for `DATASET` ingestion. `risk.py` uses the
-read DTO and join-key contract for evaluation, predictions, and alerts. Risk
-queries remain queries over risk-owned entities; the inventory port supplies
-only authorized stable IDs and fields.
+`datasets.py` uses the write port for `DATASET` ingestion. The risk router
+delegates evaluation to `app/application/risk/use_cases.py`, which consumes
+`InventoryReadModel` DTOs supplied by the read port; the router uses the same
+read and join-key contract for predictions and alerts. Risk queries remain
+queries over risk-owned entities; the inventory port supplies only authorized
+stable IDs and fields.
+
+Risk layering is explicit: pure coverage and stock-classification policies live
+under `app/domain/risk/`, while persistence and `INDETERMINADO` mapping remain
+in the risk application use case. The `baseline-rules-1` deterministic fallback
+is unchanged and remains isolated from the inventory adapter.
 
 ## Evidence
 

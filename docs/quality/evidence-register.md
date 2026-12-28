@@ -13,6 +13,29 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-147 — #147 risk coverage layering
+
+- **Branch:** `issue/147-layer-risk-coverage`
+- **Scope:** close the Phase 2 layering gap surfaced by #145/#146 by moving
+  `calculate_coverage()` into `app/domain/risk/` and `evaluate_inventory()` into
+  `app/application/risk/`.
+- **Boundary:** the domain policies are pure and side-effect-free.
+  `evaluate_inventory()` accepts the stable `InventoryReadModel` DTO supplied by
+  `InventoryReadPort`, maps missing coverage to `INDETERMINADO`, and owns
+  prediction/alert persistence.
+- **Fallback isolation:** `baseline-rules-1` remains the deterministic
+  stock-classification policy. No fallback semantics, public API path, request
+  shape, response shape, or risk vocabulary changed.
+- **Tests:** existing ADR-057 coverage tests and
+  `test_risk_cu03_cu04.py` remain behavior-compatible; dedicated domain tests
+  exercise the pure coverage function directly.
+- **Definition of Done:** **197 API tests passed** at **92% coverage**, 15 web
+  tests and 2 SDK tests passed, mypy reported 0 errors, and the documentation
+  check retained the existing 60 advisory findings with no new correctness
+  findings.
+- **Disposition:** closes the residual #145/#146 maintainer-confirmation note;
+  Phase 2 risk layering is complete after this Ticket.
+
 ### EV-2026-12-27-129 — #129 admin descope and README correction
 
 - **Branch:** `issue/129-close-admin-descope`
