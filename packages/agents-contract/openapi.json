@@ -26,6 +26,20 @@
       },
       "DatasetValidationRequest": {
         "properties": {
+          "approval_token": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Omit on the first invocation to receive a proposal. Repeat the request with 'APPROVE_DATASET_VALIDATION' to approve persistence.",
+            "title": "Approval Token"
+          },
           "fuente": {
             "maxLength": 200,
             "minLength": 1,
@@ -33,7 +47,7 @@
             "type": "string"
           },
           "idempotency_key": {
-            "description": "Required because validation persists a dataset record and may retry.",
+            "description": "Required for the approval follow-up that persists a dataset record.",
             "maxLength": 160,
             "minLength": 1,
             "title": "Idempotency Key",
@@ -65,6 +79,14 @@
       },
       "DatasetValidationResponse": {
         "properties": {
+          "actionStatus": {
+            "enum": [
+              "PROPOSED",
+              "PERSISTED"
+            ],
+            "title": "Actionstatus",
+            "type": "string"
+          },
           "correlationId": {
             "title": "Correlationid",
             "type": "string"
@@ -134,7 +156,8 @@
           "estado",
           "registros",
           "errores",
-          "summary"
+          "summary",
+          "actionStatus"
         ],
         "title": "DatasetValidationResponse",
         "type": "object"
