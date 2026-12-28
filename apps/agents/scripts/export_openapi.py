@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+os.environ["RELEASE_NOTES_AGENT_ENABLED"] = "true"
 
 from app.main import app
 

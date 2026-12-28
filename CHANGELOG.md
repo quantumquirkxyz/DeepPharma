@@ -5,6 +5,15 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Corrected #162's release-notes feature-flag boundary: `RELEASE_NOTES_AGENT_ENABLED`
+  is now evaluated during app construction, so unset/false applications do not
+  register or advertise the route in OpenAPI; enabled applications register the
+  working plain-text route. Added schema presence/absence and behavior coverage.
+- Started #156 on `issue/156-release-notes-agent`: added an opt-in,
+  human-review-only LangGraph release-notes draft route. Its typed PR metadata
+  input and sole `draft_changelog_entry(text)` tool produce plain-text drafts
+  only; missing or conflicting evidence is flagged for review and no repository,
+  Git, release, or write capability is exposed.
 - Started #154 on `issue/154-dataset-validation-assistant`: added a typed
   LangGraph dataset-validation assistant at
   `POST /api/v1/agents/dataset-validation`. Its first invocation is a

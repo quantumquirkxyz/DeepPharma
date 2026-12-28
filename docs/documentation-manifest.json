@@ -72,6 +72,9 @@
       "path": "docs/architecture/quality-scenarios.md"
     },
     {
+      "path": "docs/architecture/release-notes-agent.md"
+    },
+    {
       "path": "docs/architecture/risk-triage-agent.md"
     },
     {
