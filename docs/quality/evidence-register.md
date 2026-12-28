@@ -13,6 +13,33 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-152 — #152 shared typed Python client
+
+- **Branch:** `issue/152-shared-typed-python-client`
+- **Scope:** `packages/py-core` is a uv workspace member providing the shared
+  synchronous typed transport for `apps/api` and future `apps/agents` callers.
+  It contains no graph-specific logic or direct database access.
+- **Typed surfaces:** bearer-token login, predictions, alerts, dataset
+  validation, and agents health. Pydantic models cover the checked API
+  response shapes.
+- **Contract validation:** `tests/test_contract.py` asserts required paths and
+  schemas in `packages/ts-sdk/openapi.json` and
+  `packages/agents-contract/openapi.json`.
+- **Auth and tracing:** `login()` uses the existing form-encoded
+  `/api/v1/token` contract and stores the returned bearer token. Every request
+  carries `X-Trace-Id` and `X-Correlation-Id`, using caller-provided
+  `RequestContext` values or generated UUIDs.
+- **Retry safety:** bounded retries cover transient transport/status failures
+  for reads. Writes retry only when an `Idempotency-Key` is supplied, and the
+  key is forwarded unchanged.
+- **Verification:** 8 `py-core` tests passed with 94% package coverage; Ruff
+  and mypy passed. Root scripts `py-core:test`, `py-core:lint`, and
+  `py-core:typecheck` are available for repeatable verification.
+- **Pilot readiness:** the interface already covers #155's read-only
+  predictions/alerts calls and preserves the risk API's auth and trace
+  boundaries. No adjustment is anticipated for #155 unless its reviewed
+  endpoint contract adds fields beyond the current OpenAPI models.
+
 ### EV-2026-12-28-151 — #151 agents service scaffolding
 
 - **Branch:** `issue/151-agents-service-scaffolding`

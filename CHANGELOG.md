@@ -5,6 +5,12 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #152 on `issue/152-shared-typed-python-client`: added the
+  `packages/py-core` uv workspace member with typed API/agents transport,
+  bearer-token login, bounded idempotency-aware retries, and shared
+  trace/correlation header propagation. Contract tests validate the client
+  surface against the checked OpenAPI artifacts; no graph-specific logic was
+  added.
 - Started #151 Phase 4 agents scaffolding on `issue/151-agents-service-scaffolding`:
   added the independent `apps/agents` uv workspace member, versioned health and
   readiness endpoints, a checked agents OpenAPI artifact, and root Turbo

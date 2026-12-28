@@ -2,7 +2,7 @@
   "version": 1,
   "generated": "2026-12-27",
   "counts": {
-    "files": 141
+    "files": 142
   },
   "entries": [
     {
@@ -58,6 +58,9 @@
     },
     {
       "path": "docs/architecture/promotion-platform.md"
+    },
+    {
+      "path": "docs/architecture/py-core-client.md"
     },
     {
       "path": "docs/architecture/quality-scenarios.md"
