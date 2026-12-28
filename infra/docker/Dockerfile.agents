@@ -1,0 +1,23 @@
+FROM python:3.12-slim
+
+WORKDIR /workspace
+
+RUN pip install --no-cache-dir uv==0.11.3
+
+COPY pyproject.toml uv.lock ./
+COPY apps/agents/pyproject.toml apps/agents/pyproject.toml
+COPY packages/py-core/pyproject.toml packages/py-core/pyproject.toml
+COPY packages/py-ml/pyproject.toml packages/py-ml/pyproject.toml
+COPY apps/agents apps/agents
+COPY packages/py-core packages/py-core
+COPY packages/py-ml packages/py-ml
+
+RUN uv sync --frozen --no-install-workspace --no-dev
+
+ENV PATH="/workspace/.venv/bin:${PATH}"
+ENV PYTHONPATH="/workspace/apps/agents:/workspace/packages/py-core/src"
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8001
+
+CMD ["uv", "run", "--project", "apps/agents", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]

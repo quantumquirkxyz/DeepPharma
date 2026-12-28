@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const testPort = process.env.WEB_TEST_PORT ?? "3100";
+const useCompose = process.env.PLAYWRIGHT_USE_COMPOSE === "1";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -16,10 +17,13 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  webServer: {
-    command:
-      `rm -rf .next/standalone/apps/web/.next/static && mkdir -p .next/standalone/apps/web/.next/static && cp -R .next/static/. .next/standalone/apps/web/.next/static/ && PORT=${testPort} node .next/standalone/apps/web/server.js`,
-    url: `http://127.0.0.1:${testPort}`,
-    reuseExistingServer: false,
-  },
+  ...(useCompose
+    ? {}
+    : {
+        webServer: {
+          command: `rm -rf .next/standalone/apps/web/.next/static && mkdir -p .next/standalone/apps/web/.next/static && cp -R .next/static/. .next/standalone/apps/web/.next/static/ && PORT=${testPort} node .next/standalone/apps/web/server.js`,
+          url: `http://127.0.0.1:${testPort}`,
+          reuseExistingServer: false,
+        },
+      }),
 });

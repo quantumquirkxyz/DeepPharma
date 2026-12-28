@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #167 on `issue/167-e2e-local-and-ci`: added a standard Docker
+  Compose stack for disposable PostgreSQL, API, agents, and standalone web
+  services; local Kiri-backed runtime instructions; generated-contract probes;
+  and a GitHub Actions Compose/Playwright workflow using standard Docker.
+  Documentation and infrastructure only; no application runtime code changed.
 - Started #168 on `issue/168-threat-model-doc`: added the lightweight threat
   model covering central JWT scope enforcement, persistence and secret
   boundaries, app/service trust boundaries, Part 0 non-goals, agent safeguards,
