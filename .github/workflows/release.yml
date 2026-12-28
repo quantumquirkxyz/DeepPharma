@@ -28,7 +28,8 @@ jobs:
             uv run --project apps/agents uvicorn app.main:app \
               --host 127.0.0.1 --port 8001 > /tmp/release-notes-agent.log 2>&1 &
           echo $! > /tmp/release-notes-agent.pid
-          curl --fail --retry 30 --retry-delay 1 \
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 \
+            --retry-max-time 60 \
             http://127.0.0.1:8001/api/v1/agents/health
       - name: Collect typed PR metadata
         env:
