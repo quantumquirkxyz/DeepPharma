@@ -68,6 +68,108 @@
         "title": "PrioritizedAlert",
         "type": "object"
       },
+      "PullRequestMetadata": {
+        "additionalProperties": false,
+        "description": "Typed, caller-supplied metadata used as the sole source of evidence.",
+        "properties": {
+          "checks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "commits": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Commits",
+            "type": "array"
+          },
+          "correlation_id": {
+            "minLength": 1,
+            "title": "Correlation Id",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "failed_checks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failed Checks",
+            "type": "array"
+          },
+          "files_changed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Files Changed",
+            "type": "array"
+          },
+          "linked_issue": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked Issue"
+          },
+          "number": {
+            "exclusiveMinimum": 0.0,
+            "title": "Number",
+            "type": "integer"
+          },
+          "repository": {
+            "minLength": 1,
+            "title": "Repository",
+            "type": "string"
+          },
+          "status": {
+            "default": "ready",
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "trace_id": {
+            "minLength": 1,
+            "title": "Trace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "number",
+          "title",
+          "trace_id",
+          "correlation_id"
+        ],
+        "title": "PullRequestMetadata",
+        "type": "object"
+      },
+      "ReleaseNotesRequest": {
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/PullRequestMetadata"
+          }
+        },
+        "required": [
+          "metadata"
+        ],
+        "title": "ReleaseNotesRequest",
+        "type": "object"
+      },
       "RiskTriageRequest": {
         "properties": {
           "limit": {
@@ -235,6 +337,47 @@
           }
         },
         "summary": "Ready",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/api/v1/agents/release-notes": {
+      "post": {
+        "operationId": "releaseNotes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseNotesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Release Notes",
         "tags": [
           "agents"
         ]
