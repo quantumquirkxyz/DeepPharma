@@ -923,7 +923,18 @@ lint:all` ran both web ESLint and API Ruff and passed; `bun run test:all` ran
   - `.github/workflows/security.yml`: blocking gitleaks secret scan (full history), pip-audit for `apps/api`, `apps/agents`, and `packages/py-core`, and `npm audit --audit-level high` for `apps/web` and `packages/ts-sdk`. Fails the build on leaks / high-or-critical vulnerabilities.
   - `.github/workflows/codeql.yml`: CodeQL SAST for Python and JavaScript on push/PR to main and a weekly schedule.
   - `.github/workflows/ci.yml`: consolidated lint/test/typecheck/build matrix across api/web/agents/py-core (per Part 4), absorbed alongside `sdk-drift.yml`.
-- **pip-audit known limitation (apps/agents):** `deeppharma-py-core` is a local uv workspace package, not published to PyPI, so plain pip-audit cannot resolve it. Used `--skip-editable` to skip local/editable installs and audit only published dependencies. Documented here as a known workflow detail; not silently skipped or suppressed.
-- **Verification:** gitleaks reports 0 findings against current `main`; pip-audit reports no known vulnerabilities for `apps/api` and `packages/py-core`; `apps/agents` resolves cleanly with `--skip-editable`. All four workflow YAML files parse successfully.
-- **Branch protection:** NOT applied here — requires maintainer action via GitHub API/settings after PR review. Recommended: require status checks (security.yml, codeql.yml, ci.yml, sdk-drift.yml), disallow direct pushes, require conversation resolution; do NOT require PR approvals (self-approval conflict with single GitHub account).
-- **Status:** implementation evidence recorded; PR creation pending.
+- **pip-audit known limitation (apps/agents):** `deeppharma-py-core` is a local uv workspace package, not published to PyPI, so plain pip-audit cannot resolve it. The workflow exports dependencies with `--no-emit-package deeppharma-py-core` and audits all remaining published dependencies; no vulnerability is silently skipped.
+- **Verification:** gitleaks reports 0 findings against current `main`; pip-audit reports no known vulnerabilities for `apps/api`, `apps/agents`, or `packages/py-core`; all workflow YAML files parse successfully.
+- **Branch protection:** applied to `main` through the GitHub API with strict required status checks, no force pushes/deletions, and conversation resolution; required approval count remains 0 because the sole account cannot self-approve.
+- **Status:** implementation evidence recorded; PR #164 remains open pending final GitHub Actions verification.
+
+### EV-2026-12-28-002 — PYSEC-2026-1845 pytest remediation
+
+- **Finding date:** 2026-12-28.
+- **Advisory:** `PYSEC-2026-1845` (aliases `CVE-2025-71176`, `GHSA-6w46-j5rx-g56g`).
+- **Affected dependency:** `pytest 8.4.2`, present only in the `dev` dependency groups of `apps/api`, `apps/agents`, and `packages/py-core`; it is not a production/runtime dependency.
+- **Impact:** on UNIX, pytest through 9.0.2 relied on `/tmp/pytest-of-{user}` directories, allowing a local user to cause denial of service or possibly gain privileges. This does not require attacker-controlled test files; it requires local access to the host running pytest. GitHub-hosted runners are isolated and ephemeral, but shared/self-hosted runners have a higher exposure.
+- **Severity/vector:** CVSS v3.1 vector `AV:L/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L`.
+- **Remediation:** changed all three workspace constraints from `pytest>=8.0,<9.0` to `pytest>=9.0.3,<10.0`; `uv.lock` now resolves `pytest 9.2.0`.
+- **Compatibility verification:** API **200 passed**, agents **23 passed**, py-core **8 passed** under pytest 9.2.0. `pytest-cov 6.3.0`, `langsmith 0.18.3`, and `pluggy 1.7.0` loaded successfully; no pytest 9 API-removal or collection changes were required.
+- **Audit result:** corrected `pip-audit` exports report **No known vulnerabilities found**; PYSEC-2026-1845 no longer appears.
