@@ -13,6 +13,27 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-005 — #167 Compose E2E and contract-test infrastructure
+
+- **Issue:** #167 under Milestone #21 "Phase 6 — Quality, security and
+  observability", priority P2; branch `issue/167-e2e-local-and-ci`.
+- **Scope:** standard `infra/docker/docker-compose.yml` starts disposable
+  PostgreSQL, `apps/api`, `apps/agents`, and standalone `apps/web` services.
+  The same file is used by local development and GitHub Actions.
+- **Local runtime evidence:** Kiri `0.3.2` is installed; no named `kiri` Docker
+  context exists, while the active default context uses
+  `unix:///run/kiri/docker.sock`. The local stack was run through standard
+  `docker compose` against that Kiri-backed socket.
+- **Contract evidence:** `infra/docker/contract_test.py` validates required
+  paths from the checked API and agents OpenAPI artifacts, then probes the
+  deployed API, agents, and web services.
+- **E2E evidence:** the existing Playwright suite passed 8/8 tests against the
+  already-running Compose web container; the CI workflow uses standard Docker
+  on GitHub-hosted runners and runs the same contract probe and suite.
+- **Boundary:** the PostgreSQL credentials and API secret are disposable local
+  test values only; no production deployment, Kiri dependency in CI, or
+  external-service integration is claimed.
+
 ### EV-2026-12-28-156 — #156 release-notes drafting agent
 
 - **Branch:** `issue/156-release-notes-agent`

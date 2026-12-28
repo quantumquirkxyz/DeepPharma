@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+node_modules
+**/node_modules
+.next
+**/.next
+__pycache__
+**/__pycache__
+*.pyc
+*.db
+*.sqlite
+test-results
+playwright-report
+docs/_local-books

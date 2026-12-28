@@ -1,0 +1,45 @@
+name: E2E
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  compose-e2e:
+    name: Docker Compose E2E and contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.0"
+
+      - name: Install JavaScript dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Start disposable Compose stack
+        run: docker compose -f infra/docker/docker-compose.yml up --build -d --wait
+
+      - name: Probe deployed contracts
+        run: python3 infra/docker/contract_test.py
+
+      - name: Install Playwright Chromium
+        run: bun x playwright install --with-deps chromium
+
+      - name: Run Playwright against Compose web
+        env:
+          PLAYWRIGHT_USE_COMPOSE: "1"
+          WEB_TEST_PORT: "3000"
+        working-directory: apps/web
+        run: bun run e2e
+
+      - name: Collect Compose logs
+        if: failure()
+        run: docker compose -f infra/docker/docker-compose.yml logs --no-color
+
+      - name: Remove disposable Compose stack
+        if: always()
+        run: docker compose -f infra/docker/docker-compose.yml down -v --remove-orphans
