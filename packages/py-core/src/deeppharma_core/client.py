@@ -8,6 +8,8 @@ from typing import Any, Self, TypeVar
 from uuid import uuid4
 
 import httpx
+from opentelemetry import trace
+from opentelemetry.trace import Status, StatusCode
 
 from .models import (
     Alert,
@@ -19,6 +21,7 @@ from .models import (
 
 T = TypeVar("T")
 Sleep = Callable[[float], None]
+tracer = trace.get_tracer("deeppharma.py-core")
 
 
 @dataclass(frozen=True)
@@ -138,8 +141,11 @@ class ApiClient:
         )
         return DatasetValidationResult.model_validate(response.json())
 
-    def agents_health(self) -> JsonObject:
-        return self._request("GET", "/api/v1/agents/health").json()
+    def agents_health(self, *, context: RequestContext | None = None) -> JsonObject:
+        return self._request("GET", "/api/v1/agents/health", context=context).json()
+
+    def api_health(self, *, context: RequestContext | None = None) -> JsonObject:
+        return self._request("GET", "/api/v1/health", context=context).json()
 
     def _request(
         self,
@@ -165,21 +171,39 @@ class ApiClient:
         )
         attempts = self._config.max_retries if can_retry else 0
         for attempt in range(attempts + 1):
-            try:
-                response = self._client.request(method, path, headers=headers, **kwargs)
-            except httpx.RequestError as error:
-                if attempt >= attempts:
-                    raise ApiError(
-                        503, str(error), trace_id=request_context.trace_id
-                    ) from error
-                self._backoff(attempt)
-                continue
-            if response.status_code in self._retryable_statuses and attempt < attempts:
-                self._backoff(attempt)
-                continue
-            if response.is_error:
-                self._raise_api_error(response, request_context)
-            return response
+            with tracer.start_as_current_span("deeppharma.api.request") as span:
+                span.set_attributes(
+                    {
+                        "service.name": "deeppharma-py-core",
+                        "deeppharma.trace_id": request_context.trace_id,
+                        "deeppharma.correlation_id": request_context.correlation_id,
+                        "http.method": method,
+                        "http.route": path,
+                    }
+                )
+                try:
+                    response = self._client.request(
+                        method, path, headers=headers, **kwargs
+                    )
+                except httpx.RequestError as error:
+                    span.set_status(Status(StatusCode.ERROR))
+                    if attempt >= attempts:
+                        raise ApiError(
+                            503, str(error), trace_id=request_context.trace_id
+                        ) from error
+                    self._backoff(attempt)
+                    continue
+                span.set_attribute("http.status_code", response.status_code)
+                if (
+                    response.status_code in self._retryable_statuses
+                    and attempt < attempts
+                ):
+                    self._backoff(attempt)
+                    continue
+                if response.is_error:
+                    span.set_status(Status(StatusCode.ERROR))
+                    self._raise_api_error(response, request_context)
+                return response
         raise AssertionError("request loop must return or raise")
 
     def _backoff(self, attempt: int) -> None:

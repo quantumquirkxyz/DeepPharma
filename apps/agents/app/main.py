@@ -1,5 +1,7 @@
 from fastapi import APIRouter, FastAPI
 
+from .observability import TraceContextMiddleware, configure_logging
+
 router = APIRouter(prefix="/api/v1/agents", tags=["agents"])
 
 
@@ -18,4 +20,6 @@ app = FastAPI(
     version="0.1.0",
     description="Versioned service boundary for human-reviewed LangGraph agents.",
 )
+configure_logging()
+app.add_middleware(TraceContextMiddleware)
 app.include_router(router)
