@@ -5,6 +5,10 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Completed DOC-003/#109 advisory cleanup: removed synthetic-safety wording
+  that was genuinely misleading, reclassified incidental research-token matches,
+  and documented 59 remaining advisory matches as intentional boundary language
+  or external tracker vocabulary. No checker findings were hidden or suppressed.
 - Started #166 on `issue/166-release-workflow`: added release-only GHCR image
   publication for API, agents, and web with version/ref tags, SHA tags,
   provenance, and SBOM metadata. Pull requests receive a #156 API-generated
@@ -112,7 +116,7 @@ evidence only and do not imply clinical validity or production readiness.
   pre-existing uncommitted draft found in the `main` worktree. The draft was
   audited and completed: documentation navigation, manifest, test catalog, and
   stale current-state claims are now verified against the repository tree and
-  current test evidence. The 58 advisory DOC-003 findings remain unchanged.
+  current test evidence. The DOC-003 advisory baseline is being reviewed explicitly; accepted boundary terms remain documented rather than suppressed.
 - Started Ticket #137 on `issue/137-decompose-inventory-panel`: added an
   8-test Playwright equivalence baseline before extracting auth, catalog,
   inventory, and risk/alerts components under `apps/web/features/`. Existing
@@ -131,7 +135,7 @@ evidence only and do not imply clinical validity or production readiness.
 - Created Phase 1–7 GitHub milestones `#16`–`#22` and Phase 1 Tickets `#105`–`#108`;
   no implementation branch has been started.
 - Created deferred documentation Ticket `#109` (`DOC-003`) under Milestone #22;
-  its 58 advisory findings remain backlog-only.
+  its advisory findings remain explicitly tracked until this review is complete.
 - Started Ticket #105 on `issue/105-root-uv-workspace`: added root uv workspace
   scaffolding and lockfile while preserving the existing `apps/api` workflow.
 - Created Phase 2 backlog Ticket #111 (`TYPE-001`) covering all 35 pre-existing

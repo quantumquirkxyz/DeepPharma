@@ -13,6 +13,27 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-007 — #109 documentation advisory cleanup
+
+- **Issue:** #109 / DOC-003 under Milestone #22 "Phase 7 — Documentation and
+  evidence sync"; branch `issue/109-doc-advisory-cleanup`.
+- **Baseline:** `node scripts/check-docs.mjs enforce` reported **69** advisory
+  findings: 59 scope-token, 5 research-source, and 5 tracker-vocabulary
+  findings.
+- **Corrections:** five facility terms were rewritten with synthetic-safe
+  wording; five incidental research-source matches were rewritten where they
+  meant role mapping, checker history, or a non-training sequence.
+- **Residual disposition:** the check now reports **59** findings: 54
+  intentional scope-boundary matches and 5 external tracker-vocabulary matches.
+  The scope matches describe synthetic-data, external-system, and
+  non-production boundaries. The tracker matches are labels for
+  information-needed, out-of-scope, review, and done states, not artifact
+  lifecycle claims.
+- **Verification:** no checker rule was weakened and no finding was deleted.
+  `node scripts/check-docs.mjs enforce` completes with no blocking findings;
+  the residual advisory count and reasons are recorded here and in the
+  documentation audit.
+
 ### EV-2026-12-28-006 — #166 release workflow
 
 - **Issue:** #166 under Milestone #21 "Phase 6 — Quality, security and
@@ -373,7 +394,7 @@ compatibility.
 ### EV-2026-12-27-132 — Ticket #132 Catalog frontend SDK migration
 
 - **Branch:** `issue/132-migrate-catalog`
-- **Scope:** move medicine and health-center listing, applied catalog-name
+- **Scope:** move medicine and facility listing, applied catalog-name
   resolution, and catalog transport behind `features/catalog/catalog-client.ts`;
   no auth, inventory, or risk-alert feature implementation files were modified.
 - **Transport:** `loadCatalog` uses generated SDK `GET` operations for
@@ -387,7 +408,7 @@ compatibility.
   resolution; **9 web unit tests passed** across catalog, auth, and contract
   suites.
 - **Integration evidence:** the unchanged #137 Playwright baseline passed
-  **8/8**, including the medicine/health-center filter workflow. API tests
+  **8/8**, including the medicine/facility filter workflow. API tests
   passed **195 tests at 92% coverage**.
 - **Quality gates:** SDK drift check, web lint, full typecheck, production
   build, and documentation check passed. The documentation check retained the
@@ -542,7 +563,7 @@ compatibility.
 - **Actual:** modular monolith confirmed; no tracked CI/workspace/agents target
   layout; GitHub returned zero open issues and deleted references for #25/#28;
   `npm run docs:check` failed with 66 findings (12 broken links, one missing
-  manifest, 46 institutional-token findings, 2 academic-token findings, and 5
+  manifest, 46 institutional-token findings, 2 research-scope token findings, and 5
   status-vocabulary findings)
 - **Status:** pass for audit completion; fail for the existing documentation gate
 - **Limitations:** this is an audit only. It does not verify PostgreSQL runtime

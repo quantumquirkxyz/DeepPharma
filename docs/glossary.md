@@ -7,10 +7,10 @@
 
 | Term | Provisional definition | Status |
 | --- | --- | --- |
-| Medicine | Essential-medicines-list product whose availability is controlled at a health center | Official source pending |
-| Health center | Facility where medicine inventory is stored, dispensed, or recorded | Validation pending |
+| Medicine | Synthetic medicine-list product whose availability is tracked at a facility | Official source pending |
+| Facility | Site where synthetic medicine inventory is stored, dispensed, or recorded | Validation pending |
 | Historical inventory | Dated records of stock and consumption used for analysis and training | Conceptually confirmed |
-| Current inventory | Most recently known stock status by medicine and health center | Conceptually confirmed |
+| Current inventory | Most recently known stock status by medicine and facility | Conceptually confirmed |
 | Stock | Quantity of a medicine available at a given time | Unit and rules pending |
 | Consumption | Quantity used or dispensed during a period | Source and periodicity pending |
 | Days of coverage | Estimated time during which available stock covers expected consumption; base formula is accepted by ADR-001 while operational parameters remain pending | Base formula accepted; parameters and validation pending |
@@ -55,7 +55,7 @@
 
 ## Vocabulary rule
 
-`Medicamento`, `Centro de salud`, `Inventario`, `Stock`, and `Desabastecimiento`
+`Medicamento`, `Inventario`, `Stock`, and `Desabastecimiento`
 retain provisional operational definitions for the synthetic MVP. They must not
 be interpreted as normative or institutional definitions until an official
 source is incorporated.

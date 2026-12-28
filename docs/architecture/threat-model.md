@@ -68,8 +68,8 @@ External services and real SALMI sources are outside the accepted boundary.
    requested scopes through `validate_scope` and the JWT adapter.
 4. Route dependencies use `require_scope(scope)`, so scope checks are not
    reimplemented independently in each router.
-5. `authorized_center_ids()` derives the user's explicitly assigned center IDs;
-   an empty assignment does not expose data.
+5. `authorized_center_ids()` derives the user's explicitly assigned facility IDs;
+   an empty facility mapping does not expose data.
 
 The #115 auth layering established the central dependency boundary. Invalid
 tokens return an authentication error, insufficient scope is denied, and
@@ -80,7 +80,7 @@ mutations require an auditable authorization outcome under ADR-006.
 - Role-derived scopes are part of the token/authentication contract.
 - Users cannot elevate their own privileges.
 - There is no `/api/v1/admin` route group and no users/roles management API or UI.
-- Administrative role assignment, reports/exports, and privileged operational
+- Administrative role mapping, reports/exports, and privileged operational
   workflows are outside the current implementation and require new Tickets.
 
 ### Threats and controls

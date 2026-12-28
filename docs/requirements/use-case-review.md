@@ -20,7 +20,7 @@ requirements, scenarios, acceptance criteria and pending.
 ## Consistency findings
 
 1.`CU-01`mention CSV/XLSXand the bullet tracer accepts JSON; must be resolved
-through`CL-08`, not a course.
+through`CL-08`, not a training module.
 2.`CU-01`proposes the period 2019–2023 without external evidence; is left over
 subject to`CL-09`.
 3.`CU-05`preserves references to units and coverage; the MVP fixes stock

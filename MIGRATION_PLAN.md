@@ -52,8 +52,9 @@ assigned.
 - `docs/quality/release-evidence-2026-12-09.md` and several linked tracker
   documents remain absent; the evidence register and documentation manifest
   were restored during Phase 0.
-- `npm run docs:check` now passes blocking checks with 60 deferred advisory
-  findings, tracked by DOC-003 (#109).
+- `npm run docs:check` now passes blocking checks with 59 documented advisory
+  findings after DOC-003 (#109) cleanup; 54 intentional scope terms and 5
+  external tracker-status labels remain accepted false positives.
 - GitHub now contains Phase 1–7 milestones #16–#22 and open Phase 1 Tickets
   #105–#108. Issues #25 and #28 referenced by the historical README were
   deleted; the legacy duplicate milestones remain for maintainer disposition.
@@ -104,7 +105,7 @@ an authorized contract and implementation Ticket exist.
 | 6 | `SEC-001` | Security/Compliance | Security/operations | Extended gitleaks, dependency audit, SAST, CORS/JWT review, provenance gate, and threat model with explicit non-goals. |
 | 7 | `DOC-001` | Documentation/Spec | All parents | Synchronize CONTEXT, README status/API surface, specs, ADRs, architecture/design views, requirements traceability, changelog, and evidence register. |
 | 7 | `DOC-002` | Orchestrator + Docs | Governance/release | Final report of actual Tickets/PRs, coverage delta, security findings, verified evidence, and explicit incomplete items. |
-| 7 | `DOC-003` → **#109** | Documentation/Spec | Phase 7 — Documentation and evidence sync | Resolve the exactly 60 deferred advisory findings: 50 scope-token, 3 research-token, and 5 status-vocabulary; backlog-only until vocabulary review is authorized. |
+| 7 | `DOC-003` → **#109** | Documentation/Spec | Phase 7 — Documentation and evidence sync | Resolve the documented DOC-003 advisory findings through explicit vocabulary review; accepted synthetic-boundary terms and external tracker-status labels remain visible. |
 
 The actual GitHub issue number must replace each planning key in branch and PR
 metadata after the maintainer creates or restores the corresponding Ticket.
