@@ -19,3 +19,13 @@ def test_agents_ready() -> None:
 
     assert response.status_code == 200
     assert response.json() == {"status": "ready"}
+
+
+def test_dataset_validation_requires_idempotency_key() -> None:
+    response = client.post(
+        "/api/v1/agents/dataset-validation",
+        json={"version": "v1", "fuente": "test", "registros": []},
+        headers={"Authorization": "Bearer test-token"},
+    )
+
+    assert response.status_code == 422

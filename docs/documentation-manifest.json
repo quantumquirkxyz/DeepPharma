@@ -51,6 +51,9 @@
       "path": "docs/architecture/data-model.md"
     },
     {
+      "path": "docs/architecture/dataset-validation-agent.md"
+    },
+    {
       "path": "docs/architecture/execution.md"
     },
     {

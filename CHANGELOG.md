@@ -14,6 +14,16 @@ evidence only and do not imply clinical validity or production readiness.
   input and sole `draft_changelog_entry(text)` tool produce plain-text drafts
   only; missing or conflicting evidence is flagged for review and no repository,
   Git, release, or write capability is exposed.
+- Started #154 on `issue/154-dataset-validation-assistant`: added a typed
+  LangGraph dataset-validation assistant at
+  `POST /api/v1/agents/dataset-validation`. Its first invocation is a
+  proposal-only dry run with no transport or persistence; it creates a
+  short-lived UUID proposal and requires a separate matching
+  `proposal_id` + `approval=true` follow-up before it writes through
+  `packages/py-core`. It requires idempotency, rejects unknown/expired or
+  mismatched proposals without persistence, explains row-level errors, preserves
+  correlated tracing, and explicitly keeps inventory mutation behind human
+  review.
 - Started #155 on `issue/155-risk-triage-assistant`: added a typed,
   deterministic LangGraph risk-triage pilot exposed at
   `POST /api/v1/agents/risk-triage`. It reads predictions and alerts only

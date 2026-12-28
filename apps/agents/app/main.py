@@ -4,6 +4,11 @@ from deeppharma_core import ApiClient, ApiClientConfig, RequestContext
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.responses import PlainTextResponse
 
+from .dataset_validation import (
+    DatasetValidationRequest,
+    DatasetValidationResponse,
+    invoke_dataset_validation,
+)
 from .observability import TraceContextMiddleware, configure_logging
 from .release_notes import ReleaseNotesRequest, invoke_release_notes
 from .risk_triage import RiskTriageRequest, RiskTriageResponse, invoke_risk_triage
@@ -77,6 +82,13 @@ def create_app() -> FastAPI:
         response_model=RiskTriageResponse,
         operation_id="riskTriage",
     )
+    router.add_api_route(
+        "/dataset-validation",
+        dataset_validation,
+        methods=["POST"],
+        response_model=DatasetValidationResponse,
+        operation_id="datasetValidation",
+    )
     if _release_notes_agent_enabled():
         router.add_api_route(
             "/release-notes",
@@ -96,6 +108,21 @@ def create_app() -> FastAPI:
     service.add_middleware(TraceContextMiddleware)
     service.include_router(router)
     return service
+
+
+def dataset_validation(
+    payload: DatasetValidationRequest,
+    request: Request,
+    client: ApiClient = Depends(get_api_client),
+) -> DatasetValidationResponse:
+    context = RequestContext(
+        trace_id=request.state.trace_id,
+        correlation_id=request.state.correlation_id,
+    )
+    try:
+        return invoke_dataset_validation(client, context=context, payload=payload)
+    finally:
+        client.close()
 
 
 app = create_app()
