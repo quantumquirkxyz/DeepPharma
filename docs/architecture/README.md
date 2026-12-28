@@ -22,6 +22,7 @@ real external-source delivery, or production deployment.
 | First web-platform frontend    | [Web platform frontend architecture](web-platform-frontend-architecture.md) | Route, module, interaction, accessibility and test handoff                           |
 | Web feature boundaries         | [Web feature boundaries](web-feature-boundaries.md)                         | Ticket #137 component interfaces and residual coupling                               |
 | Inventory cross-context port   | [Inventory cross-context port](inventory-cross-context-port.md)             | `app/domain/inventory/ports.py`; port contract tests                                 |
+| Agents service boundary        | [Agents service](agents-service.md)                                         | Ticket #151 service health/readiness, uv workspace, and OpenAPI drift artifact       |
 
 ## Accepted decisions applied here
 
