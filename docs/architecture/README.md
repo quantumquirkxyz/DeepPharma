@@ -26,6 +26,7 @@ real external-source delivery, or production deployment.
 | Shared Python API client       | [Shared Python API client](py-core-client.md)                               | Ticket #152 typed transport, auth, retry, trace/correlation propagation              |
 | Agents observability           | [Agents observability](agents-observability.md)                             | Ticket #153 correlated IDs, structured events, and OpenTelemetry spans               |
 | Risk triage agent              | [Risk triage agent](risk-triage-agent.md)                                   | Ticket #155 read-only graph, typed state, API route, and integration evidence        |
+| Release-notes agent            | [Release-notes agent](release-notes-agent.md)                               | Ticket #156 typed draft graph, sole text tool, and review-needed safety boundary     |
 
 ## Accepted decisions applied here
 
