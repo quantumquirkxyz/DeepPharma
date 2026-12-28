@@ -75,6 +75,7 @@ def test_graph_calls_real_api_and_preserves_correlation_headers() -> None:
         )
         assert proposal.action_status == "PROPOSED"
         assert proposal.estado == "PENDIENTE_APROBACION"
+        assert proposal.proposal_id is not None
         assert calls == []
 
         result = invoke_dataset_validation(
@@ -91,7 +92,8 @@ def test_graph_calls_real_api_and_preserves_correlation_headers() -> None:
                     }
                 ],
                 idempotency_key="integration-dataset-validation-1",
-                approval_token="APPROVE_DATASET_VALIDATION",
+                proposal_id=proposal.proposal_id,
+                approval=True,
             ),
         )
     finally:
