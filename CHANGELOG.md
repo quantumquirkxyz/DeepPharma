@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Closed #129 as descoped: no `/api/v1/admin` surface, users/roles management
+  API, or admin web panel exists to migrate. Corrected README claims after a
+  full OpenAPI and `apps/web/features` inventory pass; the prior admin wording
+  survived one documentation correction because it was not checked against the
+  actual route/feature inventory.
 - Started Ticket #130 on `issue/130-migrate-risk-alerts`: moved risk and alert
   reads, counts, prioritization, history, transitions, and evaluation behind
   the generated TypeScript SDK. Verified the migrated inventory adapter feeds

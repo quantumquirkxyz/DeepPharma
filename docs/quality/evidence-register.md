@@ -13,6 +13,38 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-27-129 — #129 admin descope and README correction
+
+- **Branch:** `issue/129-close-admin-descope`
+- **Disposition:** #129 closed as descoped; no admin users/roles migration is
+  possible because no such implementation exists in the repository.
+- **Route inventory:** the generated OpenAPI schema contains no `/api/v1/admin`
+  path and no users/roles management operation. Current API paths were
+  cross-checked directly against `packages/ts-sdk/openapi.json`.
+- **Web inventory:** `apps/web/features` contains only `auth`, `catalog`,
+  `inventory`, `risk-alerts`, and `shared`; no admin/users/roles panel exists.
+- **History:** no Git history entry contains an `/api/v1/admin` implementation
+  or a users/roles panel removal. The original README wording dates to
+  `d7eb2ac`; `a7f1fae` partially corrected it, but the remaining
+  administrative-surface wording was not checked against the route/feature
+  inventory.
+- **README verification:** the full “What exists today”, incomplete-capability,
+  API-surface, and latest-evidence sections were compared with the current
+  OpenAPI paths and web feature folders. Additional stale claims corrected:
+  30-day/`INDETERMINATE` risk handling was already implemented; idempotent
+  simulated notification intent exists while external delivery/retry does not;
+  risk/alerts web features exist; and the web evidence count is **15 tests**, not 5. The API table now lists the current public path groups and explicitly
+  excludes `/api/v1/admin`.
+- **Quality evidence:** the correction is documentation-only and will be
+  verified with the full repository Definition of Done. No auth, catalog,
+  inventory, or risk-alert implementation files were modified.
+- **Root cause:** a documentation claim survived one prior correction pass
+  because the pass corrected its wording without re-running a complete
+  route-to-feature inventory against the actual implementation.
+- **Phase 3 disposition:** #134 SDK generation, #137 decomposition, and domain
+  migrations #133, #132, #131, and #130 remain complete; #129 is explicitly
+  descoped rather than forced into a nonexistent feature.
+
 ### EV-2026-12-27-130 — Ticket #130 Risk and alerts frontend SDK migration
 
 - **Branch:** `issue/130-migrate-risk-alerts`
