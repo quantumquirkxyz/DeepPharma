@@ -26,3 +26,4 @@ def test_client_surface_is_present_in_agents_openapi() -> None:
     schema = json.loads(AGENTS_SCHEMA.read_text())
     assert "/api/v1/agents/health" in schema["paths"]
     assert "/api/v1/agents/ready" in schema["paths"]
+    assert "/api/v1/agents/dataset-validation" in schema["paths"]

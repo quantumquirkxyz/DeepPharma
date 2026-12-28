@@ -1,6 +1,185 @@
 {
   "components": {
     "schemas": {
+      "DatasetValidationIssue": {
+        "properties": {
+          "codigo": {
+            "title": "Codigo",
+            "type": "string"
+          },
+          "fila": {
+            "title": "Fila",
+            "type": "integer"
+          },
+          "mensaje": {
+            "title": "Mensaje",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fila",
+          "codigo",
+          "mensaje"
+        ],
+        "title": "DatasetValidationIssue",
+        "type": "object"
+      },
+      "DatasetValidationRequest": {
+        "properties": {
+          "approval": {
+            "default": false,
+            "description": "Set true, together with proposal_id, to approve the proposal.",
+            "title": "Approval",
+            "type": "boolean"
+          },
+          "fuente": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Fuente",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Must be repeated exactly on the approval invocation.",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "proposal_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Proposal identifier returned by the first invocation.",
+            "title": "Proposal Id"
+          },
+          "registros": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Registros",
+            "type": "array"
+          },
+          "version": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "fuente",
+          "registros",
+          "idempotency_key"
+        ],
+        "title": "DatasetValidationRequest",
+        "type": "object"
+      },
+      "DatasetValidationResponse": {
+        "properties": {
+          "actionStatus": {
+            "enum": [
+              "PROPOSED",
+              "PERSISTED",
+              "REJECTED"
+            ],
+            "title": "Actionstatus",
+            "type": "string"
+          },
+          "correlationId": {
+            "title": "Correlationid",
+            "type": "string"
+          },
+          "dataset_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Id"
+          },
+          "errores": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetValidationIssue"
+            },
+            "title": "Errores",
+            "type": "array"
+          },
+          "estado": {
+            "title": "Estado",
+            "type": "string"
+          },
+          "human_review_required": {
+            "default": true,
+            "title": "Human Review Required",
+            "type": "boolean"
+          },
+          "inventory_mutated": {
+            "default": false,
+            "title": "Inventory Mutated",
+            "type": "boolean"
+          },
+          "limitaciones": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitaciones",
+            "type": "array"
+          },
+          "proposalId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposalid"
+          },
+          "registros": {
+            "title": "Registros",
+            "type": "integer"
+          },
+          "rowErrorExplanations": {
+            "items": {
+              "$ref": "#/components/schemas/RowErrorExplanation"
+            },
+            "title": "Rowerrorexplanations",
+            "type": "array"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "traceId": {
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "traceId",
+          "correlationId",
+          "estado",
+          "registros",
+          "errores",
+          "summary",
+          "actionStatus"
+        ],
+        "title": "DatasetValidationResponse",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -141,6 +320,34 @@
         "title": "RiskTriageResponse",
         "type": "object"
       },
+      "RowErrorExplanation": {
+        "properties": {
+          "codigo": {
+            "title": "Codigo",
+            "type": "string"
+          },
+          "explicacion": {
+            "title": "Explicacion",
+            "type": "string"
+          },
+          "fila": {
+            "title": "Fila",
+            "type": "integer"
+          },
+          "mensaje": {
+            "title": "Mensaje",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fila",
+          "codigo",
+          "mensaje",
+          "explicacion"
+        ],
+        "title": "RowErrorExplanation",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -190,6 +397,47 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/agents/dataset-validation": {
+      "post": {
+        "operationId": "datasetValidation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetValidationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatasetValidationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Dataset Validation",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
     "/api/v1/agents/health": {
       "get": {
         "operationId": "agentsHealth",
