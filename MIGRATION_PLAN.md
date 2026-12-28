@@ -89,6 +89,7 @@ an authorized contract and implementation Ticket exist.
 | 2 | `API-006-INVENTORY-PORT` → **#123** | Backend/API | Backend layering | **Complete in PR #124.** Defined and tested inventory write/read/join ports and the SQLAlchemy adapter for cross-context consumers. |
 | 2 | `API-004-DATASETS` → **#118** | Backend/API | Backend layering | **Complete in PR #125.** Migrated dataset inventory writes through `InventoryWritePort`, preserved transactional append-only history, resolved the five owned mypy errors, and added real-path tests. |
 | 2 | `API-005-RISK` → **#119** | Backend/API | Backend layering | **Complete in PR #126.** Migrated risk evaluation, prediction, and alert inventory access through `InventoryReadPort`, preserved `baseline-rules-1`, and resolved the eight owned mypy errors. |
+| 2 | `API-005-RISK-LAYERING` → **#147** | Backend/API | Backend layering | **Complete in this PR.** Moved pure coverage and stock-classification policies into `app/domain/risk/` and `evaluate_inventory()` into `app/application/risk/`, preserving the `InventoryReadPort` boundary and `baseline-rules-1`. |
 | 3 | `WEB-001` | Frontend | Frontend/contracts | Playwright baseline against fixture API before legacy removal; preserve current login/inventory/history behavior. |
 | 3 | `WEB-002` | Frontend | Frontend/contracts | Feature-sliced App Router structure and decomposed dashboard components with explicit loading/error/empty states and accessibility tests. |
 | 3 | `SDK-001` | Frontend + API | Contracts | OpenAPI-generated/versioned `packages/ts-sdk`, runtime boundary validation, stale-codegen CI failure, and migrated domains with no hand-written fetch calls. |
@@ -96,7 +97,7 @@ an authorized contract and implementation Ticket exist.
 | 4 | `AGENT-002` | Agents service + API | Agent tooling/operations | Shared typed Python client, correlation/trace propagation, read-only validation/risk graphs, explicit allow-listed tools, and human confirmation for mutations. |
 | 4 | `AGENT-003` | Agents service + Docs | Agent tooling | Human-review-only release-notes/evidence draft graph; no automatic file or release mutation. |
 | 5 | `ML-001` | Data Science/ML | Data ML and jobs | `packages/py-ml` pipeline interfaces for ingest/features/train/evaluate/registry/drift with synthetic fixtures and model-card contracts. |
-| 5 | `ML-002` | Data Science/ML + API | Risk/fallback | 30-day consumption coverage and `INDETERMINATE` semantics implemented as a first-class tested behavior; deterministic fallback remains namespaced. |
+| 5 | `ML-002` | Data Science/ML + API | Risk/fallback | **Already implemented before this directive and verified in Phase 3; closed as a Phase 5 deliverable.** See `risk.py` history (`5e4e6aa`), #145/#146, and #147 layering closure. |
 | 5 | `ML-003` | Data Science/ML + Security | Risk/fallback | Feature-flagged serving/canary/registry contract only; disabled until external registry and acceptance evidence exist. |
 | 6 | `QA-001` | QA/Testing | Verification | Explicit API/web coverage thresholds, contract tests, Hypothesis/property tests for validation/risk, and reproducible Playwright flows. |
 | 6 | `QA-002` | QA/Testing | Operations | Reproducible k6/Locust smoke tests for inventory and risk; results are performance evidence, not production SLOs. |
@@ -119,7 +120,7 @@ PLAN-001
                   ├─> WEB-001 ─> WEB-002 ─> SDK-001
                   └─> SEC-001
 API-005 + TYPE-001 + SDK-001 ─> AGENT-001 ─> AGENT-002 ─> AGENT-003
-API-003 ─> ML-001 ─> ML-002 ─> ML-003
+API-003 ─> ML-001 ─> ML-003
 API-005 + WEB-002 + AGENT-001 ─> QA-001 ─> QA-002
 All landed work ─> DOC-001 ─> DOC-002
 ```
@@ -128,6 +129,22 @@ Parallel work is permitted only where the dependency graph allows it and only
 in isolated Ticket worktrees. Documentation and evidence updates remain part of
 each Ticket; `DOC-001` is the final consistency pass, not a substitute for
 per-PR updates.
+
+### Phase 5 scope update
+
+The 30-day consumption-based coverage and `INDETERMINADO` behavior was
+implemented before this directive in commit `5e4e6aa` and verified during the
+Phase 3 documentation audit. #147 now completes its previously missed Phase 2
+layering: pure policies are in `app/domain/risk/` and persistence orchestration
+is in `app/application/risk/`. It is not a Phase 5 deliverable.
+
+The remaining Phase 5 scope is:
+
+- consolidate the ML pipeline into `packages/py-ml`, including ingest,
+  features, training, evaluation, registry, and drift interfaces;
+- define and maintain model cards; and
+- deliver the feature-flagged promotion-platform serving/canary/registry work,
+  disabled until the required external contract and acceptance evidence exist.
 
 ## 5. Definition-of-done checklist
 
@@ -305,11 +322,15 @@ on branch `issue/119-risk-alerts-bounded-context`.
   API baseline is now 12 errors.
 - No inventory port addition was required; the existing read DTO and join-key
   contract was sufficient.
+- Issue #147 closes the residual layering gap surfaced by #145/#146: pure risk
+  policies now live under `app/domain/risk/`, and `evaluate_inventory()` lives
+  under `app/application/risk/` while consuming the port's stable DTOs.
 
 
 ## 19. Phase 2 closure summary
 
-Phase 2 backend layering Tickets #115–#119 and #123 are functionally complete:
+Phase 2 backend layering Tickets #115–#119, #123, and #147 are functionally
+complete:
 
 - PRs #120, #121, #122, #124, #125, and #126 merged the five bounded-context
   migrations plus the inventory cross-context port.
@@ -320,7 +341,8 @@ Phase 2 backend layering Tickets #115–#119 and #123 are functionally complete:
 - The remaining 12 errors are the nine original design-decision findings and
   three original trivial candidates, tracked by TYPE-001 #111; they were not
   introduced by Phase 2.
-- No Phase 3 or later work is included in this closure.
+- Issue #147 formally closes the risk layering gap; no Phase 4 or Phase 5
+  implementation work is included in this closure.
 
 
 ## 20. Ticket #127 / TYPE-002 evidence
@@ -342,7 +364,8 @@ Phase 2 backend layering Tickets #115–#119 and #123 are functionally complete:
 
 ## 21. Consolidated Phase 1 + Phase 2 closure summary
 
-Phases 1 and 2 are fully complete.
+Phases 1 and 2 are fully complete, including the residual risk layering gap
+closed by #147.
 
 ### Phase 1 — monorepo foundation
 

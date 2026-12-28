@@ -11,10 +11,12 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .application.risk.use_cases import evaluate_inventory
 from .auth import authorized_center_ids, get_current_user
 from .contracts import MAX_PAGE_SIZE, AdapterOutcome
 from .database import get_db
 from .domain.inventory.ports import InventoryReadModel, InventoryReadPort
+from .domain.risk import TRANSITIONS, calculate_coverage
 from .infrastructure.inventory.repository import SqlAlchemyInventoryRepository
 from .models import (
     AlertaDesabastecimiento,
@@ -27,6 +29,8 @@ from .notifications import SimulatedNotificationAdapter
 from .schemas import AlertManagementRead, AlertRead, AlertUpdate, PredictionRead
 
 router = APIRouter(prefix="/api/v1", tags=["risk"])
+
+__all__ = ["TRANSITIONS", "calculate_coverage", "evaluate_inventory", "router"]
 
 
 @dataclass
@@ -65,46 +69,6 @@ def serialize_risk_evaluation(fn):
     return wrapped
 
 
-TRANSITIONS = {
-    "NUEVA": {"RECONOCIDA", "EN_REVISION", "DESCARTADA"},
-    "RECONOCIDA": {"EN_REVISION", "DESCARTADA"},
-    "EN_REVISION": {"RESUELTA", "DESCARTADA"},
-}
-
-
-def calculate_coverage(
-    stock_disponible: int,
-    unidades_consumidas: int | None,
-    dias_validos: int | None,
-    *,
-    ventana_dias: int = 30,
-) -> float | None:
-    """Risk coverage; None is INDETERMINADO, never zero risk."""
-    if (
-        unidades_consumidas is None
-        or dias_validos is None
-        or unidades_consumidas <= 0
-        or dias_validos <= 0
-        or dias_validos > ventana_dias
-    ):
-        return None
-    consumo_diario = unidades_consumidas / dias_validos
-    return stock_disponible / consumo_diario
-
-
-def classify_stock(
-    stock: int,
-    *,
-    critical_threshold: int = 10,
-    medium_threshold: int = 30,
-) -> tuple[str, float]:
-    if stock <= critical_threshold:
-        return "CRITICA", 0.95
-    if stock <= medium_threshold:
-        return "MEDIA", 0.65
-    return "BAJA", 0.15
-
-
 def _inventory_port(db: Session) -> InventoryReadPort:
     return SqlAlchemyInventoryRepository(db)
 
@@ -114,74 +78,6 @@ def _scoped_inventory(
 ) -> list[InventoryReadModel]:
     port = inventory_port or _inventory_port(db)
     return port.scoped_inventory(db, authorized_center_ids(user))
-
-
-def evaluate_inventory(
-    db: Session,
-    inventory: InventoryReadModel,
-    trace_id: str,
-    unidades_consumidas: int | None = None,
-    dias_validos: int | None = None,
-    ventana_dias: int = 30,
-    critical_threshold: int = 10,
-    medium_threshold: int = 30,
-    idempotency_key: str | None = None,
-    idempotency_fingerprint: str | None = None,
-    idempotency_user_id: int | None = None,
-) -> tuple[PrediccionRiesgo, AlertaDesabastecimiento | None]:
-    coverage = calculate_coverage(
-        inventory.stock_actual,
-        unidades_consumidas,
-        dias_validos,
-        ventana_dias=ventana_dias,
-    )
-    if coverage is None:
-        level, probability = "INDETERMINADO", 0.0
-    else:
-        level, probability = classify_stock(
-            inventory.stock_actual,
-            critical_threshold=critical_threshold,
-            medium_threshold=medium_threshold,
-        )
-    prediction = PrediccionRiesgo(
-        inventario_id=inventory.inventory_id,
-        probabilidad=probability,
-        nivel=level,
-        horizonte_dias=ventana_dias,
-        modelo_version="baseline-rules-1",
-        dias_cobertura=coverage,
-        limitaciones=(
-            []
-            if coverage is not None
-            else ["Cobertura indeterminada: faltan unidades_consumidas o dias_validos"]
-        ),
-        origen="BASELINE_DETERMINISTA",
-        trace_id=trace_id,
-        idempotency_key=idempotency_key,
-        idempotency_fingerprint=idempotency_fingerprint,
-        idempotency_user_id=idempotency_user_id,
-    )
-    db.add(prediction)
-    db.flush()
-    alert = None
-    if level == "CRITICA":
-        active_alert = db.scalars(
-            select(AlertaDesabastecimiento).where(
-                AlertaDesabastecimiento.inventario_id == inventory.inventory_id,
-                AlertaDesabastecimiento.estado.not_in(["RESUELTA", "DESCARTADA"]),
-            )
-        ).first()
-        if active_alert is None:
-            alert = AlertaDesabastecimiento(
-                inventario_id=inventory.inventory_id,
-                prediccion_id=prediction.id,
-                nivel=level,
-                estado="NUEVA",
-            )
-            db.add(alert)
-        else:
-            alert = active_alert
-    return prediction, alert
 
 
 @router.post("/risk/evaluate", response_model=list[PredictionRead])
