@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "DeepPharma API tracer bullet"
 requires-python = ">=3.12"
 dependencies = [
+  "deeppharma-py-ml",
   "fastapi>=0.115,<1.0",
   "alembic>=1.14,<2.0",
   "pwdlib[argon2]>=0.2,<1.0",
@@ -23,6 +24,9 @@ dev = [
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+deeppharma-py-ml = { workspace = true }
 
 [tool.ruff.lint]
 extend-ignore = ["B008"]

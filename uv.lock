@@ -12,6 +12,7 @@ members = [
     "deeppharma-agents",
     "deeppharma-api",
     "deeppharma-py-core",
+    "deeppharma-py-ml",
     "deeppharma-workspace",
 ]
 
@@ -512,6 +513,7 @@ version = "0.1.0"
 source = { virtual = "apps/api" }
 dependencies = [
     { name = "alembic" },
+    { name = "deeppharma-py-ml" },
     { name = "fastapi" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pwdlib", extra = ["argon2"] },
@@ -531,6 +533,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = ">=1.14,<2.0" },
+    { name = "deeppharma-py-ml", editable = "packages/py-ml" },
     { name = "fastapi", specifier = ">=0.115,<1.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2,<4.0" },
     { name = "pwdlib", extras = ["argon2"], specifier = ">=0.2,<1.0" },
@@ -571,6 +574,29 @@ requires-dist = [
     { name = "opentelemetry-api", specifier = ">=1.29,<2.0" },
     { name = "pydantic", specifier = ">=2.0,<3.0" },
 ]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=1.13,<2.0" },
+    { name = "pytest", specifier = ">=9.0.3,<10.0" },
+    { name = "pytest-cov", specifier = ">=6.0,<7.0" },
+    { name = "ruff", specifier = ">=0.9,<1.0" },
+]
+
+[[package]]
+name = "deeppharma-py-ml"
+version = "0.1.0"
+source = { editable = "packages/py-ml" }
+
+[package.dev-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+]
+
+[package.metadata]
 
 [package.metadata.requires-dev]
 dev = [

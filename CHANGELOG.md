@@ -5,6 +5,12 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #171 on `issue/171-consolidate-ml-pipeline`: added the
+  `deeppharma-py-ml` uv workspace member with synthetic-only ingestion,
+  feature-engineering, training, evaluation, registry-publication, and drift
+  monitoring stage interfaces. The API keeps a compatibility boundary while
+  `baseline-rules-1` remains an explicit deterministic fallback; no risk/fallback
+  layering or real/institutional data path was changed.
 - Corrected #162's release-notes feature-flag boundary: `RELEASE_NOTES_AGENT_ENABLED`
   is now evaluated during app construction, so unset/false applications do not
   register or advertise the route in OpenAPI; enabled applications register the

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deeppharma-py-ml"
+version = "0.1.0"
+description = "Synthetic-only staged ML pipeline interfaces"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "mypy>=1.13,<2.0",
+  "pytest>=9.0.3,<10.0",
+  "pytest-cov>=6.0,<7.0",
+  "ruff>=0.9,<1.0",
+]
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deeppharma_ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
