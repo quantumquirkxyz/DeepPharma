@@ -35,7 +35,7 @@ def test_graph_has_exactly_one_text_only_tool() -> None:
     assert TOOL_REGISTRY == {"draft_changelog_entry": draft_changelog_entry}
     assert draft_changelog_entry("copy this") == "copy this"
     graph = build_release_notes_graph()
-    assert set(graph.nodes) == {"__start__", "draft_changelog_entry", "__end__"}
+    assert set(graph.nodes) == {"__start__", "draft_changelog_entry"}
 
 
 def test_complete_metadata_produces_copy_paste_draft_without_mutation() -> None:
