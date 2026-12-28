@@ -1,0 +1,71 @@
+{
+  "artifact": "SkillAuditArtifact",
+  "identifier": "2026-12-26-repository-audit",
+  "status": "pass",
+  "scope": "Repository-wide skills, rules, agents, orchestration, projections, security, documentation, and validation surfaces",
+  "inventory": {
+    "canonicalSkills": 288,
+    "bundleSkills": 273,
+    "compatibilitySymlinks": 288,
+    "orchestrationRoles": 21,
+    "lockfileEntries": 288
+  },
+  "findings": [
+    {
+      "severity": "medium",
+      "status": "resolved",
+      "finding": "Quality debt inventory reported a stale 2026-12-13 scorer baseline.",
+      "evidence": "Current evaluator reports 282 scored skills, mean 74, grades 4 A / 26 B / 219 C / 33 D / 0 F; the remaining D grades have no hard issues or missing fixtures.",
+      "correction": "Updated docs/quality-debt-inventory.md and clarified the scorer-versus-contract-audit scopes."
+    },
+    {
+      "severity": "medium",
+      "status": "resolved",
+      "finding": "Quality scoring falsely flagged retrieval prose as eval() and read-only high-risk skills with sideEffects: [] as undeclared.",
+      "evidence": "The scorer matched the substring in 'retrieval (' and tested array length instead of declaration presence.",
+      "correction": "Added a word boundary to the eval heuristic, accepted explicit empty sideEffects arrays, and added regression tests."
+    },
+    {
+      "severity": "medium",
+      "status": "resolved",
+      "finding": "Nine typed skills lacked explicit Provenance or Artifact sections and deployment/postgres referenced absent fixtures.",
+      "evidence": "Quality evaluation reported missing sections for computability, governance, preflight, safety-critical, linear algebra, brainstorming, maintenance, QSLP, and worktree-swarm; deployment and postgres fixture paths did not exist.",
+      "correction": "Added focused contract sections, created both behavioral fixtures, and re-locked all changed skills."
+    },
+    {
+      "severity": "medium",
+      "status": "resolved",
+      "finding": "Contract reporting identified missing refusal conditions for high-risk skills and missing visible GitHub tooling for remote side effects; local merge/rebase was also misclassified as external.",
+      "evidence": "The contract report emitted 12 refusal-condition warnings and 12 external-tool warnings (one overlapping skill); resolving-merge-conflicts used local merge/rebase effects only.",
+      "correction": "Added explicit refusal conditions and allowed_tools metadata to affected canonical skills, narrowed external-scope detection to remote effects, and added a regression test for local merge/rebase classification."
+    }
+  ],
+  "checks": [
+    { "command": "node .agents/skills/platform/check-all.mjs", "status": "pass", "result": "26/26 gating checks; 0 errors; 1 documented memory-directory skip; 313 baseline report warnings and 289 current report warnings (288 legacy-normalization plus one low-risk body-budget advisory)" },
+    { "command": "node .agents/skills/platform/validate-skills.mjs", "status": "pass", "result": "273 bundle skills; 0 errors; 0 warnings" },
+    { "command": "node .agents/skills/platform/audit-semantics.mjs", "status": "pass", "result": "288 skills; 1776 Markdown files; 0 errors; 0 warnings" },
+    { "command": "npm run quality:audit", "status": "pass", "result": "273 bundle skills; mean contract score 100; 0 errors; 0 warnings" },
+    { "command": "npm run security", "status": "pass", "result": "0 critical, high, medium, or low findings" },
+    { "command": "npm run traceability", "status": "pass", "result": "288 skills; 85 clauses resolved; 0 pending; 0 errors" },
+    { "command": "npm run permissions:check", "status": "pass", "result": "5 tests passed" },
+    { "command": "npm run io:check", "status": "pass", "result": "273 skills; 32 domain schemas; 241 generic schemas" },
+    { "command": "npm run evals:routing:check", "status": "pass", "result": "18 fixture files; 269 rows; 0 errors; 0 warnings" },
+    { "command": "npm run workflow:compile && npm run workflow:validate", "status": "pass", "result": "software-delivery manifest valid; no side effects executed" },
+    { "command": "npm run portfolio:validate", "status": "pass", "result": "8 schemas and 10 roles validated" },
+    { "command": "npm run output:release-gate", "status": "pass", "result": "288 classified and verified; no unmapped skills" },
+    { "command": "npm run category:audit:check", "status": "pass", "result": "288 skills with invocation coverage" },
+    { "command": "node --test tests/quality-scorer.test.mjs", "status": "pass", "result": "13 tests passed" },
+    { "command": "node --test tests/skill-contract.test.mjs", "status": "pass", "result": "4 tests passed" },
+    { "command": "node scripts/validate-skill-contract.mjs", "status": "pass", "result": "288 legacy-normalization warnings; 0 high-risk refusal or external-tool warnings; 0 errors" },
+    { "command": "node .agents/skills/platform/evaluate-fixtures.mjs --json", "status": "pass", "result": "344 cases; 325 passed; 19 skipped/no-skill; 0 failed" },
+    { "command": "node scripts/run-skill-output-migration-fixtures.mjs tests/skill-output-migration-evidence.json", "status": "pass", "result": "288 discovered, executed, and verified" },
+    { "command": "GitHub Actions read-only inspection for commit 48569fa34f30108051263bce1551e7f556860c02", "status": "pass", "result": "Validate Skills Bundle, Quality Gates, Prompt Regression Tests, and quirk skills ci completed successfully; no deployment workflow found; release workflow is tag-triggered only" }
+  ],
+  "warnings": [
+    "288 skills still normalize legacy frontmatter because the compatibility policy intentionally permits gradual migration; this is maintenance debt, not a validation failure.",
+    "quant-backtest is approximately 5,139 tokens against the 5,000-token soft Agentskills body budget; no functional or security defect was confirmed.",
+    "Hosted runs inspected cover committed HEAD only; uncommitted working-tree changes cannot be hosted-validated until a future authorized push or pull request."
+  ],
+  "errors": [],
+  "nextConsumer": "Repository maintainer / CI"
+}

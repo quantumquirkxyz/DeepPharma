@@ -1,0 +1,49 @@
+{
+  "skill": "project/to-spec",
+  "version": 1,
+  "generatedFrom": "frontmatter",
+  "frontmatterHash": "9974bd9c60ab7574a070324b97e4b8297a1bc9f7475732ad9f84020f3f0ad45c",
+  "role": "workflow",
+  "router": {
+    "positive": [],
+    "negative": [],
+    "requiredSignals": []
+  },
+  "execution": {
+    "defaultAgent": "general",
+    "isolation": "none",
+    "maxTurns": 6,
+    "modelTier": "reasoning",
+    "tools": {
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "deny": []
+    }
+  },
+  "guardrails": {
+    "sideEffects": [
+      "create-issue"
+    ],
+    "approvalRequired": true,
+    "approvalFor": [
+      "create-issue"
+    ],
+    "risk": "medium",
+    "trustTier": 3
+  },
+  "verification": {
+    "commands": [],
+    "artifactSchema": null
+  },
+  "observability": {
+    "traceEvents": [
+      "skill.route",
+      "skill.execute",
+      "skill.verify"
+    ]
+  }
+}

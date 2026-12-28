@@ -1,0 +1,31 @@
+{
+  "name": "quant-backtest",
+  "description": "Run a reproducible, leakage-resistant backtest with point-in-time, purged/embargoed/CPCV and walk-forward validation, replay, risk and cost evidence, and a bounded PASS/FAIL/BLOCKED/NOT-RUN verdict.",
+  "url": "https://github.com/quantumquirkxyz/skills-quirk/blob/main/.agents/skills/quant/quant-backtest/SKILL.md",
+  "version": "4",
+  "capabilities": {
+    "skillInvocation": true,
+    "artifactProduction": true,
+    "workflowOrchestration": true
+  },
+  "authentication": {
+    "schemes": [
+      "none"
+    ]
+  },
+  "skills": [
+    {
+      "id": "quant/quant-backtest",
+      "name": "quant-backtest",
+      "description": "Run a reproducible, leakage-resistant backtest with point-in-time, purged/embargoed/CPCV and walk-forward validation, replay, risk and cost evidence, and a bounded PASS/FAIL/BLOCKED/NOT-RUN verdict.",
+      "tags": [
+        "quant"
+      ],
+      "parameters": {
+        "trustTier": "4",
+        "modelTier": "reasoning",
+        "artifactType": "test-strategy"
+      }
+    }
+  ]
+}

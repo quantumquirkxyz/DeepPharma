@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/packs.schema.json",
+  "version": 1,
+  "packs": {
+    "quant-finance": {
+      "description": "Quantitative finance and valuation skills.",
+      "profile": "quant-finance",
+      "skills": ["quant-backtest", "quant-factors", "quant-portfolio-opt", "quant-risk-modeling", "quant-derivatives-pricing", "finance-dcf", "finance-corporate-val"]
+    },
+    "research-science": {
+      "description": "Research, scientific hypothesis, and computational science skills.",
+      "profile": "research-science",
+      "skills": ["research", "research-literature-review", "ai-ml-pipeline", "ai-model-evaluation", "math-computational", "physics-data-analysis-root", "scientific-hypothesis"]
+    },
+    "web-fullstack": {
+      "description": "Web application and frontend skills.",
+      "profile": "web-fullstack",
+      "skills": ["react", "nextjs", "frontend-design", "frontend-testing", "webapp-testing", "styling", "api-design", "api-contracts", "auth", "vercel"]
+    },
+    "sec-devops": {
+      "description": "Security, operations, and delivery infrastructure skills.",
+      "profile": "sec-devops",
+      "skills": ["sec-threat-modeling", "sec-security-audit", "cloud-security", "container-security", "secret-management", "supply-chain-security", "devops-ci-cd-pipeline", "deployment", "sre"]
+    },
+    "math-physics": {
+      "description": "Mathematics and physics skills.",
+      "profile": "math-physics",
+      "skills": ["math-linear-algebra", "math-optimization", "math-probability-models", "physics-classical", "physics-astro", "physics-quantum", "physics-thermo"]
+    },
+    "creative-xr": {
+      "description": "Graphic design and extended reality skills.",
+      "profile": "creative-xr",
+      "skills": ["graphic-design-foundations", "graphic-design-data-viz", "brand-identity", "xr-development", "xr-interaction-design", "xr-performance"]
+    }
+  }
+}

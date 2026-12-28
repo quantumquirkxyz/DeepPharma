@@ -1,0 +1,16 @@
+{
+  "name": "automatic-refinement",
+  "instructions": "Run a bounded, dynamically routed refinement graph after grill-with-docs; preserve typed handoffs, budgets, independent verification, and stop at refined-awaiting-review without implementing or publishing.\n\nCapabilities:\n- plan and execute a dynamic multi-agent refinement graph\n- dynamically invoke canonical skills from context and objective\n- route skills dynamically through canonical graph/graph-skill-routing, with no fixed role set\n- enforce typed handoffs, budgets, convergence, and independent verification via canonical loop/loop-engineering\n- synthesize a review-ready RefinementArtifact without remote effects\n\nCanonical skill: .agents/skills/routing/automatic-refinement/SKILL.md",
+  "model": "gpt-5",
+  "tools": [],
+  "handoff_description": "Loop-engineering reports converged, budget-exceeded, no-progress, or ping-pong; all agent skill invocations have valid typed handoffs; a RefinementArtifact is emitted at refined-awaiting-review or a typed terminal failure is returned.",
+  "runtime": {
+    "role": "workflow",
+    "maxTurns": 6,
+    "isolation": "none"
+  },
+  "guardrails": {
+    "input": [],
+    "output": []
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "skill": "integrations/pr-operations",
+  "version": 1,
+  "generatedFrom": "frontmatter",
+  "frontmatterHash": "474707157b53bfca5c73abf95fc8602693611d9ed9592c9bc6e87584c6b8653f",
+  "role": "workflow",
+  "router": {
+    "positive": [],
+    "negative": [],
+    "requiredSignals": []
+  },
+  "execution": {
+    "defaultAgent": "general",
+    "isolation": "worktree",
+    "maxTurns": 6,
+    "modelTier": "reasoning",
+    "tools": {
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "deny": []
+    }
+  },
+  "guardrails": {
+    "sideEffects": [
+      "create-pull-request",
+      "update-pull-request",
+      "post-pr-comment",
+      "request-review",
+      "update-labels"
+    ],
+    "approvalRequired": true,
+    "approvalFor": [
+      "create-pull-request",
+      "update-pull-request",
+      "post-pr-comment",
+      "request-review",
+      "update-labels"
+    ],
+    "risk": "medium",
+    "trustTier": 3
+  },
+  "verification": {
+    "commands": [],
+    "artifactSchema": null
+  },
+  "observability": {
+    "traceEvents": [
+      "skill.route",
+      "skill.execute",
+      "skill.verify"
+    ]
+  }
+}

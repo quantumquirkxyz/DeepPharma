@@ -1,0 +1,63 @@
+{
+  "skill": "routing/parallel-issue-fleet",
+  "version": 1,
+  "generatedFrom": "frontmatter",
+  "frontmatterHash": "8bf449f6a07beaa5f4e73a9d17a1d97fd68f1670eda23f0aa921cc854eba5b85",
+  "role": "workflow",
+  "router": {
+    "positive": [],
+    "negative": [],
+    "requiredSignals": []
+  },
+  "execution": {
+    "defaultAgent": "general",
+    "isolation": "worktree",
+    "maxTurns": 6,
+    "modelTier": "reasoning",
+    "tools": {
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
+      ],
+      "deny": []
+    }
+  },
+  "guardrails": {
+    "sideEffects": [
+      "write-files",
+      "create-git-worktrees",
+      "create-git-branches",
+      "launch-local-agents",
+      "provision-infrastructure",
+      "inject-ephemeral-secrets",
+      "terminate-processes",
+      "cleanup-owned-resources"
+    ],
+    "approvalRequired": true,
+    "approvalFor": [
+      "create-git-worktrees",
+      "create-git-branches",
+      "launch-local-agents",
+      "provision-infrastructure",
+      "inject-ephemeral-secrets",
+      "cleanup-owned-resources"
+    ],
+    "risk": "high",
+    "trustTier": 4
+  },
+  "verification": {
+    "commands": [],
+    "artifactSchema": ".agents/skills/platform/schemas/fleet-run-schema.json"
+  },
+  "observability": {
+    "traceEvents": [
+      "skill.route",
+      "skill.execute",
+      "skill.verify"
+    ]
+  }
+}

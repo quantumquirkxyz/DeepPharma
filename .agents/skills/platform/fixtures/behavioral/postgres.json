@@ -1,0 +1,20 @@
+{
+  "fixtures": [
+    {
+      "id": "postgres-behavioral-v1",
+      "skill": "platform/postgres",
+      "skillVersion": "1",
+      "fixtureVersion": "1",
+      "type": "regression",
+      "prompt": "Shape a PostgreSQL schema and query plan for an orders table that needs an additive migration, uniqueness, transaction boundaries, and rollback guidance.",
+      "expectedOutput": {
+        "contains": ["schema", "migration", "query", "constraints", "rollback"]
+      },
+      "context": [
+        "the database is production data and migrations must be backward compatible",
+        "query guidance must identify index and constraint trade-offs",
+        "no database connection or migration execution is available"
+      ]
+    }
+  ]
+}

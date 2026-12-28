@@ -1,0 +1,34 @@
+{
+  "releaseCandidate": "v4.3.31; changelog notes dated 2026-12-07; awaits exact reviewed commit and publication approval",
+  "changeSet": [
+    "QSLP profile-scope, phase-evidence, runner-capability, and remote-effect documentation refinements",
+    "Bundle version 4.3.31 surfaces, canonical lock hash, and generated projections",
+    "CHANGELOG.md release notes dated 2026-12-07"
+  ],
+  "requiredGates": [
+    "PASS: repository full gate, 25 checks; one documented optional memory check skipped because .agents/memory is absent",
+    "PASS: version consistency and release metadata tests",
+    "PASS: release metadata check",
+    "PASS: site data drift check",
+    "PASS: domain quality scorer: 282 skills, average score 73 (minimum 60)",
+    "PASS: all 12 golden prompt regression checks",
+    "PASS: release candidate reviewed and approved for publication by the user",
+    "PENDING: confirm tag resolves to the committed candidate and allow tag-triggered GitHub release workflow to pass"
+  ],
+  "advisoryGates": [
+    "Remote v4.3.31 tag and GitHub release were absent at preflight.",
+    "Local main is two commits ahead of origin/main; publishing the release requires reconciling and pushing those commits as well."
+  ],
+  "decision": "ship",
+  "rollbackAuthority": "Release owner/maintainer. Monitor the tag-triggered workflow; if validation fails, do not claim a release and follow repository recovery guidance.",
+  "evidence": [
+    "node .agents/skills/platform/check-all.mjs: PASS (25/25 checks; one optional memory check skipped)",
+    "node --test tests/version-consistency.test.mjs tests/release-metadata-update.test.mjs: PASS (6/6)",
+    "node scripts/check-release-metadata.mjs: PASS",
+    "node scripts/generate-site-data.mjs --check: PASS",
+    "node .agents/skills/platform/scripts/evaluate-skills-by-domain.mjs --all: PASS, average score 73",
+    "node .agents/skills/platform/scripts/test-prompt-regression.mjs <skill> v2: PASS for 12 golden skills",
+    "git ls-remote --tags origin refs/tags/v4.3.31: no tag found",
+    "gh release view v4.3.31: no hosted release found"
+  ]
+}

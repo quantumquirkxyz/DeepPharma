@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "aliases"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["target", "status"],
+        "properties": {
+          "target": { "type": "string" },
+          "status": { "const": "deprecated" },
+          "parameters": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

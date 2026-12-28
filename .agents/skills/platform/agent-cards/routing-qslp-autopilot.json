@@ -1,0 +1,31 @@
+{
+  "name": "qslp-autopilot",
+  "description": "Run the complete Quirk Skill Lifecycle Protocol: inventory every canonical Skill, swarm-analyze and research current practice, produce a cited deterministic plan, apply only approved safe semantic edits, update release surfaces, synchronize projections, validate, repair safe drift, and report.",
+  "url": "https://github.com/quantumquirkxyz/skills-quirk/blob/main/.agents/skills/routing/qslp-autopilot/SKILL.md",
+  "version": "15",
+  "capabilities": {
+    "skillInvocation": true,
+    "artifactProduction": true,
+    "workflowOrchestration": true
+  },
+  "authentication": {
+    "schemes": [
+      "none"
+    ]
+  },
+  "skills": [
+    {
+      "id": "routing/qslp-autopilot",
+      "name": "qslp-autopilot",
+      "description": "Run the complete Quirk Skill Lifecycle Protocol: inventory every canonical Skill, swarm-analyze and research current practice, produce a cited deterministic plan, apply only approved safe semantic edits, update release surfaces, synchronize projections, validate, repair safe drift, and report.",
+      "tags": [
+        "routing"
+      ],
+      "parameters": {
+        "trustTier": "4",
+        "modelTier": "router",
+        "artifactType": "autopilot"
+      }
+    }
+  ]
+}

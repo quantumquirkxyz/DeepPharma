@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Quirk Skill Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "skill", "generatedFrom", "frontmatterHash", "metadata"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "skill": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)+$" },
+    "generatedFrom": { "type": "string", "const": "SKILL.md" },
+    "frontmatterHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["string", "array", "object", "number", "boolean", "null"]
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+name: quant-backtest
+description: "Run a reproducible, leakage-resistant backtest with point-in-time, purged/embargoed/CPCV and walk-forward validation, replay, risk and cost evidence, and a bounded PASS/FAIL/BLOCKED/NOT-RUN verdict."
+trigger:
+  type: webhook
+  events: [pull_request.opened, issues.opened]
+runtime:
+  agent: claude-code
+  sandbox: docker
+steps:
+  - uses: skill/quant-quant-backtest
+    with:
+      task: "{{ event.title }}"
+policy:
+  approvalRequired: true
+  sideEffects: [write-files]

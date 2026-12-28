@@ -1,0 +1,20 @@
+{
+  "fixtures": [
+    {
+      "id": "deployment-behavioral-v1",
+      "skill": "platform/deployment",
+      "skillVersion": "1",
+      "fixtureVersion": "1",
+      "type": "regression",
+      "prompt": "Define a deployment seam for an immutable release candidate moving through staging to production with canary checks and rollback evidence.",
+      "expectedOutput": {
+        "contains": ["immutable", "approval", "canary", "rollback", "verification"]
+      },
+      "context": [
+        "production is protected and requires a named approver",
+        "the release candidate digest and rollback artifact are supplied",
+        "no deployment command may be executed by this fixture"
+      ]
+    }
+  ]
+}

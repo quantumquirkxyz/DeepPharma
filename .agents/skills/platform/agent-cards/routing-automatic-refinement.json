@@ -1,0 +1,38 @@
+{
+  "name": "automatic-refinement",
+  "description": "Run a bounded, dynamically routed refinement graph after grill-with-docs; preserve typed handoffs, budgets, independent verification, and stop at refined-awaiting-review without implementing or publishing.",
+  "url": "https://github.com/quantumquirkxyz/skills-quirk/blob/main/.agents/skills/routing/automatic-refinement/SKILL.md",
+  "version": "3",
+  "capabilities": {
+    "skillInvocation": true,
+    "artifactProduction": true,
+    "workflowOrchestration": true
+  },
+  "authentication": {
+    "schemes": [
+      "none"
+    ]
+  },
+  "skills": [
+    {
+      "id": "routing/automatic-refinement",
+      "name": "automatic-refinement",
+      "description": "Run a bounded, dynamically routed refinement graph after grill-with-docs; preserve typed handoffs, budgets, independent verification, and stop at refined-awaiting-review without implementing or publishing.",
+      "tags": [
+        "routing",
+        "orchestration",
+        "refinement",
+        "multi-agent",
+        "bounded-loop",
+        "post-grill",
+        "little-things",
+        "dynamic-skills"
+      ],
+      "parameters": {
+        "trustTier": "3",
+        "modelTier": "reasoning",
+        "artifactType": "refinement"
+      }
+    }
+  ]
+}

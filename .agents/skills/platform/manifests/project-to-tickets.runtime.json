@@ -1,0 +1,55 @@
+{
+  "skill": "project/to-tickets",
+  "version": 1,
+  "generatedFrom": "frontmatter",
+  "frontmatterHash": "e3d0c78427ac66e0c056b6d0488f38716dd3765e15e4028c67e70a9d4ce26487",
+  "role": "workflow",
+  "router": {
+    "positive": [],
+    "negative": [],
+    "requiredSignals": []
+  },
+  "execution": {
+    "defaultAgent": "general",
+    "isolation": "worktree",
+    "maxTurns": 6,
+    "modelTier": "reasoning",
+    "tools": {
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "deny": []
+    }
+  },
+  "guardrails": {
+    "sideEffects": [
+      "create-issues",
+      "write-files"
+    ],
+    "approvalRequired": true,
+    "approvalFor": [
+      "create-issues",
+      "write-files"
+    ],
+    "risk": "medium",
+    "trustTier": 3
+  },
+  "verification": {
+    "commands": [],
+    "artifactSchema": null
+  },
+  "observability": {
+    "traceEvents": [
+      "skill.route",
+      "skill.execute",
+      "skill.verify"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+name: qslp-autopilot
+description: "When invoked as QSLP or an all-Skills update request, immediately execute the governed modify-all campaign: inventory, research, plan, delegate, implement, verify, review, and release each repository Skill individually. Do not return a plan-only explanation."
+trigger:
+  type: webhook
+  events: [pull_request.opened, issues.opened]
+runtime:
+  agent: claude-code
+  sandbox: docker
+steps:
+  - uses: skill/routing-qslp-autopilot
+    with:
+      task: "{{ event.title }}"
+policy:
+  approvalRequired: true
+  sideEffects: [delegated-local-repository-effects-only, delegated-remote-effects-only-with-explicit-effect-approval]

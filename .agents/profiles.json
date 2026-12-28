@@ -1,0 +1,14 @@
+{
+  "$schema": "./schemas/profile.schema.json",
+  "default": "core-delivery",
+  "profiles": {
+    "all": [],
+    "core-delivery": ["engineering-preflight", "work-item-router", "to-spec", "to-tickets", "implement", "testing", "code-review", "review-pr", "sec-security-audit", "observability", "handoff", "context-pack", "agent-native-engineering", "subagent-swarm", "mcp-server"],
+    "web-fullstack": ["react", "nextjs", "frontend-design", "frontend-testing", "webapp-testing", "styling", "api-design", "api-contracts", "auth", "vercel"],
+    "sec-devops": ["sec-threat-modeling", "sec-security-audit", "cloud-security", "container-security", "secret-management", "supply-chain-security", "devops-ci-cd-pipeline", "deployment", "sre"],
+    "quant-finance": ["quant-backtest", "quant-factors", "quant-portfolio-opt", "quant-risk-modeling", "quant-derivatives-pricing", "finance-dcf", "finance-corporate-val"],
+    "research-science": ["research", "research-literature-review", "ai-ml-pipeline", "ai-model-evaluation", "math-computational", "physics-data-analysis-root", "scientific-hypothesis"]
+    ,"math-physics": ["math-linear-algebra", "math-optimization", "math-probability-models", "physics-classical", "physics-astro", "physics-quantum", "physics-thermo"]
+    ,"creative-xr": ["graphic-design-foundations", "graphic-design-data-viz", "brand-identity", "xr-development", "xr-interaction-design", "xr-performance"]
+  }
+}

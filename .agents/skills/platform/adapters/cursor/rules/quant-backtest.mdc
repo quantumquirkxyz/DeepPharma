@@ -1,0 +1,15 @@
+---
+description: "Run a reproducible, leakage-resistant backtest with point-in-time, purged/embargoed/CPCV and walk-forward validation, replay, risk and cost evidence, and a bounded PASS/FAIL/BLOCKED/NOT-RUN verdict."
+globs: []
+alwaysApply: false
+---
+# quant-backtest
+
+Apply the quant-backtest skill when the request matches its scope.
+
+Capabilities:
+- apply quant backtest methods within explicit quant boundaries
+- audit data, code, validation, costs, execution assumptions, and failure modes
+- produce and validate a quant artifact with evidence, provenance, hashes, and a bounded verdict
+
+Stop when: Required manifests and hashes recorded, point-in-time and leakage controls pass, purged/embargoed/CPCV/walk-forward validation evidenced, DSR/PSR reported, multiple-testing correction disclosed, deterministic replay verified, FRTB alignment evidenced, verdict is PASS/FAIL/BLOCKED/NOT-RUN.

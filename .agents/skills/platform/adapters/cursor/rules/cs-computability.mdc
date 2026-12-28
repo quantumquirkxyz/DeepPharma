@@ -1,0 +1,15 @@
+---
+description: "Analyze computability questions — decidability, reductions, recognizability, and undecidability proofs — with formal problem transformations."
+globs: []
+alwaysApply: false
+---
+# cs-computability
+
+Apply the cs-computability skill when the request matches its scope.
+
+Capabilities:
+- apply cs computability methods within explicit cs boundaries
+- analyze computability questions — decidability, reductions, recognizability, and undecidability proofs — with formal problem transformations
+- produce and validate an inline computability classification with reduction or recognizer evidence and a proof sketch
+
+Stop when: Problem class, proof strategy, and reduction obligations explicit and checked.

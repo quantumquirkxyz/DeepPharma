@@ -1,0 +1,52 @@
+{
+  "skill": "engineering/safety-critical-software",
+  "version": 1,
+  "generatedFrom": "frontmatter",
+  "frontmatterHash": "2a0056291490d36af74c0353ca45f9560107e02f7ff6edcea4f6185aac5f7f78",
+  "role": "workflow",
+  "router": {
+    "positive": [],
+    "negative": [],
+    "requiredSignals": []
+  },
+  "execution": {
+    "defaultAgent": "general",
+    "isolation": "none",
+    "maxTurns": 5,
+    "modelTier": "reasoning",
+    "tools": {
+      "allow": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "deny": [
+        "Bash",
+        "WebFetch",
+        "WebSearch"
+      ]
+    }
+  },
+  "guardrails": {
+    "sideEffects": [],
+    "approvalRequired": false,
+    "approvalFor": [
+      "accepting residual risk",
+      "waiving independent verification",
+      "declaring a release safety case complete"
+    ],
+    "risk": "high",
+    "trustTier": 4
+  },
+  "verification": {
+    "commands": [],
+    "artifactSchema": null
+  },
+  "observability": {
+    "traceEvents": [
+      "skill.route",
+      "skill.execute",
+      "skill.verify"
+    ]
+  }
+}
