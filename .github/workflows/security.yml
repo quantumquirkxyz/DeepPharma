@@ -1,0 +1,37 @@
+name: Security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  gitleaks:
+    name: gitleaks secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - run: go install github.com/zricethezav/gitleaks/v8@latest
+      - run: |
+          $HOME/go/bin/gitleaks detect --source . --report-format json --report-path gitleaks-report.json --exit-code 0 || true
+          $HOME/go/bin/gitleaks detect --source . --exit-code 1
+
+  pip-audit:
+    name: pip-audit dependency scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.3"
+      - run: uv sync --project apps/api --frozen
+      - run: uv tool install pip-audit
+      - run: uv export --project apps/api --no-hashes --format requirements-txt > /tmp/requirements.txt
+      - run: uv tool run pip-audit --requirement /tmp/requirements.txt || true
+      - run: uv tool run pip-audit --requirement /tmp/requirements.txt --exit-code 1
