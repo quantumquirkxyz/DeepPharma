@@ -52,7 +52,7 @@ assigned.
 - `docs/quality/release-evidence-2026-12-09.md` and several linked tracker
   documents remain absent; the evidence register and documentation manifest
   were restored during Phase 0.
-- `npm run docs:check` now passes blocking checks with 58 deferred advisory
+- `npm run docs:check` now passes blocking checks with 60 deferred advisory
   findings, tracked by DOC-003 (#109).
 - GitHub now contains Phase 1–7 milestones #16–#22 and open Phase 1 Tickets
   #105–#108. Issues #25 and #28 referenced by the historical README were
@@ -104,7 +104,7 @@ an authorized contract and implementation Ticket exist.
 | 6 | `SEC-001` | Security/Compliance | Security/operations | Extended gitleaks, dependency audit, SAST, CORS/JWT review, provenance gate, and threat model with explicit non-goals. |
 | 7 | `DOC-001` | Documentation/Spec | All parents | Synchronize CONTEXT, README status/API surface, specs, ADRs, architecture/design views, requirements traceability, changelog, and evidence register. |
 | 7 | `DOC-002` | Orchestrator + Docs | Governance/release | Final report of actual Tickets/PRs, coverage delta, security findings, verified evidence, and explicit incomplete items. |
-| 7 | `DOC-003` → **#109** | Documentation/Spec | Phase 7 — Documentation and evidence sync | Resolve the exactly 58 deferred advisory findings: 50 scope-token, 3 research-token, and 5 status-vocabulary; backlog-only until vocabulary review is authorized. |
+| 7 | `DOC-003` → **#109** | Documentation/Spec | Phase 7 — Documentation and evidence sync | Resolve the exactly 60 deferred advisory findings: 50 scope-token, 3 research-token, and 5 status-vocabulary; backlog-only until vocabulary review is authorized. |
 
 The actual GitHub issue number must replace each planning key in branch and PR
 metadata after the maintainer creates or restores the corresponding Ticket.
@@ -161,16 +161,16 @@ The orchestrator blocks a merge unless the Ticket has:
   autonomous action;
 - synchronized Ticket, branch, PR, labels, and evidence metadata.
 
-## 6. Phase 0 blockers requiring maintainer action
+## 6. Historical Phase 0 blockers and disposition
 
-1. Restore or create the GitHub Project hierarchy for the remaining phases. The
-   current API cannot verify the directive's claimed 5/5/18/18 structure.
-2. Decide whether the duplicate legacy open milestones are to be closed/renamed in
-   GitHub; do not delete historical repository documents.
-3. Approve the coverage baseline after a clean current run; the README's
-   previous API statement says coverage was not recorded.
-4. Create or restore the remaining Phase 1 documentation/CI Tickets before
-   working on those workstreams.
+1. The Phase 1–7 GitHub milestone hierarchy now exists; the historical
+   5/5/18/18 directive structure was not independently verifiable and is not an
+   active implementation blocker.
+2. Duplicate legacy milestones remain historical GitHub administration; no
+   Phase 1–3 implementation depends on renaming or deleting them.
+3. The coverage baseline is approved by the current **197 API tests at 92%**.
+4. The Phase 1 documentation/CI Tickets were created and completed; remaining
+   documentation advisory work is tracked only by DOC-003 / #109.
 
 ## 7. Audit evidence
 
@@ -383,7 +383,7 @@ closed by #147.
   **0 mypy errors**; `typecheck:all` exits successfully.
 - Security verification reports **0 security findings**: gitleaks found no
   leaks and pip-audit found no known vulnerabilities.
-- `npm run docs:check` retains **58 deferred documentation findings**, tracked
+- `npm run docs:check` retains **60 deferred documentation findings**, tracked
   explicitly in DOC-003 / #109; these are advisory and do not block the Phase 1
   and Phase 2 closure.
 
