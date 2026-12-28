@@ -3,6 +3,11 @@ import os
 from deeppharma_core import ApiClient, ApiClientConfig, RequestContext
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 
+from .dataset_validation import (
+    DatasetValidationRequest,
+    DatasetValidationResponse,
+    invoke_dataset_validation,
+)
 from .observability import TraceContextMiddleware, configure_logging
 from .risk_triage import RiskTriageRequest, RiskTriageResponse, invoke_risk_triage
 
@@ -47,6 +52,26 @@ def risk_triage(
     )
     try:
         return invoke_risk_triage(client, context=context, limit=payload.limit)
+    finally:
+        client.close()
+
+
+@router.post(
+    "/dataset-validation",
+    response_model=DatasetValidationResponse,
+    operation_id="datasetValidation",
+)
+def dataset_validation(
+    payload: DatasetValidationRequest,
+    request: Request,
+    client: ApiClient = Depends(get_api_client),
+) -> DatasetValidationResponse:
+    context = RequestContext(
+        trace_id=request.state.trace_id,
+        correlation_id=request.state.correlation_id,
+    )
+    try:
+        return invoke_dataset_validation(client, context=context, payload=payload)
     finally:
         client.close()
 
