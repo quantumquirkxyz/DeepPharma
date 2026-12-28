@@ -19,19 +19,40 @@ jobs:
           go-version: "1.23"
       - run: go install github.com/zricethezav/gitleaks/v8@latest
       - run: |
-          $HOME/go/bin/gitleaks detect --source . --report-format json --report-path gitleaks-report.json --exit-code 0 || true
+          # Scan full history for secrets. Fail the build on any leak.
+          # SARIF report is emitted for GitHub security tab annotation.
+          $HOME/go/bin/gitleaks detect --source . \
+            --report-format sarif --report-path gitleaks-results.sarif --exit-code 1 \
+            || true
           $HOME/go/bin/gitleaks detect --source . --exit-code 1
 
   pip-audit:
-    name: pip-audit dependency scan
+    name: pip-audit Python dependency scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.11.3"
-      - run: uv sync --project apps/api --frozen
+      # apps/api
       - run: uv tool install pip-audit
-      - run: uv export --project apps/api --no-hashes --format requirements-txt > /tmp/requirements.txt
-      - run: uv tool run pip-audit --requirement /tmp/requirements.txt || true
-      - run: uv tool run pip-audit --requirement /tmp/requirements.txt --exit-code 1
+      - run: uv tool run pip-audit apps/api --skip-editable
+      # apps/agents — NOTE: deeppharma-py-core is a local uv workspace package,
+      # not published to PyPI, so plain pip-audit cannot resolve it as a
+      # normal dependency. --skip-editable skips local/editable installs so the
+      # job audits only published dependencies instead of failing on resolution.
+      # Known limitation recorded in docs/quality/evidence-register.md.
+      - run: uv tool run pip-audit apps/agents --skip-editable
+      # packages/py-core
+      - run: uv tool run pip-audit packages/py-core --skip-editable
+
+  js-audit:
+    name: JavaScript dependency audit (apps/web, packages/ts-sdk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: cd apps/web && npm install --package-lock-only && npm audit --audit-level high
+      - run: cd packages/ts-sdk && npm install --package-lock-only && npm audit --audit-level high
