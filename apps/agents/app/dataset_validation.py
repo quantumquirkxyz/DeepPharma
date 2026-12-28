@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, TypedDict
+from typing import Any, Literal, TypedDict
 
 from deeppharma_core import (
     ApiClient,
@@ -15,6 +15,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 MUTATING_OPERATIONS: frozenset[str] = frozenset({"POST /api/v1/datasets/validate"})
 READ_ONLY_OPERATIONS: frozenset[str] = frozenset()
+APPROVAL_TOKEN = "APPROVE_DATASET_VALIDATION"
+ActionStatus = Literal["PROPOSED", "PERSISTED"]
 
 
 class DatasetValidationState(TypedDict):
@@ -23,10 +25,12 @@ class DatasetValidationState(TypedDict):
     fuente: str
     registros: list[JsonObject]
     idempotency_key: str
+    approval_token: str | None
     result: DatasetValidationResult | None
     row_error_explanations: list[str]
     summary: str
     error: str | None
+    action_status: ActionStatus
 
 
 class DatasetValidationRequest(BaseModel):
@@ -36,7 +40,16 @@ class DatasetValidationRequest(BaseModel):
     idempotency_key: str = Field(
         min_length=1,
         max_length=160,
-        description="Required because validation persists a dataset record and may retry.",
+        description="Required for the approval follow-up that persists a dataset record.",
+    )
+    approval_token: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=80,
+        description=(
+            "Omit on the first invocation to receive a proposal. Repeat the request "
+            f"with {APPROVAL_TOKEN!r} to approve persistence."
+        ),
     )
 
 
@@ -61,6 +74,7 @@ class DatasetValidationResponse(BaseModel):
     )
     limitaciones: list[str] = Field(default_factory=list)
     summary: str
+    action_status: ActionStatus = Field(alias="actionStatus")
     human_review_required: bool = True
     inventory_mutated: bool = False
 
@@ -99,10 +113,36 @@ def _validate_node(
     return {"result": result, "row_error_explanations": explanations}
 
 
+def _propose_node(state: DatasetValidationState) -> dict[str, object]:
+    if state["approval_token"] is None:
+        return {
+            "action_status": "PROPOSED",
+            "summary": (
+                "Dataset validation was proposed but not persisted. Review this "
+                f"action and repeat the request with {APPROVAL_TOKEN!r} to approve it."
+            ),
+        }
+    if state["approval_token"] != APPROVAL_TOKEN:
+        return {
+            "error": "Invalid approval token; dataset validation was not persisted.",
+            "action_status": "PROPOSED",
+        }
+    return {"action_status": "PERSISTED"}
+
+
 def _summarize_node(state: DatasetValidationState) -> dict[str, str]:
     result = state["result"]
     if result is None:
-        return {"summary": f"Dataset validation failed: {state['error']}"}
+        if state["error"]:
+            return {"summary": state["error"]}
+        if state["summary"]:
+            return {"summary": state["summary"]}
+        return {
+            "summary": (
+                "Dataset validation was proposed but not persisted. Repeat with the "
+                f"{APPROVAL_TOKEN!r} approval token to persist it."
+            )
+        }
     if result.errores:
         return {
             "summary": (
@@ -121,13 +161,25 @@ def _summarize_node(state: DatasetValidationState) -> dict[str, str]:
 def build_dataset_validation_graph(client: ApiClient):
     """Build a graph bound to one client and one explicit validation request."""
 
+    def propose(state: DatasetValidationState) -> dict[str, object]:
+        return _propose_node(state)
+
     def validate(state: DatasetValidationState) -> dict[str, object]:
         return _validate_node(client, state)
 
     builder = StateGraph(DatasetValidationState)
+    builder.add_node("propose", propose)
     builder.add_node("validate_dataset", validate)
     builder.add_node("summarize", _summarize_node)
-    builder.add_edge(START, "validate_dataset")
+    builder.add_edge(START, "propose")
+    builder.add_conditional_edges(
+        "propose",
+        lambda state: (
+            "validate_dataset"
+            if state["approval_token"] == APPROVAL_TOKEN
+            else "summarize"
+        ),
+    )
     builder.add_edge("validate_dataset", "summarize")
     builder.add_edge("summarize", END)
     return builder.compile()
@@ -147,10 +199,12 @@ def invoke_dataset_validation(
             "fuente": payload.fuente,
             "registros": payload.registros,
             "idempotency_key": payload.idempotency_key,
+            "approval_token": payload.approval_token,
             "result": None,
             "row_error_explanations": [],
             "summary": "",
             "error": None,
+            "action_status": "PROPOSED",
         },
         config={
             "metadata": {
@@ -162,7 +216,18 @@ def invoke_dataset_validation(
     )
     validation = result["result"]
     if validation is None:
-        raise ApiError(502, result["error"] or "Dataset validation failed")
+        if payload.approval_token == APPROVAL_TOKEN and result["error"]:
+            raise ApiError(502, result["error"])
+        return DatasetValidationResponse(
+            traceId=context.trace_id,
+            correlationId=context.correlation_id,
+            estado="PENDIENTE_APROBACION",
+            registros=len(payload.registros),
+            errores=[],
+            limitaciones=[],
+            summary=result["summary"],
+            actionStatus=result["action_status"],
+        )
     row_explanations = [
         RowErrorExplanation(
             fila=issue.fila,
@@ -182,4 +247,5 @@ def invoke_dataset_validation(
         rowErrorExplanations=row_explanations,
         limitaciones=validation.limitaciones,
         summary=result["summary"],
+        actionStatus=result["action_status"],
     )
