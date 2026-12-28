@@ -58,6 +58,10 @@ def _review_reasons(metadata: PullRequestMetadata) -> list[str]:
         reasons.append("files changed metadata is missing.")
     if metadata.linked_issue is None:
         reasons.append("linked issue metadata is missing.")
+    if not metadata.commits:
+        reasons.append("commit metadata is missing.")
+    if not metadata.checks:
+        reasons.append("verification checks metadata is missing.")
     if metadata.failed_checks:
         reasons.append("failed checks: " + ", ".join(metadata.failed_checks) + ".")
     if metadata.status.strip().lower() not in {"ready", "merged", "closed"}:
