@@ -10,6 +10,10 @@ const inventoryFeature = readFileSync(
   new URL("../features/inventory/InventoryFeature.tsx", import.meta.url),
   "utf8",
 );
+const inventoryClient = readFileSync(
+  new URL("../features/inventory/inventory-client.ts", import.meta.url),
+  "utf8",
+);
 const riskAlertsFeature = readFileSync(
   new URL("../features/risk-alerts/RiskAlertsFeature.tsx", import.meta.url),
   "utf8",
@@ -25,19 +29,17 @@ test("inventory panel preserves transparent state and provenance labels", () => 
 });
 
 test("inventory updates use optimistic versions and refresh conflicts", () => {
-  assert.ok(panel.includes("expected_version"));
+  assert.ok(inventoryClient.includes('api.POST("/api/v1/inventory"'));
+  assert.ok(panel.includes("updateInventory"));
   assert.ok(panel.includes("requestError.status === 409"));
   assert.ok(panel.includes("Se recargó la versión actual"));
 });
 
 test("inventory updates look up the selected pair outside the filtered display list", () => {
-  assert.ok(
-    panel.includes(
-      "const currentInventory = await readResponse<InventoryItem[]>",
-    ),
-  );
-  assert.ok(panel.includes("medicamento_id: medicamentoId"));
-  assert.ok(panel.includes("centro_salud_id: centroSaludId"));
+  assert.ok(inventoryClient.includes('api.GET("/api/v1/inventory"'));
+  assert.ok(panel.includes("loadInventory"));
+  assert.ok(panel.includes("medicamento_id: Number(medicamentoId)"));
+  assert.ok(panel.includes("centro_salud_id: Number(centroSaludId)"));
   assert.ok(panel.includes("const selectedInventory = currentInventory[0]"));
 });
 

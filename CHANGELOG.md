@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started Ticket #131 on `issue/131-migrate-inventory`: moved inventory
+  listing, optimistic updates, conflict errors, and history/provenance reads
+  behind the generated TypeScript SDK. Preserved the shared `InventoryItem`
+  shape consumed by risk-alert maps, added mocked adapter tests including 409
+  handling, and reran the #137 Playwright baseline.
 - Started Ticket #132 on `issue/132-migrate-catalog`: moved medicine and
   health-center reads and catalog name resolution behind the generated
   TypeScript SDK while preserving the existing filter-bar interface and

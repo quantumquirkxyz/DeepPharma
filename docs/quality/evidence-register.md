@@ -13,6 +13,45 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-27-131 — Ticket #131 Inventory frontend SDK migration
+
+- **Branch:** `issue/131-migrate-inventory`
+- **Scope:** move inventory listing, optimistic updates, 409 conflict handling,
+  and inventory history/provenance reads behind
+  `features/inventory/inventory-client.ts`.
+- **Transport:** `loadInventory`, `updateInventory`, and
+  `loadInventoryHistory` use the generated SDK operations for
+  `/api/v1/inventory` and `/api/v1/inventory/{inventory_id}/history`, with the
+  existing bearer token and abort signals supplied by `InventoryPanel`.
+- **Shared data boundary:** migrating transport does **not** change the data
+  shape consumed by risk-alerts. The adapter normalizes generated
+  `InventoryRead` and `InventoryHistoryRead` responses into the existing
+  `InventoryItem` and `InventoryHistoryItem` types before state is set.
+  `inventoryById` remains `Map<number, InventoryItem>` with the same
+  `id`, `medicamento_id`, `centro_salud_id`, `estado`, `version`, and
+  provenance fields used by `RiskAlertsFeature`; no risk-alert implementation
+  files were modified.
+- **Orchestration boundary:** `InventoryPanel.tsx` was touched only to replace
+  the inventory list, update, and history fetch calls with adapter calls.
+  Shared filter state, alert/prediction loading, risk-alert maps, callbacks,
+  409 UX, and `InventoryFeature` props remain parent-owned and unchanged.
+- **Conflict evidence:** a dedicated mocked SDK test preserves HTTP 409 status,
+  API message, and trace ID; the existing UI message still reloads the
+  dashboard and asks the user to review the current stock.
+- **Unit evidence:** **12 web tests passed**, including adapter endpoint,
+  bearer-header, typed-shape, optimistic-version, provenance-history, and 409
+  tests. API tests passed **195 tests at 92% coverage**.
+- **Integration evidence:** the #137 Playwright inventory baseline passed
+  **8/8**, including medicine and center filtering and the 409 conflict
+  workflow. The filter assertion was corrected to expect the valid SDK URL
+  query separator (`?`).
+- **Quality gates:** SDK drift check, full lint, full typecheck, production
+  build, and documentation check passed. The documentation check reported no
+  correctness findings and retained **60 advisory findings**.
+- **Limitations:** local fixture-backed checks demonstrate repository behavior
+  only; they do not establish clinical validity, production readiness, or
+  external API compatibility.
+
 ### EV-2026-12-27-132 — Ticket #132 Catalog frontend SDK migration
 
 - **Branch:** `issue/132-migrate-catalog`

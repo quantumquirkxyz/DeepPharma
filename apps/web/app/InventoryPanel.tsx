@@ -9,6 +9,11 @@ import {
   resolveCatalogName,
 } from "../features/catalog/catalog-client";
 import { CatalogFilterBar } from "../features/catalog/CatalogFilterBar";
+import {
+  loadInventory,
+  loadInventoryHistory,
+  updateInventory,
+} from "../features/inventory/inventory-client";
 import { InventoryFeature } from "../features/inventory/InventoryFeature";
 import { RiskAlertsFeature } from "../features/risk-alerts/RiskAlertsFeature";
 import { label } from "../features/shared/labels";
@@ -225,13 +230,18 @@ export function InventoryPanel() {
     setRequestError(null);
     try {
       const [inventory, catalog, alert, prediction] = await Promise.all([
-        fetch(
-          `${apiUrl}/api/v1/inventory${new URLSearchParams({
+        loadInventory(
+          {
+            baseUrl: apiUrl,
+            token,
+            signal: controller.signal,
+          },
+          {
             ...(appliedFilters.medicineId
-              ? { medicamento_id: appliedFilters.medicineId }
+              ? { medicamento_id: Number(appliedFilters.medicineId) }
               : {}),
             ...(appliedFilters.centerId
-              ? { centro_salud_id: appliedFilters.centerId }
+              ? { centro_salud_id: Number(appliedFilters.centerId) }
               : {}),
             ...(appliedFilters.period
               ? { periodo: appliedFilters.period }
@@ -240,9 +250,8 @@ export function InventoryPanel() {
             ...(appliedFilters.inventoryState
               ? { estado: appliedFilters.inventoryState }
               : {}),
-          })}`,
-          { headers, signal: controller.signal },
-        ).then(readResponse<InventoryItem[]>),
+          },
+        ),
         loadCatalog({
           baseUrl: apiUrl,
           token,
@@ -359,29 +368,24 @@ export function InventoryPanel() {
     event.preventDefault();
     setFormMessage("");
     try {
-      const currentInventory = await readResponse<InventoryItem[]>(
-        await fetch(
-          `${apiUrl}/api/v1/inventory?${new URLSearchParams({
-            medicamento_id: medicamentoId,
-            centro_salud_id: centroSaludId,
-          })}`,
-          { headers },
-        ),
+      const currentInventory = await loadInventory(
+        { baseUrl: apiUrl, token },
+        {
+          medicamento_id: Number(medicamentoId),
+          centro_salud_id: Number(centroSaludId),
+        },
       );
       const selectedInventory = currentInventory[0];
-      await readResponse(
-        await fetch(`${apiUrl}/api/v1/inventory`, {
-          method: "POST",
-          headers: { ...headers, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            medicamento_id: Number(medicamentoId),
-            centro_salud_id: Number(centroSaludId),
-            stock_actual: Number(stockActual),
-            ...(selectedInventory?.version !== undefined
-              ? { expected_version: selectedInventory.version }
-              : {}),
-          }),
-        }),
+      await updateInventory(
+        { baseUrl: apiUrl, token },
+        {
+          medicamento_id: Number(medicamentoId),
+          centro_salud_id: Number(centroSaludId),
+          stock_actual: Number(stockActual),
+          ...(selectedInventory?.version !== undefined
+            ? { expected_version: selectedInventory.version }
+            : {}),
+        },
       );
       setStockActual("");
       setFormMessage("Actualización registrada; se conserva su procedencia.");
@@ -415,11 +419,13 @@ export function InventoryPanel() {
     setHistoryState("loading");
     try {
       setHistory(
-        await readResponse(
-          await fetch(`${apiUrl}/api/v1/inventory/${inventoryId}/history`, {
-            headers,
+        await loadInventoryHistory(
+          {
+            baseUrl: apiUrl,
+            token,
             signal: controller.signal,
-          }),
+          },
+          inventoryId,
         ),
       );
       setHistoryState("ready");
