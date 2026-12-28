@@ -2,7 +2,7 @@
   "version": 1,
   "generated": "2026-12-27",
   "counts": {
-    "files": 144
+    "files": 145
   },
   "entries": [
     {
@@ -49,6 +49,9 @@
     },
     {
       "path": "docs/architecture/data-model.md"
+    },
+    {
+      "path": "docs/architecture/dataset-validation-agent.md"
     },
     {
       "path": "docs/architecture/execution.md"
