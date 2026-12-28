@@ -1,3 +1,4 @@
+import logging
 import os
 from typing import Any
 from uuid import uuid4
@@ -20,6 +21,8 @@ from .readiness import database_is_usable
 from .risk import router as risk_router
 from .schemas import ErrorResponse
 from .security_hardening import AccessDeniedRecorder, SecurityHardeningMiddleware
+
+logger = logging.getLogger("deeppharma.api")
 
 app = FastAPI(
     title="DeepPharma API",
@@ -69,9 +72,31 @@ def _error_code(status_code: int) -> str:
 @app.middleware("http")
 async def trace_requests(request: Request, call_next):
     trace_id = request.headers.get("X-Trace-Id") or str(uuid4())
+    correlation_id = request.headers.get("X-Correlation-Id") or str(uuid4())
     request.state.trace_id = trace_id
+    request.state.correlation_id = correlation_id
+    logger.info(
+        "api.request.started",
+        extra={
+            "service": "api",
+            "trace_id": trace_id,
+            "correlation_id": correlation_id,
+            "event": "request.started",
+        },
+    )
     response = await call_next(request)
     response.headers["X-Trace-Id"] = trace_id
+    response.headers["X-Correlation-Id"] = correlation_id
+    logger.info(
+        "api.request.completed",
+        extra={
+            "service": "api",
+            "trace_id": trace_id,
+            "correlation_id": correlation_id,
+            "event": "request.completed",
+            "status_code": response.status_code,
+        },
+    )
     return response
 
 
