@@ -1,6 +1,6 @@
 {
   "name": "deepharma",
-  "version": "4.8.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "DeepPharma medicine-inventory management and stockout-risk exploration",

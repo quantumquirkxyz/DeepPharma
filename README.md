@@ -1,6 +1,6 @@
 # DeepPharma
 
-<img alt="Version" src="https://img.shields.io/badge/version-4.8.0-facc15?style=flat-square&labelColor=0f172a" />
+<img alt="Version" src="https://img.shields.io/badge/version-0.1.0-facc15?style=flat-square&labelColor=0f172a" />
 
 DeepPharma is open-source experimental software for medicine-inventory
 management and operational stockout-risk exploration. It is a local,
