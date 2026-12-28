@@ -9,8 +9,8 @@ evidence only and do not imply clinical validity or production readiness.
   publication for API, agents, and web with version/ref tags, SHA tags,
   provenance, and SBOM metadata. Pull requests receive a #156 API-generated
   release-notes draft as a comment for human review; the workflow never writes
-  `VERSION` or `CHANGELOG.md`. `VERSION` remains the separate 4.8.0 Quirk
-  Skills bundle version, and release publication is not a required PR gate.
+  `VERSION` or `CHANGELOG.md`. `VERSION` remains the DeepPharma repository
+  version, currently 0.1.0, and release publication is not a required PR gate.
 - Started #167 on `issue/167-e2e-local-and-ci`: added a standard Docker
   Compose stack for disposable PostgreSQL, API, agents, and standalone web
   services; local Kiri-backed runtime instructions; generated-contract probes;

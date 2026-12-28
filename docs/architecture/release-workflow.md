@@ -32,17 +32,17 @@ images.
 
 ## Version identity
 
-`VERSION` remains the repository's **Quirk Skills bundle version**, currently
-`4.8.0`. It is not the engagement boundary represented by
-`v2.0.0-refactor-complete`, and neither scheme is rewritten by this workflow.
+`VERSION` is the repository's **DeepPharma-native version**, currently
+`0.1.0`. It is independent of Git tag names and is not rewritten by this
+workflow.
 
 - A push to `main` tags images with the current `VERSION`, `main`, and the
   commit SHA.
 - A `v*` tag tags images with the exact Git tag and the commit SHA.
 
 Maintainers must approve a version bump to `VERSION` in a normal reviewed PR
-before that version is used for a release image. This avoids silently
-conflating bundle numbering with engagement or container publication history.
+before that version is used for a release image. Git tags represent release
+references separately from the repository's native SemVer baseline.
 
 ## #156 release-notes integration
 
