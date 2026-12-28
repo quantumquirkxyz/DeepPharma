@@ -19,7 +19,8 @@ the TypeScript SDK contract.
 The root Turbo tasks invoke API, agents, and web work together. The
 dataset-validation graph is backend-only. Its one write operation is
 `POST /api/v1/datasets/validate`, called exclusively through `packages/py-core`
-only after a separate invocation supplies the exact
-`APPROVE_DATASET_VALIDATION` approval token. The initial invocation is
-proposal-only and performs no transport call; both invocations use the request
-trace/correlation context and required idempotency key.
+only after a separate invocation supplies a matching short-lived `proposal_id`
+and `approval=true`. The initial invocation creates the UUID proposal,
+performs no transport call, and stores the payload/key for five minutes; both
+invocations use the request trace/correlation context and required idempotency
+key.
