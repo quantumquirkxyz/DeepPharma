@@ -22,15 +22,19 @@ compatibility.
   text.
 - **Safety boundary:** the graph has no filesystem, process, shell, Git,
   GitHub, commit, branch, pull-request, merge, release, or write capability.
-  The route is disabled by default with `RELEASE_NOTES_AGENT_ENABLED`; enabling
-  it still only returns a proposal.
+  The route is disabled by default with `RELEASE_NOTES_AGENT_ENABLED`; the
+  application omits the route from registration and OpenAPI when the flag is
+  unset or false, while enabling it registers the route and still only returns
+  a proposal.
 - **Review behavior:** missing description, files, linked issue, failed checks,
   or conflicting status produces `REVIEW NEEDED`. The agent does not invent
   evidence and preserves typed trace/correlation IDs in the draft.
 - **API:** `POST /api/v1/agents/release-notes` accepts typed metadata and
-  returns `text/plain`; the checked agents OpenAPI artifact covers the route.
+  returns `text/plain` when enabled; the checked agents OpenAPI artifact is
+  generated from the explicitly enabled contract and covers the route.
 - **Verification:** release-notes unit/API tests prove the sole tool, input
-  typing, no input mutation, review flags, disabled-by-default behavior, and
+  typing, no input mutation, review flags, disabled-app OpenAPI path absence
+  for unset/false configuration, enabled-app path presence, 404 behavior, and
   plain-text output. Agents lint, mypy, build, and OpenAPI drift checks are
   required before merge.
 - **Boundary:** the graph does not write `CHANGELOG.md` or this register;
