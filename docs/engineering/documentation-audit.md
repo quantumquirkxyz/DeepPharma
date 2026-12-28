@@ -84,9 +84,11 @@ Relevant results:
 | Six books preserved locally    | PASS                        |
 | Blocking documentation gate    | PASS (no blocking findings) |
 
-The validator reports 58 advisory findings: 50 institutional-token findings,
-3 academic-token findings, and 5 status-vocabulary findings. These are retained
-for follow-up vocabulary cleanup and are not claims that those findings passed.
+The validator currently reports 59 advisory findings: 54 intentional
+institutional-scope findings and 5 status-vocabulary findings. The institutional
+terms describe explicit synthetic-data, external-system, and non-production
+boundaries; the status terms are external tracker labels. These are retained as
+accepted false positives rather than hidden or presented as successful validation.
 They do not block the documentation gate. The books remain intentionally
 local-only and are excluded from the active documentation tree.
 
