@@ -13,6 +13,30 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-153 — #153 agents observability wiring
+
+- **Branch:** `issue/153-observability-wiring`
+- **Header contract:** `apps/agents` consumes and returns the existing
+  `X-Trace-Id` and `X-Correlation-Id` values. Missing values are generated at
+  the agents boundary; no parallel header convention is introduced.
+- **Structured events:** agents request-start and request-complete events
+  include `trace_id`, `correlation_id`, service, event, and status fields.
+  The API request middleware records the same values and returns the same
+  headers.
+- **OpenTelemetry:** agents request spans and #152 outbound API request spans
+  use the active OTel context as one trace and attach the established
+  DeepPharma IDs as span attributes. OTel is instrumentation, not a replacement
+  for the existing header/correlation scheme.
+- **End-to-end verification:** `apps/api/tests/test_agents_observability.py`
+  sends a request to the real agents FastAPI app. Its handler calls the real
+  API FastAPI app through `packages/py-core`. The test verifies identical
+  `X-Trace-Id` and `X-Correlation-Id` at both service boundaries, the API
+  structured log event, and equal OTel trace IDs for the agents and outbound
+  client spans.
+- **Verification:** the cross-service observability test passed; agents/API
+  Ruff and mypy passed; py-core tests, 94% coverage, Ruff, and mypy passed.
+- **Boundary:** no graph implementation or #155 work was started.
+
 ### EV-2026-12-28-152 — #152 shared typed Python client
 
 - **Branch:** `issue/152-shared-typed-python-client`
