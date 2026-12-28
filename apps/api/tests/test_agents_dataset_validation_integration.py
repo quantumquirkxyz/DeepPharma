@@ -31,8 +31,10 @@ def test_graph_calls_real_api_and_preserves_correlation_headers() -> None:
     token = create_access_token(
         "test.user", ["inventory:read", "inventory:write", "alerts:manage"]
     )
+    calls: list[str] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
         response = api_client.request(
             request.method,
             request.url.path,
@@ -55,7 +57,7 @@ def test_graph_calls_real_api_and_preserves_correlation_headers() -> None:
         transport=httpx.MockTransport(handler),
     )
     try:
-        result = invoke_dataset_validation(
+        proposal = invoke_dataset_validation(
             transport_client,
             context=RequestContext("integration-trace", "integration-correlation"),
             payload=DatasetValidationRequest(
@@ -71,6 +73,27 @@ def test_graph_calls_real_api_and_preserves_correlation_headers() -> None:
                 idempotency_key="integration-dataset-validation-1",
             ),
         )
+        assert proposal.action_status == "PROPOSED"
+        assert proposal.estado == "PENDIENTE_APROBACION"
+        assert calls == []
+
+        result = invoke_dataset_validation(
+            transport_client,
+            context=RequestContext("integration-trace", "integration-correlation"),
+            payload=DatasetValidationRequest(
+                version="integration-v1",
+                fuente="integration",
+                registros=[
+                    {
+                        "medicamento_id": 1,
+                        "centro_salud_id": 1,
+                        "stock_actual": -3,
+                    }
+                ],
+                idempotency_key="integration-dataset-validation-1",
+                approval_token="APPROVE_DATASET_VALIDATION",
+            ),
+        )
     finally:
         transport_client.close()
         api_client.close()
@@ -79,3 +102,4 @@ def test_graph_calls_real_api_and_preserves_correlation_headers() -> None:
     assert result.trace_id == "integration-trace"
     assert result.correlation_id == "integration-correlation"
     assert result.row_error_explanations[0].codigo == "NEGATIVE_STOCK"
+    assert calls == ["/api/v1/datasets/validate"]
