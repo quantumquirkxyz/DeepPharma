@@ -96,7 +96,7 @@ an authorized contract and implementation Ticket exist.
 | 4 | `AGENT-002` | Agents service + API | Agent tooling/operations | Shared typed Python client, correlation/trace propagation, read-only validation/risk graphs, explicit allow-listed tools, and human confirmation for mutations. |
 | 4 | `AGENT-003` | Agents service + Docs | Agent tooling | Human-review-only release-notes/evidence draft graph; no automatic file or release mutation. |
 | 5 | `ML-001` | Data Science/ML | Data ML and jobs | `packages/py-ml` pipeline interfaces for ingest/features/train/evaluate/registry/drift with synthetic fixtures and model-card contracts. |
-| 5 | `ML-002` | Data Science/ML + API | Risk/fallback | 30-day consumption coverage and `INDETERMINATE` semantics implemented as a first-class tested behavior; deterministic fallback remains namespaced. |
+| 5 | `ML-002` | Data Science/ML + API | Risk/fallback | **Already implemented and verified during the Phase 3 documentation audit:** `apps/api/app/risk.py` `calculate_coverage()` / `evaluate_inventory()`, commit `5e4e6aa` (predating this directive), with focused tests in `apps/api/tests/test_runtime.py` and `test_risk_cu03_cu04.py`. Remove this from Phase 5 deliverables; retain the layering follow-up below. |
 | 5 | `ML-003` | Data Science/ML + Security | Risk/fallback | Feature-flagged serving/canary/registry contract only; disabled until external registry and acceptance evidence exist. |
 | 6 | `QA-001` | QA/Testing | Verification | Explicit API/web coverage thresholds, contract tests, Hypothesis/property tests for validation/risk, and reproducible Playwright flows. |
 | 6 | `QA-002` | QA/Testing | Operations | Reproducible k6/Locust smoke tests for inventory and risk; results are performance evidence, not production SLOs. |
@@ -128,6 +128,30 @@ Parallel work is permitted only where the dependency graph allows it and only
 in isolated Ticket worktrees. Documentation and evidence updates remain part of
 each Ticket; `DOC-001` is the final consistency pass, not a substitute for
 per-PR updates.
+
+### Phase 5 scope update
+
+The 30-day consumption-based coverage and `INDETERMINATE` behavior is not a
+Phase 5 deliverable. It was implemented before this directive in commit
+`5e4e6aa` (`apps/api/app/risk.py`), with direct unit coverage in
+`apps/api/tests/test_runtime.py` and endpoint/lifecycle coverage in
+`apps/api/tests/test_risk_cu03_cu04.py`. The Phase 3 documentation audit
+verified the implementation and tests.
+
+The remaining Phase 5 scope is:
+
+- consolidate the ML pipeline into `packages/py-ml`, including ingest,
+  features, training, evaluation, registry, and drift interfaces;
+- define and maintain model cards; and
+- deliver the feature-flagged promotion-platform serving/canary/registry work,
+  disabled until the required external contract and acceptance evidence exist.
+
+**Maintainer attention required:** Ticket #119 layered risk and alert
+*inventory access* through `InventoryReadPort`, but it did not move
+`calculate_coverage()` or `evaluate_inventory()` out of the flat
+`apps/api/app/risk.py` module into domain/application layers. Confirm whether
+that remaining risk logic requires a separately ticketed layering pass before
+considering Phase 2 fully closed.
 
 ## 5. Definition-of-done checklist
 
@@ -191,8 +215,8 @@ Phase 1 workstream Tickets:
 
 Tickets #105–#108 were merged in PRs #110, #112, #113, and #114. Tickets #115
 and #116 were merged in PRs #120 and #121. Tickets #117 and #123 were merged
-in PRs #122 and #124. Ticket #118 was merged in PR #125. Ticket #119 is active
-on branch `issue/119-risk-alerts-bounded-context`.
+in PRs #122 and #124. Ticket #118 was merged in PR #125. Ticket #119 was
+merged in PR #126.
 
 ## 9. Ticket #105 evidence
 
@@ -305,6 +329,11 @@ on branch `issue/119-risk-alerts-bounded-context`.
   API baseline is now 12 errors.
 - No inventory port addition was required; the existing read DTO and join-key
   contract was sufficient.
+- This ticket layered risk's inventory access only. The risk calculation
+  functions `calculate_coverage()` and `evaluate_inventory()` remain in the
+  flat `apps/api/app/risk.py` module; their domain/application layering status
+  is an explicit maintainer follow-up, not evidence that those functions were
+  migrated by #119.
 
 
 ## 19. Phase 2 closure summary
