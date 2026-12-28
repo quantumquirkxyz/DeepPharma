@@ -13,6 +13,26 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-151 — #151 agents service scaffolding
+
+- **Branch:** `issue/151-agents-service-scaffolding`
+- **Scope:** independent `apps/agents` uv workspace member with a minimal
+  versioned service boundary; no LangGraph graphs or shared client.
+- **Routes:** `GET /api/v1/agents/health` returns `{"status":"ok"}`;
+  `GET /api/v1/agents/ready` returns `{"status":"ready"}`.
+- **Contract:** `apps/agents/scripts/export_openapi.py` generates
+  `packages/agents-contract/openapi.json`; `agents-sdk:check` runs the same
+  generated-artifact drift check pattern used by #134.
+- **Root orchestration:** `turbo run build` exercised all three application
+  targets in one command: `//:api:build`, `//:agents:build`, and
+  `deeppharma-web:build`. Root lint, test, and typecheck tasks likewise include
+  the agents target.
+- **Verification:** API **197 passed** at **92% coverage**; agents **2 passed**;
+  web **15 passed**; SDK **2 passed**; lint, typecheck, build, and agents
+  contract drift checks passed. Mypy passed for API and agents with 0 errors.
+- **Boundary:** no graph, tool node, filesystem/Git capability, shared API
+  client, mutation path, or external integration was introduced.
+
 ### EV-2026-12-28-135 — #135 dataset frontend audit and descope
 
 - **Disposition:** #135 closed after a current-tree and Git-history audit; no

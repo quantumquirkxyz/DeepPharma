@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #151 Phase 4 agents scaffolding on `issue/151-agents-service-scaffolding`:
+  added the independent `apps/agents` uv workspace member, versioned health and
+  readiness endpoints, a checked agents OpenAPI artifact, and root Turbo
+  build/lint/test/typecheck wiring. No LangGraph graphs or shared client were
+  added.
 - Closed #135 after auditing the current web tree and Git history: no dataset
   frontend exists in the current baseline. A partial JSON-based dataset
   workspace existed in `WorkspacePanels.tsx` at `a54e13d` and was intentionally

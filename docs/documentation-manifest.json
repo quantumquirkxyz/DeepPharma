@@ -2,7 +2,7 @@
   "version": 1,
   "generated": "2026-12-27",
   "counts": {
-    "files": 140
+    "files": 141
   },
   "entries": [
     {
@@ -40,6 +40,9 @@
     },
     {
       "path": "docs/architecture/README.md"
+    },
+    {
+      "path": "docs/architecture/agents-service.md"
     },
     {
       "path": "docs/architecture/data-model.md"

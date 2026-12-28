@@ -1,0 +1,60 @@
+{
+  "info": {
+    "description": "Versioned service boundary for human-reviewed LangGraph agents.",
+    "title": "DeepPharma Agents API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/agents/health": {
+      "get": {
+        "operationId": "agentsHealth",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Agentshealth",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/api/v1/agents/ready": {
+      "get": {
+        "operationId": "agentsReady",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Agentsready",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ready",
+        "tags": [
+          "agents"
+        ]
+      }
+    }
+  }
+}

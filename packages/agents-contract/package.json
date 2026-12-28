@@ -1,0 +1,8 @@
+{
+  "name": "@deeppharma/agents-contract",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "agents-drift-check": "git diff --exit-code -- openapi.json"
+  }
+}
