@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #153 on `issue/153-observability-wiring`: added agents structured
+  request logging and OpenTelemetry spans while preserving the existing
+  `X-Trace-Id` / `X-Correlation-Id` contract. API request events now retain the
+  same IDs, and an integration test proves one correlated trace across an
+  agents request, the #152 client, and the API.
 - Started #152 on `issue/152-shared-typed-python-client`: added the
   `packages/py-core` uv workspace member with typed API/agents transport,
   bearer-token login, bounded idempotency-aware retries, and shared
