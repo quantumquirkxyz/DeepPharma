@@ -34,17 +34,23 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.11.3"
-      # apps/api
       - run: uv tool install pip-audit
-      - run: uv tool run pip-audit apps/api --skip-editable
-      # apps/agents — NOTE: deeppharma-py-core is a local uv workspace package,
-      # not published to PyPI, so plain pip-audit cannot resolve it as a
-      # normal dependency. --skip-editable skips local/editable installs so the
-      # job audits only published dependencies instead of failing on resolution.
-      # Known limitation recorded in docs/quality/evidence-register.md.
-      - run: uv tool run pip-audit apps/agents --skip-editable
-      # packages/py-core
-      - run: uv tool run pip-audit packages/py-core --skip-editable
+      - run: |
+          uv export --project apps/api --no-hashes --format requirements-txt \
+            > /tmp/requirements-api.txt
+          uv tool run pip-audit --requirement /tmp/requirements-api.txt
+      - run: |
+          # deeppharma-py-core is a local workspace package, not a PyPI
+          # distribution. Exclude only that package from the exported audit
+          # input; audit all published apps/agents dependencies normally.
+          uv export --project apps/agents --no-hashes --format requirements-txt \
+            --no-emit-package deeppharma-py-core \
+            > /tmp/requirements-agents.txt
+          uv tool run pip-audit --requirement /tmp/requirements-agents.txt
+      - run: |
+          uv export --project packages/py-core --no-hashes --format requirements-txt \
+            > /tmp/requirements-py-core.txt
+          uv tool run pip-audit --requirement /tmp/requirements-py-core.txt
 
   js-audit:
     name: JavaScript dependency audit (apps/web, packages/ts-sdk)
