@@ -25,6 +25,7 @@ real external-source delivery, or production deployment.
 | Agents service boundary        | [Agents service](agents-service.md)                                         | Ticket #151 service health/readiness, uv workspace, and OpenAPI drift artifact       |
 | Shared Python API client       | [Shared Python API client](py-core-client.md)                               | Ticket #152 typed transport, auth, retry, trace/correlation propagation              |
 | Agents observability           | [Agents observability](agents-observability.md)                             | Ticket #153 correlated IDs, structured events, and OpenTelemetry spans               |
+| Risk triage agent              | [Risk triage agent](risk-triage-agent.md)                                   | Ticket #155 read-only graph, typed state, API route, and integration evidence        |
 
 ## Accepted decisions applied here
 
