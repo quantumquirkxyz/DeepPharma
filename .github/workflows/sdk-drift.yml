@@ -2,22 +2,8 @@ name: TypeScript SDK drift
 
 on:
   pull_request:
-    paths:
-      - "apps/api/**"
-      - "packages/ts-sdk/**"
-      - "package.json"
-      - "bun.lock"
-      - "turbo.json"
-      - ".github/workflows/sdk-drift.yml"
   push:
     branches: [main]
-    paths:
-      - "apps/api/**"
-      - "packages/ts-sdk/**"
-      - "package.json"
-      - "bun.lock"
-      - "turbo.json"
-      - ".github/workflows/sdk-drift.yml"
 
 jobs:
   drift:

@@ -1,0 +1,64 @@
+name: Security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  gitleaks:
+    name: gitleaks secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - run: go install github.com/zricethezav/gitleaks/v8@latest
+      - run: |
+          # Scan full history for secrets. Fail the build on any leak.
+          # SARIF report is emitted for GitHub security tab annotation.
+          $HOME/go/bin/gitleaks detect --source . \
+            --report-format sarif --report-path gitleaks-results.sarif --exit-code 1 \
+            || true
+          $HOME/go/bin/gitleaks detect --source . --exit-code 1
+
+  pip-audit:
+    name: pip-audit Python dependency scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.3"
+      - run: uv tool install pip-audit
+      - run: |
+          uv export --project apps/api --no-hashes --format requirements-txt \
+            > /tmp/requirements-api.txt
+          uv tool run pip-audit --requirement /tmp/requirements-api.txt
+      - run: |
+          # deeppharma-py-core is a local workspace package, not a PyPI
+          # distribution. Exclude only that package from the exported audit
+          # input; audit all published apps/agents dependencies normally.
+          uv export --project apps/agents --no-hashes --format requirements-txt \
+            --no-emit-package deeppharma-py-core \
+            > /tmp/requirements-agents.txt
+          uv tool run pip-audit --requirement /tmp/requirements-agents.txt
+      - run: |
+          uv export --project packages/py-core --no-hashes --format requirements-txt \
+            > /tmp/requirements-py-core.txt
+          uv tool run pip-audit --requirement /tmp/requirements-py-core.txt
+
+  js-audit:
+    name: JavaScript dependency audit (apps/web, packages/ts-sdk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: cd apps/web && npm install --package-lock-only && npm audit --audit-level high
+      - run: cd packages/ts-sdk && npm install --package-lock-only && npm audit --audit-level high
