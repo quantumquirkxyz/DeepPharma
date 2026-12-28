@@ -10,6 +10,7 @@ jobs:
   compose-e2e:
     name: Docker Compose E2E and contracts
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -21,7 +22,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Start disposable Compose stack
-        run: docker compose -f infra/docker/docker-compose.yml up --build -d --wait
+        run: docker compose -f infra/docker/docker-compose.yml up --build -d --wait --wait-timeout 180
 
       - name: Probe deployed contracts
         run: python3 infra/docker/contract_test.py

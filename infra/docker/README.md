@@ -13,7 +13,7 @@ overrides the selected context. Therefore the verified command is standard
 Compose against the active Kiri-backed Docker socket:
 
 ```bash
-docker compose -f infra/docker/docker-compose.yml up --build -d --wait
+docker compose -f infra/docker/docker-compose.yml up --build -d --wait --wait-timeout 180
 ```
 
 If a developer deliberately creates a named context, the equivalent form is:
