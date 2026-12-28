@@ -5,26 +5,27 @@
 
 `apps/agents` builds a fresh typed LangGraph `StateGraph` for each request.
 The graph has a proposal node, a validation node, and a summary node. The first
-invocation stops after the proposal and calls no transport. Only a separate
-follow-up invocation carrying the exact `APPROVE_DATASET_VALIDATION` approval
-token reaches `ApiClient.validate_dataset()` from `packages/py-core`; the graph
-does not import the API application, access the database, or use a direct HTTP
-transport.
+invocation stops after the proposal and calls no transport. It creates a unique
+UUID `proposal_id` in a short-lived server-side proposal store. Only a separate
+follow-up invocation carrying that `proposal_id` and `approval=true` reaches
+`ApiClient.validate_dataset()` from `packages/py-core`; the graph does not
+import the API application, access the database, or use a direct HTTP transport.
 
 The graph has one explicit write operation:
 
 - `POST /api/v1/datasets/validate`
 
 The agent request requires `idempotency_key`. The first request omits
-`approval_token` and returns `actionStatus=PROPOSED`,
-`estado=PENDIENTE_APROBACION`, and an explicit no-persistence explanation. A
-separate request must repeat the payload with
-`approval_token=APPROVE_DATASET_VALIDATION`; only then does the graph call the
-persisting endpoint and return `actionStatus=PERSISTED`. The API also requires
-and persists `Idempotency-Key`, so retries replay the original validation result
-instead of creating a second dataset record. The graph passes the incoming
-`RequestContext` unchanged to the typed client, preserving `X-Trace-Id` and
-`X-Correlation-Id` across the agents/API boundary.
+`proposal_id` and returns `actionStatus=PROPOSED`,
+`estado=PENDIENTE_APROBACION`, and the generated `proposalId`; its payload and
+key expire after five minutes. A separate request must repeat the payload
+exactly with that `proposal_id` and `approval=true`. Unknown, expired, or
+mismatched proposals are rejected without transport calls. Only a matching
+approval calls the persisting endpoint and returns `actionStatus=PERSISTED`.
+The API also requires and persists `Idempotency-Key`, so retries replay the
+original validation result instead of creating a second dataset record. The
+graph passes the incoming `RequestContext` unchanged to the typed client,
+preserving `X-Trace-Id` and `X-Correlation-Id` across the agents/API boundary.
 
 Approved validation persists a dataset record, including rejected records and
 row-level error details, but it does not mutate inventory when validation
