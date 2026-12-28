@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #170 on `issue/170-promotion-platform-scaffolding`: added a
+  disabled-by-default, contract-only promotion scaffold with lifecycle states,
+  traceability, model-card preconditions, fallback/rollback hooks, and
+  manually enabled test coverage. Real serving, canary evaluation, and external
+  registry publication remain explicitly unimplemented.
 - Started #172 on `issue/172-model-cards`: documented the model-card format and
   the current `baseline-rules-1` deterministic fallback card, including
   synthetic-only provenance and an explicit non-clinical disclaimer. API

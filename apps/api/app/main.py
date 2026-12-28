@@ -17,6 +17,7 @@ from .datasets import router as datasets_router
 from .jobs_api import router as jobs_router
 from .ml_pipeline import ml_pipeline_router
 from .observability import SecurityObserver
+from .promotion_platform import create_promotion_router, promotion_platform_enabled
 from .readiness import database_is_usable
 from .risk import router as risk_router
 from .schemas import ErrorResponse
@@ -168,6 +169,8 @@ app.include_router(datasets_router)
 app.include_router(pipeline_router)
 app.include_router(ml_pipeline_router)
 app.include_router(jobs_router)
+if promotion_platform_enabled():
+    app.include_router(create_promotion_router())
 
 
 @app.get("/api/v1/health", tags=["system"], responses=_openapi_errors())
