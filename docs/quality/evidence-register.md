@@ -13,6 +13,28 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-135 — #135 dataset frontend audit and descope
+
+- **Disposition:** #135 closed after a current-tree and Git-history audit; no
+  dataset frontend exists in the current baseline.
+- **Current web inventory:** `apps/web/app` has no dataset route, and
+  `apps/web/features` contains only `auth`, `catalog`, `inventory`,
+  `risk-alerts`, and `shared`. No current code calls the dataset API or
+  provides upload, validation-result, or row-level error-review UI.
+- **API boundary:** the backend and generated OpenAPI still expose
+  `GET/POST /api/v1/datasets` and `POST /api/v1/datasets/validate`; this is a
+  frontend absence finding, not an API absence claim.
+- **History:** a partial prototype existed in
+  `apps/web/app/WorkspacePanels.tsx` at `a54e13d`
+  (`feat(platform): add reproducible promotion runtime`). It listed datasets
+  and submitted JSON records to `/api/v1/datasets/validate`, but had no file
+  upload or dedicated row-level error review. Commit `106c75a`
+  (`fix(issue-59): narrow the baseline evidence slice`) intentionally removed
+  that workspace and related frontend surfaces.
+- **Future disposition:** #135 was not a migration of current frontend code.
+  Any future dataset UI must be a new, separately-ticketed feature with its
+  own SDK migration and E2E acceptance coverage.
+
 ### EV-2026-12-28-147 — #147 risk coverage layering
 
 - **Branch:** `issue/147-layer-risk-coverage`

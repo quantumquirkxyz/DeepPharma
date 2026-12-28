@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Closed #135 after auditing the current web tree and Git history: no dataset
+  frontend exists in the current baseline. A partial JSON-based dataset
+  workspace existed in `WorkspacePanels.tsx` at `a54e13d` and was intentionally
+  removed by `106c75a` while narrowing the repository to the evidence-pinned
+  baseline; any future dataset UI is a new, separately-ticketed feature.
 - Closed #147's Phase 2 layering gap: pure risk coverage and stock-classification
   policies now live under `app/domain/risk/`, while
   `evaluate_inventory()` lives under `app/application/risk/` and consumes
