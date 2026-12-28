@@ -5,6 +5,10 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #168 on `issue/168-threat-model-doc`: added the lightweight threat
+  model covering central JWT scope enforcement, persistence and secret
+  boundaries, app/service trust boundaries, Part 0 non-goals, agent safeguards,
+  and documented residual risks. Documentation-only; no runtime behavior changed.
 - Started #170 on `issue/170-promotion-platform-scaffolding`: added a
   disabled-by-default, contract-only promotion scaffold with lifecycle states,
   traceability, model-card preconditions, fallback/rollback hooks, and

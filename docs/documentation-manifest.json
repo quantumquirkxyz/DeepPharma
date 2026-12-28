@@ -2,7 +2,7 @@
   "version": 1,
   "generated": "2026-12-27",
   "counts": {
-    "files": 147
+    "files": 148
   },
   "entries": [
     {
@@ -46,6 +46,9 @@
     },
     {
       "path": "docs/architecture/model-cards.md"
+    },
+    {
+      "path": "docs/architecture/threat-model.md"
     },
     {
       "path": "docs/architecture/agents-service.md"
