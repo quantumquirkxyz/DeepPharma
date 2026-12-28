@@ -13,6 +13,26 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-006 — #166 release workflow
+
+- **Issue:** #166 under Milestone #21 "Phase 6 — Quality, security and
+  observability", priority P2; branch `issue/166-release-workflow`.
+- **Registry evidence:** repository API confirms public visibility and enabled
+  Actions. The publish job requests `packages: write` and targets the three
+  repository-owned GHCR images documented in `docs/architecture/release-workflow.md`.
+- **Version evidence:** `VERSION` remains `4.8.0`, the Quirk Skills bundle
+  version; `v2.0.0-refactor-complete` remains a separate engagement tag.
+  Main pushes use the current VERSION plus SHA, while `v*` pushes preserve the
+  exact Git tag plus SHA.
+- **Human-review evidence:** PRs call #156's opt-in local API with typed PR
+  metadata and post the returned draft as a comment. The workflow cannot write
+  `VERSION` or `CHANGELOG.md`; a maintainer must apply approved changes in a
+  reviewed commit.
+- **Provenance evidence:** container builds enable BuildKit provenance and SBOM
+  output and publish attestations with `actions/attest-build-provenance`.
+- **Branch-protection decision:** publication is informational, not a required
+  context, because it runs only on `main`/tag pushes rather than every PR.
+
 ### EV-2026-12-28-005 — #167 Compose E2E and contract-test infrastructure
 
 - **Issue:** #167 under Milestone #21 "Phase 6 — Quality, security and
