@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from app.main import app
+from app.main import create_app
 from app.release_notes import (
     TOOL_REGISTRY,
     PullRequestMetadata,
@@ -86,16 +87,32 @@ def test_metadata_is_typed_and_rejects_unknown_fields() -> None:
         raise AssertionError("unknown metadata must be rejected")
 
 
-def test_route_is_disabled_by_default_and_returns_plain_text_when_enabled(
-    monkeypatch,
+@pytest.mark.parametrize("value", [None, "false"])
+def test_route_is_absent_from_disabled_app_schema_and_behavior(
+    monkeypatch, value: str | None
 ) -> None:
-    client = TestClient(app)
+    if value is None:
+        monkeypatch.delenv("RELEASE_NOTES_AGENT_ENABLED", raising=False)
+    else:
+        monkeypatch.setenv("RELEASE_NOTES_AGENT_ENABLED", value)
+    disabled_app = create_app()
+    client = TestClient(disabled_app)
     payload = {"metadata": _metadata().model_dump()}
 
+    assert "/api/v1/agents/release-notes" not in disabled_app.openapi()["paths"]
     disabled = client.post("/api/v1/agents/release-notes", json=payload)
     assert disabled.status_code == 404
 
+
+def test_route_is_present_in_enabled_app_schema_and_returns_plain_text(
+    monkeypatch,
+) -> None:
     monkeypatch.setenv("RELEASE_NOTES_AGENT_ENABLED", "true")
+    enabled_app = create_app()
+    client = TestClient(enabled_app)
+    payload = {"metadata": _metadata().model_dump()}
+
+    assert "/api/v1/agents/release-notes" in enabled_app.openapi()["paths"]
     enabled = client.post("/api/v1/agents/release-notes", json=payload)
     assert enabled.status_code == 200
     assert enabled.headers["content-type"].startswith("text/plain")
