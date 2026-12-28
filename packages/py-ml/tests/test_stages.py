@@ -34,6 +34,29 @@ def test_ingestion_validates_synthetic_fixture() -> None:
     assert result.provenance.value == "synthetic"
 
 
+def test_ingestion_reports_missing_null_invalid_and_duplicate_rows() -> None:
+    result = validate_dataset(
+        [
+            {"timestamp": "same", "signal": None},
+            {"timestamp": "same", "signal": "invalid", "target": 1},
+        ],
+        DatasetSchema(
+            version="synthetic-1",
+            required_fields=frozenset({"timestamp", "signal", "target"}),
+            field_types={"timestamp": str, "signal": int, "target": int},
+            unique_by=("timestamp",),
+            non_null=frozenset({"signal", "target"}),
+        ),
+    )
+    assert result.valid is False
+    assert {issue.code for issue in result.issues} == {
+        "NULL_VALUE",
+        "MISSING_FIELD",
+        "INVALID_TYPE",
+        "DUPLICATE",
+    }
+
+
 def test_feature_engineering_is_deterministic_and_non_mutating() -> None:
     records = synthetic_records()
     features = engineer_features(records, ("signal",), digest=content_digest(records))
@@ -78,3 +101,5 @@ def test_drift_monitoring_has_explicit_claim_boundaries() -> None:
     assert result["drift_detected"] is True
     assert result["drifted_metrics"] == ["f1"]
     assert result["claim_boundaries"]["clinical_validity"] is False
+    unavailable = compare_drift({"f1": "unknown"}, {"f1": 0.5})
+    assert unavailable["metrics"]["f1"]["status"] == "unavailable"
