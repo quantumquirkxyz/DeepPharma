@@ -162,6 +162,16 @@ The orchestrator blocks a merge unless the Ticket has:
   autonomous action;
 - synchronized Ticket, branch, PR, labels, and evidence metadata.
 
+### Branch-protection exception recorded after Phase 4
+
+The `main` branch protection configuration requires the eleven CI/security
+status contexts, strict up-to-date branches, disabled force pushes/deletions,
+and conversation resolution. `enforce_admins` remains **false deliberately**:
+this is a single-account workflow with no practical administrator-bypass risk
+at present. This is an explicit accepted exception, not an unimplemented
+branch-protection setting; revisit it if repository ownership or the workflow
+changes.
+
 ## 6. Historical Phase 0 blockers and disposition
 
 1. The Phase 1–7 GitHub milestone hierarchy now exists; the historical
