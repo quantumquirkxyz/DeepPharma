@@ -1,6 +1,12 @@
 from __future__ import annotations
 
+from collections.abc import Callable
+from copy import deepcopy
+from dataclasses import dataclass
+from threading import Lock
+from time import monotonic
 from typing import Any, Literal, TypedDict
+from uuid import UUID, uuid4
 
 from deeppharma_core import (
     ApiClient,
@@ -11,12 +17,96 @@ from deeppharma_core import (
 )
 from deeppharma_core.models import JsonObject
 from langgraph.graph import END, START, StateGraph
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 MUTATING_OPERATIONS: frozenset[str] = frozenset({"POST /api/v1/datasets/validate"})
 READ_ONLY_OPERATIONS: frozenset[str] = frozenset()
-APPROVAL_TOKEN = "APPROVE_DATASET_VALIDATION"
-ActionStatus = Literal["PROPOSED", "PERSISTED"]
+PROPOSAL_TTL_SECONDS = 300
+ActionStatus = Literal["PROPOSED", "PERSISTED", "REJECTED"]
+
+
+@dataclass(frozen=True)
+class DatasetProposal:
+    version: str
+    fuente: str
+    registros: list[JsonObject]
+    idempotency_key: str
+    expires_at: float
+
+
+class DatasetProposalStore:
+    """Short-lived, process-local proposal state shared across invocations."""
+
+    def __init__(
+        self,
+        *,
+        ttl_seconds: int = PROPOSAL_TTL_SECONDS,
+        clock: Callable[[], float] = monotonic,
+    ) -> None:
+        self._ttl_seconds = ttl_seconds
+        self._clock = clock
+        self._proposals: dict[UUID, DatasetProposal] = {}
+        self._lock = Lock()
+
+    def create(
+        self,
+        *,
+        version: str,
+        fuente: str,
+        registros: list[JsonObject],
+        idempotency_key: str,
+    ) -> UUID:
+        with self._lock:
+            self._cleanup_locked()
+            proposal_id = uuid4()
+            self._proposals[proposal_id] = DatasetProposal(
+                version=version,
+                fuente=fuente,
+                registros=deepcopy(registros),
+                idempotency_key=idempotency_key,
+                expires_at=self._clock() + self._ttl_seconds,
+            )
+            return proposal_id
+
+    def claim(
+        self,
+        *,
+        proposal_id: UUID,
+        version: str,
+        fuente: str,
+        registros: list[JsonObject],
+        idempotency_key: str,
+    ) -> bool:
+        """Atomically validate and consume a proposal for one persistence attempt."""
+        with self._lock:
+            self._cleanup_locked()
+            proposal = self._proposals.get(proposal_id)
+            if proposal is None or (
+                proposal.version != version
+                or proposal.fuente != fuente
+                or proposal.registros != registros
+                or proposal.idempotency_key != idempotency_key
+            ):
+                return False
+            del self._proposals[proposal_id]
+            return True
+
+    def clear(self) -> None:
+        with self._lock:
+            self._proposals.clear()
+
+    def _cleanup_locked(self) -> None:
+        now = self._clock()
+        expired = [
+            proposal_id
+            for proposal_id, proposal in self._proposals.items()
+            if proposal.expires_at <= now
+        ]
+        for proposal_id in expired:
+            del self._proposals[proposal_id]
+
+
+PROPOSAL_STORE = DatasetProposalStore()
 
 
 class DatasetValidationState(TypedDict):
@@ -25,7 +115,8 @@ class DatasetValidationState(TypedDict):
     fuente: str
     registros: list[JsonObject]
     idempotency_key: str
-    approval_token: str | None
+    proposal_id: UUID | None
+    approval: bool
     result: DatasetValidationResult | None
     row_error_explanations: list[str]
     summary: str
@@ -40,17 +131,24 @@ class DatasetValidationRequest(BaseModel):
     idempotency_key: str = Field(
         min_length=1,
         max_length=160,
-        description="Required for the approval follow-up that persists a dataset record.",
+        description="Must be repeated exactly on the approval invocation.",
     )
-    approval_token: str | None = Field(
+    proposal_id: UUID | None = Field(
         default=None,
-        min_length=1,
-        max_length=80,
-        description=(
-            "Omit on the first invocation to receive a proposal. Repeat the request "
-            f"with {APPROVAL_TOKEN!r} to approve persistence."
-        ),
+        description="Proposal identifier returned by the first invocation.",
     )
+    approval: bool = Field(
+        default=False,
+        description="Set true, together with proposal_id, to approve the proposal.",
+    )
+
+    @model_validator(mode="after")
+    def validate_invocation_shape(self) -> DatasetValidationRequest:
+        if self.approval != (self.proposal_id is not None):
+            raise ValueError(
+                "proposal_id and approval=true are required together for approval"
+            )
+        return self
 
 
 class RowErrorExplanation(BaseModel):
@@ -75,6 +173,7 @@ class DatasetValidationResponse(BaseModel):
     limitaciones: list[str] = Field(default_factory=list)
     summary: str
     action_status: ActionStatus = Field(alias="actionStatus")
+    proposal_id: UUID | None = Field(default=None, alias="proposalId")
     human_review_required: bool = True
     inventory_mutated: bool = False
 
@@ -114,18 +213,35 @@ def _validate_node(
 
 
 def _propose_node(state: DatasetValidationState) -> dict[str, object]:
-    if state["approval_token"] is None:
+    if not state["approval"]:
+        proposal_id = PROPOSAL_STORE.create(
+            version=state["version"],
+            fuente=state["fuente"],
+            registros=state["registros"],
+            idempotency_key=state["idempotency_key"],
+        )
         return {
             "action_status": "PROPOSED",
+            "proposal_id": proposal_id,
             "summary": (
                 "Dataset validation was proposed but not persisted. Review this "
-                f"action and repeat the request with {APPROVAL_TOKEN!r} to approve it."
+                "action and repeat the request with the proposal_id and approval=true "
+                "to approve it."
             ),
         }
-    if state["approval_token"] != APPROVAL_TOKEN:
+    if state["proposal_id"] is None or not PROPOSAL_STORE.claim(
+        proposal_id=state["proposal_id"],
+        version=state["version"],
+        fuente=state["fuente"],
+        registros=state["registros"],
+        idempotency_key=state["idempotency_key"],
+    ):
         return {
-            "error": "Invalid approval token; dataset validation was not persisted.",
-            "action_status": "PROPOSED",
+            "error": (
+                "Approval rejected; the proposal is unknown, expired, or its "
+                "payload does not match."
+            ),
+            "action_status": "REJECTED",
         }
     return {"action_status": "PERSISTED"}
 
@@ -140,7 +256,7 @@ def _summarize_node(state: DatasetValidationState) -> dict[str, str]:
         return {
             "summary": (
                 "Dataset validation was proposed but not persisted. Repeat with the "
-                f"{APPROVAL_TOKEN!r} approval token to persist it."
+                "proposal_id and approval=true to persist it."
             )
         }
     if result.errores:
@@ -175,9 +291,7 @@ def build_dataset_validation_graph(client: ApiClient):
     builder.add_conditional_edges(
         "propose",
         lambda state: (
-            "validate_dataset"
-            if state["approval_token"] == APPROVAL_TOKEN
-            else "summarize"
+            "validate_dataset" if state["action_status"] == "PERSISTED" else "summarize"
         ),
     )
     builder.add_edge("validate_dataset", "summarize")
@@ -199,7 +313,8 @@ def invoke_dataset_validation(
             "fuente": payload.fuente,
             "registros": payload.registros,
             "idempotency_key": payload.idempotency_key,
-            "approval_token": payload.approval_token,
+            "proposal_id": payload.proposal_id,
+            "approval": payload.approval,
             "result": None,
             "row_error_explanations": [],
             "summary": "",
@@ -216,17 +331,26 @@ def invoke_dataset_validation(
     )
     validation = result["result"]
     if validation is None:
-        if payload.approval_token == APPROVAL_TOKEN and result["error"]:
+        if (
+            payload.approval
+            and result["action_status"] == "PERSISTED"
+            and result["error"]
+        ):
             raise ApiError(502, result["error"])
         return DatasetValidationResponse(
             traceId=context.trace_id,
             correlationId=context.correlation_id,
-            estado="PENDIENTE_APROBACION",
+            estado=(
+                "APROBACION_RECHAZADA"
+                if result["action_status"] == "REJECTED"
+                else "PENDIENTE_APROBACION"
+            ),
             registros=len(payload.registros),
             errores=[],
             limitaciones=[],
             summary=result["summary"],
             actionStatus=result["action_status"],
+            proposalId=result["proposal_id"],
         )
     row_explanations = [
         RowErrorExplanation(
@@ -248,4 +372,5 @@ def invoke_dataset_validation(
         limitaciones=validation.limitaciones,
         summary=result["summary"],
         actionStatus=result["action_status"],
+        proposalId=result["proposal_id"],
     )
