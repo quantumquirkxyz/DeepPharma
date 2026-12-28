@@ -959,3 +959,22 @@ lint:all` ran both web ESLint and API Ruff and passed; `bun run test:all` ran
 - **Verification:** package unit tests, API regression tests, Ruff, mypy, and
   full CI gates are required before PR delivery; coverage is recorded in the
   final PR evidence.
+
+### EV-2026-12-28-004 — Ticket #168 threat model documentation
+
+- **Issue:** #168 under Milestone #21 "Phase 6 — Quality, security and
+  observability", priority P2; branch `issue/168-threat-model-doc`.
+- **Scope:** documentation-only threat model for authentication/authorization,
+  data at rest/in transit, app and service trust boundaries, Part 0 non-goals,
+  agent safeguards, and residual risks.
+- **Authorization evidence:** records the central `get_current_user` /
+  `require_scope` dependency established by #115, role-derived JWT scopes,
+  explicit center assignments, and the absence of an admin/role-management API.
+- **Data evidence:** records SQLite/PostgreSQL-compatible persistence,
+  external `SECRET_KEY` handling, repository credential rules, and the
+  unclaimed nature of local HTTP/TLS deployment behavior.
+- **Residual-risk evidence:** records the deliberate `enforce_admins: false`
+  exception, disabled-by-default #170 promotion scaffolding, and #154/#156
+  LangGraph tool-scoping and human-review safeguards.
+- **Verification:** docs manifest/index, documentation check, and all 11 CI
+  status contexts are required; no runtime code or API behavior changes.
