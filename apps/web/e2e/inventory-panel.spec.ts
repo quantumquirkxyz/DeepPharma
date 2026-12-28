@@ -272,7 +272,7 @@ test("applies medicine and health-center catalog filters to the inventory view",
   );
   await expect
     .poll(() => inventoryQuery)
-    .toContain("/api/v1/inventorymedicamento_id=7&centro_salud_id=3");
+    .toContain("/api/v1/inventory?medicamento_id=7&centro_salud_id=3");
 });
 
 test("shows the current inventory and refreshes after an optimistic update conflict", async ({
