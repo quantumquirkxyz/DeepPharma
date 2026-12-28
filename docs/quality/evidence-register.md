@@ -13,6 +13,34 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-28-155 — #155 risk triage assistant pilot
+
+- **Branch:** `issue/155-risk-triage-assistant`
+- **Graph:** a fresh typed LangGraph `StateGraph` per invocation with explicit
+  fetch, prioritize, and summarize nodes. No global mutable run state exists.
+- **Read-only boundary:** the only declared operations are
+  `GET /api/v1/predictions` and `GET /api/v1/alerts`, both through
+  `packages/py-core`. `MUTATING_OPERATIONS` is an empty set and the graph
+  exposes no tool registry or write-capable node.
+- **API:** `POST /api/v1/agents/risk-triage` requires bearer authentication,
+  returns typed prioritized alerts and a deterministic human-review summary,
+  and marks `read_only=true` and `human_review_required=true`.
+- **Tracing integration:** `apps/api/tests/test_risk_triage_integration.py`
+  invokes the real agents route against the real API FastAPI application
+  through the #152 client. It verifies exactly two API calls, identical
+  `X-Trace-Id` / `X-Correlation-Id` response values, and one OpenTelemetry
+  trace across the agents span and both outbound client spans.
+- **Client adjustment:** the graph required no adjustment to #152's
+  predictions/alerts interface. It passes the existing `RequestContext`
+  unchanged to both typed read methods. The only addition on this branch is
+  the `deeppharma-py-core` workspace dependency so the agents service imports
+  the existing package normally.
+- **Verification:** agents 6 tests passed; the real graph integration test
+  passed; agents Ruff and mypy passed. The generated agents OpenAPI artifact
+  includes the risk-triage route and remains covered by the existing drift
+  check.
+- **Boundary:** #154 and #156 were not started.
+
 ### EV-2026-12-28-153 — #153 agents observability wiring
 
 - **Branch:** `issue/153-observability-wiring`
