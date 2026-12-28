@@ -2,7 +2,7 @@
   "version": 1,
   "generated": "2026-12-27",
   "counts": {
-    "files": 143
+    "files": 144
   },
   "entries": [
     {
@@ -67,6 +67,9 @@
     },
     {
       "path": "docs/architecture/quality-scenarios.md"
+    },
+    {
+      "path": "docs/architecture/risk-triage-agent.md"
     },
     {
       "path": "docs/architecture/system-overview.md"

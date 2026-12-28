@@ -56,9 +56,13 @@ class RecordingSpanProcessor(SpanProcessor):
 
 
 span_processor = RecordingSpanProcessor()
-tracer_provider = TracerProvider()
+configured_provider = trace.get_tracer_provider()
+if isinstance(configured_provider, TracerProvider):
+    tracer_provider = configured_provider
+else:
+    tracer_provider = TracerProvider()
+    trace.set_tracer_provider(tracer_provider)
 tracer_provider.add_span_processor(span_processor)
-trace.set_tracer_provider(tracer_provider)
 tracer = tracer_provider.get_tracer("deeppharma.agents")
 
 
@@ -76,6 +80,8 @@ class TraceContextMiddleware(BaseHTTPMiddleware):
         correlation_id = request.headers.get("X-Correlation-Id") or str(uuid4())
         trace_token = trace_id_context.set(trace_id)
         correlation_token = correlation_id_context.set(correlation_id)
+        request.state.trace_id = trace_id
+        request.state.correlation_id = correlation_id
         try:
             with tracer.start_as_current_span(
                 "agents.request",
