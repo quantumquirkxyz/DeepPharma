@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #172 on `issue/172-model-cards`: documented the model-card format and
+  the current `baseline-rules-1` deterministic fallback card, including
+  synthetic-only provenance and an explicit non-clinical disclaimer. API
+  prediction metadata references the card; the non-serving nearest-centroid
+  experiment artifact remains forward-looking until #170 is authorized.
 - Started #171 on `issue/171-consolidate-ml-pipeline`: added the
   `deeppharma-py-ml` uv workspace member with synthetic-only ingestion,
   feature-engineering, training, evaluation, registry-publication, and drift

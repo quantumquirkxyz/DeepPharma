@@ -2,7 +2,7 @@
   "version": 1,
   "generated": "2026-12-27",
   "counts": {
-    "files": 145
+    "files": 147
   },
   "entries": [
     {
@@ -43,6 +43,9 @@
     },
     {
       "path": "docs/architecture/agents-observability.md"
+    },
+    {
+      "path": "docs/architecture/model-cards.md"
     },
     {
       "path": "docs/architecture/agents-service.md"

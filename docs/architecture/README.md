@@ -27,6 +27,7 @@ real external-source delivery, or production deployment.
 | Agents observability           | [Agents observability](agents-observability.md)                             | Ticket #153 correlated IDs, structured events, and OpenTelemetry spans               |
 | Risk triage agent              | [Risk triage agent](risk-triage-agent.md)                                   | Ticket #155 read-only graph, typed state, API route, and integration evidence        |
 | Release-notes agent            | [Release-notes agent](release-notes-agent.md)                               | Ticket #156 typed draft graph, sole text tool, and review-needed safety boundary     |
+| Model cards                    | [Model cards](model-cards.md)                                               | Ticket #172 format and `baseline-rules-1` non-clinical fallback card                 |
 
 ## Accepted decisions applied here
 
