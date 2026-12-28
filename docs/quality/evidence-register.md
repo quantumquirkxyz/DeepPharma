@@ -39,6 +39,7 @@ compatibility.
   required before merge.
 - **Boundary:** the graph does not write `CHANGELOG.md` or this register;
   human approval and an external documentation workflow remain mandatory.
+
 ### EV-2026-12-28-154 — #154 dataset validation assistant pilot
 
 - **Branch:** `issue/154-dataset-validation-assistant`
@@ -911,3 +912,18 @@ lint:all` ran both web ESLint and API Ruff and passed; `bun run test:all` ran
   58 advisory documentation findings.
 - **Status:** implementation evidence recorded; PR creation and TYPE-001 closure
   are the remaining delivery steps.
+
+### EV-2026-12-28-001 — Ticket #163 CI security gates (CI-001 / SEC-001 remediation)
+
+- **Issue:** #163 under Milestone #21 "Phase 6 — Quality, security and observability", priority P1.
+- **Branch:** `issue/163-ci-security-gates`, created fresh from `main`.
+- **Problem:** `main` had no CI-enforced security scanning and no branch protection. `gitleaks` existed only as a local pre-commit hook (bypassable); `pip-audit` and SAST were not configured anywhere; `main` was unprotected (GitHub API: "Branch not protected").
+- **Scope:** CI-001 (`security.yml`, `ci.yml`) and SEC-001 (gitleaks, dependency audit, SAST) remediation.
+- **Changes:**
+  - `.github/workflows/security.yml`: blocking gitleaks secret scan (full history), pip-audit for `apps/api`, `apps/agents`, and `packages/py-core`, and `npm audit --audit-level high` for `apps/web` and `packages/ts-sdk`. Fails the build on leaks / high-or-critical vulnerabilities.
+  - `.github/workflows/codeql.yml`: CodeQL SAST for Python and JavaScript on push/PR to main and a weekly schedule.
+  - `.github/workflows/ci.yml`: consolidated lint/test/typecheck/build matrix across api/web/agents/py-core (per Part 4), absorbed alongside `sdk-drift.yml`.
+- **pip-audit known limitation (apps/agents):** `deeppharma-py-core` is a local uv workspace package, not published to PyPI, so plain pip-audit cannot resolve it. Used `--skip-editable` to skip local/editable installs and audit only published dependencies. Documented here as a known workflow detail; not silently skipped or suppressed.
+- **Verification:** gitleaks reports 0 findings against current `main`; pip-audit reports no known vulnerabilities for `apps/api` and `packages/py-core`; `apps/agents` resolves cleanly with `--skip-editable`. All four workflow YAML files parse successfully.
+- **Branch protection:** NOT applied here — requires maintainer action via GitHub API/settings after PR review. Recommended: require status checks (security.yml, codeql.yml, ci.yml, sdk-drift.yml), disallow direct pushes, require conversation resolution; do NOT require PR approvals (self-approval conflict with single GitHub account).
+- **Status:** implementation evidence recorded; PR creation pending.
