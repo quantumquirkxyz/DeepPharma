@@ -22,6 +22,10 @@ performed outside the graph by a human.
 
 `POST /api/v1/agents/release-notes` is disabled unless
 `RELEASE_NOTES_AGENT_ENABLED` is explicitly set to `true`, `1`, or `yes`.
-When enabled, the route returns `text/plain`, preserves the request's
-trace/correlation IDs, and remains a proposal boundary rather than a publishing
-boundary.
+The flag is evaluated while the FastAPI application is constructed: when unset
+or false, the route is not registered and is absent from that application's
+OpenAPI schema (and requests receive the normal 404 for an unknown route).
+When enabled, the route is registered, returns `text/plain`, preserves the
+request's trace/correlation IDs, and remains a proposal boundary rather than a
+publishing boundary. The checked OpenAPI artifact is exported from an explicitly
+enabled application so it documents the opt-in route.
