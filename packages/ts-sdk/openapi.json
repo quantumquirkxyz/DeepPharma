@@ -1065,6 +1065,12 @@
             "title": "Limitaciones",
             "type": "array"
           },
+          "modelCardRef": {
+            "default": "docs/architecture/model-cards.md#baseline-rules-1",
+            "description": "Documentation reference for the emitted model version.",
+            "title": "Modelcardref",
+            "type": "string"
+          },
           "modelo_version": {
             "title": "Modelo Version",
             "type": "string"

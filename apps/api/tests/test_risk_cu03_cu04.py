@@ -63,6 +63,10 @@ def test_low_stock_yields_durable_run_with_origin_version_coverage_traceid() -> 
     prediction = evaluated.json()[0]
     assert prediction["nivel"] == "CRITICA"
     assert prediction["modelo_version"] == "baseline-rules-1"
+    assert (
+        prediction["modelCardRef"]
+        == "docs/architecture/model-cards.md#baseline-rules-1"
+    )
     assert prediction["origen"] == "BASELINE_DETERMINISTA"
     assert prediction["traceId"]
     # dias_cobertura is the coverage limitation; present and > 0 when consumption data exists

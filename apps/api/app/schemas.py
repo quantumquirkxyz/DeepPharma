@@ -4,6 +4,8 @@ from pydantic import AliasChoices, BaseModel, ConfigDict, Field, StrictInt
 
 from .contracts import AdapterOutcome, AlertState, RiskLevel
 
+MODEL_CARD_REF = "docs/architecture/model-cards.md#baseline-rules-1"
+
 
 class ErrorResponse(BaseModel):
     code: str
@@ -74,6 +76,11 @@ class PredictionRead(BaseModel):
     nivel: RiskLevel
     horizonte_dias: int
     modelo_version: str
+    model_card_ref: str = Field(
+        default=MODEL_CARD_REF,
+        serialization_alias="modelCardRef",
+        description="Documentation reference for the emitted model version.",
+    )
     generado_en: datetime
     dias_cobertura: float | None = None
     limitaciones: list[str] = Field(default_factory=list)
