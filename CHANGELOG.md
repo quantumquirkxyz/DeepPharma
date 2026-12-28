@@ -5,6 +5,11 @@ evidence only and do not imply clinical validity or production readiness.
 
 ## [Unreleased] — 2026-12-27
 
+- Started #155 on `issue/155-risk-triage-assistant`: added a typed,
+  deterministic LangGraph risk-triage pilot exposed at
+  `POST /api/v1/agents/risk-triage`. It reads predictions and alerts only
+  through `packages/py-core`, has no mutating tools, and includes real
+  agents-to-API graph/tracing integration coverage.
 - Started #153 on `issue/153-observability-wiring`: added agents structured
   request logging and OpenTelemetry spans while preserving the existing
   `X-Trace-Id` / `X-Correlation-Id` contract. API request events now retain the
