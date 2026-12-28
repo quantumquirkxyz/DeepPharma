@@ -13,6 +13,49 @@ compatibility.
 
 ## Entries
 
+### EV-2026-12-27-130 — Ticket #130 Risk and alerts frontend SDK migration
+
+- **Branch:** `issue/130-migrate-risk-alerts`
+- **Scope:** move risk/alert reads, prediction loading, alert counts,
+  prioritization, history, transitions, and evaluation behind
+  `features/risk-alerts/risk-alerts-client.ts`.
+- **Transport:** the client uses generated SDK operations for alerts,
+  predictions, alert history, alert PATCH transitions, and risk evaluation;
+  existing bearer-token and abort-signal ownership remains in `InventoryPanel`.
+- **Inventory boundary verification:** a web integration test calls the actual
+  migrated `loadInventory` adapter from #131, builds the same
+  `Map<number, InventoryItem>` consumed by risk-alerts, and runs the risk view
+  against it. It confirms the consumed `id`, `medicamento_id`,
+  `centro_salud_id`, and `estado` values match without a shape conversion at
+  the risk boundary.
+- **Risk view:** the adapter owns the derived visible alerts, visible
+  predictions, category counts, and medium-alert fallback data used by
+  `RiskSummaryChart` and `RiskAlertsFeature`; ordering remains
+  `CRITICA → MEDIA → BAJA → INDETERMINADO`.
+- **Transition boundary:** the existing canonical transition list, review
+  message, correlation ID, persisted-history verification, and no-`REVISADA`
+  UX remain unchanged. Dedicated mocked tests cover `NUEVA → RECONOCIDA`,
+  transition payloads, and audit history.
+- **Orchestration boundary:** `InventoryPanel.tsx` was touched only to replace
+  risk/prediction/evaluation/history/transition transport calls and to consume
+  the risk view derivation. Auth, catalog, inventory transport, shared maps,
+  filter state, and feature callbacks remain parent-owned.
+- **Unit evidence:** **15 web tests passed**, including actual inventory-to-risk
+  map verification and transition/history coverage. API tests passed
+  **195 tests at 92% coverage**.
+- **Integration evidence:** the #137 Playwright risk/alerts baseline passed
+  **8/8**, including prediction/alert rendering, counts, prioritized alerts,
+  detail/history, and a canonical transition.
+- **Quality gates:** SDK drift check, full lint, full typecheck, production
+  build, and documentation check passed. The documentation check remained at
+  **60 advisory findings** with no correctness findings.
+- **Phase 3 completion:** auth (#133), catalog (#132), inventory (#131), and
+  risk/alerts (#130) frontend domain migrations are complete. #129 admin and
+  later phases remain unstarted.
+- **Limitations:** local fixture-backed checks demonstrate repository behavior
+  only; they do not establish clinical validity, production readiness, or
+  external API compatibility.
+
 ### EV-2026-12-27-131 — Ticket #131 Inventory frontend SDK migration
 
 - **Branch:** `issue/131-migrate-inventory`

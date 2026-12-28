@@ -16,6 +16,13 @@ import {
 } from "../features/inventory/inventory-client";
 import { InventoryFeature } from "../features/inventory/InventoryFeature";
 import { RiskAlertsFeature } from "../features/risk-alerts/RiskAlertsFeature";
+import {
+  deriveRiskView,
+  evaluateRisk,
+  loadAlertHistory as loadAlertHistoryFromApi,
+  loadRiskData,
+  transitionAlert,
+} from "../features/risk-alerts/risk-alerts-client";
 import { label } from "../features/shared/labels";
 import type {
   AlertItem,
@@ -48,25 +55,6 @@ const validTransitions: Record<AlertState, AlertState[]> = {
 };
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
-
-async function readResponse<T>(response: Response): Promise<T> {
-  if (response.ok) return response.json() as Promise<T>;
-  let body: { detail?: string; message?: string; traceId?: string } = {};
-  try {
-    body = (await response.json()) as typeof body;
-  } catch {
-    // Keep the response generic; never render an unknown payload.
-  }
-  const error: RequestError = {
-    message:
-      body.detail ??
-      body.message ??
-      `La consulta no pudo completarse (${response.status}).`,
-    traceId: body.traceId,
-    status: response.status,
-  };
-  throw error;
-}
 
 function isIntentionalAbort(error: unknown): boolean {
   return (
@@ -136,10 +124,6 @@ export function InventoryPanel() {
   const historyAbortController = useRef<AbortController | null>(null);
   const alertHistoryAbortController = useRef<AbortController | null>(null);
 
-  const headers = useMemo(
-    () => ({ Authorization: `Bearer ${token}` }),
-    [token],
-  );
   const visibleInventoryIds = useMemo(
     () => new Set(items.map((item) => item.id)),
     [items],
@@ -152,43 +136,17 @@ export function InventoryPanel() {
     () => new Map(predictions.map((prediction) => [prediction.id, prediction])),
     [predictions],
   );
-  const visiblePredictions = useMemo(
-    () =>
-      predictions.filter(
-        (prediction) =>
-          visibleInventoryIds.has(prediction.inventario_id) &&
-          (!appliedFilters.level || prediction.nivel === appliedFilters.level),
-      ),
-    [appliedFilters.level, predictions, visibleInventoryIds],
-  );
-  const visibleAlerts = useMemo(() => {
-    const priority = { CRITICA: 0, MEDIA: 1, BAJA: 2, INDETERMINADO: 3 };
-    return alerts
-      .filter(
-        (alert) =>
-          visibleInventoryIds.has(alert.inventario_id) &&
-          (!appliedFilters.level || alert.nivel === appliedFilters.level) &&
-          (!appliedFilters.alertState ||
-            alert.estado === appliedFilters.alertState),
-      )
-      .sort(
-        (left, right) =>
-          (priority[left.nivel as keyof typeof priority] ?? 4) -
-          (priority[right.nivel as keyof typeof priority] ?? 4),
-      );
-  }, [
-    alerts,
-    appliedFilters.alertState,
-    appliedFilters.level,
-    visibleInventoryIds,
-  ]);
-  const hasMediumAlerts = alerts.some(
-    (alert) =>
-      visibleInventoryIds.has(alert.inventario_id) &&
-      alert.nivel === "MEDIA" &&
-      (!appliedFilters.alertState ||
-        alert.estado === appliedFilters.alertState),
-  );
+  const { visibleAlerts, visiblePredictions, riskCounts, hasMediumAlerts } =
+    useMemo(
+      () =>
+        deriveRiskView({
+          alerts,
+          predictions,
+          visibleInventoryIds,
+          appliedFilters,
+        }),
+      [alerts, appliedFilters, predictions, visibleInventoryIds],
+    );
   const selectedAlert =
     visibleAlerts.find((alert) => alert.id === selectedAlertId) ??
     selectedAlertSnapshot;
@@ -201,26 +159,6 @@ export function InventoryPanel() {
   const availableTransitions = selectedAlert
     ? (validTransitions[selectedAlert.estado] ?? [])
     : [];
-  const riskCounts = useMemo(() => {
-    const categories = {
-      CRITICA: 0,
-      MEDIA: 0,
-      BAJA: 0,
-      INDETERMINADO: 0,
-    };
-    for (const alert of alerts) {
-      if (
-        visibleInventoryIds.has(alert.inventario_id) &&
-        (!appliedFilters.alertState ||
-          alert.estado === appliedFilters.alertState) &&
-        alert.nivel in categories
-      ) {
-        categories[alert.nivel as keyof typeof categories] += 1;
-      }
-    }
-    return categories;
-  }, [alerts, appliedFilters.alertState, visibleInventoryIds]);
-
   const loadDashboard = useCallback(async () => {
     if (!token) return;
     dashboardAbortController.current?.abort();
@@ -229,7 +167,7 @@ export function InventoryPanel() {
     setState("loading");
     setRequestError(null);
     try {
-      const [inventory, catalog, alert, prediction] = await Promise.all([
+      const [inventory, catalog, risk] = await Promise.all([
         loadInventory(
           {
             baseUrl: apiUrl,
@@ -257,20 +195,17 @@ export function InventoryPanel() {
           token,
           signal: controller.signal,
         }),
-        fetch(`${apiUrl}/api/v1/alerts`, {
-          headers,
+        loadRiskData({
+          baseUrl: apiUrl,
+          token,
           signal: controller.signal,
-        }).then(readResponse<AlertItem[]>),
-        fetch(`${apiUrl}/api/v1/predictions`, {
-          headers,
-          signal: controller.signal,
-        }).then(readResponse<PredictionItem[]>),
+        }),
       ]);
       setItems(inventory);
       setMedicamentos(catalog.medicines);
       setCentros(catalog.centers);
-      setAlerts(alert);
-      setPredictions(prediction);
+      setAlerts(risk.alerts);
+      setPredictions(risk.predictions);
       setMedicamentoId(
         (current) => current || String(catalog.medicines[0]?.id ?? ""),
       );
@@ -287,7 +222,7 @@ export function InventoryPanel() {
         dashboardAbortController.current = null;
       }
     }
-  }, [appliedFilters, headers, token]);
+  }, [appliedFilters, token]);
 
   useEffect(() => {
     // The effect synchronizes the client view with the API after auth/filter changes.
@@ -389,12 +324,7 @@ export function InventoryPanel() {
       );
       setStockActual("");
       setFormMessage("Actualización registrada; se conserva su procedencia.");
-      await readResponse(
-        await fetch(`${apiUrl}/api/v1/risk/evaluate`, {
-          method: "POST",
-          headers,
-        }),
-      );
+      await evaluateRisk({ baseUrl: apiUrl, token });
       await loadDashboard();
     } catch (error) {
       const requestError = error as RequestError;
@@ -455,11 +385,13 @@ export function InventoryPanel() {
     setReviewConfirmation(null);
     try {
       setAlertHistory(
-        await readResponse(
-          await fetch(`${apiUrl}/api/v1/alerts/${alertId}/history`, {
-            headers,
+        await loadAlertHistoryFromApi(
+          {
+            baseUrl: apiUrl,
+            token,
             signal: controller.signal,
-          }),
+          },
+          alertId,
         ),
       );
       setAlertHistoryState("ready");
@@ -484,16 +416,14 @@ export function InventoryPanel() {
     const correlationId = crypto.randomUUID();
     let verificationController: AbortController | null = null;
     try {
-      const updatedAlert = await readResponse<AlertItem>(
-        await fetch(`${apiUrl}/api/v1/alerts/${selectedAlertId}`, {
-          method: "PATCH",
-          headers: { ...headers, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            estado: reviewState,
-            observacion: reviewNote,
-            correlation_id: correlationId,
-          }),
-        }),
+      const updatedAlert = await transitionAlert(
+        { baseUrl: apiUrl, token },
+        selectedAlertId,
+        {
+          estado: reviewState,
+          observacion: reviewNote,
+          correlation_id: correlationId,
+        },
       );
       setSelectedAlertSnapshot((current) =>
         current ? { ...current, estado: updatedAlert.estado } : updatedAlert,
@@ -504,11 +434,14 @@ export function InventoryPanel() {
       verificationController = new AbortController();
       alertHistoryAbortController.current?.abort();
       alertHistoryAbortController.current = verificationController;
-      const historyResponse = await fetch(
-        `${apiUrl}/api/v1/alerts/${selectedAlertId}/history`,
-        { headers, signal: verificationController.signal },
+      const persistedHistory = await loadAlertHistoryFromApi(
+        {
+          baseUrl: apiUrl,
+          token,
+          signal: verificationController.signal,
+        },
+        selectedAlertId,
       );
-      const persistedHistory = await readResponse<Revision[]>(historyResponse);
       const persistedRevision =
         persistedHistory.find(
           (revision) =>
